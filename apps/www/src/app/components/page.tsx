@@ -3,6 +3,7 @@ import { BarsBezelDemo } from "@/components/demo-chrome-bars";
 import { ClimateTileDemo } from "@/components/demo-climate-tile";
 import { ComposedScreenDemo } from "@/components/demo-composed-screen";
 import { MediaNowPlayingDemo } from "@/components/demo-media-now-playing";
+import { KitPrimitivesDemo } from "@/components/demo-kit-primitives";
 import { KitInspectorDemo } from "@/components/demo-scaffold-host";
 import { TwoUpStage } from "@/components/demo-stage";
 import {
@@ -23,7 +24,7 @@ import {
 export const metadata: Metadata = {
   title: "Components",
   description:
-    "Cabin components — Bars, ClimateTile, MediaNowPlaying, the Material 3 Compose kit, and Home / Media / Climate reference screens.",
+    "Cabin components — Bars, ClimateTile, MediaNowPlaying, the Material 3 Compose kit and its primitives, and Home / Media / Climate reference screens.",
 };
 
 export default function ComponentsPage() {
@@ -31,7 +32,7 @@ export default function ComponentsPage() {
     <div className="bg-background" data-gallery="components">
       <GalleryHeader
         title="Components"
-        summary="Bars, Climate, Media, then the Compose kit and the reference screens built from it. One scheme toggle in the header."
+        summary="Bars, Climate, Media, then the Compose kit, its primitives, and the reference screens built from it. One scheme toggle in the header."
       />
       <GalleryNav label="Components sections" items={COMPONENTS_NAV} />
 
@@ -109,6 +110,14 @@ export default function ComponentsPage() {
           body="The Compose kit is hand-written on Material 3: primitives and cards in compose.kit that declare an interaction and ask the Restriction Engine. The generated scaffolds are frozen; this inspector shows the host chrome they share — family mark, focus ring, gate copy."
         >
           <KitInspectorDemo />
+        </GallerySection>
+
+        <GallerySection
+          id="primitives"
+          title="Primitives"
+          body="Switch rows, list items, chips, a stepped slider, badges, and notice banners: the building blocks for settings and detail screens. Each one declares an interaction, keeps a 76 dp target, and dims in place when the Restriction Engine holds it."
+        >
+          <KitPrimitivesDemo />
         </GallerySection>
 
         <GallerySection

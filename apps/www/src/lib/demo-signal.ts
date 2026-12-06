@@ -24,7 +24,8 @@ export function dispositionFor(
     | "hvacQuick"
     | "vehicleQuick"
     | "mediaTransport"
-    | "mediaComplex",
+    | "mediaComplex"
+    | "vehicleAdjust",
 ): GateDisposition {
   if (drive === "parked") return "allow";
   switch (interaction) {
@@ -35,6 +36,7 @@ export function dispositionFor(
       return "allow";
     case "hvacAdjust":
     case "mediaComplex":
+    case "vehicleAdjust":
       return "block";
   }
 }
@@ -121,6 +123,7 @@ export const COMPONENTS_NAV = [
   { href: "#bars", label: "Bars" },
   { href: "#climate", label: "Climate & Media" },
   { href: "#kit", label: "Kit" },
+  { href: "#primitives", label: "Primitives" },
   { href: "#screens", label: "Screens" },
 ] as const;
 

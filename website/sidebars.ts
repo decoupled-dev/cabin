@@ -57,6 +57,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'platforms/compose',
+        'components/kit-primitives',
         'platforms/views',
         'platforms/soong',
       ],
@@ -86,7 +87,7 @@ const sidebars: SidebarsConfig = {
         'support-matrix',
         'quality',
         'adr/README',
-        'adr/0006-material3-looks-and-tiers',
+        'adr/material3-looks-and-tiers',
         'website/site-plan',
         'contributing',
       ],

@@ -113,7 +113,9 @@ reject it before merge.
   control. Look accents (including Graphic's violet) stay inside the preview
   and never become site brand; Glass renders without its backdrop glow.
 - Components: Bars / Climate / Media stay the live Alpha demos; Kit is one
-  inspector (not an inventory grid); Screens compose those pieces.
+  inspector (not an inventory grid); Primitives is one composed settings
+  panel (banner, switch rows, list item, chips, slider) with a Parked /
+  Moving rail; Screens compose those pieces.
 - Real SVG glyphs and art wells — no dash icon stubs, no hyphen artwork, no
   emoji transport.
 - Bars render inside instrument bezel chrome (status · content · system).
@@ -169,7 +171,7 @@ minimal; default is no decorative cards.
 
 Good section jobs: pitch, pillars, foundations gallery (looks / color / type / space /
 motion), use-case stages (Parked / Moving / Charging), components gallery
-(Bars / Climate / Media, kit inspector, composed screens), compliance story,
+(Bars / Climate / Media, kit inspector, primitives panel, composed screens), compliance story,
 develop / get started. Bad: “stats strip + logos + testimonials + feature bingo”
 in one fold.
 

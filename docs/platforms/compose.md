@@ -94,6 +94,15 @@ fun CabinMediaNowPlaying(
 stays `MediaTransport` Allow. Honest `Signal` — no invented climate or media
 numbers. Missing compliance local is fail-closed.
 
+## Kit primitives (Experimental)
+
+Settings and detail building blocks in `compose.kit`: `CabinSwitch`,
+`CabinSwitchRow`, `CabinListItem`, `CabinSectionHeader`, `CabinChip` /
+`CabinChipGroup`, `CabinSlider`, `CabinBanner` (`CabinNoticeTone`) and
+`CabinBadge`. Activating ones take a required `interaction`; when the
+Restriction Engine holds them they dim in place and keep their values visible.
+Contract and examples: [kit-primitives](../components/kit-primitives.md).
+
 ## Implementation guidelines
 
 Aligned with modern Compose practice and

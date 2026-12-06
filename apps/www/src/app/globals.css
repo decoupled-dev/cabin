@@ -80,6 +80,46 @@ body {
 }
 
 @layer components {
+  /* Kit primitives demo: native range drawn as a Cabin slider thumb. */
+  .cabin-range {
+    appearance: none;
+    height: 3rem;
+    background: transparent;
+  }
+
+  .cabin-range::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+
+  .cabin-range::-moz-range-track {
+    background: transparent;
+  }
+
+  .cabin-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background: var(--primary);
+    border: 3px solid var(--surface);
+  }
+
+  .cabin-range::-moz-range-thumb {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background: var(--primary);
+    border: 3px solid var(--surface);
+  }
+
+  .cabin-range:disabled::-webkit-slider-thumb {
+    background: var(--on-surface-variant);
+  }
+
+  .cabin-range:disabled::-moz-range-thumb {
+    background: var(--on-surface-variant);
+  }
+
   .kicker {
     font-size: 0.75rem;
     font-weight: 600;

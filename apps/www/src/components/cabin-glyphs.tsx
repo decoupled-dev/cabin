@@ -231,6 +231,71 @@ export function GlyphSignal({ className }: GlyphProps) {
   );
 }
 
+export function GlyphInfo({ className }: GlyphProps) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M12 11v5M12 7.8v.4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+export function GlyphWarning({ className }: GlyphProps) {
+  return (
+    <Svg className={className}>
+      <path d="M12 4 21 19.5H3L12 4Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M12 10v4M12 16.8v.4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+export function GlyphFault({ className }: GlyphProps) {
+  return (
+    <Svg className={className}>
+      <path d="M8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7l5-5Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M12 8v5M12 15.8v.4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+export function GlyphBolt({ className }: GlyphProps) {
+  return (
+    <Svg className={className}>
+      <path d="M13 3 5 13.5h6l-1 7.5 8-10.5h-6l1-7.5Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+    </Svg>
+  );
+}
+
+export function GlyphChevronRight({ className }: GlyphProps) {
+  return (
+    <Svg className={className}>
+      <path d="m9.5 6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}
+
+export function GlyphCheck({ className }: GlyphProps) {
+  return (
+    <Svg className={className}>
+      <path d="m5.5 12.5 4 4 9-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}
+
+export function GlyphSettings({ className }: GlyphProps) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </Svg>
+  );
+}
+
 /** Artwork well placeholder — solid cabin glyph, never a hyphen. */
 export function ArtworkWellMark({ className }: GlyphProps) {
   return (

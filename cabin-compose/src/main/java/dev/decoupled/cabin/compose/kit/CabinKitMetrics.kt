@@ -71,6 +71,18 @@ object CabinKitMetrics {
     /** Level dots (seat heat). */
     val levelDot: Dp = 10.dp
 
+    /** Minimum height of a list row: touch minimum plus breathing room. */
+    val listItemMin: Dp = touchMin + CabinTokens.Space.md.asDp
+
+    /** Leading icon well in a list row or banner. */
+    val iconWell: Dp = touchMin - CabinTokens.Space.lg.asDp
+
+    /** Count badge height; the dot variant uses [levelDot]. */
+    val badge: Dp = 24.dp
+
+    /** Slider track thickness. */
+    val sliderTrack: Dp = progressThin
+
     /** Status bar height. */
     val statusBar: Dp = 64.dp
 

@@ -83,6 +83,21 @@ object CabinIcons {
     val Queue: ImageVector by lazy { line("Queue", "M4 6h16M4 12h16M4 18h10") }
     val Source: ImageVector by lazy { line("Source", "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3") }
     val Car: ImageVector by lazy { line("Car", "M5 11l2-5h10l2 5M3 11h18v6H3zM6 17v2M18 17v2") }
+    val Info: ImageVector by lazy { line("Info", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 7.5v.5") }
+    val Warning: ImageVector by lazy { line("Warning", "M12 3l10 18H2zM12 10v4M12 17.5v.5") }
+    val Fault: ImageVector by lazy { line("Fault", "M8 3h8l5 5v8l-5 5H8l-5-5V8zM12 8v5M12 16.5v.5") }
+    val ChevronRight: ImageVector by lazy { line("ChevronRight", "M9 5l7 7-7 7", width = 2.4f) }
+    val Check: ImageVector by lazy { line("Check", "M5 12.5l4.5 4.5L19 7", width = 2.4f) }
+    val Volume: ImageVector by lazy {
+        line("Volume", "M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12")
+    }
+    val Settings: ImageVector by lazy {
+        line(
+            "Settings",
+            "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3" +
+                "M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
+        )
+    }
 
     private fun line(name: String, path: String, width: Float = 2f): ImageVector =
         ImageVector.Builder(

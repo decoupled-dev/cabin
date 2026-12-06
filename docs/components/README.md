@@ -42,6 +42,7 @@ Each component documents one of:
 | EV / energy | [ev.md](ev.md) | Later (EvEnergyGlance planned) |
 | HVAC (full pack) | [hvac.md](hvac.md) | After ClimateTile |
 | Vehicle controls | [vehicle-controls.md](vehicle-controls.md) | Later (VehicleQuickControls planned) |
+| Kit primitives (Compose) | **[kit-primitives.md](kit-primitives.md)** | v0.2 kit (Experimental; Views planned) |
 | OEM extensions | [extension-model.md](extension-model.md) | Continuous |
 | Kit coverage (generated) | **[coverage.generated.md](coverage.generated.md)** | Experimental scaffold |
 
