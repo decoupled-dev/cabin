@@ -17,9 +17,16 @@
 <!--
   Cabin Theme Kit (Views-first, Alpha).
 
-  Resolves cabin-tokens roles onto theme attributes. Day/night scheme chrome
-  (surface, outline, container, locked feedback) flips via values / values-night
-  from CabinTokens — not by forking widgets (ADR 0003).
+  Resolves cabin-tokens roles onto theme attributes. Look roles (surface,
+  outline, container, primary, …) come from the default look
+  (cabin.look.default, Quiet) through the generated cabin_look_default_*
+  aliases, so Views and Compose share one default. Warning / error / charging
+  come from the locked safety tier (cabin.safety.*), never from a look. Day/night
+  flips via values / values-night — not by forking widgets (ADR 0003, ADR 0006).
+
+  Other looks: ThemeOverlay.Cabin.Look.* in cabin_look_themes.generated.xml.
+  The look-role items below must match tools/cabin_looks.py views_look_items()
+  for "default"; tools/test_generate_cabin_tokens.py checks this.
 
   Parent is platform DayNight (no AppCompat/Material) so SystemUI / Soong stays thin.
 -->
@@ -30,11 +37,7 @@
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
 
-        <!-- Brand / semantic (not scheme-flipped in the stub). -->
-        <item name="cabin_colorPrimary">@color/cabin_color_semantic_primary</item>
-        <item name="cabin_colorOnPrimary">@color/cabin_color_semantic_onPrimary</item>
-        <item name="cabin_colorSecondary">@color/cabin_color_semantic_secondary</item>
-        <item name="cabin_colorOnSecondary">@color/cabin_color_semantic_onSecondary</item>
+        <!-- Domain accents the looks do not define (token values). -->
         <item name="cabin_colorSuccess">@color/cabin_color_semantic_success</item>
         <item name="cabin_colorClimate">@color/cabin_color_semantic_climate</item>
         <item name="cabin_colorMediaAccent">@color/cabin_color_semantic_mediaAccent</item>
@@ -42,18 +45,34 @@
         <item name="cabin_colorCritical">@color/cabin_color_semantic_critical</item>
         <item name="cabin_colorAdasActive">@color/cabin_color_semantic_adasActive</item>
         <item name="cabin_colorPrivacy">@color/cabin_color_semantic_privacy</item>
-        <item name="cabin_colorFocusRing">@color/cabin_color_semantic_focusRing</item>
 
-        <!-- Scheme chrome + feedback (day/night via CabinTokens values-night). -->
-        <item name="cabin_colorSurface">@color/cabin_color_scheme_surface</item>
-        <item name="cabin_colorOnSurface">@color/cabin_color_scheme_onSurface</item>
-        <item name="cabin_colorSurfaceVariant">@color/cabin_color_scheme_surfaceVariant</item>
-        <item name="cabin_colorOutline">@color/cabin_color_scheme_outline</item>
-        <item name="cabin_colorContainer">@color/cabin_color_scheme_container</item>
-        <item name="cabin_colorOnContainer">@color/cabin_color_scheme_onContainer</item>
-        <item name="cabin_colorWarning">@color/cabin_color_scheme_warning</item>
-        <item name="cabin_colorError">@color/cabin_color_scheme_error</item>
-        <item name="cabin_colorCharging">@color/cabin_color_scheme_charging</item>
+        <!-- Default look roles + locked safety tier (day/night via values-night). -->
+        <item name="cabin_colorPrimary">@color/cabin_look_default_primary</item>
+        <item name="cabin_colorOnPrimary">@color/cabin_look_default_onPrimary</item>
+        <item name="cabin_colorSecondary">@color/cabin_look_default_primaryContainer</item>
+        <item name="cabin_colorOnSecondary">@color/cabin_look_default_onPrimaryContainer</item>
+        <item name="cabin_colorBackground">@color/cabin_look_default_background</item>
+        <item name="cabin_colorSurface">@color/cabin_look_default_background</item>
+        <item name="cabin_colorOnSurface">@color/cabin_look_default_onSurface</item>
+        <item name="cabin_colorSurfaceVariant">@color/cabin_look_default_surfaceContainerHigh</item>
+        <item name="cabin_colorSurfaceContainerHigh">@color/cabin_look_default_surfaceContainerHigh</item>
+        <item name="cabin_colorOnSurfaceVariant">@color/cabin_look_default_onSurfaceVariant</item>
+        <item name="cabin_colorOnSurfaceMuted">@color/cabin_look_default_onSurfaceMuted</item>
+        <item name="cabin_colorOutline">@color/cabin_look_default_outline</item>
+        <item name="cabin_colorContainer">@color/cabin_look_default_surface</item>
+        <item name="cabin_colorOnContainer">@color/cabin_look_default_onSurface</item>
+        <item name="cabin_colorPrimaryContainer">@color/cabin_look_default_primaryContainer</item>
+        <item name="cabin_colorOnPrimaryContainer">@color/cabin_look_default_onPrimaryContainer</item>
+        <item name="cabin_colorFocusRing">@color/cabin_look_default_primary</item>
+        <item name="cabin_colorWarning">@color/cabin_safety_warning</item>
+        <item name="cabin_colorWarningContainer">@color/cabin_safety_warningContainer</item>
+        <item name="cabin_colorError">@color/cabin_safety_error</item>
+        <item name="cabin_colorErrorContainer">@color/cabin_safety_errorContainer</item>
+        <item name="cabin_colorCharging">@color/cabin_safety_charging</item>
+        <item name="cabin_colorChargingContainer">@color/cabin_safety_chargingContainer</item>
+        <item name="cabin_shapeCornerLarge">@dimen/cabin_look_default_corner_large</item>
+        <item name="cabin_shapeCornerMedium">@dimen/cabin_look_default_corner_medium</item>
+        <item name="cabin_shapeCornerControl">@dimen/cabin_look_default_corner_control</item>
     </style>
 
     <!-- Default product theme: DayNight UiMode selects scheme resources. -->
@@ -64,13 +83,10 @@
 
     <!--
       Theme overlay: apply Cabin token attrs on top of an existing host theme
-      (e.g. SystemUI) without replacing the entire theme tree.
+      (e.g. SystemUI) without replacing the entire theme tree. Binds the default
+      look; ThemeOverlay.Cabin.Look.* inherit from it to pick another look.
     -->
     <style name="ThemeOverlay.Cabin" parent="@android:style/ThemeOverlay">
-        <item name="cabin_colorPrimary">@color/cabin_color_semantic_primary</item>
-        <item name="cabin_colorOnPrimary">@color/cabin_color_semantic_onPrimary</item>
-        <item name="cabin_colorSecondary">@color/cabin_color_semantic_secondary</item>
-        <item name="cabin_colorOnSecondary">@color/cabin_color_semantic_onSecondary</item>
         <item name="cabin_colorSuccess">@color/cabin_color_semantic_success</item>
         <item name="cabin_colorClimate">@color/cabin_color_semantic_climate</item>
         <item name="cabin_colorMediaAccent">@color/cabin_color_semantic_mediaAccent</item>
@@ -78,22 +94,39 @@
         <item name="cabin_colorCritical">@color/cabin_color_semantic_critical</item>
         <item name="cabin_colorAdasActive">@color/cabin_color_semantic_adasActive</item>
         <item name="cabin_colorPrivacy">@color/cabin_color_semantic_privacy</item>
-        <item name="cabin_colorFocusRing">@color/cabin_color_semantic_focusRing</item>
-        <item name="cabin_colorSurface">@color/cabin_color_scheme_surface</item>
-        <item name="cabin_colorOnSurface">@color/cabin_color_scheme_onSurface</item>
-        <item name="cabin_colorSurfaceVariant">@color/cabin_color_scheme_surfaceVariant</item>
-        <item name="cabin_colorOutline">@color/cabin_color_scheme_outline</item>
-        <item name="cabin_colorContainer">@color/cabin_color_scheme_container</item>
-        <item name="cabin_colorOnContainer">@color/cabin_color_scheme_onContainer</item>
-        <item name="cabin_colorWarning">@color/cabin_color_scheme_warning</item>
-        <item name="cabin_colorError">@color/cabin_color_scheme_error</item>
-        <item name="cabin_colorCharging">@color/cabin_color_scheme_charging</item>
+        <item name="cabin_colorPrimary">@color/cabin_look_default_primary</item>
+        <item name="cabin_colorOnPrimary">@color/cabin_look_default_onPrimary</item>
+        <item name="cabin_colorSecondary">@color/cabin_look_default_primaryContainer</item>
+        <item name="cabin_colorOnSecondary">@color/cabin_look_default_onPrimaryContainer</item>
+        <item name="cabin_colorBackground">@color/cabin_look_default_background</item>
+        <item name="cabin_colorSurface">@color/cabin_look_default_background</item>
+        <item name="cabin_colorOnSurface">@color/cabin_look_default_onSurface</item>
+        <item name="cabin_colorSurfaceVariant">@color/cabin_look_default_surfaceContainerHigh</item>
+        <item name="cabin_colorSurfaceContainerHigh">@color/cabin_look_default_surfaceContainerHigh</item>
+        <item name="cabin_colorOnSurfaceVariant">@color/cabin_look_default_onSurfaceVariant</item>
+        <item name="cabin_colorOnSurfaceMuted">@color/cabin_look_default_onSurfaceMuted</item>
+        <item name="cabin_colorOutline">@color/cabin_look_default_outline</item>
+        <item name="cabin_colorContainer">@color/cabin_look_default_surface</item>
+        <item name="cabin_colorOnContainer">@color/cabin_look_default_onSurface</item>
+        <item name="cabin_colorPrimaryContainer">@color/cabin_look_default_primaryContainer</item>
+        <item name="cabin_colorOnPrimaryContainer">@color/cabin_look_default_onPrimaryContainer</item>
+        <item name="cabin_colorFocusRing">@color/cabin_look_default_primary</item>
+        <item name="cabin_colorWarning">@color/cabin_safety_warning</item>
+        <item name="cabin_colorWarningContainer">@color/cabin_safety_warningContainer</item>
+        <item name="cabin_colorError">@color/cabin_safety_error</item>
+        <item name="cabin_colorErrorContainer">@color/cabin_safety_errorContainer</item>
+        <item name="cabin_colorCharging">@color/cabin_safety_charging</item>
+        <item name="cabin_colorChargingContainer">@color/cabin_safety_chargingContainer</item>
+        <item name="cabin_shapeCornerLarge">@dimen/cabin_look_default_corner_large</item>
+        <item name="cabin_shapeCornerMedium">@dimen/cabin_look_default_corner_medium</item>
+        <item name="cabin_shapeCornerControl">@dimen/cabin_look_default_corner_control</item>
     </style>
 
     <!--
       Illustrative OEM brand overlay — remaps brand primary only.
       Does NOT touch warning / error / charging (safety / contrast locks).
       Products ship their own overlay or RRO; this style is a demoable pattern.
+      Layer it on top of a look overlay.
     -->
     <style name="ThemeOverlay.Cabin.OemBrandDemo" parent="">
         <item name="cabin_colorPrimary">@color/cabin_views_oem_demo_primary</item>

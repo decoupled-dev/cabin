@@ -388,12 +388,60 @@ public final class dev/decoupled/cabin/views/theme/CabinResolvedColors {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/views/theme/CabinResolvedLookColors {
+	public fun <init> (IIIIIIIII)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (IIIIIIIII)Ldev/decoupled/cabin/views/theme/CabinResolvedLookColors;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/views/theme/CabinResolvedLookColors;IIIIIIIIIILjava/lang/Object;)Ldev/decoupled/cabin/views/theme/CabinResolvedLookColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackground ()I
+	public final fun getChargingContainer ()I
+	public final fun getErrorContainer ()I
+	public final fun getOnPrimaryContainer ()I
+	public final fun getOnSurfaceMuted ()I
+	public final fun getOnSurfaceVariant ()I
+	public final fun getPrimaryContainer ()I
+	public final fun getSurfaceContainerHigh ()I
+	public final fun getWarningContainer ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/views/theme/CabinResolvedShape {
+	public fun <init> (FFFZ)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()F
+	public final fun component4 ()Z
+	public final fun copy (FFFZ)Ldev/decoupled/cabin/views/theme/CabinResolvedShape;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/views/theme/CabinResolvedShape;FFFZILjava/lang/Object;)Ldev/decoupled/cabin/views/theme/CabinResolvedShape;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getControlIsPill ()Z
+	public final fun getCornerControlPx ()F
+	public final fun getCornerLargePx ()F
+	public final fun getCornerMediumPx ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/views/theme/CabinThemeResolver {
 	public static final field INSTANCE Ldev/decoupled/cabin/views/theme/CabinThemeResolver;
 	public final fun color (Landroid/content/Context;I)I
 	public final fun colorSchemeOf (Landroid/content/Context;)Ldev/decoupled/cabin/tokens/CabinColorScheme;
+	public final fun dimension (Landroid/content/Context;I)F
 	public final fun resolveColors (Landroid/content/Context;)Ldev/decoupled/cabin/views/theme/CabinResolvedColors;
+	public final fun resolveLookColors (Landroid/content/Context;)Ldev/decoupled/cabin/views/theme/CabinResolvedLookColors;
+	public final fun resolveShape (Landroid/content/Context;)Ldev/decoupled/cabin/views/theme/CabinResolvedShape;
 	public final fun wrap (Landroid/content/Context;I)Landroid/content/Context;
+	public final fun wrap (Landroid/content/Context;Ldev/decoupled/cabin/tokens/CabinLook;)Landroid/content/Context;
 }
 
 public final class dev/decoupled/cabin/views/theme/CabinThemes {
@@ -402,30 +450,43 @@ public final class dev/decoupled/cabin/views/theme/CabinThemes {
 	public final fun getThemeCabinDayNight ()I
 	public final fun getThemeOverlayCabin ()I
 	public final fun getThemeOverlayCabinOemBrandDemo ()I
+	public final fun lookOverlay (Ldev/decoupled/cabin/tokens/CabinLook;)I
 }
 
 public final class dev/decoupled/cabin/views/theme/CabinThemes$Attr {
 	public static final field INSTANCE Ldev/decoupled/cabin/views/theme/CabinThemes$Attr;
 	public final fun getColorAdasActive ()I
+	public final fun getColorBackground ()I
 	public final fun getColorCharging ()I
+	public final fun getColorChargingContainer ()I
 	public final fun getColorClimate ()I
 	public final fun getColorContainer ()I
 	public final fun getColorCritical ()I
 	public final fun getColorError ()I
+	public final fun getColorErrorContainer ()I
 	public final fun getColorFocusRing ()I
 	public final fun getColorMediaAccent ()I
 	public final fun getColorOnContainer ()I
 	public final fun getColorOnPrimary ()I
+	public final fun getColorOnPrimaryContainer ()I
 	public final fun getColorOnSecondary ()I
 	public final fun getColorOnSurface ()I
+	public final fun getColorOnSurfaceMuted ()I
+	public final fun getColorOnSurfaceVariant ()I
 	public final fun getColorOutline ()I
 	public final fun getColorPrimary ()I
+	public final fun getColorPrimaryContainer ()I
 	public final fun getColorPrivacy ()I
 	public final fun getColorScrim ()I
 	public final fun getColorSecondary ()I
 	public final fun getColorSuccess ()I
 	public final fun getColorSurface ()I
+	public final fun getColorSurfaceContainerHigh ()I
 	public final fun getColorSurfaceVariant ()I
 	public final fun getColorWarning ()I
+	public final fun getColorWarningContainer ()I
+	public final fun getShapeCornerControl ()I
+	public final fun getShapeCornerLarge ()I
+	public final fun getShapeCornerMedium ()I
 }
 

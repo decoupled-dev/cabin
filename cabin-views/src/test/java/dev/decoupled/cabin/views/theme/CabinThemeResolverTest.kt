@@ -22,6 +22,7 @@ import android.graphics.Color
 import android.view.ContextThemeWrapper
 import androidx.annotation.ColorInt
 import dev.decoupled.cabin.tokens.CabinColorScheme
+import dev.decoupled.cabin.tokens.CabinLooks
 import dev.decoupled.cabin.tokens.CabinTokens
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -60,50 +61,54 @@ class CabinThemeResolverTest {
         )
     }
 
-    @Test
-    fun dayTheme_resolvesSchemeChromeRoles() {
-        val colors = CabinThemeResolver.resolveColors(themedContext(night = false))
-        val day = CabinTokens.colorScheme(CabinColorScheme.Day)
+    private val defaultLook get() = CabinLooks.spec(CabinLooks.Default)
 
-        assertArgbMatchesHex(colors.surface, day.surface.hex)
-        assertArgbMatchesHex(colors.onSurface, day.onSurface.hex)
-        assertArgbMatchesHex(colors.surfaceVariant, day.surfaceVariant.hex)
-        assertArgbMatchesHex(colors.outline, day.outline.hex)
-        assertArgbMatchesHex(colors.container, day.container.hex)
-        assertArgbMatchesHex(colors.onContainer, day.onContainer.hex)
-        assertArgbMatchesHex(colors.warning, day.warning.hex)
-        assertArgbMatchesHex(colors.error, day.error.hex)
-        assertArgbMatchesHex(colors.charging, day.charging.hex)
+    @Test
+    fun dayTheme_resolvesDefaultLookAndSafetyRoles() {
+        val colors = CabinThemeResolver.resolveColors(themedContext(night = false))
+        val day = defaultLook.day
+        val safety = CabinLooks.Safety.day
+
+        assertEquals(day.background, colors.surface)
+        assertEquals(day.onSurface, colors.onSurface)
+        assertEquals(day.surfaceContainerHigh, colors.surfaceVariant)
+        assertEquals(day.outline, colors.outline)
+        assertEquals(day.surface, colors.container)
+        assertEquals(day.onSurface, colors.onContainer)
+        assertEquals(safety.warning, colors.warning)
+        assertEquals(safety.error, colors.error)
+        assertEquals(safety.charging, colors.charging)
         assertEquals(CabinColorScheme.Day, CabinThemeResolver.colorSchemeOf(themedContext(false)))
     }
 
     @Test
     @Config(qualifiers = "night")
-    fun nightTheme_resolvesOutlineContainerAndLockedFeedback() {
+    fun nightTheme_resolvesDefaultLookAndLockedSafety() {
         val colors = CabinThemeResolver.resolveColors(themedContext(night = true))
-        val night = CabinTokens.colorScheme(CabinColorScheme.Night)
+        val night = defaultLook.night
+        val safety = CabinLooks.Safety.night
 
-        assertArgbMatchesHex(colors.surface, night.surface.hex)
-        assertArgbMatchesHex(colors.onSurface, night.onSurface.hex)
-        assertArgbMatchesHex(colors.outline, night.outline.hex)
-        assertArgbMatchesHex(colors.container, night.container.hex)
-        assertArgbMatchesHex(colors.onContainer, night.onContainer.hex)
-        assertArgbMatchesHex(colors.warning, night.warning.hex)
-        assertArgbMatchesHex(colors.error, night.error.hex)
-        assertArgbMatchesHex(colors.charging, night.charging.hex)
+        assertEquals(night.background, colors.surface)
+        assertEquals(night.onSurface, colors.onSurface)
+        assertEquals(night.outline, colors.outline)
+        assertEquals(night.surface, colors.container)
+        assertEquals(night.onSurface, colors.onContainer)
+        assertEquals(safety.warning, colors.warning)
+        assertEquals(safety.error, colors.error)
+        assertEquals(safety.charging, colors.charging)
 
-        // Locked night feedback stays high-chroma vs day (no soft-wash).
-        val day = CabinTokens.colorScheme(CabinColorScheme.Day)
-        assertNotEquals(Color.parseColor(day.warning.hex), colors.warning)
-        assertNotEquals(Color.parseColor(day.error.hex), colors.error)
-        assertNotEquals(Color.parseColor(day.charging.hex), colors.charging)
+        // Locked night feedback stays distinct from day (no soft-wash).
+        val day = CabinLooks.Safety.day
+        assertNotEquals(day.warning, colors.warning)
+        assertNotEquals(day.error, colors.error)
+        assertNotEquals(day.charging, colors.charging)
     }
 
     @Test
-    fun semanticBrandRoles_resolveFromTokens() {
+    fun brandRoles_resolveFromDefaultLook_domainAccentsFromTokens() {
         val colors = CabinThemeResolver.resolveColors(themedContext())
-        assertArgbMatchesHex(colors.primary, CabinTokens.Color.Semantic.primary.hex)
-        assertArgbMatchesHex(colors.onPrimary, CabinTokens.Color.Semantic.onPrimary.hex)
+        assertEquals(defaultLook.day.primary, colors.primary)
+        assertEquals(defaultLook.day.onPrimary, colors.onPrimary)
         assertArgbMatchesHex(colors.success, CabinTokens.Color.Semantic.success.hex)
         assertArgbMatchesHex(colors.climate, CabinTokens.Color.Semantic.climate.hex)
         assertArgbMatchesHex(colors.mediaAccent, CabinTokens.Color.Semantic.mediaAccent.hex)
@@ -138,6 +143,10 @@ class CabinThemeResolverTest {
         assertEquals(baseColors.warning, oemColors.warning)
         assertEquals(baseColors.error, oemColors.error)
         assertEquals(baseColors.charging, oemColors.charging)
+        assertEquals(
+            CabinThemeResolver.resolveLookColors(baseline),
+            CabinThemeResolver.resolveLookColors(overlaid),
+        )
         assertEquals(baseColors.outline, oemColors.outline)
         assertEquals(baseColors.container, oemColors.container)
     }
@@ -148,6 +157,6 @@ class CabinThemeResolverTest {
         val wrapped = CabinThemeResolver.wrap(raw, CabinThemes.ThemeCabin)
         val colors = CabinThemeResolver.resolveColors(wrapped)
         assertTrue(colors.primary != 0)
-        assertArgbMatchesHex(colors.primary, CabinTokens.Color.Semantic.primary.hex)
+        assertEquals(defaultLook.day.primary, colors.primary)
     }
 }

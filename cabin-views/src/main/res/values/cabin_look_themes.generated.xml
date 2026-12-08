@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The Cabin Authors
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<!-- GENERATED from tokens/cabin.tokens.json by tools/generate_cabin_tokens.py. Views look overlays. Do not edit. -->
+<resources>
+    <!--
+      Look overlays. Each inherits ThemeOverlay.Cabin (semantic roles + default
+      look) and rebinds the look roles. Safety attrs always point at
+      cabin_safety_*; a look cannot change them. Layer an OEM brand overlay
+      on top of a look, not underneath.
+    -->
+
+    <!-- Quiet -->
+    <style name="ThemeOverlay.Cabin.Look.Quiet" parent="ThemeOverlay.Cabin">
+        <item name="cabin_colorPrimary">@color/cabin_look_quiet_primary</item>
+        <item name="cabin_colorOnPrimary">@color/cabin_look_quiet_onPrimary</item>
+        <item name="cabin_colorSecondary">@color/cabin_look_quiet_primaryContainer</item>
+        <item name="cabin_colorOnSecondary">@color/cabin_look_quiet_onPrimaryContainer</item>
+        <item name="cabin_colorBackground">@color/cabin_look_quiet_background</item>
+        <item name="cabin_colorSurface">@color/cabin_look_quiet_background</item>
+        <item name="cabin_colorOnSurface">@color/cabin_look_quiet_onSurface</item>
+        <item name="cabin_colorSurfaceVariant">@color/cabin_look_quiet_surfaceContainerHigh</item>
+        <item name="cabin_colorSurfaceContainerHigh">@color/cabin_look_quiet_surfaceContainerHigh</item>
+        <item name="cabin_colorOnSurfaceVariant">@color/cabin_look_quiet_onSurfaceVariant</item>
+        <item name="cabin_colorOnSurfaceMuted">@color/cabin_look_quiet_onSurfaceMuted</item>
+        <item name="cabin_colorOutline">@color/cabin_look_quiet_outline</item>
+        <item name="cabin_colorContainer">@color/cabin_look_quiet_surface</item>
+        <item name="cabin_colorOnContainer">@color/cabin_look_quiet_onSurface</item>
+        <item name="cabin_colorPrimaryContainer">@color/cabin_look_quiet_primaryContainer</item>
+        <item name="cabin_colorOnPrimaryContainer">@color/cabin_look_quiet_onPrimaryContainer</item>
+        <item name="cabin_colorFocusRing">@color/cabin_look_quiet_primary</item>
+        <item name="cabin_colorWarning">@color/cabin_safety_warning</item>
+        <item name="cabin_colorWarningContainer">@color/cabin_safety_warningContainer</item>
+        <item name="cabin_colorError">@color/cabin_safety_error</item>
+        <item name="cabin_colorErrorContainer">@color/cabin_safety_errorContainer</item>
+        <item name="cabin_colorCharging">@color/cabin_safety_charging</item>
+        <item name="cabin_colorChargingContainer">@color/cabin_safety_chargingContainer</item>
+        <item name="cabin_shapeCornerLarge">@dimen/cabin_look_quiet_corner_large</item>
+        <item name="cabin_shapeCornerMedium">@dimen/cabin_look_quiet_corner_medium</item>
+        <item name="cabin_shapeCornerControl">@dimen/cabin_look_quiet_corner_control</item>
+    </style>
+
+    <!-- Precision -->
+    <style name="ThemeOverlay.Cabin.Look.Precision" parent="ThemeOverlay.Cabin">
+        <item name="cabin_colorPrimary">@color/cabin_look_precision_primary</item>
+        <item name="cabin_colorOnPrimary">@color/cabin_look_precision_onPrimary</item>
+        <item name="cabin_colorSecondary">@color/cabin_look_precision_primaryContainer</item>
+        <item name="cabin_colorOnSecondary">@color/cabin_look_precision_onPrimaryContainer</item>
+        <item name="cabin_colorBackground">@color/cabin_look_precision_background</item>
+        <item name="cabin_colorSurface">@color/cabin_look_precision_background</item>
+        <item name="cabin_colorOnSurface">@color/cabin_look_precision_onSurface</item>
+        <item name="cabin_colorSurfaceVariant">@color/cabin_look_precision_surfaceContainerHigh</item>
+        <item name="cabin_colorSurfaceContainerHigh">@color/cabin_look_precision_surfaceContainerHigh</item>
+        <item name="cabin_colorOnSurfaceVariant">@color/cabin_look_precision_onSurfaceVariant</item>
+        <item name="cabin_colorOnSurfaceMuted">@color/cabin_look_precision_onSurfaceMuted</item>
+        <item name="cabin_colorOutline">@color/cabin_look_precision_outline</item>
+        <item name="cabin_colorContainer">@color/cabin_look_precision_surface</item>
+        <item name="cabin_colorOnContainer">@color/cabin_look_precision_onSurface</item>
+        <item name="cabin_colorPrimaryContainer">@color/cabin_look_precision_primaryContainer</item>
+        <item name="cabin_colorOnPrimaryContainer">@color/cabin_look_precision_onPrimaryContainer</item>
+        <item name="cabin_colorFocusRing">@color/cabin_look_precision_primary</item>
+        <item name="cabin_colorWarning">@color/cabin_safety_warning</item>
+        <item name="cabin_colorWarningContainer">@color/cabin_safety_warningContainer</item>
+        <item name="cabin_colorError">@color/cabin_safety_error</item>
+        <item name="cabin_colorErrorContainer">@color/cabin_safety_errorContainer</item>
+        <item name="cabin_colorCharging">@color/cabin_safety_charging</item>
+        <item name="cabin_colorChargingContainer">@color/cabin_safety_chargingContainer</item>
+        <item name="cabin_shapeCornerLarge">@dimen/cabin_look_precision_corner_large</item>
+        <item name="cabin_shapeCornerMedium">@dimen/cabin_look_precision_corner_medium</item>
+        <item name="cabin_shapeCornerControl">@dimen/cabin_look_precision_corner_control</item>
+    </style>
+
+    <!-- Warm -->
+    <style name="ThemeOverlay.Cabin.Look.Warm" parent="ThemeOverlay.Cabin">
+        <item name="cabin_colorPrimary">@color/cabin_look_warm_primary</item>
+        <item name="cabin_colorOnPrimary">@color/cabin_look_warm_onPrimary</item>
+        <item name="cabin_colorSecondary">@color/cabin_look_warm_primaryContainer</item>
+        <item name="cabin_colorOnSecondary">@color/cabin_look_warm_onPrimaryContainer</item>
+        <item name="cabin_colorBackground">@color/cabin_look_warm_background</item>
+        <item name="cabin_colorSurface">@color/cabin_look_warm_background</item>
+        <item name="cabin_colorOnSurface">@color/cabin_look_warm_onSurface</item>
+        <item name="cabin_colorSurfaceVariant">@color/cabin_look_warm_surfaceContainerHigh</item>
+        <item name="cabin_colorSurfaceContainerHigh">@color/cabin_look_warm_surfaceContainerHigh</item>
+        <item name="cabin_colorOnSurfaceVariant">@color/cabin_look_warm_onSurfaceVariant</item>
+        <item name="cabin_colorOnSurfaceMuted">@color/cabin_look_warm_onSurfaceMuted</item>
+        <item name="cabin_colorOutline">@color/cabin_look_warm_outline</item>
+        <item name="cabin_colorContainer">@color/cabin_look_warm_surface</item>
+        <item name="cabin_colorOnContainer">@color/cabin_look_warm_onSurface</item>
+        <item name="cabin_colorPrimaryContainer">@color/cabin_look_warm_primaryContainer</item>
+        <item name="cabin_colorOnPrimaryContainer">@color/cabin_look_warm_onPrimaryContainer</item>
+        <item name="cabin_colorFocusRing">@color/cabin_look_warm_primary</item>
+        <item name="cabin_colorWarning">@color/cabin_safety_warning</item>
+        <item name="cabin_colorWarningContainer">@color/cabin_safety_warningContainer</item>
+        <item name="cabin_colorError">@color/cabin_safety_error</item>
+        <item name="cabin_colorErrorContainer">@color/cabin_safety_errorContainer</item>
+        <item name="cabin_colorCharging">@color/cabin_safety_charging</item>
+        <item name="cabin_colorChargingContainer">@color/cabin_safety_chargingContainer</item>
+        <item name="cabin_shapeCornerLarge">@dimen/cabin_look_warm_corner_large</item>
+        <item name="cabin_shapeCornerMedium">@dimen/cabin_look_warm_corner_medium</item>
+        <item name="cabin_shapeCornerControl">@dimen/cabin_look_warm_corner_control</item>
+    </style>
+
+    <!-- Glass -->
+    <style name="ThemeOverlay.Cabin.Look.Glass" parent="ThemeOverlay.Cabin">
+        <item name="cabin_colorPrimary">@color/cabin_look_glass_primary</item>
+        <item name="cabin_colorOnPrimary">@color/cabin_look_glass_onPrimary</item>
+        <item name="cabin_colorSecondary">@color/cabin_look_glass_primaryContainer</item>
+        <item name="cabin_colorOnSecondary">@color/cabin_look_glass_onPrimaryContainer</item>
+        <item name="cabin_colorBackground">@color/cabin_look_glass_background</item>
+        <item name="cabin_colorSurface">@color/cabin_look_glass_background</item>
+        <item name="cabin_colorOnSurface">@color/cabin_look_glass_onSurface</item>
+        <item name="cabin_colorSurfaceVariant">@color/cabin_look_glass_surfaceContainerHigh</item>
+        <item name="cabin_colorSurfaceContainerHigh">@color/cabin_look_glass_surfaceContainerHigh</item>
+        <item name="cabin_colorOnSurfaceVariant">@color/cabin_look_glass_onSurfaceVariant</item>
+        <item name="cabin_colorOnSurfaceMuted">@color/cabin_look_glass_onSurfaceMuted</item>
+        <item name="cabin_colorOutline">@color/cabin_look_glass_outline</item>
+        <item name="cabin_colorContainer">@color/cabin_look_glass_surface</item>
+        <item name="cabin_colorOnContainer">@color/cabin_look_glass_onSurface</item>
+        <item name="cabin_colorPrimaryContainer">@color/cabin_look_glass_primaryContainer</item>
+        <item name="cabin_colorOnPrimaryContainer">@color/cabin_look_glass_onPrimaryContainer</item>
+        <item name="cabin_colorFocusRing">@color/cabin_look_glass_primary</item>
+        <item name="cabin_colorWarning">@color/cabin_safety_warning</item>
+        <item name="cabin_colorWarningContainer">@color/cabin_safety_warningContainer</item>
+        <item name="cabin_colorError">@color/cabin_safety_error</item>
+        <item name="cabin_colorErrorContainer">@color/cabin_safety_errorContainer</item>
+        <item name="cabin_colorCharging">@color/cabin_safety_charging</item>
+        <item name="cabin_colorChargingContainer">@color/cabin_safety_chargingContainer</item>
+        <item name="cabin_shapeCornerLarge">@dimen/cabin_look_glass_corner_large</item>
+        <item name="cabin_shapeCornerMedium">@dimen/cabin_look_glass_corner_medium</item>
+        <item name="cabin_shapeCornerControl">@dimen/cabin_look_glass_corner_control</item>
+    </style>
+
+    <!-- Graphic -->
+    <style name="ThemeOverlay.Cabin.Look.Graphic" parent="ThemeOverlay.Cabin">
+        <item name="cabin_colorPrimary">@color/cabin_look_graphic_primary</item>
+        <item name="cabin_colorOnPrimary">@color/cabin_look_graphic_onPrimary</item>
+        <item name="cabin_colorSecondary">@color/cabin_look_graphic_primaryContainer</item>
+        <item name="cabin_colorOnSecondary">@color/cabin_look_graphic_onPrimaryContainer</item>
+        <item name="cabin_colorBackground">@color/cabin_look_graphic_background</item>
+        <item name="cabin_colorSurface">@color/cabin_look_graphic_background</item>
+        <item name="cabin_colorOnSurface">@color/cabin_look_graphic_onSurface</item>
+        <item name="cabin_colorSurfaceVariant">@color/cabin_look_graphic_surfaceContainerHigh</item>
+        <item name="cabin_colorSurfaceContainerHigh">@color/cabin_look_graphic_surfaceContainerHigh</item>
+        <item name="cabin_colorOnSurfaceVariant">@color/cabin_look_graphic_onSurfaceVariant</item>
+        <item name="cabin_colorOnSurfaceMuted">@color/cabin_look_graphic_onSurfaceMuted</item>
+        <item name="cabin_colorOutline">@color/cabin_look_graphic_outline</item>
+        <item name="cabin_colorContainer">@color/cabin_look_graphic_surface</item>
+        <item name="cabin_colorOnContainer">@color/cabin_look_graphic_onSurface</item>
+        <item name="cabin_colorPrimaryContainer">@color/cabin_look_graphic_primaryContainer</item>
+        <item name="cabin_colorOnPrimaryContainer">@color/cabin_look_graphic_onPrimaryContainer</item>
+        <item name="cabin_colorFocusRing">@color/cabin_look_graphic_primary</item>
+        <item name="cabin_colorWarning">@color/cabin_safety_warning</item>
+        <item name="cabin_colorWarningContainer">@color/cabin_safety_warningContainer</item>
+        <item name="cabin_colorError">@color/cabin_safety_error</item>
+        <item name="cabin_colorErrorContainer">@color/cabin_safety_errorContainer</item>
+        <item name="cabin_colorCharging">@color/cabin_safety_charging</item>
+        <item name="cabin_colorChargingContainer">@color/cabin_safety_chargingContainer</item>
+        <item name="cabin_shapeCornerLarge">@dimen/cabin_look_graphic_corner_large</item>
+        <item name="cabin_shapeCornerMedium">@dimen/cabin_look_graphic_corner_medium</item>
+        <item name="cabin_shapeCornerControl">@dimen/cabin_look_graphic_corner_control</item>
+    </style>
+
+    <!-- Mono -->
+    <style name="ThemeOverlay.Cabin.Look.Mono" parent="ThemeOverlay.Cabin">
+        <item name="cabin_colorPrimary">@color/cabin_look_mono_primary</item>
+        <item name="cabin_colorOnPrimary">@color/cabin_look_mono_onPrimary</item>
+        <item name="cabin_colorSecondary">@color/cabin_look_mono_primaryContainer</item>
+        <item name="cabin_colorOnSecondary">@color/cabin_look_mono_onPrimaryContainer</item>
+        <item name="cabin_colorBackground">@color/cabin_look_mono_background</item>
+        <item name="cabin_colorSurface">@color/cabin_look_mono_background</item>
+        <item name="cabin_colorOnSurface">@color/cabin_look_mono_onSurface</item>
+        <item name="cabin_colorSurfaceVariant">@color/cabin_look_mono_surfaceContainerHigh</item>
+        <item name="cabin_colorSurfaceContainerHigh">@color/cabin_look_mono_surfaceContainerHigh</item>
+        <item name="cabin_colorOnSurfaceVariant">@color/cabin_look_mono_onSurfaceVariant</item>
+        <item name="cabin_colorOnSurfaceMuted">@color/cabin_look_mono_onSurfaceMuted</item>
+        <item name="cabin_colorOutline">@color/cabin_look_mono_outline</item>
+        <item name="cabin_colorContainer">@color/cabin_look_mono_surface</item>
+        <item name="cabin_colorOnContainer">@color/cabin_look_mono_onSurface</item>
+        <item name="cabin_colorPrimaryContainer">@color/cabin_look_mono_primaryContainer</item>
+        <item name="cabin_colorOnPrimaryContainer">@color/cabin_look_mono_onPrimaryContainer</item>
+        <item name="cabin_colorFocusRing">@color/cabin_look_mono_primary</item>
+        <item name="cabin_colorWarning">@color/cabin_safety_warning</item>
+        <item name="cabin_colorWarningContainer">@color/cabin_safety_warningContainer</item>
+        <item name="cabin_colorError">@color/cabin_safety_error</item>
+        <item name="cabin_colorErrorContainer">@color/cabin_safety_errorContainer</item>
+        <item name="cabin_colorCharging">@color/cabin_safety_charging</item>
+        <item name="cabin_colorChargingContainer">@color/cabin_safety_chargingContainer</item>
+        <item name="cabin_shapeCornerLarge">@dimen/cabin_look_mono_corner_large</item>
+        <item name="cabin_shapeCornerMedium">@dimen/cabin_look_mono_corner_medium</item>
+        <item name="cabin_shapeCornerControl">@dimen/cabin_look_mono_corner_control</item>
+    </style>
+</resources>

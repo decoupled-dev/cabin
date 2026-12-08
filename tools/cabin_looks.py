@@ -391,3 +391,181 @@ def build_css(doc: dict, version: str) -> str:
                     out.append(f"  --cabin-look-{kebab(role)}: {css_rgba(_val(roles[role]))};")
             out.append("}\n")
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------- Views (cabin-views)
+#
+# Views look parity: per-look color/dimen resources and ThemeOverlay.Cabin.Look.*
+# styles. The attr mapping mirrors Compose `CabinLookTheme.toCabinColors()` so a
+# Views widget and a Compose component under the same look resolve the same
+# colors. Safety attrs always come from cabin.safety.*, never from a look.
+
+# Theme attr suffix (cabin_color<Suffix>) -> look scheme role.
+VIEWS_LOOK_ATTRS: tuple[tuple[str, str], ...] = (
+    ("Primary", "primary"),
+    ("OnPrimary", "onPrimary"),
+    ("Secondary", "primaryContainer"),
+    ("OnSecondary", "onPrimaryContainer"),
+    ("Background", "background"),
+    ("Surface", "background"),
+    ("OnSurface", "onSurface"),
+    ("SurfaceVariant", "surfaceContainerHigh"),
+    ("SurfaceContainerHigh", "surfaceContainerHigh"),
+    ("OnSurfaceVariant", "onSurfaceVariant"),
+    ("OnSurfaceMuted", "onSurfaceMuted"),
+    ("Outline", "outline"),
+    ("Container", "surface"),
+    ("OnContainer", "onSurface"),
+    ("PrimaryContainer", "primaryContainer"),
+    ("OnPrimaryContainer", "onPrimaryContainer"),
+    ("FocusRing", "primary"),
+)
+
+# Theme attr suffix -> locked safety role.
+VIEWS_SAFETY_ATTRS: tuple[tuple[str, str], ...] = (
+    ("Warning", "warning"),
+    ("WarningContainer", "warningContainer"),
+    ("Error", "error"),
+    ("ErrorContainer", "errorContainer"),
+    ("Charging", "charging"),
+    ("ChargingContainer", "chargingContainer"),
+)
+
+# Theme attr suffix (cabin_shapeCorner<Suffix>) -> cabin.look.<name>.shape key.
+VIEWS_SHAPE_ATTRS: tuple[tuple[str, str], ...] = (
+    ("Large", "large"),
+    ("Medium", "medium"),
+    ("Control", "control"),
+)
+
+# New color attrs the looks introduce (the rest already exist in THEME_ATTRS).
+VIEWS_NEW_COLOR_ATTRS: tuple[str, ...] = (
+    "Background",
+    "SurfaceContainerHigh",
+    "OnSurfaceVariant",
+    "OnSurfaceMuted",
+    "PrimaryContainer",
+    "OnPrimaryContainer",
+    "WarningContainer",
+    "ErrorContainer",
+    "ChargingContainer",
+)
+
+
+def android_color(value: str) -> str:
+    """#AARRGGBB (Android order) from a stub #RRGGBB / #RRGGBBAA value."""
+    r, g, b, a = rgba(value)
+    return f"#{round(a * 255):02X}{r:02X}{g:02X}{b:02X}"
+
+
+def dp_value(value: object) -> str:
+    number = float(value)  # type: ignore[arg-type]
+    text = str(int(number)) if number.is_integer() else f"{number:g}"
+    return f"{text}dp"
+
+
+def look_color_res(look: str, role: str) -> str:
+    return f"cabin_look_{look}_{role}"
+
+
+def safety_color_res(role: str) -> str:
+    return f"cabin_safety_{role}"
+
+
+def look_dimen_res(look: str, key: str) -> str:
+    return f"cabin_look_{look}_corner_{key}"
+
+
+def look_style_name(look: str) -> str:
+    return f"ThemeOverlay.Cabin.Look.{look.capitalize()}"
+
+
+def _xml_doc(comment: str, body: list[str]) -> str:
+    return "\n".join(
+        [
+            '<?xml version="1.0" encoding="utf-8"?>',
+            f"<!-- GENERATED from tokens/cabin.tokens.json by tools/generate_cabin_tokens.py. {comment} Do not edit. -->",
+            "<resources>",
+            *body,
+            "</resources>",
+            "",
+        ]
+    )
+
+
+def build_views_colors(doc: dict, scheme: str) -> str:
+    cabin = doc["cabin"]
+    looks = cabin["look"]
+    safety = cabin["safety"][scheme]
+    default = _val(looks["default"])
+    body: list[str] = [f"    <!-- Locked safety tier ({scheme}); identical under every look. -->"]
+    for role in SAFETY_ROLES:
+        body.append(f'    <color name="{safety_color_res(role)}">{android_color(_val(safety[role]))}</color>')
+    for name in LOOK_ORDER:
+        roles = looks[name]["scheme"][scheme]
+        body.append("")
+        body.append(f"    <!-- Look: {name} ({scheme}) -->")
+        for role in SCHEME_ROLES:
+            body.append(
+                f'    <color name="{look_color_res(name, role)}">{android_color(_val(roles[role]))}</color>'
+            )
+    if scheme == "day":
+        # Default aliases live in values/ only; each alias resolves per config.
+        body.append("")
+        body.append(f"    <!-- Default look ({default}): Theme.Cabin / ThemeOverlay.Cabin bind these. -->")
+        for role in SCHEME_ROLES:
+            body.append(
+                f'    <color name="{look_color_res("default", role)}">@color/{look_color_res(default, role)}</color>'
+            )
+    title = "Day look + safety colors." if scheme == "day" else "Night look + safety colors."
+    return _xml_doc(title, body)
+
+
+def build_views_dimens(doc: dict) -> str:
+    looks = doc["cabin"]["look"]
+    default = _val(looks["default"])
+    body: list[str] = ["    <!-- Corner radii per look; >= 999dp means fully rounded (pill). -->"]
+    for name in LOOK_ORDER:
+        shape = looks[name]["shape"]
+        for _suffix, key in VIEWS_SHAPE_ATTRS:
+            body.append(f'    <dimen name="{look_dimen_res(name, key)}">{dp_value(_val(shape[key]))}</dimen>')
+    body.append("")
+    body.append(f"    <!-- Default look ({default}). -->")
+    for _suffix, key in VIEWS_SHAPE_ATTRS:
+        body.append(
+            f'    <dimen name="{look_dimen_res("default", key)}">@dimen/{look_dimen_res(default, key)}</dimen>'
+        )
+    return _xml_doc("Look corner radii.", body)
+
+
+def views_look_items(look: str) -> list[tuple[str, str]]:
+    """(attr, resource reference) pairs a theme binds for [look] ("default" allowed)."""
+    items: list[tuple[str, str]] = []
+    for suffix, role in VIEWS_LOOK_ATTRS:
+        items.append((f"cabin_color{suffix}", f"@color/{look_color_res(look, role)}"))
+    for suffix, role in VIEWS_SAFETY_ATTRS:
+        items.append((f"cabin_color{suffix}", f"@color/{safety_color_res(role)}"))
+    for suffix, key in VIEWS_SHAPE_ATTRS:
+        items.append((f"cabin_shapeCorner{suffix}", f"@dimen/{look_dimen_res(look, key)}"))
+    return items
+
+
+def build_views_themes(doc: dict) -> str:
+    looks = doc["cabin"]["look"]
+    body: list[str] = [
+        "    <!--",
+        "      Look overlays. Each inherits ThemeOverlay.Cabin (semantic roles + default",
+        "      look) and rebinds the look roles. Safety attrs always point at",
+        "      cabin_safety_*; a look cannot change them. Layer an OEM brand overlay",
+        "      on top of a look, not underneath.",
+        "    -->",
+    ]
+    for name in LOOK_ORDER:
+        display = looks[name]["meta"]["displayName"]
+        body.append("")
+        body.append(f"    <!-- {display} -->")
+        body.append(f'    <style name="{look_style_name(name)}" parent="ThemeOverlay.Cabin">')
+        for attr, ref in views_look_items(name):
+            body.append(f'        <item name="{attr}">{ref}</item>')
+        body.append("    </style>")
+    return _xml_doc("Views look overlays.", body)

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The Cabin Authors
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<!-- GENERATED from tokens/cabin.tokens.json by tools/generate_cabin_tokens.py. Day look + safety colors. Do not edit. -->
+<resources>
+    <!-- Locked safety tier (day); identical under every look. -->
+    <color name="cabin_safety_warning">#FF905D00</color>
+    <color name="cabin_safety_warningContainer">#FFFCEFD6</color>
+    <color name="cabin_safety_error">#FFC2261B</color>
+    <color name="cabin_safety_errorContainer">#FFFBE3E0</color>
+    <color name="cabin_safety_charging">#FF1A7742</color>
+    <color name="cabin_safety_chargingContainer">#FFDDF3E5</color>
+
+    <!-- Look: quiet (day) -->
+    <color name="cabin_look_quiet_background">#FFF4F1EC</color>
+    <color name="cabin_look_quiet_surface">#FFFFFFFF</color>
+    <color name="cabin_look_quiet_surfaceContainerHigh">#FFECE7DF</color>
+    <color name="cabin_look_quiet_outline">#FFD8D0C4</color>
+    <color name="cabin_look_quiet_onSurface">#FF1C1A17</color>
+    <color name="cabin_look_quiet_onSurfaceVariant">#FF4D4842</color>
+    <color name="cabin_look_quiet_onSurfaceMuted">#FF6B655D</color>
+    <color name="cabin_look_quiet_primary">#FF8A6F3E</color>
+    <color name="cabin_look_quiet_onPrimary">#FFFFFFFF</color>
+    <color name="cabin_look_quiet_primaryContainer">#FFF0E6D2</color>
+    <color name="cabin_look_quiet_onPrimaryContainer">#FF5C4824</color>
+
+    <!-- Look: precision (day) -->
+    <color name="cabin_look_precision_background">#FFE9ECEF</color>
+    <color name="cabin_look_precision_surface">#FFFFFFFF</color>
+    <color name="cabin_look_precision_surfaceContainerHigh">#FFDDE1E5</color>
+    <color name="cabin_look_precision_outline">#FFB9C0C8</color>
+    <color name="cabin_look_precision_onSurface">#FF0A0B0C</color>
+    <color name="cabin_look_precision_onSurfaceVariant">#FF3A4048</color>
+    <color name="cabin_look_precision_onSurfaceMuted">#FF555C64</color>
+    <color name="cabin_look_precision_primary">#FF4D6B00</color>
+    <color name="cabin_look_precision_onPrimary">#FFFFFFFF</color>
+    <color name="cabin_look_precision_primaryContainer">#FFE3EDC8</color>
+    <color name="cabin_look_precision_onPrimaryContainer">#FF2F4200</color>
+
+    <!-- Look: warm (day) -->
+    <color name="cabin_look_warm_background">#FFF3F5FA</color>
+    <color name="cabin_look_warm_surface">#FFFFFFFF</color>
+    <color name="cabin_look_warm_surfaceContainerHigh">#FFE4E9F2</color>
+    <color name="cabin_look_warm_outline">#FFCDD5E3</color>
+    <color name="cabin_look_warm_onSurface">#FF111827</color>
+    <color name="cabin_look_warm_onSurfaceVariant">#FF3F4A5E</color>
+    <color name="cabin_look_warm_onSurfaceMuted">#FF5A6478</color>
+    <color name="cabin_look_warm_primary">#FF2357C6</color>
+    <color name="cabin_look_warm_onPrimary">#FFFFFFFF</color>
+    <color name="cabin_look_warm_primaryContainer">#FFDCE6FB</color>
+    <color name="cabin_look_warm_onPrimaryContainer">#FF1A428F</color>
+
+    <!-- Look: glass (day) -->
+    <color name="cabin_look_glass_background">#FFEEF2F6</color>
+    <color name="cabin_look_glass_surface">#B8FFFFFF</color>
+    <color name="cabin_look_glass_surfaceContainerHigh">#120A1E32</color>
+    <color name="cabin_look_glass_outline">#F2FFFFFF</color>
+    <color name="cabin_look_glass_onSurface">#FF0B1520</color>
+    <color name="cabin_look_glass_onSurfaceVariant">#FF33414F</color>
+    <color name="cabin_look_glass_onSurfaceMuted">#FF4F5D6B</color>
+    <color name="cabin_look_glass_primary">#FF0B7A70</color>
+    <color name="cabin_look_glass_onPrimary">#FFFFFFFF</color>
+    <color name="cabin_look_glass_primaryContainer">#240B7A70</color>
+    <color name="cabin_look_glass_onPrimaryContainer">#FF075E56</color>
+
+    <!-- Look: graphic (day) -->
+    <color name="cabin_look_graphic_background">#FFF5F5F7</color>
+    <color name="cabin_look_graphic_surface">#FFFFFFFF</color>
+    <color name="cabin_look_graphic_surfaceContainerHigh">#FFE8E8EE</color>
+    <color name="cabin_look_graphic_outline">#FFCFCFDA</color>
+    <color name="cabin_look_graphic_onSurface">#FF0B0B0F</color>
+    <color name="cabin_look_graphic_onSurfaceVariant">#FF3A3A48</color>
+    <color name="cabin_look_graphic_onSurfaceMuted">#FF565666</color>
+    <color name="cabin_look_graphic_primary">#FF5B3FD6</color>
+    <color name="cabin_look_graphic_onPrimary">#FFFFFFFF</color>
+    <color name="cabin_look_graphic_primaryContainer">#FF5B3FD6</color>
+    <color name="cabin_look_graphic_onPrimaryContainer">#FFFFFFFF</color>
+
+    <!-- Look: mono (day) -->
+    <color name="cabin_look_mono_background">#FFF2F2F2</color>
+    <color name="cabin_look_mono_surface">#FFFFFFFF</color>
+    <color name="cabin_look_mono_surfaceContainerHigh">#FFE6E6E6</color>
+    <color name="cabin_look_mono_outline">#FFCFCFCF</color>
+    <color name="cabin_look_mono_onSurface">#FF0A0A0A</color>
+    <color name="cabin_look_mono_onSurfaceVariant">#FF3D3D3D</color>
+    <color name="cabin_look_mono_onSurfaceMuted">#FF5C5C5C</color>
+    <color name="cabin_look_mono_primary">#FF0A0A0A</color>
+    <color name="cabin_look_mono_onPrimary">#FFFFFFFF</color>
+    <color name="cabin_look_mono_primaryContainer">#FF0A0A0A</color>
+    <color name="cabin_look_mono_onPrimaryContainer">#FFFFFFFF</color>
+
+    <!-- Default look (quiet): Theme.Cabin / ThemeOverlay.Cabin bind these. -->
+    <color name="cabin_look_default_background">@color/cabin_look_quiet_background</color>
+    <color name="cabin_look_default_surface">@color/cabin_look_quiet_surface</color>
+    <color name="cabin_look_default_surfaceContainerHigh">@color/cabin_look_quiet_surfaceContainerHigh</color>
+    <color name="cabin_look_default_outline">@color/cabin_look_quiet_outline</color>
+    <color name="cabin_look_default_onSurface">@color/cabin_look_quiet_onSurface</color>
+    <color name="cabin_look_default_onSurfaceVariant">@color/cabin_look_quiet_onSurfaceVariant</color>
+    <color name="cabin_look_default_onSurfaceMuted">@color/cabin_look_quiet_onSurfaceMuted</color>
+    <color name="cabin_look_default_primary">@color/cabin_look_quiet_primary</color>
+    <color name="cabin_look_default_onPrimary">@color/cabin_look_quiet_onPrimary</color>
+    <color name="cabin_look_default_primaryContainer">@color/cabin_look_quiet_primaryContainer</color>
+    <color name="cabin_look_default_onPrimaryContainer">@color/cabin_look_quiet_onPrimaryContainer</color>
+</resources>

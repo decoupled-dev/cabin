@@ -78,6 +78,12 @@ GENERATED_README = ROOT / "tokens" / "generated" / "README.md"
 LOOKS_KOTLIN_OUT = KOTLIN_OUT.with_name("CabinLooks.generated.kt")
 LOOKS_CSS_OUT = ROOT / "tokens" / "generated" / "cabin.looks.css"
 LOOKS_CSS_WWW_OUT = CSS_WWW_OUT.with_name("cabin.looks.css")
+VIEWS_RES_VALUES = ROOT / "cabin-views" / "src" / "main" / "res" / "values"
+VIEWS_RES_NIGHT = ROOT / "cabin-views" / "src" / "main" / "res" / "values-night"
+VIEWS_LOOK_COLORS_DAY = VIEWS_RES_VALUES / "cabin_look_colors.generated.xml"
+VIEWS_LOOK_COLORS_NIGHT = VIEWS_RES_NIGHT / "cabin_look_colors.generated.xml"
+VIEWS_LOOK_DIMENS = VIEWS_RES_VALUES / "cabin_look_dimens.generated.xml"
+VIEWS_LOOK_THEMES = VIEWS_RES_VALUES / "cabin_look_themes.generated.xml"
 
 REQUIRED_NIGHT_LOCKS = ("warning", "error", "charging")
 LOCK_SAFETY = "safety-adjacent"
@@ -297,6 +303,16 @@ def attrs_xml() -> str:
     for suffix, _role in THEME_ATTRS:
         lines.append(
             f'    <attr name="cabin_color{suffix}" format="color|reference" />'
+        )
+    lines.append("    <!-- Look roles (cabin.look.*) and locked safety containers. -->")
+    for suffix in cabin_looks.VIEWS_NEW_COLOR_ATTRS:
+        lines.append(
+            f'    <attr name="cabin_color{suffix}" format="color|reference" />'
+        )
+    lines.append("    <!-- Look corner radii; >= 999dp means fully rounded (pill). -->")
+    for suffix, _key in cabin_looks.VIEWS_SHAPE_ATTRS:
+        lines.append(
+            f'    <attr name="cabin_shapeCorner{suffix}" format="dimension|reference" />'
         )
     lines.append("</resources>")
     lines.append("")
@@ -922,6 +938,10 @@ def collect_outputs(doc: dict) -> dict[Path, str]:
         LOOKS_KOTLIN_OUT: cabin_looks.build_kotlin(doc, version),
         LOOKS_CSS_OUT: looks_css,
         LOOKS_CSS_WWW_OUT: looks_css,
+        VIEWS_LOOK_COLORS_DAY: cabin_looks.build_views_colors(doc, "day"),
+        VIEWS_LOOK_COLORS_NIGHT: cabin_looks.build_views_colors(doc, "night"),
+        VIEWS_LOOK_DIMENS: cabin_looks.build_views_dimens(doc),
+        VIEWS_LOOK_THEMES: cabin_looks.build_views_themes(doc),
     }
 
 

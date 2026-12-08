@@ -137,6 +137,72 @@ class GenerateCabinTokensTest(unittest.TestCase):
         self.assertIn('[data-cabin-look="glass"][data-cabin-scheme="night"]', css)
         self.assertIn("--cabin-safety-warning", css)
 
+    # ---- Views look parity (cabin-views look overlays) ----
+
+    def test_views_outputs_in_drift_gate(self) -> None:
+        outputs = gen.collect_outputs(self.doc)
+        for path in (
+            gen.VIEWS_LOOK_COLORS_DAY,
+            gen.VIEWS_LOOK_COLORS_NIGHT,
+            gen.VIEWS_LOOK_DIMENS,
+            gen.VIEWS_LOOK_THEMES,
+        ):
+            self.assertIn(path, outputs)
+
+    def test_views_look_overlays_cover_every_look(self) -> None:
+        themes = gen.cabin_looks.build_views_themes(self.doc)
+        for name in gen.cabin_looks.LOOK_ORDER:
+            self.assertIn(
+                f'<style name="ThemeOverlay.Cabin.Look.{name.capitalize()}" '
+                'parent="ThemeOverlay.Cabin">',
+                themes,
+            )
+
+    def test_views_safety_attrs_never_bind_look_colors(self) -> None:
+        for look in gen.cabin_looks.LOOK_ORDER + ("default",):
+            for attr, ref in gen.cabin_looks.views_look_items(look):
+                if any(
+                    attr == f"cabin_color{suffix}"
+                    for suffix, _ in gen.cabin_looks.VIEWS_SAFETY_ATTRS
+                ):
+                    self.assertTrue(ref.startswith("@color/cabin_safety_"), (attr, ref))
+
+    def test_views_colors_carry_locked_safety_values(self) -> None:
+        safety = self.doc["cabin"]["safety"]
+        for scheme in ("day", "night"):
+            xml = gen.cabin_looks.build_views_colors(self.doc, scheme)
+            warning = gen.cabin_looks.android_color(safety[scheme]["warning"]["value"])
+            self.assertIn(f'<color name="cabin_safety_warning">{warning}</color>', xml)
+
+    def test_views_default_alias_follows_look_default(self) -> None:
+        doc = copy.deepcopy(self.doc)
+        doc["cabin"]["look"]["default"]["value"] = "mono"
+        xml = gen.cabin_looks.build_views_colors(doc, "day")
+        self.assertIn(
+            '<color name="cabin_look_default_primary">@color/cabin_look_mono_primary</color>',
+            xml,
+        )
+        self.assertNotIn("cabin_look_default", gen.cabin_looks.build_views_colors(doc, "night"))
+
+    def test_views_attrs_declared(self) -> None:
+        attrs = gen.attrs_xml()
+        for suffix in gen.cabin_looks.VIEWS_NEW_COLOR_ATTRS:
+            self.assertIn(f'name="cabin_color{suffix}" format="color|reference"', attrs)
+        for suffix, _ in gen.cabin_looks.VIEWS_SHAPE_ATTRS:
+            self.assertIn(f'name="cabin_shapeCorner{suffix}" format="dimension|reference"', attrs)
+
+    def test_hand_written_themes_bind_default_look(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        path = ROOT / "cabin-views" / "src" / "main" / "res" / "values" / "cabin_themes.xml"
+        root = ET.parse(path).getroot()
+        styles = {s.get("name"): s for s in root.findall("style")}
+        expected = dict(gen.cabin_looks.views_look_items("default"))
+        for name in ("Base.Theme.Cabin", "ThemeOverlay.Cabin"):
+            items = {i.get("name"): (i.text or "").strip() for i in styles[name].findall("item")}
+            for attr, ref in expected.items():
+                self.assertEqual(items.get(attr), ref, f"{name} {attr}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,7 @@ package dev.decoupled.cabin.views.theme
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
 import androidx.annotation.StyleRes
+import dev.decoupled.cabin.tokens.CabinLook
 import dev.decoupled.cabin.tokens.R as TokensR
 import dev.decoupled.cabin.views.R as ViewsR
 
@@ -27,6 +28,8 @@ import dev.decoupled.cabin.views.R as ViewsR
  *
  * Apply [ThemeCabin] / [ThemeCabinDayNight] as an activity/application theme, or
  * layer [ThemeOverlayCabin] / [ThemeOverlayCabinOemBrandDemo] on a host theme.
+ * Both bind the default look ([dev.decoupled.cabin.tokens.CabinLooks.Default]);
+ * [lookOverlay] picks another look. Safety roles stay locked under every look.
  * Widgets resolve colors via [CabinThemeResolver] — never hardcoded hex.
  *
  * System/Status bar widgets use the same Theme Kit attrs for day/night chrome.
@@ -50,6 +53,21 @@ object CabinThemes {
      */
     @StyleRes
     val ThemeOverlayCabinOemBrandDemo: Int = ViewsR.style.ThemeOverlay_Cabin_OemBrandDemo
+
+    /**
+     * Generated `ThemeOverlay.Cabin.Look.*` style for [look]. Each inherits
+     * [ThemeOverlayCabin] and rebinds look roles and corner radii; warning, error
+     * and charging come from the locked safety tier. Layer a brand overlay on top.
+     */
+    @StyleRes
+    fun lookOverlay(look: CabinLook): Int = when (look) {
+        CabinLook.Quiet -> ViewsR.style.ThemeOverlay_Cabin_Look_Quiet
+        CabinLook.Precision -> ViewsR.style.ThemeOverlay_Cabin_Look_Precision
+        CabinLook.Warm -> ViewsR.style.ThemeOverlay_Cabin_Look_Warm
+        CabinLook.Glass -> ViewsR.style.ThemeOverlay_Cabin_Look_Glass
+        CabinLook.Graphic -> ViewsR.style.ThemeOverlay_Cabin_Look_Graphic
+        CabinLook.Mono -> ViewsR.style.ThemeOverlay_Cabin_Look_Mono
+    }
 
     /** Token attribute ids widgets should resolve (from cabin-tokens). */
     object Attr {
@@ -94,6 +112,30 @@ object CabinThemes {
         @AttrRes val colorPrivacy: Int = TokensR.attr.cabin_colorPrivacy
 
         @AttrRes val colorFocusRing: Int = TokensR.attr.cabin_colorFocusRing
+
+        @AttrRes val colorBackground: Int = TokensR.attr.cabin_colorBackground
+
+        @AttrRes val colorSurfaceContainerHigh: Int = TokensR.attr.cabin_colorSurfaceContainerHigh
+
+        @AttrRes val colorOnSurfaceVariant: Int = TokensR.attr.cabin_colorOnSurfaceVariant
+
+        @AttrRes val colorOnSurfaceMuted: Int = TokensR.attr.cabin_colorOnSurfaceMuted
+
+        @AttrRes val colorPrimaryContainer: Int = TokensR.attr.cabin_colorPrimaryContainer
+
+        @AttrRes val colorOnPrimaryContainer: Int = TokensR.attr.cabin_colorOnPrimaryContainer
+
+        @AttrRes val colorWarningContainer: Int = TokensR.attr.cabin_colorWarningContainer
+
+        @AttrRes val colorErrorContainer: Int = TokensR.attr.cabin_colorErrorContainer
+
+        @AttrRes val colorChargingContainer: Int = TokensR.attr.cabin_colorChargingContainer
+
+        @AttrRes val shapeCornerLarge: Int = TokensR.attr.cabin_shapeCornerLarge
+
+        @AttrRes val shapeCornerMedium: Int = TokensR.attr.cabin_shapeCornerMedium
+
+        @AttrRes val shapeCornerControl: Int = TokensR.attr.cabin_shapeCornerControl
     }
 }
 
@@ -125,4 +167,32 @@ data class CabinResolvedColors(
     @ColorInt val adasActive: Int,
     @ColorInt val privacy: Int,
     @ColorInt val focusRing: Int,
+)
+
+/**
+ * Look roles added with Views look parity (ADR 0006) that [CabinResolvedColors]
+ * does not carry. Safety containers come from the locked safety tier.
+ */
+data class CabinResolvedLookColors(
+    @ColorInt val background: Int,
+    @ColorInt val surfaceContainerHigh: Int,
+    @ColorInt val onSurfaceVariant: Int,
+    @ColorInt val onSurfaceMuted: Int,
+    @ColorInt val primaryContainer: Int,
+    @ColorInt val onPrimaryContainer: Int,
+    @ColorInt val warningContainer: Int,
+    @ColorInt val errorContainer: Int,
+    @ColorInt val chargingContainer: Int,
+)
+
+/**
+ * Look corner radii in pixels. [controlIsPill] is true when the look draws
+ * controls fully rounded (control radius at or above
+ * [dev.decoupled.cabin.tokens.CabinLookSpec.PILL_THRESHOLD_DP]).
+ */
+data class CabinResolvedShape(
+    val cornerLargePx: Float,
+    val cornerMediumPx: Float,
+    val cornerControlPx: Float,
+    val controlIsPill: Boolean,
 )

@@ -37,4 +37,18 @@
     <attr name="cabin_colorAdasActive" format="color|reference" />
     <attr name="cabin_colorPrivacy" format="color|reference" />
     <attr name="cabin_colorFocusRing" format="color|reference" />
+    <!-- Look roles (cabin.look.*) and locked safety containers. -->
+    <attr name="cabin_colorBackground" format="color|reference" />
+    <attr name="cabin_colorSurfaceContainerHigh" format="color|reference" />
+    <attr name="cabin_colorOnSurfaceVariant" format="color|reference" />
+    <attr name="cabin_colorOnSurfaceMuted" format="color|reference" />
+    <attr name="cabin_colorPrimaryContainer" format="color|reference" />
+    <attr name="cabin_colorOnPrimaryContainer" format="color|reference" />
+    <attr name="cabin_colorWarningContainer" format="color|reference" />
+    <attr name="cabin_colorErrorContainer" format="color|reference" />
+    <attr name="cabin_colorChargingContainer" format="color|reference" />
+    <!-- Look corner radii; >= 999dp means fully rounded (pill). -->
+    <attr name="cabin_shapeCornerLarge" format="dimension|reference" />
+    <attr name="cabin_shapeCornerMedium" format="dimension|reference" />
+    <attr name="cabin_shapeCornerControl" format="dimension|reference" />
 </resources>

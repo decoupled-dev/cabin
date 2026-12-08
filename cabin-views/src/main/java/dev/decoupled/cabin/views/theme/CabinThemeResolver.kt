@@ -24,6 +24,8 @@ import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
 import androidx.annotation.StyleRes
 import dev.decoupled.cabin.tokens.CabinColorScheme
+import dev.decoupled.cabin.tokens.CabinLook
+import dev.decoupled.cabin.tokens.CabinLookSpec
 
 /**
  * Resolves Cabin token roles from a themed [Context].
@@ -88,11 +90,63 @@ object CabinThemeResolver {
         )
     }
 
+    /** Look-only roles and locked safety containers from the current theme. */
+    fun resolveLookColors(context: Context): CabinResolvedLookColors {
+        val attr = CabinThemes.Attr
+        return CabinResolvedLookColors(
+            background = color(context, attr.colorBackground),
+            surfaceContainerHigh = color(context, attr.colorSurfaceContainerHigh),
+            onSurfaceVariant = color(context, attr.colorOnSurfaceVariant),
+            onSurfaceMuted = color(context, attr.colorOnSurfaceMuted),
+            primaryContainer = color(context, attr.colorPrimaryContainer),
+            onPrimaryContainer = color(context, attr.colorOnPrimaryContainer),
+            warningContainer = color(context, attr.colorWarningContainer),
+            errorContainer = color(context, attr.colorErrorContainer),
+            chargingContainer = color(context, attr.colorChargingContainer),
+        )
+    }
+
+    /**
+     * Resolve a cabin_shapeCorner* theme attribute to pixels.
+     *
+     * @throws IllegalArgumentException if the attribute is not set on the theme
+     */
+    fun dimension(context: Context, @AttrRes attr: Int): Float {
+        val typedValue = TypedValue()
+        val resolved = context.theme.resolveAttribute(attr, typedValue, true)
+        require(resolved && typedValue.type == TypedValue.TYPE_DIMENSION) {
+            "Theme attribute 0x${Integer.toHexString(attr)} is not a dimension. " +
+                "Apply Theme.Cabin / ThemeOverlay.Cabin (or a look overlay)."
+        }
+        return typedValue.getDimension(context.resources.displayMetrics)
+    }
+
+    /** Look corner radii from the current theme. */
+    fun resolveShape(context: Context): CabinResolvedShape {
+        val attr = CabinThemes.Attr
+        val control = dimension(context, attr.shapeCornerControl)
+        val density = context.resources.displayMetrics.density
+        return CabinResolvedShape(
+            cornerLargePx = dimension(context, attr.shapeCornerLarge),
+            cornerMediumPx = dimension(context, attr.shapeCornerMedium),
+            cornerControlPx = control,
+            controlIsPill = control / density >= CabinLookSpec.PILL_THRESHOLD_DP,
+        )
+    }
+
     /**
      * Wrap [base] with [themeResId] (typically [CabinThemes.ThemeCabin] or an overlay).
      */
     fun wrap(base: Context, @StyleRes themeResId: Int): Context =
         ContextThemeWrapper(base, themeResId)
+
+    /**
+     * Wrap [base] with the [look] overlay ([CabinThemes.lookOverlay]). The overlay
+     * carries every Cabin attr, so [base] need not already use a Cabin theme.
+     * Apply an OEM brand overlay on the returned context, not on [base].
+     */
+    fun wrap(base: Context, look: CabinLook): Context =
+        ContextThemeWrapper(base, CabinThemes.lookOverlay(look))
 
     /**
      * Infer [CabinColorScheme] from the context configuration's night bit.
