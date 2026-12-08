@@ -16,12 +16,26 @@
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!--
+      Declaring the automotive feature (even as not required) opts the app out
+      of AAOS display compatibility, which otherwise scales a "phone app" up
+      (1.43x density on a Pixel Tablet running AAOS 17) and shrinks the usable
+      window in dp. required="false" keeps the sample installable elsewhere.
+    -->
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="false" />
+
     <application
         android:allowBackup="false"
         android:icon="@android:drawable/sym_def_app_icon"
         android:label="@string/samples_app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.Cabin">
+        <!-- Explicit opt-out of AAOS display compatibility scaling. -->
+        <meta-data
+            android:name="android.software.car.display_compatibility"
+            android:value="false" />
         <activity
             android:name=".CatalogActivity"
             android:exported="true"

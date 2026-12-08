@@ -20,11 +20,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -85,52 +85,73 @@ fun CabinMediaScreen(
     artwork: @Composable BoxScope.() -> Unit = { CabinArtworkPlaceholder(Modifier.fillMaxSize()) },
 ) {
     val look = CabinTheme.look
-    Row(modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {
-        CabinPanel(
-            Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            contentPadding = PaddingValues(CabinKitMetrics.gapLg),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) {
-                Box(
-                    Modifier
-                        .fillMaxHeight()
-                        .aspectRatio(1f)
-                        .clip(look.shapes.large)
-                        .background(look.colors.surfaceHigh),
-                    content = artwork,
-                )
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .padding(vertical = CabinKitMetrics.gapSm),
-                    verticalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    CabinTrackInfo(state, large = true)
-                    Column(verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapLg)) {
-                        CabinMediaProgress(state)
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            CabinMediaTransport(
-                                isPlaying = state.isPlaying,
-                                onAction = onAction,
-                                enabled = state.hasSource,
-                            )
-                            Spacer(Modifier.weight(1f))
-                            CabinMediaBrowseEntry(onBrowse = { onAction(CabinMediaNowPlayingAction.OpenSource) })
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val upNextWidth = (maxWidth * 0.3f).coerceIn(320.dp, 520.dp)
+        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {
+            CabinPanel(
+                Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+                contentPadding = PaddingValues(CabinKitMetrics.gapLg),
+            ) {
+                BoxWithConstraints {
+                    // The artwork stays square but never takes more than ~45% of the
+                    // panel, so the title and transport keep their room.
+                    val artSize = minOf(maxHeight, maxWidth * 0.45f, maxWidth - TransportRoom).coerceAtLeast(120.dp)
+                    val stackBrowse = maxWidth - artSize < 560.dp
+                    Row(horizontalArrangement = Arrangement.spacedBy(if (stackBrowse) 28.dp else 40.dp)) {
+                        Box(
+                            Modifier
+                                .size(artSize)
+                                .clip(look.shapes.large)
+                                .background(look.colors.surfaceHigh),
+                            content = artwork,
+                        )
+                        Column(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .padding(vertical = CabinKitMetrics.gapSm),
+                            verticalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            CabinTrackInfo(state, large = true)
+                            Column(verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapLg)) {
+                                CabinMediaProgress(state)
+                                if (stackBrowse) {
+                                    CabinMediaTransport(
+                                        isPlaying = state.isPlaying,
+                                        onAction = onAction,
+                                        enabled = state.hasSource,
+                                    )
+                                    CabinMediaBrowseEntry(
+                                        onBrowse = { onAction(CabinMediaNowPlayingAction.OpenSource) },
+                                    )
+                                } else {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        CabinMediaTransport(
+                                            isPlaying = state.isPlaying,
+                                            onAction = onAction,
+                                            enabled = state.hasSource,
+                                        )
+                                        Spacer(Modifier.weight(1f))
+                                        CabinMediaBrowseEntry(
+                                            onBrowse = { onAction(CabinMediaNowPlayingAction.OpenSource) },
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
             }
+            UpNextPanel(
+                queue = queue,
+                onSelect = onQueueItemSelect,
+                modifier = Modifier
+                    .width(upNextWidth)
+                    .fillMaxHeight(),
+            )
         }
-        UpNextPanel(
-            queue = queue,
-            onSelect = onQueueItemSelect,
-            modifier = Modifier
-                .width(520.dp)
-                .fillMaxHeight(),
-        )
     }
 }
 
@@ -207,3 +228,6 @@ private fun QueueRow(item: CabinQueueItem, enabled: Boolean, onSelect: (CabinQue
         }
     }
 }
+
+/** Width the track column needs for the transport row, plus the gap beside the artwork. */
+private val TransportRoom = 460.dp

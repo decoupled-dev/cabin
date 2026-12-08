@@ -21,6 +21,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -85,7 +86,8 @@ fun CabinTrackInfo(
         Text(
             text = if (state.hasSource) title.text else stringResource(R.string.cabin_kit_media_no_source),
             style = if (large) look.type.numeralMedium.copy(fontFeatureSettings = null) else look.type.title,
-            maxLines = if (large) 2 else 1,
+            // Two lines before ellipsis: a cut-off title is harder to glance at than a wrapped one.
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.semantics { contentDescription = title.description },
         )
@@ -211,15 +213,19 @@ fun CabinNowPlayingCard(
 ) {
     val look = CabinTheme.look
     CabinPanel(modifier, verticalArrangement = Arrangement.SpaceBetween) {
-        Row(horizontalArrangement = Arrangement.spacedBy(22.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier
-                    .size(168.dp)
-                    .clip(look.shapes.medium)
-                    .background(look.colors.surfaceHigh),
-                content = artwork,
-            )
-            CabinTrackInfo(state, Modifier.weight(1f))
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // Artwork gives way first so the title keeps its room on narrow cards.
+            val artSize = (maxWidth * 0.36f).coerceIn(CabinKitMetrics.controlLarge, 168.dp)
+            Row(horizontalArrangement = Arrangement.spacedBy(22.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier
+                        .size(artSize)
+                        .clip(look.shapes.medium)
+                        .background(look.colors.surfaceHigh),
+                    content = artwork,
+                )
+                CabinTrackInfo(state, Modifier.weight(1f))
+            }
         }
         CabinMediaProgress(state)
         CabinMediaTransport(

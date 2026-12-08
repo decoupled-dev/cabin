@@ -20,6 +20,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -85,64 +86,85 @@ fun CabinHomeSplitScreen(
 ) {
     val look = CabinTheme.look
     val mapDescription = stringResource(R.string.cabin_screens_map)
-    Row(modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {
-        Box(
-            Modifier
-                .weight(980f)
-                .fillMaxHeight()
-                .clip(look.shapes.large)
-                .then(
-                    look.edgeBorder()?.let { Modifier.border(it, look.shapes.large) } ?: Modifier,
-                )
-                .semantics { contentDescription = mapDescription },
-        ) {
-            map()
-            if (nextTurn != null) {
-                CabinNextTurnCard(nextTurn, Modifier.align(Alignment.TopStart).padding(20.dp))
-                if (nextTurn.etaText != null && nextTurn.tripText != null) {
-                    CabinEtaChip(
-                        nextTurn.etaText!!,
-                        nextTurn.tripText!!,
-                        Modifier.align(Alignment.BottomStart).padding(20.dp),
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        // Below HomeNarrowWidth the map gives up width to the cards, and the quick
+        // controls turn into a one-column list so labels never break mid-word.
+        val narrow = maxWidth < HomeNarrowWidth
+        val mapWeight = if (narrow) 380f else 980f
+        val mediaWeight = if (narrow) 340f else 520f
+        val sideWeight = if (narrow) 280f else 388f
+        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {
+            Box(
+                Modifier
+                    .weight(mapWeight)
+                    .fillMaxHeight()
+                    .clip(look.shapes.large)
+                    .then(
+                        look.edgeBorder()?.let { Modifier.border(it, look.shapes.large) } ?: Modifier,
                     )
+                    .semantics { contentDescription = mapDescription },
+            ) {
+                map()
+                if (nextTurn != null) {
+                    CabinNextTurnCard(nextTurn, Modifier.align(Alignment.TopStart).padding(20.dp))
+                    if (nextTurn.etaText != null && nextTurn.tripText != null) {
+                        CabinEtaChip(
+                            nextTurn.etaText!!,
+                            nextTurn.tripText!!,
+                            // Keep clear of the recenter button on narrow maps.
+                            Modifier
+                                .align(Alignment.BottomStart)
+                                .padding(20.dp)
+                                .padding(end = CabinKitMetrics.controlLarge + 20.dp),
+                        )
+                    }
                 }
+                CabinIconButton(
+                    icon = CabinIcons.Navigation,
+                    contentDescription = stringResource(dev.decoupled.cabin.compose.R.string.cabin_kit_nav_recenter),
+                    onClick = onRecenter,
+                    interaction = CabinInteraction.NavigateSimple,
+                    style = CabinButtonStyle.Tonal,
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp),
+                )
             }
-            CabinIconButton(
-                icon = CabinIcons.Navigation,
-                contentDescription = stringResource(dev.decoupled.cabin.compose.R.string.cabin_kit_nav_recenter),
-                onClick = onRecenter,
-                interaction = CabinInteraction.NavigateSimple,
-                style = CabinButtonStyle.Tonal,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp),
+            CabinNowPlayingCard(
+                state = media,
+                onAction = onMediaAction,
+                modifier = Modifier
+                    .weight(mediaWeight)
+                    .fillMaxHeight(),
             )
-        }
-        CabinNowPlayingCard(
-            state = media,
-            onAction = onMediaAction,
-            modifier = Modifier
-                .weight(520f)
-                .fillMaxHeight(),
-        )
-        Column(
-            Modifier
-                .weight(388f)
-                .fillMaxHeight(),
-            verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd),
-        ) {
-            CabinEnergyCard(energy, Modifier.fillMaxWidth())
-            QuickControlGrid(quickControls, onQuickControlChange, Modifier.weight(1f))
+            Column(
+                Modifier
+                    .weight(sideWeight)
+                    .fillMaxHeight(),
+                verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd),
+            ) {
+                CabinEnergyCard(energy, Modifier.fillMaxWidth(), compact = narrow)
+                QuickControlGrid(
+                    quickControls,
+                    onQuickControlChange,
+                    Modifier.weight(1f),
+                    columns = if (narrow) 1 else 2,
+                )
+            }
         }
     }
 }
+
+/** Content width below which Home switches to its narrow arrangement. */
+private val HomeNarrowWidth = 1400.dp
 
 @Composable
 private fun QuickControlGrid(
     controls: List<CabinQuickControl>,
     onChange: (CabinQuickControl, Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    columns: Int = 2,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {
-        controls.take(4).chunked(2).forEach { row ->
+        controls.take(4).chunked(columns).forEach { row ->
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {
                 row.forEach { control ->
                     CabinQuickControlTile(
@@ -151,6 +173,7 @@ private fun QuickControlGrid(
                         checked = control.on,
                         onCheckedChange = { onChange(control, it) },
                         interaction = control.interaction,
+                        compact = columns == 1,
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight(),

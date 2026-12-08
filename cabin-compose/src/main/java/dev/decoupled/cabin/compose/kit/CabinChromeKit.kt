@@ -127,6 +127,8 @@ data class CabinDockItem(
 /**
  * App dock (N1, pill dock): icons only, the selected destination expands to
  * show its label in the look's active style.
+ *
+ * @param compact icon-only selected item and tighter items, for narrow bars
  */
 @Composable
 fun CabinDock(
@@ -134,6 +136,7 @@ fun CabinDock(
     selectedKey: String?,
     onSelect: (CabinDockItem) -> Unit,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
 ) {
     val look = CabinTheme.look
     Surface(
@@ -157,7 +160,7 @@ fun CabinDock(
                     enabled = enabled,
                     modifier = Modifier
                         .height(CabinKitMetrics.touchMin + CabinKitMetrics.gapXs)
-                        .widthIn(min = CabinKitMetrics.controlLarge)
+                        .widthIn(min = if (compact) CabinKitMetrics.touchMin else CabinKitMetrics.controlLarge)
                         .cabinFocusIndication(look.shapes.control)
                         .semantics {
                             role = Role.Tab
@@ -171,12 +174,12 @@ fun CabinDock(
                     Row(
                         Modifier
                             .activeIndicator(colors.indicator)
-                            .padding(PaddingValues(horizontal = if (selected) 28.dp else 0.dp)),
+                            .padding(PaddingValues(horizontal = if (selected && !compact) 28.dp else 0.dp)),
                         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(item.icon, contentDescription = null, modifier = Modifier.size(30.dp))
-                        if (selected) CabinLabel(item.label)
+                        if (selected && !compact) CabinLabel(item.label)
                     }
                 }
             }

@@ -397,7 +397,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinButtonStyle : java/lang/
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinChromeKitKt {
-	public static final fun CabinDock (Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinDock (Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinStatusRow (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
 }
 
@@ -494,10 +494,10 @@ public final class dev/decoupled/cabin/compose/kit/CabinFocusKitKt {
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinHomeKitKt {
-	public static final fun CabinEnergyCard (Ldev/decoupled/cabin/foundation/ev/CabinEnergyState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinEnergyCard (Ldev/decoupled/cabin/foundation/ev/CabinEnergyState;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinEtaChip (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinNextTurnCard (Ldev/decoupled/cabin/foundation/maps/CabinNextTurnState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinQuickControlTile (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinQuickControlTile (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun icon (Ldev/decoupled/cabin/foundation/maps/CabinManeuver;)Landroidx/compose/ui/graphics/vector/ImageVector;
 }
 

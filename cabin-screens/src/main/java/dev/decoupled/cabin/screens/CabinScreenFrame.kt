@@ -20,6 +20,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -150,27 +151,41 @@ fun CabinSystemBar(
 ) {
     val driver = climate.zones.getOrNull(0)
     val passenger = climate.zones.getOrNull(1)
-    Row(
+    BoxWithConstraints(
         modifier
             .fillMaxWidth()
             .height(CabinKitMetrics.systemBar)
             .padding(start = CabinKitMetrics.gapMd, end = CabinKitMetrics.gapMd, bottom = 12.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (driver != null) {
-                CabinZoneTemperature(driver, onClimateAction)
-                CabinSeatHeatButton(driver, onClimateAction)
+        // Narrower windows drop secondary controls (still on the Climate
+        // screen) before the zone temperatures, which must stay in reach.
+        val full = maxWidth >= SystemBarFullWidth
+        val dockLabel = maxWidth >= SystemBarDockLabelWidth
+        Row(
+            Modifier.fillMaxSize(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (driver != null) {
+                    CabinZoneTemperature(driver, onClimateAction)
+                    if (full) CabinSeatHeatButton(driver, onClimateAction)
+                }
             }
-        }
-        CabinDock(dockItems, selectedDestination, onDestinationSelect)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            CabinFanButton(climate, onClick = onFanClick)
-            if (passenger != null) CabinZoneTemperature(passenger, onClimateAction)
+            CabinDock(dockItems, selectedDestination, onDestinationSelect, compact = !dockLabel)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (full) CabinFanButton(climate, onClick = onFanClick)
+                if (passenger != null) CabinZoneTemperature(passenger, onClimateAction)
+            }
         }
     }
 }
+
+/** Content width from which the bar shows seat heat and fan beside the temperatures. */
+private val SystemBarFullWidth = 1440.dp
+
+/** Content width from which the selected dock item shows its label. */
+private val SystemBarDockLabelWidth = 1180.dp
 
 /**
  * Stand-in map drawn from the look's colors, for demos and previews. Real

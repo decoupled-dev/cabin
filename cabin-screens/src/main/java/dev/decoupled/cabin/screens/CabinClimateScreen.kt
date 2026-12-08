@@ -17,6 +17,7 @@
 package dev.decoupled.cabin.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -64,10 +65,13 @@ fun CabinClimateScreen(
     modifier: Modifier = Modifier,
     format: (Float) -> String = ::formatCelsius,
 ) {
-    Row(modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {
-        state.zones.getOrNull(0)?.let { ZoneColumn(it, onAction, format, Modifier.weight(1f)) }
-        ClimatePanel(state, onAction, Modifier.width(920.dp).fillMaxHeight())
-        state.zones.getOrNull(1)?.let { ZoneColumn(it, onAction, format, Modifier.weight(1f)) }
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val panelWidth = minOf(920.dp, maxWidth * 0.56f)
+        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {
+            state.zones.getOrNull(0)?.let { ZoneColumn(it, onAction, format, Modifier.weight(1f)) }
+            ClimatePanel(state, onAction, Modifier.width(panelWidth).fillMaxHeight())
+            state.zones.getOrNull(1)?.let { ZoneColumn(it, onAction, format, Modifier.weight(1f)) }
+        }
     }
 }
 
@@ -82,14 +86,21 @@ private fun ZoneColumn(
     val value = cabinSignalText(zone.temperatureC, format)
     CabinPanel(modifier.fillMaxHeight(), verticalArrangement = Arrangement.SpaceBetween) {
         CabinLabel(zone.label, color = look.colors.onSurfaceMuted)
-        Text(
-            value.text,
-            style = look.type.numeralHero,
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics { contentDescription = "${zone.label} ${value.description}" },
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-        )
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            Text(
+                value.text,
+                style = when {
+                    maxWidth >= ZoneHeroWidth -> look.type.numeralHero
+                    maxWidth >= ZoneLargeWidth -> look.type.numeralLarge
+                    else -> look.type.numeralMedium
+                },
+                maxLines = 1,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { contentDescription = "${zone.label} ${value.description}" },
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {
             CabinIconButton(
                 icon = CabinIcons.Minus,
@@ -125,17 +136,25 @@ private fun ClimatePanel(
         }
         Column(verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm)) {
             CabinLabel(stringResource(KitR.string.cabin_kit_climate_modes), color = look.colors.onSurfaceMuted)
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                cabinClimateModes(state).forEach { mode ->
-                    CabinClimateModeToggle(
-                        icon = mode.icon,
-                        label = mode.label,
-                        checked = mode.on,
-                        onToggle = { onAction(mode.action) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(CabinKitMetrics.control),
-                    )
+            val modes = cabinClimateModes(state)
+            BoxWithConstraints {
+                val perRow = if (maxWidth < ModesGridBelow) 2 else modes.size.coerceAtLeast(1)
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    modes.chunked(perRow).forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            row.forEach { mode ->
+                                CabinClimateModeToggle(
+                                    icon = mode.icon,
+                                    label = mode.label,
+                                    checked = mode.on,
+                                    onToggle = { onAction(mode.action) },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(CabinKitMetrics.control),
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -171,3 +190,12 @@ private fun ClimatePanel(
         }
     }
 }
+
+/** Zone column content width from which the temperature uses the hero numeral. */
+private val ZoneHeroWidth = 320.dp
+
+/** Zone column content width from which the temperature uses the large numeral. */
+private val ZoneLargeWidth = 200.dp
+
+/** Climate panel width below which the four modes sit in a 2x2 grid. */
+private val ModesGridBelow = 640.dp

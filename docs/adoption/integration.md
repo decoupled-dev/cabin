@@ -65,6 +65,33 @@ dependencies {
 Theme Kit resolves token roles; OEM overlays / RROs brand without forking —
 [theme-kit](theme-kit.md). For SystemUI and other build-tree targets, use Soong
 — not this Gradle block.
+## Declare an automotive app (display compatibility)
+
+AAOS 17 can run phone apps in *display compatibility*: the
+`CarDisplayCompatScaleProvider` gives them a density override (0.7 on the Pixel
+Tablet car build, so 240 dpi becomes about 343 dpi). Cabin layouts then get
+roughly 30% less width than the window has, and cards and labels truncate.
+Cabin apps are car apps, so opt out in the manifest:
+
+```xml
+<uses-feature android:name="android.hardware.type.automotive" android:required="false" />
+<application ...>
+    <meta-data android:name="android.software.car.display_compatibility" android:value="false" />
+</application>
+```
+
+The provider stores its choice per package and user in the secure setting
+`android.software.car.display_compatibility:settings:secure`. If an earlier
+build ran scaled, updating the APK does not clear that entry. Remove the
+package's `<scale>` entries from the setting (or factory-reset the device) and
+reinstall. To check, run `adb shell dumpsys activity top` and look for the
+app's real `dpi` in `mCurrentConfig`. The `catalog` sample does both.
+
+Reference screens adapt to the window. Home, Media and Climate rearrange below
+about 1400 dp, and the system bar drops seat heat and fan below 1440 dp. The
+`CabinScreenSizeSweepTest` renders them at 1920×720, 1675×851, 1280×720 and
+1024×768.
+
 ## Wire vehicle state
 
 Cabin does not replace Car APIs. Provide an adapter:

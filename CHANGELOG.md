@@ -76,6 +76,16 @@ Not tagged yet; see [docs/releasing.md](docs/releasing.md).
 - The samples are one app: `catalog` now holds the Showcase, the catalog and
   the component inspector behind one launcher entry ("Cabin"). The separate
   `samples/kitchen-sink` app is gone.
+- Reference screens adapt to narrower windows (Experimental). Home uses
+  narrower map weights and a one-column quick-control list below 1400 dp;
+  Media sizes its artwork and up-next panel to the window; Climate shares
+  width and steps the zone numerals down; the system bar drops seat heat and
+  fan below 1440 dp. Kit additions: `compact` on `CabinDock`,
+  `CabinEnergyCard` and `CabinQuickControlTile`. Now-playing titles wrap to
+  two lines before they ellipsize.
+- The catalog sample declares itself an automotive app and opts out of AAOS
+  display compatibility, which scaled it to about 343 dpi on a 240 dpi
+  display. See `docs/adoption/integration.md`.
 
 ### Removed
 
