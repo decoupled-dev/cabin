@@ -11,11 +11,24 @@ public final class dev/decoupled/cabin/views/CabinClimateTileView : android/widg
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateTileState;)V
+	public fun onRtlPropertiesChanged (I)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 	public final fun setOnActionListener (Lkotlin/jvm/functions/Function1;)V
 }
 
 public final class dev/decoupled/cabin/views/CabinClimateTileView$Companion {
+}
+
+public final class dev/decoupled/cabin/views/CabinFocus {
+	public static final field INSTANCE Ldev/decoupled/cabin/views/CabinFocus;
+	public final fun installRing (Landroid/view/View;F)V
+	public static synthetic fun installRing$default (Ldev/decoupled/cabin/views/CabinFocus;Landroid/view/View;FILjava/lang/Object;)V
+	public final fun linkForward (Ljava/util/List;)V
+	public final fun linkGrid (Ljava/util/List;Z)V
+	public final fun linkRow (Ljava/util/List;Z)V
+	public final fun ringColor (Landroid/content/Context;)I
+	public final fun ringDrawable (Landroid/content/Context;F)Landroid/graphics/drawable/Drawable;
+	public final fun ringWidthPx (Landroid/content/Context;)I
 }
 
 public final class dev/decoupled/cabin/views/CabinMediaNowPlayingTokens {
@@ -31,6 +44,7 @@ public final class dev/decoupled/cabin/views/CabinMediaNowPlayingView : android/
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun bind (Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;)V
+	public fun onRtlPropertiesChanged (I)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 	public final fun setOnActionListener (Lkotlin/jvm/functions/Function1;)V
 }
@@ -50,6 +64,7 @@ public final class dev/decoupled/cabin/views/CabinStatusBarView : android/view/V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun onRtlPropertiesChanged (I)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 	public final fun setItems (Ljava/util/List;)V
 }
@@ -144,6 +159,7 @@ public final class dev/decoupled/cabin/views/CabinSystemBarView : android/view/V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun onRtlPropertiesChanged (I)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 	public final fun setSlots (Ldev/decoupled/cabin/views/CabinSystemBarSlots;)V
 }

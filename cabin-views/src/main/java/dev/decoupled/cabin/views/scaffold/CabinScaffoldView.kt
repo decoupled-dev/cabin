@@ -28,6 +28,7 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.foundation.CabinComponentUiState
 import dev.decoupled.cabin.tokens.CabinTokens
+import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.GateVisuals
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
@@ -65,6 +66,7 @@ open class CabinScaffoldView @JvmOverloads constructor(
         isClickable = true
         minHeight = touchMinPx()
         setOnClickListener { maybeActivate() }
+        CabinFocus.installRing(this, CabinTokens.Shape.Corner.md.dp * resources.displayMetrics.density)
     }
 
     private val onComplianceChanged: () -> Unit = { applyVisuals() }
@@ -192,8 +194,7 @@ open class CabinScaffoldView @JvmOverloads constructor(
             val bg = GradientDrawable().apply {
                 setColor(if (ui.selected) colors.surfaceVariant else colors.surface)
                 setStroke(
-                    (CabinTokens.Focus.Ring.width.dp * resources.displayMetrics.density).toInt()
-                        .let { if (ui.focused) it else maxOf(1, it / 3) },
+                    CabinFocus.ringWidthPx(context).let { if (ui.focused) it else maxOf(1, it / 3) },
                     stroke,
                 )
                 cornerRadius = CabinTokens.Shape.Corner.md.dp * resources.displayMetrics.density

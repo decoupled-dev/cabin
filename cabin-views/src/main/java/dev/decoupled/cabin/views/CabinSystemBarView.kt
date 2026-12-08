@@ -201,8 +201,28 @@ class CabinSystemBarView @JvmOverloads constructor(
         slots.leading.forEach { leadingRow.addView(createEntryView(it)) }
         slots.center.forEach { centerRow.addView(createEntryView(it)) }
         slots.trailing.forEach { trailingRow.addView(createEntryView(it)) }
+        linkFocusOrder()
         applyComplianceToChildren()
         requestLayout()
+    }
+
+    override fun onRtlPropertiesChanged(layoutDirection: Int) {
+        super.onRtlPropertiesChanged(layoutDirection)
+        linkFocusOrder()
+    }
+
+    /**
+     * Rotary order follows the slots (leading, center, trailing). D-pad
+     * left / right follows the screen: the slot rows stay put, but each
+     * row lays its entries out right to left in RTL.
+     */
+    private fun linkFocusOrder() {
+        val rows = listOf(leadingRow, centerRow, trailingRow).map { row ->
+            (0 until row.childCount).map(row::getChildAt)
+        }
+        val rtl = layoutDirection == LAYOUT_DIRECTION_RTL
+        CabinFocus.linkForward(rows.flatten())
+        CabinFocus.linkRow(rows.flatMap { if (rtl) it.reversed() else it }, rtl = false)
     }
 
     private fun createEntryView(entry: CabinSystemBarEntry): View {
@@ -216,6 +236,7 @@ class CabinSystemBarView @JvmOverloads constructor(
             setPadding(pad, pad, pad, pad)
             isFocusable = true
             isClickable = true
+            CabinFocus.installRing(this)
             contentDescription = entry.contentDescription
             importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
         }

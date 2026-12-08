@@ -177,8 +177,21 @@ class CabinStatusBarView @JvmOverloads constructor(
         items.forEach { item ->
             row.addView(createItemView(item))
         }
+        linkFocusOrder()
         applyComplianceToChildren()
         requestLayout()
+    }
+
+    override fun onRtlPropertiesChanged(layoutDirection: Int) {
+        super.onRtlPropertiesChanged(layoutDirection)
+        linkFocusOrder()
+    }
+
+    /** Deep-linked items only: D-pad left / right and rotary order follow the item order. */
+    private fun linkFocusOrder() {
+        val focusable = (0 until row.childCount).map(row::getChildAt).filter { it.isFocusable }
+        CabinFocus.linkRow(focusable, rtl = layoutDirection == LAYOUT_DIRECTION_RTL)
+        CabinFocus.linkForward(focusable)
     }
 
     private fun createItemView(item: CabinStatusItem): View {
@@ -231,6 +244,7 @@ class CabinStatusBarView @JvmOverloads constructor(
         if (deepLink != null) {
             container.isFocusable = true
             container.isClickable = true
+            CabinFocus.installRing(container)
             container.setOnClickListener {
                 when (dispositionFor(deepLink.interaction)) {
                     GateDisposition.Allow -> deepLink.onActivate()

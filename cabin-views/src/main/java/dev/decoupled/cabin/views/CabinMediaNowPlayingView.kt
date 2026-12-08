@@ -69,6 +69,7 @@ class CabinMediaNowPlayingView @JvmOverloads constructor(
         contentDescription = "Media source"
         isFocusable = true
         isClickable = true
+        CabinFocus.installRing(this)
         setOnClickListener {
             if (dispositionFor(CabinInteraction.MediaComplex) == GateDisposition.Allow) {
                 actionListener?.invoke(CabinMediaNowPlayingAction.OpenSource)
@@ -192,6 +193,7 @@ class CabinMediaNowPlayingView @JvmOverloads constructor(
             addView(next)
         }
         addView(transport)
+        linkFocusOrder()
         addView(
             progressView,
             LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
@@ -341,6 +343,20 @@ class CabinMediaNowPlayingView @JvmOverloads constructor(
         }
     }
 
+    override fun onRtlPropertiesChanged(layoutDirection: Int) {
+        super.onRtlPropertiesChanged(layoutDirection)
+        linkFocusOrder()
+    }
+
+    /** Source, then the transport row; up / down moves between the source and play / pause. */
+    private fun linkFocusOrder() {
+        val transport = listOf(previous, playPause, next)
+        CabinFocus.linkRow(transport, rtl = layoutDirection == LAYOUT_DIRECTION_RTL)
+        CabinFocus.linkForward(listOf(sourceView) + transport)
+        sourceView.nextFocusDownId = playPause.id
+        transport.forEach { it.nextFocusUpId = sourceView.id }
+    }
+
     private fun transportButton(
         label: String,
         description: String,
@@ -354,6 +370,7 @@ class CabinMediaNowPlayingView @JvmOverloads constructor(
             importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
             isFocusable = true
             isClickable = true
+            CabinFocus.installRing(this)
             tag = tagValue
             minimumWidth = transportMinPx
             minimumHeight = transportMinPx

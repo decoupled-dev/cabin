@@ -177,8 +177,22 @@ class CabinClimateTileView @JvmOverloads constructor(
         addView(labeledRow(fanLabelView, fanDown, fanValueView, fanUp))
         addView(labeledRow(seatLabelView, seatDown, seatValueView, seatUp))
 
+        linkFocusOrder()
         applyChrome()
         bind(state)
+    }
+
+    override fun onRtlPropertiesChanged(layoutDirection: Int) {
+        super.onRtlPropertiesChanged(layoutDirection)
+        linkFocusOrder()
+    }
+
+    /** − / + pairs as a grid: across within a row, up / down by column, rotary in reading order. */
+    private fun linkFocusOrder() {
+        CabinFocus.linkGrid(
+            listOf(listOf(tempDown, tempUp), listOf(fanDown, fanUp), listOf(seatDown, seatUp)),
+            rtl = layoutDirection == LAYOUT_DIRECTION_RTL,
+        )
     }
 
     fun bind(state: CabinClimateTileState) {
@@ -326,6 +340,7 @@ class CabinClimateTileView @JvmOverloads constructor(
             importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
             isFocusable = true
             isClickable = true
+            CabinFocus.installRing(this)
             setTextSize(
                 TypedValue.COMPLEX_UNIT_PX,
                 resources.getDimension(TokensR.dimen.cabin_type_role_title_size),
