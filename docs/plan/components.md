@@ -75,8 +75,8 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinToggleButton` | C V | per use | Kit | 1 | State must be readable without color alone. |
 | `CabinSegmentedControl` | C V | per use | Kit (C) | 1 | Max five segments; replaces ButtonGroup. |
 | `CabinHoldToConfirmButton` | C V | VehicleAdjust | Kit | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending. |
-| `CabinChip` and `CabinChipGroup` | C | FilterOrSort or NavigateSimple | Scaffold | 1 | Assist, filter and suggestion variants. Matches Car App Library 1.9 chips. |
-| `CabinSwitch` | C V | per use | Scaffold | 1 | |
+| `CabinChip` and `CabinChipGroup` | C | FilterOrSort or NavigateSimple | Kit | 1 | Assist, filter and suggestion variants. Matches Car App Library 1.9 chips. |
+| `CabinSwitch` | C V | per use | Kit | 1 | |
 | `CabinCheckbox` | C V | per use | Kit | 1 | car-ui-lib checkbox list item parity. |
 | `CabinRadio` and `CabinRadioGroup` | C V | per use | Kit | 1 | |
 | `CabinMultiPositionSelector` | C V | per use | Kit | 1 | Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle. |
@@ -87,7 +87,7 @@ SystemUI and car-ui-lib migrations need them.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinSlider` | C V | per use | Scaffold | 1 | Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion. |
+| `CabinSlider` | C V | per use | Kit | 1 | Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion. |
 | `CabinStepper` | C V | per use | Kit (C), Scaffold (V) | 1 | Press-and-hold repeat built in (absorbs PressHoldRepeater). |
 | `CabinTextField` | C V | OpenKeyboard | Kit | 1 | Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH. Compose kit has maxLength; not yet wired to LIMIT_STRING_LENGTH. |
 | `CabinSearchField` | C V | OpenKeyboard | Kit | 1 | Voice first; keyboard only when parked. Absorbs Autocomplete. |
@@ -105,7 +105,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinPanel` | C V | Glance | Kit (C) | 1 | Edge style from the look (none, line, glass). Resolve scaffold name clash. |
 | `CabinCard` | C V | NavigateSimple | Kit | 1 | Clickable container; absorbs Tile and SelectionCard. |
 | `CabinDivider` | C V | Glance | Kit | 1 | |
-| `CabinSectionHeader` | C V | Glance | Scaffold | 1 | Design for Driving subheader. |
+| `CabinSectionHeader` | C V | Glance | Kit | 1 | Design for Driving subheader. |
 | `CabinScrim` | C V | Glance | Kit | 1 | |
 | `CabinSheet` | C V | NavigateSimple | Kit | 2 | Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer. |
 | `CabinExpandableSection` | C | NavigateSimple | Kit | 3 | Merges Accordion and ExpandableContainer. |
