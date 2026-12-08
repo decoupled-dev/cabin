@@ -20,11 +20,14 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Build
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import dev.decoupled.cabin.catalog.CatalogActivity
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,10 +39,10 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Build.VERSION_CODES.UPSIDE_DOWN_CAKE], qualifiers = "w1920dp-h720dp-mdpi")
-class ShowcaseActivityTest {
+class ShowcaseTest {
 
     @get:Rule
-    val compose = createAndroidComposeRule<ShowcaseActivity>()
+    val compose = createAndroidComposeRule<CatalogActivity>()
 
     @Test
     fun showcaseCyclesLooksSchemesAndDriveStates() {
@@ -61,6 +64,20 @@ class ShowcaseActivityTest {
         compose.onNodeWithText("Drive · Parked", ignoreCase = true).assertIsDisplayed()
         compose.onNodeWithText("Up next", ignoreCase = true).assertIsDisplayed()
         shot("showcase-media-precision-day-parked")
+    }
+
+    @Test
+    fun kitOpensCatalogAndBackReturnsToShowcase() {
+        compose.onNodeWithTag("showcase_library").performClick()
+        compose.onNodeWithTag("section_bar").assertIsDisplayed()
+        compose.onNodeWithTag("catalog_root").assertIsDisplayed()
+
+        compose.onNodeWithTag("section_components").performClick()
+        compose.onNodeWithTag("sink_home").assertIsDisplayed()
+
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("showcase").assertIsDisplayed()
+        assertEquals(0, compose.onAllNodesWithTag("section_bar").fetchSemanticsNodes().size)
     }
 
     private fun shot(name: String) {

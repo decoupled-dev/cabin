@@ -16,9 +16,6 @@
 
 package dev.decoupled.cabin.catalog.showcase
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -35,7 +32,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.decoupled.cabin.catalog.R
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.VehicleUiStateSimulator
 import dev.decoupled.cabin.compose.kit.CabinButton
@@ -56,17 +55,11 @@ import dev.decoupled.cabin.tokens.CabinLooks
 /**
  * Cabin showcase (sample only): Home, Media and Climate reference screens
  * with live controls for look, day/night, and a simulated drive state.
- * Not a product and not a SystemUI dependency.
+ * Not a product and not a SystemUI dependency. [onOpenLibrary] opens the
+ * catalog and component inspector of the sample app.
  */
-class ShowcaseActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContent { ShowcaseApp() }
-    }
-}
-
 @Composable
-fun ShowcaseApp() {
+fun ShowcaseApp(onOpenLibrary: (() -> Unit)? = null) {
     var lookName by rememberSaveable { mutableStateOf(CabinLooks.Default.name) }
     var schemeName by rememberSaveable { mutableStateOf(CabinColorScheme.Night.name) }
     var destination by rememberSaveable { mutableStateOf(CabinDestinations.Home) }
@@ -118,6 +111,7 @@ fun ShowcaseApp() {
                     schemeName = (if (scheme == CabinColorScheme.Night) CabinColorScheme.Day else CabinColorScheme.Night).name
                 },
                 onNextDrive = { vehicle = simulator.next() },
+                onOpenLibrary = onOpenLibrary,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = 8.dp),
@@ -135,13 +129,17 @@ private fun ShowcaseControls(
     onNextLook: () -> Unit,
     onToggleScheme: () -> Unit,
     onNextDrive: () -> Unit,
+    onOpenLibrary: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
+    val library = stringResource(R.string.samples_open_library)
     Row(modifier.height(48.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(
             Triple("Look · $lookName", onNextLook, "showcase_look"),
             Triple(schemeName, onToggleScheme, "showcase_scheme"),
             Triple("Drive · $driveName", onNextDrive, "showcase_drive"),
+        ).plus(
+            listOfNotNull(onOpenLibrary?.let { Triple(library, it, "showcase_library") }),
         ).forEach { (label, onClick, tag) ->
             CabinButton(
                 onClick = onClick,

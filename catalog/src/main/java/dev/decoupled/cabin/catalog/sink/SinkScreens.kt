@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.decoupled.cabin.sink
+package dev.decoupled.cabin.catalog.sink
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable

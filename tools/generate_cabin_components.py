@@ -102,19 +102,6 @@ CATALOG_DIR = (
     / "cabin"
     / "catalog"
 )
-SINK_DIR = (
-    ROOT
-    / "samples"
-    / "kitchen-sink"
-    / "src"
-    / "main"
-    / "java"
-    / "dev"
-    / "decoupled"
-    / "cabin"
-    / "sink"
-)
-
 COMPOSE_FAMILY_PKG = {
     "nav": "maps",
 }
@@ -463,17 +450,6 @@ def collect_outputs(items: list[dict]) -> dict[Path, str]:
         COVERAGE_OUT: coverage_md(items),
         CATALOG_DIR / "CatalogRegistry.generated.kt": catalog_registry(items),
         CATALOG_DIR / "CatalogComponentDemo.generated.kt": catalog_demo(items),
-        SINK_DIR / "SinkRegistry.generated.kt": catalog_registry(
-            items,
-            package="dev.decoupled.cabin.sink",
-            entry_type="SinkEntry",
-            object_name="SinkRegistry",
-        ),
-        SINK_DIR / "SinkComponentDemo.generated.kt": catalog_demo(
-            items,
-            package="dev.decoupled.cabin.sink",
-            fun_name="SinkComponentDemo",
-        ),
     }
 
     by_family: dict[str, list[dict]] = defaultdict(list)

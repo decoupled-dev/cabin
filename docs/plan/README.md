@@ -180,7 +180,7 @@ system chrome and gauges, each with the same definition of done.
 | Reference image | An AAOS emulator image definition (AVD) with the Cabin reference SystemUI, launcher and screens preinstalled; redistribution terms checked first |
 | Brand overlay demo | Install one overlay, the whole image changes brand; second sample brand included |
 | Figma kit | Library whose variables export to the same token JSON |
-| One-command sample | `./gradlew :catalog:installDebug` plus a prebuilt APK on each release. Merge `catalog` and `samples/kitchen-sink` into one app with one launcher entry (Showcase, kit, component browser and inspector, Views chrome); today they are two APKs with three launcher icons and duplicated generated registries |
+| One-command sample | `./gradlew :catalog:installDebug` plus a prebuilt APK on each release. `catalog` and the former `samples/kitchen-sink` are one app with one launcher entry (Showcase, catalog, component inspector). (Merged 2026-12-08.) |
 | Maven | Publish `dev.decoupled.cabin:cabin-*` |
 | Migration | Table from car-ui-lib classes to Cabin equivalents, with a worked example |
 | Agent support | Machine-readable component manifest with props and gates, `llms-full.txt`, updated skills, optional MCP server |
@@ -218,7 +218,7 @@ can build that kind of screen from the library. Scheduled later; not started.
 
 Other findings from the same device run, to fix with step 1: the Views
 system bar's Home icon draws as a black square; the Views status bar shows
-placeholder values; secondary text in the catalog and kitchen sink is too
+placeholder values; secondary text in the sample app is too
 faint in both schemes.
 
 ## 5. Phases

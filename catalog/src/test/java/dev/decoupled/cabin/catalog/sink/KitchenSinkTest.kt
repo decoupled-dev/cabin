@@ -14,8 +14,10 @@
  * limitations under the License.
  */
 
-package dev.decoupled.cabin.sink
+package dev.decoupled.cabin.catalog.sink
 
+import dev.decoupled.cabin.catalog.CatalogActivity
+import dev.decoupled.cabin.catalog.CatalogRegistry
 import android.os.Build
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -23,14 +25,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import dev.decoupled.cabin.foundation.CabinScaffold
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.io.File
 
 @OptIn(CabinScaffold::class)
 @RunWith(RobolectricTestRunner::class)
@@ -38,7 +39,14 @@ import java.io.File
 class KitchenSinkTest {
 
     @get:Rule
-    val composeRule = createAndroidComposeRule<KitchenSinkActivity>()
+    val composeRule = createAndroidComposeRule<CatalogActivity>()
+
+    /** The app opens on the Showcase; the inspector is the Components section. */
+    @Before
+    fun openComponentsSection() {
+        composeRule.onNodeWithTag("showcase_library").performClick()
+        composeRule.onNodeWithTag("section_components").performClick()
+    }
 
     @Test
     fun activity_launches() {
@@ -79,43 +87,8 @@ class KitchenSinkTest {
 
     @Test
     fun registry_coversInventory() {
-        assertTrue(SinkRegistry.entries.size > 100)
-        assertTrue(SinkRegistry.entries.any { it.id == "button" })
-        assertTrue(SinkRegistry.entries.any { it.id == "climate-tile" && it.handwritten })
-    }
-}
-
-class KitchenSinkPackagingTest {
-    @Test
-    fun productModules_doNotListKitchenSink() {
-        val roots = listOf(
-            "cabin-tokens/build.gradle.kts",
-            "cabin-compliance/build.gradle.kts",
-            "cabin-foundation/build.gradle.kts",
-            "cabin-views/build.gradle.kts",
-            "cabin-compose/build.gradle.kts",
-            "cabin-gauges/build.gradle.kts",
-        )
-        roots.forEach { relative ->
-            val file = resolveRepoFile(relative)
-            val text = file.readText()
-            assertFalse(
-                "$relative must not depend on kitchen-sink",
-                text.contains("kitchen-sink"),
-            )
-        }
-    }
-
-    private fun resolveRepoFile(relative: String): File {
-        val candidates = listOf(
-            File(relative),
-            File("..", relative),
-            File(File("..", ".."), relative),
-            File(System.getProperty("user.dir") ?: ".", relative),
-            File(System.getProperty("user.dir") ?: ".", "../$relative"),
-            File(System.getProperty("user.dir") ?: ".", "../../$relative"),
-        )
-        return candidates.firstOrNull { it.isFile }
-            ?: error("Could not find $relative from cwd=${System.getProperty("user.dir")}")
+        assertTrue(CatalogRegistry.entries.size > 100)
+        assertTrue(CatalogRegistry.entries.any { it.id == "button" })
+        assertTrue(CatalogRegistry.entries.any { it.id == "climate-tile" && it.handwritten })
     }
 }

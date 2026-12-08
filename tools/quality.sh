@@ -28,7 +28,7 @@ cd "$(dirname "$0")/.."
 stage="${1:-all}"
 GRADLE="./gradlew --console=plain"
 LIBS="cabin-tokens cabin-compliance cabin-foundation cabin-views cabin-compose cabin-screens cabin-gauges"
-ALL_TEST_MODULES="$LIBS catalog samples:kitchen-sink"
+ALL_TEST_MODULES="$LIBS catalog"
 
 step() { printf '\n\033[1m== %s\033[0m\n' "$1"; }
 
@@ -52,7 +52,7 @@ static() {
   step "detekt (style, complexity, formatting)"
   $GRADLE $(for m in $LIBS; do printf ':%s:detekt ' "$m"; done) --continue
   step "Android Lint"
-  $GRADLE $(for m in $LIBS catalog samples:kitchen-sink; do printf ':%s:lintDebug ' "$m"; done) --continue
+  $GRADLE $(for m in $LIBS catalog; do printf ':%s:lintDebug ' "$m"; done) --continue
   step "Public API (binary compatibility)"
   $GRADLE apiCheck
 }

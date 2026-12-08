@@ -1,16 +1,20 @@
-# Cabin Catalog (sample)
+# Cabin sample app
 
-Thin interactive catalog for Cabin chrome and the Experimental kit scaffold —
-**not** a product library and **not** a SystemUI / Soong dependency.
+The one Cabin sample app: live reference screens, tokens and chrome, and a
+component inspector in a single APK with one launcher entry ("Cabin").
+**Not** a product library and **not** a SystemUI / Soong dependency.
 
-## Showcase (launcher)
+## Sections
 
-`ShowcaseActivity` is the launcher: Home (H1), Media (M2) and Climate (C4)
-reference screens from `cabin-screens`, with controls in the status row to
-cycle the look, switch day/night, and step the simulated drive state
-(Parked → Idling → Moving → Restricted). It bundles the looks' OFL fonts;
-see [fonts/README.md](fonts/README.md). The previous catalog index is still
-installed as "Cabin Catalog".
+`CatalogActivity` is the only activity. It opens on the Showcase; the
+**Kit** button there opens a section bar with the other two sections, and
+Back returns to the Showcase.
+
+| Section | What it shows |
+| --- | --- |
+| **Showcase** | Home (H1), Media (M2) and Climate (C4) reference screens from `cabin-screens`, with controls in the status row to cycle the look, switch day/night and step the simulated drive state (Parked → Idling → Moving → Restricted). Bundles the looks' OFL fonts; see [fonts/README.md](fonts/README.md) |
+| **Catalog** | Tokens and chrome: Theme Kit, Restriction Engine, Compose and Views bars, signals, the hand-written kit and the scaffold family index |
+| **Components** | Inventory browser, per-component inspector (states, variants, Restriction Engine) and composed screens (formerly the separate kitchen-sink app) |
 
 ## What it demos
 
@@ -62,8 +66,9 @@ Android Studio: open the repo, select the **catalog** run configuration, Run.
 ```
 
 Covers demo fixtures (signals / tones / interactions), day-night Theme Kit
-resolution for the Views host context, Restriction Engine fixture modes, and a
-packaging guard that product modules do not depend on `:catalog`.
+resolution for the Views host context, Restriction Engine fixture modes, the
+Showcase and section navigation, the component inspector, and a packaging
+guard that product modules do not depend on `:catalog`.
 
 ## Layout
 
@@ -79,6 +84,3 @@ Catalog binds **generated** `CabinTokens` (Kotlin / Theme Kit). After editing
 ```bash
 python3 tools/generate_cabin_tokens.py
 ```
-
-See also [`samples/kitchen-sink`](../samples/kitchen-sink/README.md) for a
-component inspector and composed screens (dashboard, media, climate, charge).

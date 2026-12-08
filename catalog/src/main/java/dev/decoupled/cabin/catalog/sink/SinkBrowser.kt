@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-package dev.decoupled.cabin.sink
+package dev.decoupled.cabin.catalog.sink
 
+import dev.decoupled.cabin.catalog.CatalogRegistry
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -45,7 +46,7 @@ import dev.decoupled.cabin.foundation.CabinScaffold
 internal fun SinkBrowser(onRoute: (SinkRoute) -> Unit) {
     val colors = LocalCabinColors.current
     var family by remember { mutableStateOf("action") }
-    val entries = SinkRegistry.entries.filter { it.family == family && !it.kit }
+    val entries = CatalogRegistry.entries.filter { it.family == family && !it.kit }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -62,7 +63,7 @@ internal fun SinkBrowser(onRoute: (SinkRoute) -> Unit) {
             modifier = Modifier.padding(bottom = 8.dp),
         )
         SinkChoiceRow(
-            options = SinkRegistry.families.map { it to it },
+            options = CatalogRegistry.families.map { it to it },
             selectedValue = family,
             onSelect = { family = it },
             testTagPrefix = "family",

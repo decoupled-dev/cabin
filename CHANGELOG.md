@@ -73,6 +73,9 @@ Not tagged yet; see [docs/releasing.md](docs/releasing.md).
 - `CabinFocusArea` gained `defaultFocus` and `initialFocus` parameters
   (binary change to an Experimental API).
 - Tokens are marked `alpha` (no longer a planned stub).
+- The samples are one app: `catalog` now holds the Showcase, the catalog and
+  the component inspector behind one launcher entry ("Cabin"). The separate
+  `samples/kitchen-sink` app is gone.
 
 ### Removed
 

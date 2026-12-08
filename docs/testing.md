@@ -63,15 +63,14 @@ unit tests and Views chrome verification. Compose bar parity is
 | Kit scaffold families | One parameterized smoke per family: composition/bind, `testTag`, Block while Moving (`cabin-compose` / `cabin-views` / `cabin-gauges`); no goldens in this pass |
 | Screenshot / golden | Reference screens gated by Roborazzi goldens today ([quality](quality.md#golden-screenshots)); per-component goldens, Views goldens and Compose/Views parity shots next |
 | Dual-stack parity | Shared fixtures for System/Status bar state |
-| Catalog | Thin sample tests in `catalog/` (fixtures + registry + packaging guard); visual QA later |
-| Kitchen sink | `samples/kitchen-sink` — component inspector + composed screens; packaging guard |
+| Sample app | `catalog/`: fixtures, registry, Showcase and section navigation, component inspector and composed screens, packaging guard |
 | Platform image CI | Optional userdebug jobs consuming Soong modules |
 
 ## Gradle CI vs platform / Soong
 
 | Lane | v0.1 |
 | --- | --- |
-| **Gradle CI** (GitHub/etc.) | Unit tests for tokens + compliance + foundation + Views + Compose + gauges + catalog + kitchen-sink; `tools/check_soong_thin_deps.py`; token and component codegen `--check` |
+| **Gradle CI** (GitHub/etc.) | Unit tests for tokens + compliance + foundation + Views + Compose + gauges + catalog; `tools/check_soong_thin_deps.py`; token and component codegen `--check` |
 | **Platform / Soong** | Manual or partner tree verification that `Cabin*` modules build and SystemUI-shaped target links thinly ([sketch](adoption/sketches/systemui-cabin/)); full AAOS image CI is partner-owned |
 
 Cabin does not require hosting a full AAOS tree in this repo for MVP.

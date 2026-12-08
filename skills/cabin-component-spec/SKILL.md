@@ -60,6 +60,6 @@ Shared `ExampleState` / actions across stacks.
 
 - Skip compliance or parity sections
 - Mark APIs implemented when only sketched
-- Add kitchen-sink variants for demos
+- Add component-inspector variants in the sample app (`catalog/`) for demos
 
 Related: `cabin-compliance` · `cabin-compose` · `cabin-views` · [AGENTS.md](../../AGENTS.md)

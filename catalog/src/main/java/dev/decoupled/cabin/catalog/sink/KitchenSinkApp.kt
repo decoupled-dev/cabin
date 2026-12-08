@@ -14,8 +14,11 @@
  * limitations under the License.
  */
 
-package dev.decoupled.cabin.sink
+package dev.decoupled.cabin.catalog.sink
 
+import dev.decoupled.cabin.catalog.CatalogRegistry
+import dev.decoupled.cabin.catalog.R
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,6 +57,16 @@ fun KitchenSinkApp(
     lastAction: String?,
     onAction: (String) -> Unit,
 ) {
+    // System Back steps out of an inspector or screen before leaving the section.
+    BackHandler(enabled = route !is SinkRoute.Home) {
+        onRoute(
+            when (route) {
+                is SinkRoute.Inspector -> SinkRoute.Components
+                is SinkRoute.Screen -> SinkRoute.Screens
+                else -> SinkRoute.Home
+            },
+        )
+    }
     CabinTheme(colorScheme = colorScheme, vehicleState = vehicleState) {
         val colors = LocalCabinColors.current
         val mode = CabinRestrictionEngine.Default.uiMode(vehicleState)
@@ -224,7 +237,7 @@ internal fun SinkHome(onRoute: (SinkRoute) -> Unit) {
             onClick = { onRoute(SinkRoute.Screens) },
         )
         BasicText(
-            text = "${SinkRegistry.entries.size} components · ${SinkScreensCatalog.all.size} screens",
+            text = "${CatalogRegistry.entries.size} components · ${SinkScreensCatalog.all.size} screens",
             style = TextStyle(color = colors.outline, fontSize = 13.sp),
         )
     }

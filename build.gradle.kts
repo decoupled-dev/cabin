@@ -35,7 +35,7 @@ val libraryModules = setOf(
 
 apiValidation {
     // Public API dumps live in <module>/api/<module>.api (Cabin's api/current.txt).
-    ignoredProjects.addAll(listOf("catalog", "kitchen-sink"))
+    ignoredProjects.addAll(listOf("catalog"))
 }
 
 subprojects {

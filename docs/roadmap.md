@@ -14,7 +14,7 @@ the [implementation plan](plan/README.md) (accepted 2026-12-07) with its
 | **Compose kit foundation** ([ADR 0005](adr/0005-compose-first-kit-foundation.md)) | `cabin-foundation`, `cabin-compose` theme and bars, `cabin-gauges`, about 300 generated scaffolds (Compose and gauges) | Experimental. Scaffolds are frozen placeholders; 36 names moved to the kit |
 | **v0.2 slice** ([ADR 0006](adr/0006-material3-looks-and-tiers.md)) | Material 3 theme, six looks (Quiet default) on Compose and Views, about 80 hand-written kit composables, Home, Media and Climate reference screens in `cabin-screens`, `CarUxRestrictions` adapter, rotary foundation, OEM token overlays | Experimental (Views theming Alpha) |
 | **Quality** ([quality.md](quality.md)) | Cabin rules, detekt, Android Lint, public API check, computed catalog, golden screenshots, AOSP compile check | In CI (compile check is local) |
-| **Samples and sites** | `catalog/`, `samples/kitchen-sink`, Docusaurus docs shell, marketing site | Samples; site redesign in progress |
+| **Samples and sites** | `catalog/` (one sample app: showcase, catalog, component inspector), Docusaurus docs shell, marketing site | Samples |
 
 ## Next
 

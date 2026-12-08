@@ -41,5 +41,3 @@ include(":cabin-screens")
 include(":cabin-gauges")
 // Samples only — never a cabin-* publish / SystemUI dependency.
 include(":catalog")
-include(":samples:kitchen-sink")
-project(":samples:kitchen-sink").projectDir = file("samples/kitchen-sink")

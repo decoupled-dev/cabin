@@ -15,8 +15,14 @@
   limitations under the License.
 -->
 <resources>
-    <string name="catalog_app_name">Cabin Catalog</string>
-    <string name="catalog_showcase_name">Cabin Showcase</string>
+    <string name="catalog_app_name">Tokens and chrome</string>
+    <string name="samples_app_name">Cabin</string>
+    <string name="samples_section_showcase">Showcase</string>
+    <string name="samples_section_catalog">Catalog</string>
+    <string name="samples_section_components">Components</string>
+    <string name="samples_open_library">Kit</string>
+    <string name="sink_app_name">Components and screens</string>
+    <string name="sink_tagline">Inspect components and screens built on Cabin</string>
     <string name="catalog_tagline">Tokens + chrome demos (sample)</string>
     <string name="catalog_last_action_none">No activations yet</string>
     <string name="catalog_last_action">Last: %1$s</string>

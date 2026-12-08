@@ -14,8 +14,10 @@
  * limitations under the License.
  */
 
-package dev.decoupled.cabin.sink
+package dev.decoupled.cabin.catalog.sink
 
+import dev.decoupled.cabin.catalog.CatalogRegistry
+import dev.decoupled.cabin.catalog.CatalogComponentDemo
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -63,7 +65,7 @@ internal fun SinkInspector(
     onAction: (String) -> Unit,
 ) {
     val colors = LocalCabinColors.current
-    val entry = SinkRegistry.entries.firstOrNull { it.id == id }
+    val entry = CatalogRegistry.entries.firstOrNull { it.id == id }
     var playground by remember { mutableStateOf(Playground.Default) }
     var variant by remember { mutableStateOf(entry?.variants?.firstOrNull().orEmpty()) }
     val ui = when (playground) {
@@ -152,7 +154,7 @@ internal fun SinkHandwrittenOrGenerated(
             state = SinkFixtures.mediaLive(),
             onAction = { onAction("Media · $it") },
         )
-        else -> SinkComponentDemo(
+        else -> CatalogComponentDemo(
             id = id,
             ui = ui,
             variant = variant,

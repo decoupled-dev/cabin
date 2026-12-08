@@ -35,9 +35,7 @@ cabin/                          # synced to Android tree via repo manifest
 │   ├── build.gradle.kts
 │   └── Android.bp              # CabinViews
 ├── cabin-gauges/               # cluster / HUD stubs (opt-in; never SystemUI)
-├── samples/
-│   └── kitchen-sink/           # inspect components + composed screens (no Android.bp)
-├── catalog/                    # thin chrome catalog sample (not product dep; no Android.bp)
+├── catalog/                    # the one sample app: showcase, catalog, inspector (not a product dep; no Android.bp)
 ├── website/                    # public docs site
 └── docs/                       # this documentation set (present now)
 ```

@@ -27,7 +27,7 @@ relevant one before working in its area. Edit the originals in `skills/`.
 | `cabin-compose` | Experimental | Material 3 theme + six looks + `compose.kit` primitives/cards; must not depend on `cabin-views` (and vice versa) |
 | `cabin-screens` | Experimental | Opt-in reference screens (Home/Media/Climate); apps only, never SystemUI |
 | `cabin-gauges` | Experimental | Opt-in cluster; never a SystemUI dep |
-| `catalog`, `samples/kitchen-sink` | Samples | Never in the `cabin-*` publish graph |
+| `catalog` | Sample app | Showcase, catalog and component inspector in one APK; never in the `cabin-*` publish graph |
 | `apps/www` | Next.js marketing site | Follow `apps/www/DESIGN.md` |
 | `website/` | Docusaurus docs site | Separate from `apps/www` |
 
@@ -38,8 +38,7 @@ Requires JDK 17+ and `local.properties` with `sdk.dir=` (gitignored).
 ```bash
 # Full unit test suite (matches CI)
 ./gradlew :cabin-tokens:test :cabin-compliance:test :cabin-foundation:test \
-  :cabin-views:test :cabin-compose:test :cabin-screens:test :cabin-gauges:test :catalog:test \
-  :samples:kitchen-sink:test
+  :cabin-views:test :cabin-compose:test :cabin-screens:test :cabin-gauges:test :catalog:test
 
 # Single module / single test class
 ./gradlew :cabin-compliance:test
