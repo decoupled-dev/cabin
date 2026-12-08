@@ -14,7 +14,7 @@ to finish. It replaces the 335-entry scaffold inventory as the planning source.
 | **Stacks** | `C` Compose (`cabin-compose` kit, or `cabin-screens` / `cabin-gauges`), `V` Views (`cabin-views`, the SystemUI and build-tree path) |
 | **Gate** | Interaction class from `CabinInteraction` that the component declares to the Restriction Engine |
 | **Today** | `Kit` hand-written in `compose.kit` · `Spec` hand-written against a spec (ADR 0005 era) · `Scaffold` generated grey-tile placeholder · `New` not in the inventory |
-| **Phase** | Release phase from the [implementation plan](README.md#phases) |
+| **Phase** | Release phase from the [implementation plan](README.md#5-phases) |
 
 Counts (table rows; a few rows group close variants): 55 primitives, 116 cards
 and domain controls, 20 system chrome, 13 cluster and gauge, 16 reference

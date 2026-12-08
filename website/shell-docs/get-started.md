@@ -18,7 +18,7 @@ in the repo. The Material 3 Compose kit, six look presets, and the opt-in
 3. [Tokens](/docs/design-language/tokens) — semantic + component contract
 4. [Compliance](/docs/compliance/) — Restriction Engine overview
 5. [MVP v0.1](/docs/mvp) — frozen scope before domain screens
-6. [ADR 0006](/docs/adr/0006-material3-looks-and-tiers) — Material 3 base, looks, three tiers
+6. [ADR 0006](/docs/adr/material3-looks-and-tiers) — Material 3 base, looks, three tiers
 
 ## Choose a path
 
