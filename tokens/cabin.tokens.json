@@ -5,7 +5,7 @@
   "description": "Source-of-truth stub for Cabin tokens. Intended for Style Dictionary / codegen into cabin-tokens (Android resources + Kotlin). Not a published runtime format yet. See docs/design-language/token-schema.md.",
   "meta": {
     "version": "0.2.0-looks",
-    "status": "planned-stub",
+    "status": "alpha",
     "naming": "cabin.{category}.{tier}.{name}",
     "notes": "Day/night schemes include chrome roles (outline, container) and locked night contrast for warning/error/charging. Domain accents stay off body-text roles (onSurface/onContainer). Scaffold extras: critical/ADAS/privacy/focus colors, shape, focus rings, motion easing. v0.2: cabin.look.* presets (Material 3 role names) over one schema; cabin.safety.* locked across looks (ADR 0006)."
   },

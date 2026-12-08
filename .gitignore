@@ -90,3 +90,8 @@ venv/
 **/snapshot-output/
 **/paparazzi/
 **/roborazzi/
+.bot/cache/
+.bot/sessions/
+.bot/history
+.bot/settings.json
+.claude/worktrees/
