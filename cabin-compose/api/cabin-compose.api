@@ -338,6 +338,59 @@ public final class dev/decoupled/cabin/compose/kit/CabinActiveColors {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinAppBarAction {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlin/jvm/functions/Function0;
+	public final fun component4 ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;)Ldev/decoupled/cabin/compose/kit/CabinAppBarAction;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinAppBarAction;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinAppBarAction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/compose/kit/CabinAppBarNav {
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinAppBarNav$Back : dev/decoupled/cabin/compose/kit/CabinAppBarNav {
+	public static final field $stable I
+	public fun <init> (Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinAppBarNav$Back;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinAppBarNav$Back;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinAppBarNav$Back;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOnBack ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinAppBarNav$Close : dev/decoupled/cabin/compose/kit/CabinAppBarNav {
+	public static final field $stable I
+	public fun <init> (Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinAppBarNav$Close;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinAppBarNav$Close;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinAppBarNav$Close;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOnClose ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinAppBarNav$None : dev/decoupled/cabin/compose/kit/CabinAppBarNav {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/CabinAppBarNav$None;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinButtonStyle : java/lang/Enum {
 	public static final field Filled Ldev/decoupled/cabin/compose/kit/CabinButtonStyle;
 	public static final field Plain Ldev/decoupled/cabin/compose/kit/CabinButtonStyle;
@@ -452,6 +505,14 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getWarning ()Landroidx/compose/ui/graphics/vector/ImageVector;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinIconsLayoutKt {
+	public static final fun getArrowBack (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun getChevronDown (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun getChevronForward (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun getChevronUp (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun getClose (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinInputKitKt {
 	public static final fun CabinChip (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinChipGroup (Ljava/util/List;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
@@ -489,12 +550,117 @@ public final class dev/decoupled/cabin/compose/kit/CabinKitMetrics {
 	public final fun getTrackInset-D9Ej5fM ()F
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinLayoutKitKt {
+	public static final fun CabinCard (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;ZLandroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinDivider-rAjV9yQ (Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)V
+	public static final fun CabinExpandableSection (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinFocusArea (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinKeyValueRow-ww6aTOc (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
+	public static final fun CabinScrim (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSheet-tOXsyB8 (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compose/kit/CabinSheetSide;FFLandroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class dev/decoupled/cabin/compose/kit/CabinListItemTrailing {
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinListItemTrailing$Action : dev/decoupled/cabin/compose/kit/CabinListItemTrailing {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Action;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Action;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Action;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinListItemTrailing$Checkbox : dev/decoupled/cabin/compose/kit/CabinListItemTrailing {
+	public static final field $stable I
+	public fun <init> (ZLkotlin/jvm/functions/Function1;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (ZLkotlin/jvm/functions/Function1;)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Checkbox;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Checkbox;ZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Checkbox;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecked ()Z
+	public final fun getOnCheckedChange ()Lkotlin/jvm/functions/Function1;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinListItemTrailing$Chevron : dev/decoupled/cabin/compose/kit/CabinListItemTrailing {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Chevron;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinListItemTrailing$None : dev/decoupled/cabin/compose/kit/CabinListItemTrailing {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$None;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinListItemTrailing$Radio : dev/decoupled/cabin/compose/kit/CabinListItemTrailing {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Radio;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Radio;ZILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Radio;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSelected ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinListItemTrailing$Switch : dev/decoupled/cabin/compose/kit/CabinListItemTrailing {
+	public static final field $stable I
+	public fun <init> (ZLkotlin/jvm/functions/Function1;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (ZLkotlin/jvm/functions/Function1;)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Switch;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Switch;ZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Switch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecked ()Z
+	public final fun getOnCheckedChange ()Lkotlin/jvm/functions/Function1;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinListItemTrailing$Text : dev/decoupled/cabin/compose/kit/CabinListItemTrailing {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Text;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Text;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinListKitKt {
 	public static final fun CabinListItem (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinListItem (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSectionHeader (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSwitch (ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSwitchRow (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinListLayoutKitKt {
+	public static final fun CabinGrid (IILandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinGridCell (Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinListHeader (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinListItem (Ljava/lang/String;Ldev/decoupled/cabin/compose/kit/CabinListItemTrailing;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;ZILandroidx/compose/runtime/Composer;II)V
+	public static final fun CabinPagedList (ILandroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinMediaKitKt {
@@ -504,6 +670,17 @@ public final class dev/decoupled/cabin/compose/kit/CabinMediaKitKt {
 	public static final fun CabinMediaTransport-nSlTg7c (ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;FFZLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinNowPlayingCard (Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinTrackInfo (Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinNavKitKt {
+	public static final field CabinAppBarMaxActions I
+	public static final field CabinTabsMax I
+	public static final fun CabinAppBar (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compose/kit/CabinAppBarNav;Ljava/util/List;Lkotlin/jvm/functions/Function2;Ljava/lang/Float;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinBackButton (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinNavigationRail (Ljava/util/List;ILkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinPageIndicator (IILandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinPager (Landroidx/compose/foundation/pager/PagerState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinTabs (Ljava/util/List;ILkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinNoticeColors {
@@ -557,6 +734,28 @@ public final class dev/decoupled/cabin/compose/kit/CabinPrimitivesKt {
 	public static final fun edgeBorder (Ldev/decoupled/cabin/compose/theme/CabinLookTheme;)Landroidx/compose/foundation/BorderStroke;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinRailItem {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;)Ldev/decoupled/cabin/compose/kit/CabinRailItem;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinRailItem;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinRailItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinSheetSide : java/lang/Enum {
+	public static final field Bottom Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
+	public static final field End Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
+	public static fun values ()[Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinSignalText {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
@@ -591,6 +790,13 @@ public final class dev/decoupled/cabin/compose/kit/CabinStatusIndicator {
 	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinLayoutKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinLayoutKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function2;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinMediaKitKt {

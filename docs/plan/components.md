@@ -103,23 +103,23 @@ SystemUI and car-ui-lib migrations need them.
 | --- | --- | --- | --- | --- | --- |
 | `CabinBackdrop` | C | Glance | Kit | done | |
 | `CabinPanel` | C V | Glance | Kit (C) | 1 | Edge style from the look (none, line, glass). Resolve scaffold name clash. |
-| `CabinCard` | C V | NavigateSimple | Scaffold | 1 | Clickable container; absorbs Tile and SelectionCard. |
-| `CabinDivider` | C V | Glance | Scaffold | 1 | |
+| `CabinCard` | C V | NavigateSimple | Kit | 1 | Clickable container; absorbs Tile and SelectionCard. |
+| `CabinDivider` | C V | Glance | Kit | 1 | |
 | `CabinSectionHeader` | C V | Glance | Scaffold | 1 | Design for Driving subheader. |
-| `CabinScrim` | C V | Glance | Scaffold | 1 | |
-| `CabinSheet` | C V | NavigateSimple | Scaffold | 2 | Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer. |
-| `CabinExpandableSection` | C | NavigateSimple | Scaffold | 3 | Merges Accordion and ExpandableContainer. |
+| `CabinScrim` | C V | Glance | Kit | 1 | |
+| `CabinSheet` | C V | NavigateSimple | Kit | 2 | Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer. |
+| `CabinExpandableSection` | C | NavigateSimple | Kit | 3 | Merges Accordion and ExpandableContainer. |
 | `CabinAdaptiveScaffold` | C | Glance | Kit | 1 | Single pane, list-detail, supporting pane, split. Add breakpoints at 690, 840, 1280 and 1920 dp wide to match the AOSP OEM token overlays. |
-| `CabinPagedList` | C V | NavigateSimple | Scaffold | 1 | Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. |
-| `CabinListItem` | C V | NavigateSimple | Scaffold | 1 | Content, header, checkbox, radio, switch and two-action variants. |
-| `CabinGrid` | C V | NavigateSimple | Scaffold | 1 | Adaptive columns; app and media grids. |
-| `CabinKeyValueRow` | C V | Glance | Scaffold | 1 | Merges InfoRow and DescriptionList. |
-| `CabinAppBar` | C V | NavigateSimple | Scaffold | 1 | Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. |
-| `CabinTabs` | C V | NavigateSimple | Scaffold | 1 | |
-| `CabinBackButton` | C V | NavigateSimple | Scaffold | 1 | Includes the hardware back handler. |
-| `CabinPager` and `CabinPageIndicator` | C | NavigateSimple | Scaffold | 3 | Absorbs Carousel. |
-| `CabinNavigationRail` | C | NavigateSimple | Scaffold | 3 | In-app navigation. Absorbs BottomBar. |
-| `CabinFocusArea` | C V | Glance | Scaffold | 1 | Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. |
+| `CabinPagedList` | C V | NavigateSimple | Kit | 1 | Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Compose kit has page buttons and content limit; alphabet jump pending. |
+| `CabinListItem` | C V | NavigateSimple | Kit | 1 | Content, header, checkbox, radio, switch and two-action variants. |
+| `CabinGrid` | C V | NavigateSimple | Kit | 1 | Adaptive columns; app and media grids. |
+| `CabinKeyValueRow` | C V | Glance | Kit | 1 | Merges InfoRow and DescriptionList. |
+| `CabinAppBar` | C V | NavigateSimple | Kit | 1 | Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Compose kit has nav modes, title, actions, tabs, progress; search mode pending. |
+| `CabinTabs` | C V | NavigateSimple | Kit | 1 | |
+| `CabinBackButton` | C V | NavigateSimple | Kit | 1 | Includes the hardware back handler. Compose kit lacks the hardware back handler (needs activity-compose). |
+| `CabinPager` and `CabinPageIndicator` | C | NavigateSimple | Kit | 3 | Absorbs Carousel. |
+| `CabinNavigationRail` | C | NavigateSimple | Kit | 3 | In-app navigation. Absorbs BottomBar. |
+| `CabinFocusArea` | C V | Glance | Kit | 1 | Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit groups and draws the ring only; nudge and parking pending. |
 
 ### Feedback and status
 

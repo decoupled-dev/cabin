@@ -27,6 +27,39 @@ New `CabinIcons`: `Info`, `Warning`, `Fault`, `ChevronRight`, `Check`,
 `Volume`, `Settings`. New `CabinKitMetrics`: `listItemMin`, `iconWell`,
 `badge`, `sliderTrack`.
 
+## Layout, list and navigation
+
+Containers, lists and in-app navigation (`CabinLayoutKit.kt`,
+`CabinListLayoutKit.kt`, `CabinNavKit.kt`). Same Experimental status; Views
+ports are planned.
+
+| Composable | Role | Interaction | Safety class |
+| --- | --- | --- | --- |
+| `CabinCard` | Container; clickable and selectable when `onClick` is set | Required `interaction` when clickable | Convenience |
+| `CabinDivider` | Hairline between rows or groups, optional inset | None | Informational |
+| `CabinKeyValueRow` | Read-only label and value, announced as one item | None | Informational |
+| `CabinScrim` | Dim layer behind a sheet; tap to dismiss | `NavigateSimple` (fixed) | Convenience |
+| `CabinSheet` | Panel sliding in from the end or bottom edge over a scrim | Dismiss via scrim | Convenience |
+| `CabinExpandableSection` | Header row that shows or hides content | Required `interaction` | Convenience |
+| `CabinFocusArea` | Groups focusable children and draws the focus ring | None | Informational |
+| `CabinListItem` (typed trailing) | Row with `CabinListItemTrailing`: None, Chevron, Text, Switch, Checkbox, Radio, Action; `selected` style | Required when the row activates | Convenience |
+| `CabinListHeader` | Heading row inside a list | None | Informational |
+| `CabinPagedList` | Lazy list with page up/down buttons and an optional content limit | `NavigateSimple` (fixed) | Convenience |
+| `CabinGrid` / `CabinGridCell` | Fixed-column grid; icon-over-label tile | Required `interaction` per cell | Convenience |
+| `CabinAppBar` | Title bar with `CabinAppBarNav` (None, Back, Close), up to 3 actions, tabs and progress | Per action | Convenience |
+| `CabinBackButton` | Back arrow that mirrors in right-to-left layouts | `NavigateSimple` by default | Convenience |
+| `CabinTabs` | Up to 5 text tabs | Required `interaction` | Convenience |
+| `CabinPager` / `CabinPageIndicator` | Horizontal pager; dots announced "Page n of m" | Swipe gated as `NavigateSimple` | Convenience |
+| `CabinNavigationRail` | Start-edge rail of `CabinRailItem` destinations | Required `interaction` | Convenience |
+
+New `CabinIcons`: `ChevronUp`, `ChevronDown`, `ChevronForward`, `ArrowBack`,
+`Close`. Strings in `cabin_kit_layout_strings.xml`.
+
+**Not yet:** `CabinBackButton` does not handle the system back action (needs
+`androidx.activity:activity-compose`); `CabinFocusArea` has no rotary nudge or
+focus parking; `CabinAppBar` has no search mode; `CabinPagedList` has no
+alphabet jump.
+
 ## Compliance
 
 - Every activating primitive asks `cabinGate(interaction)`; no driving policy
@@ -104,4 +137,6 @@ CabinSlider(
 
 `cabin-compose/src/test/.../CabinKitControlsTest.kt` covers Parked vs Moving
 gating, the fail-closed default, chip selection, the banner action rule, and
-badge capping.
+badge capping. `src/test/.../compose/kit/` holds one test class per kit file
+(`CabinLayoutKitTest`, `CabinListKitTest`, `CabinNavKitTest`, …) covering
+gating, semantics and limits.
