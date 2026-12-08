@@ -218,7 +218,10 @@ Phase 0 work items in order:
 1. Record decisions as ADR 0007 to 0010. (Done 2026-12-07.)
 2. Rewrite roadmap, MVP banner, pre-implementation, feature plan and support
    matrix to match the code; mark the token file as live.
-3. Inventory schema change and kit entries; resolve name clashes.
+3. Inventory schema change and kit entries; resolve name clashes. (Done
+   2026-12-08: `tools/cabin_catalog.py` is the catalog source, its status is
+   computed from the code, and the 36 kit names no longer get Compose
+   scaffolds.)
 4. Golden screenshot gate on the existing three screens.
 5. Views look parity and overlay generator.
 6. Rotary and focus foundation; pass over the existing kit.

@@ -3,8 +3,11 @@
 # Component coverage map (generated)
 
 Experimental scaffold status. Existing System/Status bars, ClimateTile,
-and MediaNowPlaying remain Alpha / handwritten. Everything else is a
+and MediaNowPlaying remain Alpha / handwritten. Rows marked `kit` have a
+hand-written `compose.kit` composable and no Compose scaffold (their
+foundation models and Views scaffolds stay). Everything else is a
 callable stub: renders, exposes Activate, honors Restriction Engine.
+Planning status lives in [the component plan](../plan/components.md).
 
 | Id | Family | Compose | Views | Interaction | Module | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -12,51 +15,51 @@ callable stub: renders, exposes Activate, honors Restriction Engine.
 | `status-bar` | systemui | handwritten | Alpha | Glance | compose |  |
 | `climate-tile` | hvac | handwritten | Alpha | HvacAdjust | compose |  |
 | `media-now-playing` | media | handwritten | Alpha | MediaTransport | compose |  |
-| `button` | action | scaffold | scaffold | NavigateSimple | compose | variants: filled, tonal, outlined, text, icon |
+| `button` | action | kit | scaffold | NavigateSimple | compose | variants: filled, tonal, outlined, text, icon |
 | `fab` | action | scaffold | — | NavigateSimple | compose | variants: standard, extended |
 | `button-group` | action | scaffold | — | NavigateSimple | compose |  |
-| `toggle-button` | action | scaffold | — | NavigateSimple | compose |  |
+| `toggle-button` | action | kit | — | NavigateSimple | compose |  |
 | `segmented-button` | action | scaffold | — | NavigateSimple | compose |  |
 | `split-button` | action | scaffold | — | NavigateSimple | compose |  |
 | `long-press-button` | action | scaffold | — | NavigateSimple | compose |  |
 | `action-row` | action | scaffold | — | NavigateSimple | compose |  |
-| `hold-to-confirm` | action | scaffold | — | VehicleAdjust | compose |  |
+| `hold-to-confirm` | action | kit | — | VehicleAdjust | compose |  |
 | `safety-action` | action | scaffold | — | VehicleAdjust | compose |  |
 | `press-hold-repeater` | action | scaffold | scaffold | NavigateSimple | compose |  |
-| `switch` | selection | scaffold | scaffold | NavigateSimple | compose |  |
-| `checkbox` | selection | scaffold | — | NavigateSimple | compose |  |
-| `radio` | selection | scaffold | — | NavigateSimple | compose |  |
-| `radio-group` | selection | scaffold | — | NavigateSimple | compose |  |
-| `chip` | selection | scaffold | — | FilterOrSort | compose | variants: filter, input, assist, suggestion |
-| `chip-group` | selection | scaffold | — | FilterOrSort | compose |  |
+| `switch` | selection | kit | scaffold | NavigateSimple | compose |  |
+| `checkbox` | selection | kit | — | NavigateSimple | compose |  |
+| `radio` | selection | kit | — | NavigateSimple | compose |  |
+| `radio-group` | selection | kit | — | NavigateSimple | compose |  |
+| `chip` | selection | kit | — | FilterOrSort | compose | variants: filter, input, assist, suggestion |
+| `chip-group` | selection | kit | — | FilterOrSort | compose |  |
 | `selection-card` | selection | scaffold | — | NavigateSimple | compose |  |
 | `multi-select-toolbar` | selection | scaffold | — | FilterOrSort | compose |  |
 | `toggle-tile` | selection | scaffold | — | NavigateSimple | compose |  |
 | `tri-state-toggle` | selection | scaffold | — | NavigateSimple | compose |  |
-| `multi-position-selector` | selection | scaffold | — | NavigateSimple | compose |  |
+| `multi-position-selector` | selection | kit | — | NavigateSimple | compose |  |
 | `navigation-dock` | navigation | scaffold | scaffold | NavigateSimple | compose |  |
-| `navigation-rail` | navigation | scaffold | — | NavigateSimple | compose |  |
+| `navigation-rail` | navigation | kit | — | NavigateSimple | compose |  |
 | `bottom-bar` | navigation | scaffold | — | NavigateSimple | compose |  |
 | `side-drawer` | navigation | scaffold | — | OpenComplexApp | compose |  |
 | `top-bar` | navigation | scaffold | scaffold | NavigateSimple | compose |  |
-| `tabs` | navigation | scaffold | — | NavigateSimple | compose | variants: fixed, scrollable, icon-only |
+| `tabs` | navigation | kit | — | NavigateSimple | compose | variants: fixed, scrollable, icon-only |
 | `breadcrumbs` | navigation | scaffold | — | NavigateSimple | compose |  |
 | `back-affordance` | navigation | scaffold | scaffold | NavigateSimple | compose |  |
 | `hardware-back-handler` | navigation | scaffold | — | NavigateSimple | compose |  |
-| `page-indicator` | navigation | scaffold | — | Glance | compose |  |
-| `pager` | navigation | scaffold | — | NavigateSimple | compose |  |
+| `page-indicator` | navigation | kit | — | Glance | compose |  |
+| `pager` | navigation | kit | — | NavigateSimple | compose |  |
 | `carousel` | navigation | scaffold | — | NavigateSimple | compose |  |
 | `wizard-stepper` | navigation | scaffold | — | OpenComplexApp | compose |  |
 | `deep-link-helper` | navigation | scaffold | — | StatusDeepLinkInformational | compose |  |
 | `surface` | surface | scaffold | — | Glance | compose |  |
-| `card` | surface | scaffold | — | Glance | compose | variants: filled, outlined, elevated |
+| `card` | surface | kit | — | Glance | compose | variants: filled, outlined, elevated |
 | `tile` | surface | scaffold | — | NavigateSimple | compose |  |
-| `banner` | surface | scaffold | — | StatusDeepLinkInformational | compose |  |
-| `panel` | surface | scaffold | — | Glance | compose |  |
+| `banner` | surface | kit | — | StatusDeepLinkInformational | compose |  |
+| `panel` | surface | kit | — | Glance | compose |  |
 | `section-container` | surface | scaffold | — | Glance | compose |  |
 | `expandable-container` | surface | scaffold | — | NavigateSimple | compose |  |
 | `accordion` | surface | scaffold | — | NavigateSimple | compose |  |
-| `divider` | surface | scaffold | — | Glance | compose |  |
+| `divider` | surface | kit | — | Glance | compose |  |
 | `spacer` | surface | scaffold | — | Glance | compose |  |
 | `scrim-overlay` | surface | scaffold | — | Glance | compose |  |
 | `paged-scroll` | surface | scaffold | scaffold | NavigateSimple | compose |  |
@@ -67,8 +70,8 @@ callable stub: renders, exposes Activate, honors Restriction Engine.
 | `bottom-sheet` | surface | scaffold | — | OpenComplexApp | compose |  |
 | `side-sheet` | surface | scaffold | — | OpenComplexApp | compose |  |
 | `modal-drawer` | surface | scaffold | — | OpenComplexApp | compose |  |
-| `list-item` | collection | scaffold | scaffold | NavigateSimple | compose | variants: one-line, two-line, three-line |
-| `paged-list` | collection | scaffold | scaffold | NavigateSimple | compose |  |
+| `list-item` | collection | kit | scaffold | NavigateSimple | compose | variants: one-line, two-line, three-line |
+| `paged-list` | collection | kit | scaffold | NavigateSimple | compose |  |
 | `sectioned-list` | collection | scaffold | — | NavigateSimple | compose |  |
 | `grouped-list` | collection | scaffold | — | NavigateSimple | compose |  |
 | `jump-list` | collection | scaffold | — | FilterOrSort | compose |  |
@@ -76,7 +79,7 @@ callable stub: renders, exposes Activate, honors Restriction Engine.
 | `media-grid` | collection | scaffold | — | MediaComplex | compose |  |
 | `adaptive-grid` | collection | scaffold | — | NavigateSimple | compose |  |
 | `data-table` | collection | scaffold | — | OpenComplexApp | compose |  |
-| `key-value-row` | collection | scaffold | — | Glance | compose |  |
+| `key-value-row` | collection | kit | — | Glance | compose |  |
 | `info-row` | collection | scaffold | — | Glance | compose |  |
 | `description-list` | collection | scaffold | — | Glance | compose |  |
 | `timeline-list` | collection | scaffold | — | Glance | compose |  |
@@ -86,23 +89,23 @@ callable stub: renders, exposes Activate, honors Restriction Engine.
 | `empty-state` | collection | scaffold | — | Glance | compose |  |
 | `error-state` | collection | scaffold | — | Glance | compose |  |
 | `loading-collection` | collection | scaffold | — | Glance | compose |  |
-| `text-field` | input | scaffold | — | OpenKeyboard | compose | variants: filled, outlined |
-| `search-field` | input | scaffold | — | OpenKeyboard | compose |  |
-| `pin-field` | input | scaffold | — | OpenKeyboard | compose |  |
+| `text-field` | input | kit | — | OpenKeyboard | compose | variants: filled, outlined |
+| `search-field` | input | kit | — | OpenKeyboard | compose |  |
+| `pin-field` | input | kit | — | OpenKeyboard | compose |  |
 | `otp-field` | input | scaffold | — | OpenKeyboard | compose |  |
 | `multiline-text` | input | scaffold | — | OpenKeyboard | compose |  |
 | `autocomplete` | input | scaffold | — | OpenKeyboard | compose |  |
 | `masked-input` | input | scaffold | — | OpenKeyboard | compose |  |
-| `numeric-keypad` | input | scaffold | — | OpenKeyboard | compose |  |
-| `dial-pad` | input | scaffold | — | OpenKeyboard | compose |  |
+| `numeric-keypad` | input | kit | — | OpenKeyboard | compose |  |
+| `dial-pad` | input | kit | — | OpenKeyboard | compose |  |
 | `rotary-text-entry` | input | scaffold | — | OpenKeyboard | compose |  |
-| `slider` | input | scaffold | scaffold | NavigateSimple | compose |  |
+| `slider` | input | kit | scaffold | NavigateSimple | compose |  |
 | `range-slider` | input | scaffold | — | NavigateSimple | compose |  |
-| `stepper` | input | scaffold | scaffold | NavigateSimple | compose |  |
+| `stepper` | input | kit | scaffold | NavigateSimple | compose |  |
 | `number-picker` | input | scaffold | — | NavigateSimple | compose |  |
 | `dial-knob` | input | scaffold | — | NavigateSimple | compose |  |
 | `date-picker` | input | scaffold | — | OpenComplexApp | compose |  |
-| `time-picker` | input | scaffold | — | OpenComplexApp | compose |  |
+| `time-picker` | input | kit | — | OpenComplexApp | compose |  |
 | `duration-picker` | input | scaffold | — | OpenComplexApp | compose |  |
 | `dropdown` | input | scaffold | — | OpenComplexApp | compose |  |
 | `list-picker` | input | scaffold | — | OpenComplexApp | compose |  |
@@ -114,22 +117,22 @@ callable stub: renders, exposes Activate, honors Restriction Engine.
 | `transcription-field` | input | scaffold | — | OpenKeyboard | compose |  |
 | `rating-input` | input | scaffold | — | NavigateSimple | compose |  |
 | `gesture-pad` | input | scaffold | — | NavigateSimple | compose |  |
-| `dialog` | feedback | scaffold | scaffold | OpenComplexApp | compose | variants: alert, confirmation, list, input |
+| `dialog` | feedback | kit | scaffold | OpenComplexApp | compose | variants: alert, confirmation, list, input |
 | `snackbar` | feedback | scaffold | — | Glance | compose |  |
-| `toast` | feedback | scaffold | — | Glance | compose |  |
+| `toast` | feedback | kit | — | Glance | compose |  |
 | `inline-message` | feedback | scaffold | — | Glance | compose |  |
 | `callout` | feedback | scaffold | — | Glance | compose |  |
 | `linear-progress` | feedback | scaffold | — | Glance | compose |  |
 | `circular-progress` | feedback | scaffold | — | Glance | compose |  |
-| `skeleton` | feedback | scaffold | — | Glance | compose |  |
-| `step-progress` | feedback | scaffold | — | Glance | compose |  |
+| `skeleton` | feedback | kit | — | Glance | compose |  |
+| `step-progress` | feedback | kit | — | Glance | compose |  |
 | `context-menu` | feedback | scaffold | — | OpenComplexApp | compose |  |
 | `tooltip` | feedback | scaffold | — | Glance | compose |  |
 | `offline-state` | feedback | scaffold | — | Glance | compose |  |
 | `no-permission-state` | feedback | scaffold | — | Glance | compose |  |
 | `driving-restricted-state` | feedback | scaffold | — | ParkedOnly | compose |  |
-| `badge` | feedback | scaffold | — | Glance | compose |  |
-| `status-pill` | feedback | scaffold | — | Glance | compose |  |
+| `badge` | feedback | kit | — | Glance | compose |  |
+| `status-pill` | feedback | kit | — | Glance | compose |  |
 | `tag` | feedback | scaffold | — | Glance | compose |  |
 | `splash-screen` | feedback | scaffold | — | Glance | compose |  |
 | `preference` | settings | scaffold | scaffold | StatusDeepLinkSettings | compose | variants: switch, checkbox, list, slider, edit-text |
@@ -342,4 +345,4 @@ callable stub: renders, exposes Activate, honors Restriction Engine.
 | `cluster-mode-switcher` | gauges | gauges-scaffold | — | NavigateSimple | gauges |  |
 | `hud-primitive` | gauges | gauges-scaffold | — | Glance | gauges |  |
 | `cluster-theme-set` | gauges | gauges-scaffold | — | Glance | gauges |  |
-| `focus-area` | navigation | scaffold | scaffold | NavigateSimple | compose |  |
+| `focus-area` | navigation | kit | scaffold | NavigateSimple | compose |  |

@@ -23,16 +23,13 @@ package dev.decoupled.cabin.sink
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import dev.decoupled.cabin.compose.action.CabinActionRow
-import dev.decoupled.cabin.compose.action.CabinButton
 import dev.decoupled.cabin.compose.action.CabinButtonGroup
 import dev.decoupled.cabin.compose.action.CabinFab
-import dev.decoupled.cabin.compose.action.CabinHoldToConfirmButton
 import dev.decoupled.cabin.compose.action.CabinLongPressButton
 import dev.decoupled.cabin.compose.action.CabinPressHoldRepeater
 import dev.decoupled.cabin.compose.action.CabinSafetyActionButton
 import dev.decoupled.cabin.compose.action.CabinSegmentedButton
 import dev.decoupled.cabin.compose.action.CabinSplitButton
-import dev.decoupled.cabin.compose.action.CabinToggleButton
 import dev.decoupled.cabin.compose.adas.CabinAccControls
 import dev.decoupled.cabin.compose.adas.CabinAdasStatusChip
 import dev.decoupled.cabin.compose.adas.CabinAutoParkFlow
@@ -54,11 +51,8 @@ import dev.decoupled.cabin.compose.collection.CabinFilterBar
 import dev.decoupled.cabin.compose.collection.CabinGroupedList
 import dev.decoupled.cabin.compose.collection.CabinInfoRow
 import dev.decoupled.cabin.compose.collection.CabinJumpList
-import dev.decoupled.cabin.compose.collection.CabinKeyValueRow
-import dev.decoupled.cabin.compose.collection.CabinListItem
 import dev.decoupled.cabin.compose.collection.CabinLoadingCollection
 import dev.decoupled.cabin.compose.collection.CabinMediaGrid
-import dev.decoupled.cabin.compose.collection.CabinPagedList
 import dev.decoupled.cabin.compose.collection.CabinSearchResultList
 import dev.decoupled.cabin.compose.collection.CabinSectionedList
 import dev.decoupled.cabin.compose.collection.CabinSortControl
@@ -93,23 +87,17 @@ import dev.decoupled.cabin.compose.ev.CabinRangeOnMap
 import dev.decoupled.cabin.compose.ev.CabinRegenIndicator
 import dev.decoupled.cabin.compose.ev.CabinTripChargePlanner
 import dev.decoupled.cabin.compose.ev.CabinV2xControls
-import dev.decoupled.cabin.compose.feedback.CabinBadge
 import dev.decoupled.cabin.compose.feedback.CabinCallout
 import dev.decoupled.cabin.compose.feedback.CabinCircularProgress
 import dev.decoupled.cabin.compose.feedback.CabinContextMenu
-import dev.decoupled.cabin.compose.feedback.CabinDialog
 import dev.decoupled.cabin.compose.feedback.CabinDrivingRestrictedState
 import dev.decoupled.cabin.compose.feedback.CabinInlineMessage
 import dev.decoupled.cabin.compose.feedback.CabinLinearProgress
 import dev.decoupled.cabin.compose.feedback.CabinNoPermissionState
 import dev.decoupled.cabin.compose.feedback.CabinOfflineState
-import dev.decoupled.cabin.compose.feedback.CabinSkeleton
 import dev.decoupled.cabin.compose.feedback.CabinSnackbar
 import dev.decoupled.cabin.compose.feedback.CabinSplashScreen
-import dev.decoupled.cabin.compose.feedback.CabinStatusPill
-import dev.decoupled.cabin.compose.feedback.CabinStepProgress
 import dev.decoupled.cabin.compose.feedback.CabinTag
-import dev.decoupled.cabin.compose.feedback.CabinToast
 import dev.decoupled.cabin.compose.feedback.CabinTooltip
 import dev.decoupled.cabin.compose.hvac.CabinAirQualityIndicator
 import dev.decoupled.cabin.compose.hvac.CabinAirflowDirection
@@ -133,7 +121,6 @@ import dev.decoupled.cabin.compose.input.CabinAutocomplete
 import dev.decoupled.cabin.compose.input.CabinColorPicker
 import dev.decoupled.cabin.compose.input.CabinDatePicker
 import dev.decoupled.cabin.compose.input.CabinDialKnob
-import dev.decoupled.cabin.compose.input.CabinDialPad
 import dev.decoupled.cabin.compose.input.CabinDropdown
 import dev.decoupled.cabin.compose.input.CabinDurationPicker
 import dev.decoupled.cabin.compose.input.CabinGesturePad
@@ -142,18 +129,11 @@ import dev.decoupled.cabin.compose.input.CabinListeningIndicator
 import dev.decoupled.cabin.compose.input.CabinMaskedInput
 import dev.decoupled.cabin.compose.input.CabinMultilineText
 import dev.decoupled.cabin.compose.input.CabinNumberPicker
-import dev.decoupled.cabin.compose.input.CabinNumericKeypad
 import dev.decoupled.cabin.compose.input.CabinOptionPicker
 import dev.decoupled.cabin.compose.input.CabinOtpField
-import dev.decoupled.cabin.compose.input.CabinPinField
 import dev.decoupled.cabin.compose.input.CabinRangeSlider
 import dev.decoupled.cabin.compose.input.CabinRatingInput
 import dev.decoupled.cabin.compose.input.CabinRotaryTextEntry
-import dev.decoupled.cabin.compose.input.CabinSearchField
-import dev.decoupled.cabin.compose.input.CabinSlider
-import dev.decoupled.cabin.compose.input.CabinStepper
-import dev.decoupled.cabin.compose.input.CabinTextField
-import dev.decoupled.cabin.compose.input.CabinTimePicker
 import dev.decoupled.cabin.compose.input.CabinTranscriptionField
 import dev.decoupled.cabin.compose.input.CabinVoiceMicButton
 import dev.decoupled.cabin.compose.input.CabinWheelPicker
@@ -219,14 +199,9 @@ import dev.decoupled.cabin.compose.navigation.CabinBottomBar
 import dev.decoupled.cabin.compose.navigation.CabinBreadcrumbs
 import dev.decoupled.cabin.compose.navigation.CabinCarousel
 import dev.decoupled.cabin.compose.navigation.CabinDeepLinkHelper
-import dev.decoupled.cabin.compose.navigation.CabinFocusArea
 import dev.decoupled.cabin.compose.navigation.CabinHardwareBackHandler
 import dev.decoupled.cabin.compose.navigation.CabinNavigationDock
-import dev.decoupled.cabin.compose.navigation.CabinNavigationRail
-import dev.decoupled.cabin.compose.navigation.CabinPageIndicator
-import dev.decoupled.cabin.compose.navigation.CabinPager
 import dev.decoupled.cabin.compose.navigation.CabinSideDrawer
-import dev.decoupled.cabin.compose.navigation.CabinTabs
 import dev.decoupled.cabin.compose.navigation.CabinTopBar
 import dev.decoupled.cabin.compose.navigation.CabinWizardStepper
 import dev.decoupled.cabin.compose.rse.CabinClusterCenterHandoff
@@ -238,15 +213,8 @@ import dev.decoupled.cabin.compose.rse.CabinRseHome
 import dev.decoupled.cabin.compose.rse.CabinSharedContentPattern
 import dev.decoupled.cabin.compose.rse.CabinZoneMedia
 import dev.decoupled.cabin.compose.rse.CabinZoneVolume
-import dev.decoupled.cabin.compose.selection.CabinCheckbox
-import dev.decoupled.cabin.compose.selection.CabinChip
-import dev.decoupled.cabin.compose.selection.CabinChipGroup
-import dev.decoupled.cabin.compose.selection.CabinMultiPositionSelector
 import dev.decoupled.cabin.compose.selection.CabinMultiSelectToolbar
-import dev.decoupled.cabin.compose.selection.CabinRadio
-import dev.decoupled.cabin.compose.selection.CabinRadioGroup
 import dev.decoupled.cabin.compose.selection.CabinSelectionCard
-import dev.decoupled.cabin.compose.selection.CabinSwitch
 import dev.decoupled.cabin.compose.selection.CabinToggleTile
 import dev.decoupled.cabin.compose.selection.CabinTriStateToggle
 import dev.decoupled.cabin.compose.settings.CabinPreference
@@ -255,14 +223,10 @@ import dev.decoupled.cabin.compose.settings.CabinSettingsHomepage
 import dev.decoupled.cabin.compose.settings.CabinSettingsSearch
 import dev.decoupled.cabin.compose.settings.CabinSettingsTile
 import dev.decoupled.cabin.compose.surface.CabinAccordion
-import dev.decoupled.cabin.compose.surface.CabinBanner
 import dev.decoupled.cabin.compose.surface.CabinBottomSheet
-import dev.decoupled.cabin.compose.surface.CabinCard
-import dev.decoupled.cabin.compose.surface.CabinDivider
 import dev.decoupled.cabin.compose.surface.CabinExpandableContainer
 import dev.decoupled.cabin.compose.surface.CabinModalDrawer
 import dev.decoupled.cabin.compose.surface.CabinPagedScroll
-import dev.decoupled.cabin.compose.surface.CabinPanel
 import dev.decoupled.cabin.compose.surface.CabinPullFreeRefresh
 import dev.decoupled.cabin.compose.surface.CabinScrimOverlay
 import dev.decoupled.cabin.compose.surface.CabinScrollButtons
@@ -337,15 +301,12 @@ import dev.decoupled.cabin.compose.voice.CabinYouCanSayBar
 import dev.decoupled.cabin.foundation.CabinComponentUiState
 import dev.decoupled.cabin.foundation.components.action.CabinActionRowState
 import dev.decoupled.cabin.foundation.components.action.CabinButtonGroupState
-import dev.decoupled.cabin.foundation.components.action.CabinButtonState
 import dev.decoupled.cabin.foundation.components.action.CabinFabState
-import dev.decoupled.cabin.foundation.components.action.CabinHoldToConfirmButtonState
 import dev.decoupled.cabin.foundation.components.action.CabinLongPressButtonState
 import dev.decoupled.cabin.foundation.components.action.CabinPressHoldRepeaterState
 import dev.decoupled.cabin.foundation.components.action.CabinSafetyActionButtonState
 import dev.decoupled.cabin.foundation.components.action.CabinSegmentedButtonState
 import dev.decoupled.cabin.foundation.components.action.CabinSplitButtonState
-import dev.decoupled.cabin.foundation.components.action.CabinToggleButtonState
 import dev.decoupled.cabin.foundation.components.adas.CabinAccControlsState
 import dev.decoupled.cabin.foundation.components.adas.CabinAdasStatusChipState
 import dev.decoupled.cabin.foundation.components.adas.CabinAutoParkFlowState
@@ -367,11 +328,8 @@ import dev.decoupled.cabin.foundation.components.collection.CabinFilterBarState
 import dev.decoupled.cabin.foundation.components.collection.CabinGroupedListState
 import dev.decoupled.cabin.foundation.components.collection.CabinInfoRowState
 import dev.decoupled.cabin.foundation.components.collection.CabinJumpListState
-import dev.decoupled.cabin.foundation.components.collection.CabinKeyValueRowState
-import dev.decoupled.cabin.foundation.components.collection.CabinListItemState
 import dev.decoupled.cabin.foundation.components.collection.CabinLoadingCollectionState
 import dev.decoupled.cabin.foundation.components.collection.CabinMediaGridState
-import dev.decoupled.cabin.foundation.components.collection.CabinPagedListState
 import dev.decoupled.cabin.foundation.components.collection.CabinSearchResultListState
 import dev.decoupled.cabin.foundation.components.collection.CabinSectionedListState
 import dev.decoupled.cabin.foundation.components.collection.CabinSortControlState
@@ -406,23 +364,17 @@ import dev.decoupled.cabin.foundation.components.ev.CabinRangeOnMapState
 import dev.decoupled.cabin.foundation.components.ev.CabinRegenIndicatorState
 import dev.decoupled.cabin.foundation.components.ev.CabinTripChargePlannerState
 import dev.decoupled.cabin.foundation.components.ev.CabinV2xControlsState
-import dev.decoupled.cabin.foundation.components.feedback.CabinBadgeState
 import dev.decoupled.cabin.foundation.components.feedback.CabinCalloutState
 import dev.decoupled.cabin.foundation.components.feedback.CabinCircularProgressState
 import dev.decoupled.cabin.foundation.components.feedback.CabinContextMenuState
-import dev.decoupled.cabin.foundation.components.feedback.CabinDialogState
 import dev.decoupled.cabin.foundation.components.feedback.CabinDrivingRestrictedStateState
 import dev.decoupled.cabin.foundation.components.feedback.CabinInlineMessageState
 import dev.decoupled.cabin.foundation.components.feedback.CabinLinearProgressState
 import dev.decoupled.cabin.foundation.components.feedback.CabinNoPermissionStateState
 import dev.decoupled.cabin.foundation.components.feedback.CabinOfflineStateState
-import dev.decoupled.cabin.foundation.components.feedback.CabinSkeletonState
 import dev.decoupled.cabin.foundation.components.feedback.CabinSnackbarState
 import dev.decoupled.cabin.foundation.components.feedback.CabinSplashScreenState
-import dev.decoupled.cabin.foundation.components.feedback.CabinStatusPillState
-import dev.decoupled.cabin.foundation.components.feedback.CabinStepProgressState
 import dev.decoupled.cabin.foundation.components.feedback.CabinTagState
-import dev.decoupled.cabin.foundation.components.feedback.CabinToastState
 import dev.decoupled.cabin.foundation.components.feedback.CabinTooltipState
 import dev.decoupled.cabin.foundation.components.gauges.CabinArcGaugeState
 import dev.decoupled.cabin.foundation.components.gauges.CabinClusterInfoPanelState
@@ -465,7 +417,6 @@ import dev.decoupled.cabin.foundation.components.input.CabinAutocompleteState
 import dev.decoupled.cabin.foundation.components.input.CabinColorPickerState
 import dev.decoupled.cabin.foundation.components.input.CabinDatePickerState
 import dev.decoupled.cabin.foundation.components.input.CabinDialKnobState
-import dev.decoupled.cabin.foundation.components.input.CabinDialPadState
 import dev.decoupled.cabin.foundation.components.input.CabinDropdownState
 import dev.decoupled.cabin.foundation.components.input.CabinDurationPickerState
 import dev.decoupled.cabin.foundation.components.input.CabinGesturePadState
@@ -474,18 +425,11 @@ import dev.decoupled.cabin.foundation.components.input.CabinListeningIndicatorSt
 import dev.decoupled.cabin.foundation.components.input.CabinMaskedInputState
 import dev.decoupled.cabin.foundation.components.input.CabinMultilineTextState
 import dev.decoupled.cabin.foundation.components.input.CabinNumberPickerState
-import dev.decoupled.cabin.foundation.components.input.CabinNumericKeypadState
 import dev.decoupled.cabin.foundation.components.input.CabinOptionPickerState
 import dev.decoupled.cabin.foundation.components.input.CabinOtpFieldState
-import dev.decoupled.cabin.foundation.components.input.CabinPinFieldState
 import dev.decoupled.cabin.foundation.components.input.CabinRangeSliderState
 import dev.decoupled.cabin.foundation.components.input.CabinRatingInputState
 import dev.decoupled.cabin.foundation.components.input.CabinRotaryTextEntryState
-import dev.decoupled.cabin.foundation.components.input.CabinSearchFieldState
-import dev.decoupled.cabin.foundation.components.input.CabinSliderState
-import dev.decoupled.cabin.foundation.components.input.CabinStepperState
-import dev.decoupled.cabin.foundation.components.input.CabinTextFieldState
-import dev.decoupled.cabin.foundation.components.input.CabinTimePickerState
 import dev.decoupled.cabin.foundation.components.input.CabinTranscriptionFieldState
 import dev.decoupled.cabin.foundation.components.input.CabinVoiceMicButtonState
 import dev.decoupled.cabin.foundation.components.input.CabinWheelPickerState
@@ -551,14 +495,9 @@ import dev.decoupled.cabin.foundation.components.navigation.CabinBottomBarState
 import dev.decoupled.cabin.foundation.components.navigation.CabinBreadcrumbsState
 import dev.decoupled.cabin.foundation.components.navigation.CabinCarouselState
 import dev.decoupled.cabin.foundation.components.navigation.CabinDeepLinkHelperState
-import dev.decoupled.cabin.foundation.components.navigation.CabinFocusAreaState
 import dev.decoupled.cabin.foundation.components.navigation.CabinHardwareBackHandlerState
 import dev.decoupled.cabin.foundation.components.navigation.CabinNavigationDockState
-import dev.decoupled.cabin.foundation.components.navigation.CabinNavigationRailState
-import dev.decoupled.cabin.foundation.components.navigation.CabinPageIndicatorState
-import dev.decoupled.cabin.foundation.components.navigation.CabinPagerState
 import dev.decoupled.cabin.foundation.components.navigation.CabinSideDrawerState
-import dev.decoupled.cabin.foundation.components.navigation.CabinTabsState
 import dev.decoupled.cabin.foundation.components.navigation.CabinTopBarState
 import dev.decoupled.cabin.foundation.components.navigation.CabinWizardStepperState
 import dev.decoupled.cabin.foundation.components.rse.CabinClusterCenterHandoffState
@@ -570,15 +509,8 @@ import dev.decoupled.cabin.foundation.components.rse.CabinRseHomeState
 import dev.decoupled.cabin.foundation.components.rse.CabinSharedContentPatternState
 import dev.decoupled.cabin.foundation.components.rse.CabinZoneMediaState
 import dev.decoupled.cabin.foundation.components.rse.CabinZoneVolumeState
-import dev.decoupled.cabin.foundation.components.selection.CabinCheckboxState
-import dev.decoupled.cabin.foundation.components.selection.CabinChipGroupState
-import dev.decoupled.cabin.foundation.components.selection.CabinChipState
-import dev.decoupled.cabin.foundation.components.selection.CabinMultiPositionSelectorState
 import dev.decoupled.cabin.foundation.components.selection.CabinMultiSelectToolbarState
-import dev.decoupled.cabin.foundation.components.selection.CabinRadioGroupState
-import dev.decoupled.cabin.foundation.components.selection.CabinRadioState
 import dev.decoupled.cabin.foundation.components.selection.CabinSelectionCardState
-import dev.decoupled.cabin.foundation.components.selection.CabinSwitchState
 import dev.decoupled.cabin.foundation.components.selection.CabinToggleTileState
 import dev.decoupled.cabin.foundation.components.selection.CabinTriStateToggleState
 import dev.decoupled.cabin.foundation.components.settings.CabinPreferenceScaffoldState
@@ -587,14 +519,10 @@ import dev.decoupled.cabin.foundation.components.settings.CabinSettingsHomepageS
 import dev.decoupled.cabin.foundation.components.settings.CabinSettingsSearchState
 import dev.decoupled.cabin.foundation.components.settings.CabinSettingsTileState
 import dev.decoupled.cabin.foundation.components.surface.CabinAccordionState
-import dev.decoupled.cabin.foundation.components.surface.CabinBannerState
 import dev.decoupled.cabin.foundation.components.surface.CabinBottomSheetState
-import dev.decoupled.cabin.foundation.components.surface.CabinCardState
-import dev.decoupled.cabin.foundation.components.surface.CabinDividerState
 import dev.decoupled.cabin.foundation.components.surface.CabinExpandableContainerState
 import dev.decoupled.cabin.foundation.components.surface.CabinModalDrawerState
 import dev.decoupled.cabin.foundation.components.surface.CabinPagedScrollState
-import dev.decoupled.cabin.foundation.components.surface.CabinPanelState
 import dev.decoupled.cabin.foundation.components.surface.CabinPullFreeRefreshState
 import dev.decoupled.cabin.foundation.components.surface.CabinScrimOverlayState
 import dev.decoupled.cabin.foundation.components.surface.CabinScrollButtonsState
@@ -694,51 +622,33 @@ fun SinkComponentDemo(
     variant: String = "",
 ) {
     when (id) {
-        "button" -> CabinButton(state = CabinButtonState(variant = variant.ifBlank { CabinButtonState().variant }, ui = ui), modifier = modifier)
         "fab" -> CabinFab(state = CabinFabState(variant = variant.ifBlank { CabinFabState().variant }, ui = ui), modifier = modifier)
         "button-group" -> CabinButtonGroup(state = CabinButtonGroupState(variant = variant.ifBlank { CabinButtonGroupState().variant }, ui = ui), modifier = modifier)
-        "toggle-button" -> CabinToggleButton(state = CabinToggleButtonState(variant = variant.ifBlank { CabinToggleButtonState().variant }, ui = ui), modifier = modifier)
         "segmented-button" -> CabinSegmentedButton(state = CabinSegmentedButtonState(variant = variant.ifBlank { CabinSegmentedButtonState().variant }, ui = ui), modifier = modifier)
         "split-button" -> CabinSplitButton(state = CabinSplitButtonState(variant = variant.ifBlank { CabinSplitButtonState().variant }, ui = ui), modifier = modifier)
         "long-press-button" -> CabinLongPressButton(state = CabinLongPressButtonState(variant = variant.ifBlank { CabinLongPressButtonState().variant }, ui = ui), modifier = modifier)
         "action-row" -> CabinActionRow(state = CabinActionRowState(variant = variant.ifBlank { CabinActionRowState().variant }, ui = ui), modifier = modifier)
-        "hold-to-confirm" -> CabinHoldToConfirmButton(state = CabinHoldToConfirmButtonState(variant = variant.ifBlank { CabinHoldToConfirmButtonState().variant }, ui = ui), modifier = modifier)
         "safety-action" -> CabinSafetyActionButton(state = CabinSafetyActionButtonState(variant = variant.ifBlank { CabinSafetyActionButtonState().variant }, ui = ui), modifier = modifier)
         "press-hold-repeater" -> CabinPressHoldRepeater(state = CabinPressHoldRepeaterState(variant = variant.ifBlank { CabinPressHoldRepeaterState().variant }, ui = ui), modifier = modifier)
-        "switch" -> CabinSwitch(state = CabinSwitchState(variant = variant.ifBlank { CabinSwitchState().variant }, ui = ui), modifier = modifier)
-        "checkbox" -> CabinCheckbox(state = CabinCheckboxState(variant = variant.ifBlank { CabinCheckboxState().variant }, ui = ui), modifier = modifier)
-        "radio" -> CabinRadio(state = CabinRadioState(variant = variant.ifBlank { CabinRadioState().variant }, ui = ui), modifier = modifier)
-        "radio-group" -> CabinRadioGroup(state = CabinRadioGroupState(variant = variant.ifBlank { CabinRadioGroupState().variant }, ui = ui), modifier = modifier)
-        "chip" -> CabinChip(state = CabinChipState(variant = variant.ifBlank { CabinChipState().variant }, ui = ui), modifier = modifier)
-        "chip-group" -> CabinChipGroup(state = CabinChipGroupState(variant = variant.ifBlank { CabinChipGroupState().variant }, ui = ui), modifier = modifier)
         "selection-card" -> CabinSelectionCard(state = CabinSelectionCardState(variant = variant.ifBlank { CabinSelectionCardState().variant }, ui = ui), modifier = modifier)
         "multi-select-toolbar" -> CabinMultiSelectToolbar(state = CabinMultiSelectToolbarState(variant = variant.ifBlank { CabinMultiSelectToolbarState().variant }, ui = ui), modifier = modifier)
         "toggle-tile" -> CabinToggleTile(state = CabinToggleTileState(variant = variant.ifBlank { CabinToggleTileState().variant }, ui = ui), modifier = modifier)
         "tri-state-toggle" -> CabinTriStateToggle(state = CabinTriStateToggleState(variant = variant.ifBlank { CabinTriStateToggleState().variant }, ui = ui), modifier = modifier)
-        "multi-position-selector" -> CabinMultiPositionSelector(state = CabinMultiPositionSelectorState(variant = variant.ifBlank { CabinMultiPositionSelectorState().variant }, ui = ui), modifier = modifier)
         "navigation-dock" -> CabinNavigationDock(state = CabinNavigationDockState(variant = variant.ifBlank { CabinNavigationDockState().variant }, ui = ui), modifier = modifier)
-        "navigation-rail" -> CabinNavigationRail(state = CabinNavigationRailState(variant = variant.ifBlank { CabinNavigationRailState().variant }, ui = ui), modifier = modifier)
         "bottom-bar" -> CabinBottomBar(state = CabinBottomBarState(variant = variant.ifBlank { CabinBottomBarState().variant }, ui = ui), modifier = modifier)
         "side-drawer" -> CabinSideDrawer(state = CabinSideDrawerState(variant = variant.ifBlank { CabinSideDrawerState().variant }, ui = ui), modifier = modifier)
         "top-bar" -> CabinTopBar(state = CabinTopBarState(variant = variant.ifBlank { CabinTopBarState().variant }, ui = ui), modifier = modifier)
-        "tabs" -> CabinTabs(state = CabinTabsState(variant = variant.ifBlank { CabinTabsState().variant }, ui = ui), modifier = modifier)
         "breadcrumbs" -> CabinBreadcrumbs(state = CabinBreadcrumbsState(variant = variant.ifBlank { CabinBreadcrumbsState().variant }, ui = ui), modifier = modifier)
         "back-affordance" -> CabinBackAffordance(state = CabinBackAffordanceState(variant = variant.ifBlank { CabinBackAffordanceState().variant }, ui = ui), modifier = modifier)
         "hardware-back-handler" -> CabinHardwareBackHandler(state = CabinHardwareBackHandlerState(variant = variant.ifBlank { CabinHardwareBackHandlerState().variant }, ui = ui), modifier = modifier)
-        "page-indicator" -> CabinPageIndicator(state = CabinPageIndicatorState(variant = variant.ifBlank { CabinPageIndicatorState().variant }, ui = ui), modifier = modifier)
-        "pager" -> CabinPager(state = CabinPagerState(variant = variant.ifBlank { CabinPagerState().variant }, ui = ui), modifier = modifier)
         "carousel" -> CabinCarousel(state = CabinCarouselState(variant = variant.ifBlank { CabinCarouselState().variant }, ui = ui), modifier = modifier)
         "wizard-stepper" -> CabinWizardStepper(state = CabinWizardStepperState(variant = variant.ifBlank { CabinWizardStepperState().variant }, ui = ui), modifier = modifier)
         "deep-link-helper" -> CabinDeepLinkHelper(state = CabinDeepLinkHelperState(variant = variant.ifBlank { CabinDeepLinkHelperState().variant }, ui = ui), modifier = modifier)
         "surface" -> CabinSurface(state = CabinSurfaceState(variant = variant.ifBlank { CabinSurfaceState().variant }, ui = ui), modifier = modifier)
-        "card" -> CabinCard(state = CabinCardState(variant = variant.ifBlank { CabinCardState().variant }, ui = ui), modifier = modifier)
         "tile" -> CabinTile(state = CabinTileState(variant = variant.ifBlank { CabinTileState().variant }, ui = ui), modifier = modifier)
-        "banner" -> CabinBanner(state = CabinBannerState(variant = variant.ifBlank { CabinBannerState().variant }, ui = ui), modifier = modifier)
-        "panel" -> CabinPanel(state = CabinPanelState(variant = variant.ifBlank { CabinPanelState().variant }, ui = ui), modifier = modifier)
         "section-container" -> CabinSectionContainer(state = CabinSectionContainerState(variant = variant.ifBlank { CabinSectionContainerState().variant }, ui = ui), modifier = modifier)
         "expandable-container" -> CabinExpandableContainer(state = CabinExpandableContainerState(variant = variant.ifBlank { CabinExpandableContainerState().variant }, ui = ui), modifier = modifier)
         "accordion" -> CabinAccordion(state = CabinAccordionState(variant = variant.ifBlank { CabinAccordionState().variant }, ui = ui), modifier = modifier)
-        "divider" -> CabinDivider(state = CabinDividerState(variant = variant.ifBlank { CabinDividerState().variant }, ui = ui), modifier = modifier)
         "spacer" -> CabinSpacer(state = CabinSpacerState(variant = variant.ifBlank { CabinSpacerState().variant }, ui = ui), modifier = modifier)
         "scrim-overlay" -> CabinScrimOverlay(state = CabinScrimOverlayState(variant = variant.ifBlank { CabinScrimOverlayState().variant }, ui = ui), modifier = modifier)
         "paged-scroll" -> CabinPagedScroll(state = CabinPagedScrollState(variant = variant.ifBlank { CabinPagedScrollState().variant }, ui = ui), modifier = modifier)
@@ -749,8 +659,6 @@ fun SinkComponentDemo(
         "bottom-sheet" -> CabinBottomSheet(state = CabinBottomSheetState(variant = variant.ifBlank { CabinBottomSheetState().variant }, ui = ui), modifier = modifier)
         "side-sheet" -> CabinSideSheet(state = CabinSideSheetState(variant = variant.ifBlank { CabinSideSheetState().variant }, ui = ui), modifier = modifier)
         "modal-drawer" -> CabinModalDrawer(state = CabinModalDrawerState(variant = variant.ifBlank { CabinModalDrawerState().variant }, ui = ui), modifier = modifier)
-        "list-item" -> CabinListItem(state = CabinListItemState(variant = variant.ifBlank { CabinListItemState().variant }, ui = ui), modifier = modifier)
-        "paged-list" -> CabinPagedList(state = CabinPagedListState(variant = variant.ifBlank { CabinPagedListState().variant }, ui = ui), modifier = modifier)
         "sectioned-list" -> CabinSectionedList(state = CabinSectionedListState(variant = variant.ifBlank { CabinSectionedListState().variant }, ui = ui), modifier = modifier)
         "grouped-list" -> CabinGroupedList(state = CabinGroupedListState(variant = variant.ifBlank { CabinGroupedListState().variant }, ui = ui), modifier = modifier)
         "jump-list" -> CabinJumpList(state = CabinJumpListState(variant = variant.ifBlank { CabinJumpListState().variant }, ui = ui), modifier = modifier)
@@ -758,7 +666,6 @@ fun SinkComponentDemo(
         "media-grid" -> CabinMediaGrid(state = CabinMediaGridState(variant = variant.ifBlank { CabinMediaGridState().variant }, ui = ui), modifier = modifier)
         "adaptive-grid" -> CabinAdaptiveGrid(state = CabinAdaptiveGridState(variant = variant.ifBlank { CabinAdaptiveGridState().variant }, ui = ui), modifier = modifier)
         "data-table" -> CabinDataTable(state = CabinDataTableState(variant = variant.ifBlank { CabinDataTableState().variant }, ui = ui), modifier = modifier)
-        "key-value-row" -> CabinKeyValueRow(state = CabinKeyValueRowState(variant = variant.ifBlank { CabinKeyValueRowState().variant }, ui = ui), modifier = modifier)
         "info-row" -> CabinInfoRow(state = CabinInfoRowState(variant = variant.ifBlank { CabinInfoRowState().variant }, ui = ui), modifier = modifier)
         "description-list" -> CabinDescriptionList(state = CabinDescriptionListState(variant = variant.ifBlank { CabinDescriptionListState().variant }, ui = ui), modifier = modifier)
         "timeline-list" -> CabinTimelineList(state = CabinTimelineListState(variant = variant.ifBlank { CabinTimelineListState().variant }, ui = ui), modifier = modifier)
@@ -768,23 +675,15 @@ fun SinkComponentDemo(
         "empty-state" -> CabinEmptyState(state = CabinEmptyStateState(variant = variant.ifBlank { CabinEmptyStateState().variant }, ui = ui), modifier = modifier)
         "error-state" -> CabinErrorState(state = CabinErrorStateState(variant = variant.ifBlank { CabinErrorStateState().variant }, ui = ui), modifier = modifier)
         "loading-collection" -> CabinLoadingCollection(state = CabinLoadingCollectionState(variant = variant.ifBlank { CabinLoadingCollectionState().variant }, ui = ui), modifier = modifier)
-        "text-field" -> CabinTextField(state = CabinTextFieldState(variant = variant.ifBlank { CabinTextFieldState().variant }, ui = ui), modifier = modifier)
-        "search-field" -> CabinSearchField(state = CabinSearchFieldState(variant = variant.ifBlank { CabinSearchFieldState().variant }, ui = ui), modifier = modifier)
-        "pin-field" -> CabinPinField(state = CabinPinFieldState(variant = variant.ifBlank { CabinPinFieldState().variant }, ui = ui), modifier = modifier)
         "otp-field" -> CabinOtpField(state = CabinOtpFieldState(variant = variant.ifBlank { CabinOtpFieldState().variant }, ui = ui), modifier = modifier)
         "multiline-text" -> CabinMultilineText(state = CabinMultilineTextState(variant = variant.ifBlank { CabinMultilineTextState().variant }, ui = ui), modifier = modifier)
         "autocomplete" -> CabinAutocomplete(state = CabinAutocompleteState(variant = variant.ifBlank { CabinAutocompleteState().variant }, ui = ui), modifier = modifier)
         "masked-input" -> CabinMaskedInput(state = CabinMaskedInputState(variant = variant.ifBlank { CabinMaskedInputState().variant }, ui = ui), modifier = modifier)
-        "numeric-keypad" -> CabinNumericKeypad(state = CabinNumericKeypadState(variant = variant.ifBlank { CabinNumericKeypadState().variant }, ui = ui), modifier = modifier)
-        "dial-pad" -> CabinDialPad(state = CabinDialPadState(variant = variant.ifBlank { CabinDialPadState().variant }, ui = ui), modifier = modifier)
         "rotary-text-entry" -> CabinRotaryTextEntry(state = CabinRotaryTextEntryState(variant = variant.ifBlank { CabinRotaryTextEntryState().variant }, ui = ui), modifier = modifier)
-        "slider" -> CabinSlider(state = CabinSliderState(variant = variant.ifBlank { CabinSliderState().variant }, ui = ui), modifier = modifier)
         "range-slider" -> CabinRangeSlider(state = CabinRangeSliderState(variant = variant.ifBlank { CabinRangeSliderState().variant }, ui = ui), modifier = modifier)
-        "stepper" -> CabinStepper(state = CabinStepperState(variant = variant.ifBlank { CabinStepperState().variant }, ui = ui), modifier = modifier)
         "number-picker" -> CabinNumberPicker(state = CabinNumberPickerState(variant = variant.ifBlank { CabinNumberPickerState().variant }, ui = ui), modifier = modifier)
         "dial-knob" -> CabinDialKnob(state = CabinDialKnobState(variant = variant.ifBlank { CabinDialKnobState().variant }, ui = ui), modifier = modifier)
         "date-picker" -> CabinDatePicker(state = CabinDatePickerState(variant = variant.ifBlank { CabinDatePickerState().variant }, ui = ui), modifier = modifier)
-        "time-picker" -> CabinTimePicker(state = CabinTimePickerState(variant = variant.ifBlank { CabinTimePickerState().variant }, ui = ui), modifier = modifier)
         "duration-picker" -> CabinDurationPicker(state = CabinDurationPickerState(variant = variant.ifBlank { CabinDurationPickerState().variant }, ui = ui), modifier = modifier)
         "dropdown" -> CabinDropdown(state = CabinDropdownState(variant = variant.ifBlank { CabinDropdownState().variant }, ui = ui), modifier = modifier)
         "list-picker" -> CabinListPicker(state = CabinListPickerState(variant = variant.ifBlank { CabinListPickerState().variant }, ui = ui), modifier = modifier)
@@ -796,22 +695,16 @@ fun SinkComponentDemo(
         "transcription-field" -> CabinTranscriptionField(state = CabinTranscriptionFieldState(variant = variant.ifBlank { CabinTranscriptionFieldState().variant }, ui = ui), modifier = modifier)
         "rating-input" -> CabinRatingInput(state = CabinRatingInputState(variant = variant.ifBlank { CabinRatingInputState().variant }, ui = ui), modifier = modifier)
         "gesture-pad" -> CabinGesturePad(state = CabinGesturePadState(variant = variant.ifBlank { CabinGesturePadState().variant }, ui = ui), modifier = modifier)
-        "dialog" -> CabinDialog(state = CabinDialogState(variant = variant.ifBlank { CabinDialogState().variant }, ui = ui), modifier = modifier)
         "snackbar" -> CabinSnackbar(state = CabinSnackbarState(variant = variant.ifBlank { CabinSnackbarState().variant }, ui = ui), modifier = modifier)
-        "toast" -> CabinToast(state = CabinToastState(variant = variant.ifBlank { CabinToastState().variant }, ui = ui), modifier = modifier)
         "inline-message" -> CabinInlineMessage(state = CabinInlineMessageState(variant = variant.ifBlank { CabinInlineMessageState().variant }, ui = ui), modifier = modifier)
         "callout" -> CabinCallout(state = CabinCalloutState(variant = variant.ifBlank { CabinCalloutState().variant }, ui = ui), modifier = modifier)
         "linear-progress" -> CabinLinearProgress(state = CabinLinearProgressState(variant = variant.ifBlank { CabinLinearProgressState().variant }, ui = ui), modifier = modifier)
         "circular-progress" -> CabinCircularProgress(state = CabinCircularProgressState(variant = variant.ifBlank { CabinCircularProgressState().variant }, ui = ui), modifier = modifier)
-        "skeleton" -> CabinSkeleton(state = CabinSkeletonState(variant = variant.ifBlank { CabinSkeletonState().variant }, ui = ui), modifier = modifier)
-        "step-progress" -> CabinStepProgress(state = CabinStepProgressState(variant = variant.ifBlank { CabinStepProgressState().variant }, ui = ui), modifier = modifier)
         "context-menu" -> CabinContextMenu(state = CabinContextMenuState(variant = variant.ifBlank { CabinContextMenuState().variant }, ui = ui), modifier = modifier)
         "tooltip" -> CabinTooltip(state = CabinTooltipState(variant = variant.ifBlank { CabinTooltipState().variant }, ui = ui), modifier = modifier)
         "offline-state" -> CabinOfflineState(state = CabinOfflineStateState(variant = variant.ifBlank { CabinOfflineStateState().variant }, ui = ui), modifier = modifier)
         "no-permission-state" -> CabinNoPermissionState(state = CabinNoPermissionStateState(variant = variant.ifBlank { CabinNoPermissionStateState().variant }, ui = ui), modifier = modifier)
         "driving-restricted-state" -> CabinDrivingRestrictedState(state = CabinDrivingRestrictedStateState(variant = variant.ifBlank { CabinDrivingRestrictedStateState().variant }, ui = ui), modifier = modifier)
-        "badge" -> CabinBadge(state = CabinBadgeState(variant = variant.ifBlank { CabinBadgeState().variant }, ui = ui), modifier = modifier)
-        "status-pill" -> CabinStatusPill(state = CabinStatusPillState(variant = variant.ifBlank { CabinStatusPillState().variant }, ui = ui), modifier = modifier)
         "tag" -> CabinTag(state = CabinTagState(variant = variant.ifBlank { CabinTagState().variant }, ui = ui), modifier = modifier)
         "splash-screen" -> CabinSplashScreen(state = CabinSplashScreenState(variant = variant.ifBlank { CabinSplashScreenState().variant }, ui = ui), modifier = modifier)
         "preference" -> CabinPreference(state = CabinPreferenceState(variant = variant.ifBlank { CabinPreferenceState().variant }, ui = ui), modifier = modifier)
@@ -1024,7 +917,6 @@ fun SinkComponentDemo(
         "cluster-mode-switcher" -> CabinClusterModeSwitcher(state = CabinClusterModeSwitcherState(variant = variant.ifBlank { CabinClusterModeSwitcherState().variant }, ui = ui), modifier = modifier)
         "hud-primitive" -> CabinHudPrimitive(state = CabinHudPrimitiveState(variant = variant.ifBlank { CabinHudPrimitiveState().variant }, ui = ui), modifier = modifier)
         "cluster-theme-set" -> CabinClusterThemeSet(state = CabinClusterThemeSetState(variant = variant.ifBlank { CabinClusterThemeSetState().variant }, ui = ui), modifier = modifier)
-        "focus-area" -> CabinFocusArea(state = CabinFocusAreaState(variant = variant.ifBlank { CabinFocusAreaState().variant }, ui = ui), modifier = modifier)
         else -> {}
     }
 }

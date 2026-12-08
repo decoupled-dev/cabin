@@ -55,7 +55,7 @@ fun CatalogKitSection(
     onSizeClassChange: (CabinWindowSizeClass) -> Unit,
 ) {
     val colors = LocalCabinColors.current
-    val entries = CatalogRegistry.entries.filter { it.family == family && !it.handwritten }
+    val entries = CatalogRegistry.entries.filter { it.family == family && !it.handwritten && !it.kit }
     Column(modifier = Modifier.testTag("catalog_kit")) {
         BasicText(
             text = "Experimental kit",

@@ -49,29 +49,6 @@ fun CabinSurface(
 }
 
 /**
- * Experimental scaffold: Card.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinCard(
-    state: CabinCardState = CabinCardState(),
-    onAction: (CabinCardAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Card" },
-        family = "surface",
-        testTag = "cabin_card",
-        interaction = CabinCardInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinCardAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Tile.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -90,52 +67,6 @@ fun CabinTile(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinTileAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Banner.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinBanner(
-    state: CabinBannerState = CabinBannerState(),
-    onAction: (CabinBannerAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Banner" },
-        family = "surface",
-        testTag = "cabin_banner",
-        interaction = CabinBannerInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinBannerAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Panel.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinPanel(
-    state: CabinPanelState = CabinPanelState(),
-    onAction: (CabinPanelAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Panel" },
-        family = "surface",
-        testTag = "cabin_panel",
-        interaction = CabinPanelInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinPanelAction.Activate) },
         modifier = modifier,
     )
 }
@@ -205,29 +136,6 @@ fun CabinAccordion(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinAccordionAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Divider.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinDivider(
-    state: CabinDividerState = CabinDividerState(),
-    onAction: (CabinDividerAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Divider" },
-        family = "surface",
-        testTag = "cabin_divider",
-        interaction = CabinDividerInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinDividerAction.Activate) },
         modifier = modifier,
     )
 }

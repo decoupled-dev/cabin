@@ -26,52 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.collection.*
 
 /**
- * Experimental scaffold: List item.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinListItem(
-    state: CabinListItemState = CabinListItemState(),
-    onAction: (CabinListItemAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "List item" },
-        family = "collection",
-        testTag = "cabin_list_item",
-        interaction = CabinListItemInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinListItemAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Paged list.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinPagedList(
-    state: CabinPagedListState = CabinPagedListState(),
-    onAction: (CabinPagedListAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Paged list" },
-        family = "collection",
-        testTag = "cabin_paged_list",
-        interaction = CabinPagedListInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinPagedListAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Sectioned list.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -228,29 +182,6 @@ fun CabinDataTable(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinDataTableAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Key-value row.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinKeyValueRow(
-    state: CabinKeyValueRowState = CabinKeyValueRowState(),
-    onAction: (CabinKeyValueRowAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Key-value row" },
-        family = "collection",
-        testTag = "cabin_key_value_row",
-        interaction = CabinKeyValueRowInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinKeyValueRowAction.Activate) },
         modifier = modifier,
     )
 }

@@ -45,7 +45,7 @@ import dev.decoupled.cabin.foundation.CabinScaffold
 internal fun SinkBrowser(onRoute: (SinkRoute) -> Unit) {
     val colors = LocalCabinColors.current
     var family by remember { mutableStateOf("action") }
-    val entries = SinkRegistry.entries.filter { it.family == family }
+    val entries = SinkRegistry.entries.filter { it.family == family && !it.kit }
     Column(
         modifier = Modifier
             .fillMaxSize()

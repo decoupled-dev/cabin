@@ -14,6 +14,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": true,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -29,6 +30,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": true,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -44,6 +46,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": true,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -59,6 +62,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": true,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -80,6 +84,7 @@
       ],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -97,6 +102,7 @@
       ],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -111,6 +117,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -125,6 +132,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -139,6 +147,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -153,6 +162,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -167,6 +177,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -181,6 +192,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -195,6 +207,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -209,6 +222,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -224,6 +238,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -239,6 +254,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -253,6 +269,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -267,6 +284,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -281,6 +299,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -300,6 +319,7 @@
       ],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -314,6 +334,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -328,6 +349,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -342,6 +364,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -356,6 +379,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -370,6 +394,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -384,6 +409,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -399,6 +425,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -413,6 +440,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -427,6 +455,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -441,6 +470,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -456,6 +486,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -474,6 +505,7 @@
       ],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -488,6 +520,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -503,6 +536,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -517,6 +551,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -531,6 +566,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -545,6 +581,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -559,6 +596,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -573,6 +611,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -587,6 +626,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -601,6 +641,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -619,6 +660,7 @@
       ],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -633,6 +675,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -647,6 +690,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -661,6 +705,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -675,6 +720,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -689,6 +735,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -703,6 +750,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -717,6 +765,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -731,6 +780,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -745,6 +795,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -760,6 +811,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -774,6 +826,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -788,6 +841,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -802,6 +856,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -816,6 +871,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -830,6 +886,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -844,6 +901,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -858,6 +916,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -877,6 +936,7 @@
       ],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -892,6 +952,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -906,6 +967,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -920,6 +982,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -934,6 +997,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -948,6 +1012,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -962,6 +1027,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -976,6 +1042,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -990,6 +1057,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1004,6 +1072,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1018,6 +1087,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1032,6 +1102,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1046,6 +1117,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1060,6 +1132,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1074,6 +1147,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1088,6 +1162,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1102,6 +1177,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1116,6 +1192,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1130,6 +1207,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1147,6 +1225,7 @@
       ],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1161,6 +1240,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1175,6 +1255,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1189,6 +1270,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1203,6 +1285,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1217,6 +1300,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1231,6 +1315,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1245,6 +1330,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1259,6 +1345,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1273,6 +1360,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1288,6 +1376,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1302,6 +1391,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1317,6 +1407,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1331,6 +1422,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1345,6 +1437,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1359,6 +1452,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1373,6 +1467,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1387,6 +1482,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1401,6 +1497,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1415,6 +1512,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1429,6 +1527,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1443,6 +1542,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1457,6 +1557,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1471,6 +1572,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1485,6 +1587,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1499,6 +1602,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1513,6 +1617,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1527,6 +1632,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1547,6 +1653,7 @@
       ],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1561,6 +1668,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1575,6 +1683,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1589,6 +1698,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1603,6 +1713,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1617,6 +1728,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1631,6 +1743,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1645,6 +1758,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1659,6 +1773,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1673,6 +1788,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1687,6 +1803,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1701,6 +1818,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1715,6 +1833,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1729,6 +1848,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1743,6 +1863,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1757,6 +1878,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -1771,6 +1893,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1785,6 +1908,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1806,6 +1930,7 @@
       ],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1821,6 +1946,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1835,6 +1961,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1849,6 +1976,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1863,6 +1991,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1877,6 +2006,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1891,6 +2021,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1905,6 +2036,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1919,6 +2051,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1933,6 +2066,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1947,6 +2081,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1961,6 +2096,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1975,6 +2111,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -1989,6 +2126,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2003,6 +2141,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2017,6 +2156,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2031,6 +2171,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2045,6 +2186,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2059,6 +2201,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2073,6 +2216,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2087,6 +2231,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2101,6 +2246,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2115,6 +2261,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2129,6 +2276,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2143,6 +2291,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2157,6 +2306,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2171,6 +2321,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2185,6 +2336,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2199,6 +2351,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2213,6 +2366,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2227,6 +2381,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2241,6 +2396,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2255,6 +2411,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2269,6 +2426,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2283,6 +2441,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2297,6 +2456,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2311,6 +2471,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2325,6 +2486,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2339,6 +2501,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2353,6 +2516,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2367,6 +2531,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2381,6 +2546,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2395,6 +2561,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2409,6 +2576,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2423,6 +2591,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2437,6 +2606,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2451,6 +2621,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2465,6 +2636,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2479,6 +2651,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2493,6 +2666,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2507,6 +2681,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2521,6 +2696,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2535,6 +2711,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2549,6 +2726,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2563,6 +2741,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2577,6 +2756,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2591,6 +2771,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2605,6 +2786,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2619,6 +2801,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2633,6 +2816,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2647,6 +2831,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2661,6 +2846,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2675,6 +2861,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2689,6 +2876,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2703,6 +2891,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2717,6 +2906,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2731,6 +2921,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2745,6 +2936,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2759,6 +2951,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2773,6 +2966,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2787,6 +2981,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2801,6 +2996,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2815,6 +3011,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2829,6 +3026,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2843,6 +3041,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2857,6 +3056,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2871,6 +3071,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2885,6 +3086,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2899,6 +3101,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2913,6 +3116,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2927,6 +3131,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2941,6 +3146,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2955,6 +3161,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2969,6 +3176,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2983,6 +3191,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -2997,6 +3206,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3011,6 +3221,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3025,6 +3236,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3039,6 +3251,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3053,6 +3266,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3067,6 +3281,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3081,6 +3296,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3095,6 +3311,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3109,6 +3326,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3123,6 +3341,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3137,6 +3356,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3151,6 +3371,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3165,6 +3386,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3179,6 +3401,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3193,6 +3416,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3207,6 +3431,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3221,6 +3446,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3235,6 +3461,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3249,6 +3476,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3263,6 +3491,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3277,6 +3506,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3291,6 +3521,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3305,6 +3536,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3319,6 +3551,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3333,6 +3566,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3347,6 +3581,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3361,6 +3596,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3375,6 +3611,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3389,6 +3626,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3403,6 +3641,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3417,6 +3656,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3431,6 +3671,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3445,6 +3686,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3459,6 +3701,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3473,6 +3716,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3487,6 +3731,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3501,6 +3746,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3515,6 +3761,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3529,6 +3776,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3543,6 +3791,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3557,6 +3806,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3571,6 +3821,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3585,6 +3836,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3599,6 +3851,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3613,6 +3866,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3627,6 +3881,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3641,6 +3896,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3655,6 +3911,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3669,6 +3926,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3683,6 +3941,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3697,6 +3956,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3711,6 +3971,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3725,6 +3986,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3739,6 +4001,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3753,6 +4016,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3767,6 +4031,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3781,6 +4046,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3795,6 +4061,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3809,6 +4076,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3823,6 +4091,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3838,6 +4107,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3852,6 +4122,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3866,6 +4137,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3880,6 +4152,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3894,6 +4167,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3908,6 +4182,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3922,6 +4197,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3936,6 +4212,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3950,6 +4227,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3964,6 +4242,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3978,6 +4257,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -3992,6 +4272,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4006,6 +4287,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4020,6 +4302,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4034,6 +4317,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4048,6 +4332,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4062,6 +4347,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4076,6 +4362,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4090,6 +4377,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4104,6 +4392,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4118,6 +4407,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4132,6 +4422,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4146,6 +4437,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4160,6 +4452,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4174,6 +4467,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4188,6 +4482,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4202,6 +4497,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4216,6 +4512,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4230,6 +4527,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4244,6 +4542,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4258,6 +4557,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4272,6 +4572,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4286,6 +4587,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4300,6 +4602,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4314,6 +4617,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4328,6 +4632,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4342,6 +4647,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4356,6 +4662,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4370,6 +4677,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4384,6 +4692,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4398,6 +4707,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4412,6 +4722,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4426,6 +4737,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4440,6 +4752,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4454,6 +4767,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4468,6 +4782,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "compose"
     },
     {
@@ -4482,6 +4797,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4496,6 +4812,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4510,6 +4827,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4524,6 +4842,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4538,6 +4857,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4552,6 +4872,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4566,6 +4887,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4580,6 +4902,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4594,6 +4917,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4608,6 +4932,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4622,6 +4947,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4636,6 +4962,7 @@
       "variants": [],
       "telemetry": true,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4650,6 +4977,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4664,6 +4992,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4678,6 +5007,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4692,6 +5022,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4706,6 +5037,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4720,6 +5052,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4734,6 +5067,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": false,
       "module": "gauges"
     },
     {
@@ -4749,6 +5083,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
+      "kit": true,
       "module": "compose"
     }
   ]

@@ -60,12 +60,12 @@ class KitchenSinkTest {
     }
 
     @Test
-    fun inspector_showsButtonScaffold() {
+    fun inspector_showsFabScaffold() {
         composeRule.onNodeWithTag("sink_open_components").performClick()
-        composeRule.onNodeWithTag("entry_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("entry_fab").performScrollTo().performClick()
         composeRule.onNodeWithTag("sink_inspector").assertIsDisplayed()
-        composeRule.onNodeWithTag("cabin_button").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("cabin_button_mark").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("cabin_fab").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("cabin_fab_mark").performScrollTo().assertIsDisplayed()
     }
 
     @Test

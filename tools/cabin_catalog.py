@@ -1,0 +1,272 @@
+#
+# Copyright (C) 2026 The Cabin Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""Cabin component catalog: the planning source for Cabin 1.0.
+
+One row per entry in docs/plan/components.md (ADR 0007). The table rows in
+that doc are generated from this list by tools/generate_cabin_catalog.py;
+the "Today" column is computed from the code, never typed here.
+
+The scaffold inventory (tools/cabin_components_inventory.py) stays frozen
+(AGENTS rule 9). This catalog only refers to it.
+
+Columns, separated by "|":
+  label    Component cell as shown in the doc (backticked Cabin names are the
+           symbols that implement the row)
+  section  Heading the row sits under in the doc
+  stacks   "C" Compose, "V" Views, in display order ("C V" or "V C")
+  gate     CabinInteraction class the component declares
+  phase    Release phase from docs/plan/README.md ("done" when shipped)
+  impl     Extra symbols that implement the row when its name differs
+           (comma-separated; public cabin* helpers allowed); they count
+           toward the status
+  parts    Sub-composables that belong to the row (comma-separated); they
+           satisfy the catalog gate but do not change the status
+  scaffold "y" when a frozen scaffold covers the row under another name
+  partial  Short qualifier shown next to the status ("heat only")
+  notes    Notes column text
+"""
+
+from __future__ import annotations
+
+_RAW = """
+`CabinButton`|Actions and selection|C V|NavigateSimple|1|||y||Filled, tonal, outline and text styles. Resolve the name clash with the frozen scaffold in `compose.action`.
+`CabinIconButton`|Actions and selection|C V|NavigateSimple|1|||||Icon sizes 44, 36 and 24 dp per Design for Driving.
+`CabinToggleButton`|Actions and selection|C V|per use|1|||||State must be readable without color alone.
+`CabinSegmentedControl`|Actions and selection|C V|per use|1|||||Max five segments; replaces ButtonGroup.
+`CabinHoldToConfirmButton`|Actions and selection|C V|VehicleAdjust|1|||||Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending.
+`CabinChip` and `CabinChipGroup`|Actions and selection|C|FilterOrSort or NavigateSimple|1|||||Assist, filter and suggestion variants. Matches Car App Library 1.9 chips.
+`CabinSwitch`|Actions and selection|C V|per use|1||CabinSwitchRow|||
+`CabinCheckbox`|Actions and selection|C V|per use|1|||||car-ui-lib checkbox list item parity.
+`CabinRadio` and `CabinRadioGroup`|Actions and selection|C V|per use|1|||||
+`CabinMultiPositionSelector`|Actions and selection|C V|per use|1|||||Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle.
+`CabinActionSlot`|Actions and selection|C V|per action|1|||||A user-pinned shortcut slot (dock, control center, steering-wheel key mapping). A small fixed number of slots, not a free canvas.
+`CabinMenu`|Actions and selection|C V|NavigateSimple|1|||||Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Compose kit caps rows with a fixed maxItems; no drive-state limit yet.
+`CabinSlider`|Input|C V|per use|1|||||Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion.
+`CabinStepper`|Input|C V|per use|1|||y||Press-and-hold repeat built in (absorbs PressHoldRepeater).
+`CabinTextField`|Input|C V|OpenKeyboard|1|||||Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH. Compose kit has maxLength; not yet wired to LIMIT_STRING_LENGTH.
+`CabinSearchField`|Input|C V|OpenKeyboard|1|||||Voice first; keyboard only when parked. Absorbs Autocomplete.
+`CabinPinField`|Input|C V|ParkedOnly|2|||||Keyguard and valet.
+`CabinNumericKeypad`|Input|C V|ParkedOnly|2|||||
+`CabinDialPad`|Input|C V|OpenKeyboard|3|||||Honors NO_DIALPAD. Compose kit does not read NO_DIALPAD yet.
+`CabinPicker`|Input|C|ParkedOnly|3||CabinTimePicker|||One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. Compose kit is the stepped list picker plus CabinTimePicker; no wheel, no date.
+`CabinDateTimePicker`|Input|C|ParkedOnly|4|||y||Charging and preconditioning schedules.
+`CabinBackdrop`|Surfaces and layout|C|Glance|done|||||
+`CabinPanel`|Surfaces and layout|C V|Glance|1|||||Edge style from the look (none, line, glass). Resolve scaffold name clash.
+`CabinCard`|Surfaces and layout|C V|NavigateSimple|1|||||Clickable container; absorbs Tile and SelectionCard.
+`CabinDivider`|Surfaces and layout|C V|Glance|1|||||
+`CabinSectionHeader`|Surfaces and layout|C V|Glance|1|||||Design for Driving subheader.
+`CabinScrim`|Surfaces and layout|C V|Glance|1|||||
+`CabinSheet`|Surfaces and layout|C V|NavigateSimple|2|||||Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer.
+`CabinExpandableSection`|Surfaces and layout|C|NavigateSimple|3|||||Merges Accordion and ExpandableContainer.
+`CabinAdaptiveScaffold`|Surfaces and layout|C|Glance|1||CabinSizeClassSwitcher|||Single pane, list-detail, supporting pane, split. Add breakpoints at 690, 840, 1280 and 1920 dp wide to match the AOSP OEM token overlays.
+`CabinPagedList`|Surfaces and layout|C V|NavigateSimple|1|||||Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Compose kit has page buttons and content limit; alphabet jump pending.
+`CabinListItem`|Surfaces and layout|C V|NavigateSimple|1||CabinListHeader|||Content, header, checkbox, radio, switch and two-action variants.
+`CabinGrid`|Surfaces and layout|C V|NavigateSimple|1||CabinGridCell|||Adaptive columns; app and media grids.
+`CabinKeyValueRow`|Surfaces and layout|C V|Glance|1|||||Merges InfoRow and DescriptionList.
+`CabinAppBar`|Surfaces and layout|C V|NavigateSimple|1|||||Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Compose kit has nav modes, title, actions, tabs, progress; search mode pending.
+`CabinTabs`|Surfaces and layout|C V|NavigateSimple|1|||||
+`CabinBackButton`|Surfaces and layout|C V|NavigateSimple|1|||||Includes the hardware back handler. Compose kit lacks the hardware back handler (needs activity-compose).
+`CabinPager` and `CabinPageIndicator`|Surfaces and layout|C|NavigateSimple|3|||||Absorbs Carousel.
+`CabinNavigationRail`|Surfaces and layout|C|NavigateSimple|3|||||In-app navigation. Absorbs BottomBar.
+`CabinFocusArea`|Surfaces and layout|C V|Glance|1|||||Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit groups and draws the ring only; nudge and parking pending.
+`CabinDialog`|Feedback and status|C V|NavigateSimple|1|||||Alert, confirm and list-select. AlertDialogBuilder parity. Two actions at most while moving.
+`CabinToast`|Feedback and status|C V|Glance|1||CabinToastHost|||Merges Snackbar. One line, one optional action.
+`CabinBanner`|Feedback and status|C V|Glance|1|||||Merges InlineMessage and Callout. Severity uses the locked safety tier. Compose kit: one CabinBanner on CabinSeverity (Info, Success, Warning, Error); CabinSeverity is shared by toast, pill and state message.
+`CabinProgressBar`|Feedback and status|C V|Glance|1|||||
+`CabinProgressRing`|Feedback and status|C|Glance|1|||||
+`CabinSkeleton`|Feedback and status|C|Glance|1||CabinSkeletonLines|||Loading placeholder; absorbs LoadingCollection.
+`CabinStateMessage`|Feedback and status|C V|Glance|1|||||Empty, error, offline, signed-out, expired-plan and no-permission variants with one resolution action. Service failures are among the most reported problems on AAOS cars.
+`CabinRestrictedHint`|Feedback and status|C V|Glance|1|||||The single way to say "not while driving".
+`CabinBadge`|Feedback and status|C V|Glance|1|||||Merges Tag.
+`CabinStatusPill`|Feedback and status|C V|Glance|1|||||
+`CabinStepProgress`|Feedback and status|C|Glance|3|||||Setup and pairing flows.
+`CabinLabel`|Feedback and status|C|Glance|done|||||
+`CabinSignalText`|Feedback and status|C|Glance|done|cabinSignalText||||Renders Value, Stale, Unavailable and Fault.
+`CabinLevelDots`|Feedback and status|C|Glance|done|||||
+`CabinIcons`|Feedback and status|C V|n/a|1 to 4|||||Grow to the full set the catalog needs; original drawings only.
+`CabinClimateBar`|Climate|C V|HvacQuick|2|||y||Persistent strip: driver and passenger temperature at the corners, seat heat, defrost. Positions never move. Hostable as a Scalable UI decor panel.
+`CabinClimateTile`|Climate|C V|HvacPeek|done|||||
+`CabinZoneTemperature`|Climate|C V|HvacQuick|2|||||Plus and minus targets at least 76 dp (Polestar 3 was faulted for small ones).
+`CabinFanSelector`|Climate|C|HvacAdjust|done||CabinFanButton|||
+`CabinClimateModeToggle`|Climate|C|HvacQuick|3|||||Add max A/C, eco and auto recirculation.
+`CabinDefrostControls`|Climate|C V|HvacQuick|2|||y||Front, rear, max and mirror heat. Always allowed.
+`CabinSeatClimateControl`|Climate|C V|HvacQuick|3|CabinSeatHeatButton|||heat only|Heat and ventilation levels; steering-wheel heat.
+`CabinAirflowSelector`|Climate|C|HvacAdjust|3|||y||Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming.
+`CabinClimatePanel`|Climate|C V|HvacAdjust|3|CabinClimateScreen|||screen|Full panel as an overlay over any app.
+`CabinAirQualityCard`|Climate|C|Glance|4|||y||
+`CabinPreconditionScheduler`|Climate|C|ParkedOnly|4|||y||
+`CabinMediaNowPlaying`|Media|C V|MediaTransport|done|||||
+`CabinNowPlayingCard`|Media|C|MediaTransport|done|||||
+`CabinMiniPlayer`|Media|C V|MediaTransport|2|||y||Minimized control bar; hostable between system bars per 26Q4. Absorbs DockPlayer.
+`CabinMediaTransport`|Media|C|MediaTransport|3|||||Add custom-action slots (replaces RatingLike, PodcastControls, ShuffleRepeat).
+`CabinMediaProgress`|Media|C|MediaTransport|done|||||Seek is tap-to-set while moving.
+`CabinTrackInfo` and `CabinArtwork`|Media|C|Glance|done|||||
+`CabinMediaBrowse`|Media|C|MediaComplex|3|CabinMediaBrowseEntry|||entry only|Browse tree honoring browsable and playable content-style hints.
+`CabinQueueList`|Media|C|MediaComplex|3|||y||
+`CabinSourceSwitcher`|Media|C V|NavigateSimple|3|||y||
+`CabinRadioCard`|Media|C|MediaTransport|3|||y||Tuner, band, metadata.
+`CabinRadioPresets`|Media|C|MediaTransport|3|||y||
+`CabinAudioSettingsPanel`|Media|C|VehicleAdjust|4|||y||Fade, balance, equalizer; per-user persistence.
+`CabinMediaErrorState`|Media|C|NavigateSimple|3|||||Sign-in or error with a resolution action (CDD 3.14).
+`CabinVideoPlayerChrome`|Media|C|ParkedOnly|5|||y||Honors NO_VIDEO.
+`CabinMapContainer`|Navigation chrome|C|Glance|3|||y||Slot with safe insets for bars and cards.
+`CabinNextTurnCard`|Navigation chrome|C|Glance|done|||||
+`CabinEtaChip`|Navigation chrome|C|Glance|done|||||
+`CabinLaneGuidance`|Navigation chrome|C|Glance|3|||y||
+`CabinSpeedLimitBadge`|Navigation chrome|C|Glance|3|||y||Visual first; no beep by default.
+`CabinRouteCard`|Navigation chrome|C|NavigateSimple|3|||y||Route options, at most three.
+`CabinTripSummary`|Navigation chrome|C|Glance|3|||y||ETA, distance, arrival charge.
+`CabinPlaceCard`|Navigation chrome|C|NavigateSimple|3|||y||
+`CabinPoiChips`|Navigation chrome|C|FilterOrSort|3|||y||
+`CabinNavSearch`|Navigation chrome|C|OpenKeyboard|3|||y||Voice is the default path; destination entry is the worst touch task in the studies.
+`CabinWaypointList`|Navigation chrome|C|MediaComplex|4|||y||
+`CabinChargingStopCard`|Navigation chrome|C|Glance|4|||y||Charging stops inside a route.
+`CabinNavWidget`|Navigation chrome|C|NavigateSimple|3|||y||Home card.
+`CabinDialer`|Communications|C|OpenComplexApp|3|||y||Recents, contacts and dial pad tabs.
+`CabinIncomingCallAlert`|Communications|C V|NavigateSimple|2|||y||Heads-up form; answer and decline only.
+`CabinInCallCard`|Communications|C|NavigateSimple|3|||y||Mute, keypad, end; call timer chip.
+`CabinMinimizedCall`|Communications|C V|NavigateSimple|2|||||Minimized dialer controls per 26Q4.
+`CabinContactList` and `CabinContactRow`|Communications|C|NavigateSimple|3|||y||
+`CabinMessageAlert`|Communications|C V|NavigateSimple|2|||y||Read aloud and reply by voice; honors NO_TEXT_MESSAGE.
+`CabinConversationList`|Communications|C|ParkedOnly|3|||y||Message text only when parked.
+`CabinCannedReplyChips`|Communications|C|NavigateSimple|3|||y||
+`CabinBluetoothPairingFlow`|Communications|C|ParkedOnly|3|||y||Honors NO_SETUP.
+`CabinDeviceList`|Communications|C|NavigateSimple|3|||y||
+`CabinProjectionCard`|Communications|C V|NavigateSimple|3|||y||Phone projection as a card with native climate and status staying visible. Projection connectivity is the largest quality complaint in the surveys.
+`CabinAssistantSurface`|Voice and assistant|C V|Glance|5|||y||Listening, thinking, speaking and result states. Never covers the dock, climate bar or driving zone.
+`CabinVoiceMicButton`|Voice and assistant|C V|NavigateSimple|2|||y||
+`CabinListeningIndicator`|Voice and assistant|C V|Glance|2|||y||
+`CabinSuggestionChips`|Voice and assistant|C|NavigateSimple|5|||y||"You can say" prompts.
+`CabinVoiceResultCard`|Voice and assistant|C|NavigateSimple|5|||y||
+`CabinVoiceConfirm`|Voice and assistant|C|NavigateSimple|5|||y||Confirm or cancel before any vehicle action.
+`CabinQuickControlTile`|Vehicle controls|C|VehicleQuick|done|||||
+`CabinPositionControl`|Vehicle controls|C|VehicleAdjust|4|||||Generic position plus jog control for the `_POS` and `_MOVE` property pairs.
+`CabinDoorLockControl`|Vehicle controls|C V|VehicleQuick|4|||y||
+`CabinWindowControl`|Vehicle controls|C|VehicleAdjust|4|||y||Includes window lock.
+`CabinMirrorControl`|Vehicle controls|C|VehicleAdjust|4|||y||Fold, tilt, adjust in one place.
+`CabinTrunkControl`|Vehicle controls|C|VehicleAdjust|4|||y||Hold to confirm.
+`CabinLightControl`|Vehicle controls|C|VehicleQuick|4|||y||Shows actual state separately from the requested switch.
+`CabinWiperSettings`|Vehicle controls|C|VehicleAdjust|4|||y||Settings only. Wipers, indicators, hazards and horn stay physical (Euro NCAP 2026).
+`CabinDriveModeSelector`|Vehicle controls|C V|VehicleQuick|4|||y||One screen, one tap per mode.
+`CabinRegenSelector`|Vehicle controls|C|VehicleQuick|4|||y||
+`CabinSeatAdjust` and `CabinSeatMemory`|Vehicle controls|C|VehicleAdjust|4|||y||
+`CabinSteeringAdjust`|Vehicle controls|C|ParkedOnly|4|||y||
+`CabinAmbientLightCard`|Vehicle controls|C|VehicleAdjust|4|||y||Can follow the active look. Vendor property; ships with an adapter interface.
+`CabinTirePressureCard`|Vehicle controls|C|Glance|4|||y||Unit from the display-units property.
+`CabinVehicleStatusCard`|Vehicle controls|C|Glance|4|||y||Doors, windows, trunk open map.
+`CabinWarningList`|Vehicle controls|C|Glance|4|||y||Includes service reminders.
+`CabinTripComputerCard`|Vehicle controls|C|Glance|4|||y||
+`CabinValetModeFlow`|Vehicle controls|C|ParkedOnly|5|||y||
+`CabinVehicleModelSlot`|Vehicle controls|C|Glance|4|||y||Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine.
+`CabinEnergyCard`|Energy and charging|C|Glance|done|||||
+`CabinRangeDisplay`|Energy and charging|C V|Glance|4|||y||Percent and distance together, both as Signals.
+`CabinChargeSessionCard`|Energy and charging|C|Glance|4|||y||Rate, time remaining, limit.
+`CabinChargeLimitControl`|Energy and charging|C|VehicleAdjust|4|||y||Stepped.
+`CabinChargingSchedule`|Energy and charging|C|ParkedOnly|4|||y||
+`CabinChargePortControl`|Energy and charging|C|VehicleAdjust|4|||y||
+`CabinChargingStationCard`|Energy and charging|C|NavigateSimple|4|||y||With connector chips.
+`CabinEnergyFlowDiagram`|Energy and charging|C|Glance|4|||y||
+`CabinConsumptionChart`|Energy and charging|C|Glance|4|||y||
+`CabinTripChargePlanner`|Energy and charging|C|OpenComplexApp|4|||y||
+`CabinFuelLevel`|Energy and charging|C V|Glance|4|||y||Combustion and hybrid parity, including the hybrid range breakdown.
+`CabinAdasStatusChip`|Driver assistance and cameras|C V|Glance|4|||y||One state vocabulary: off, enabled, active, driver override, error, unavailable.
+`CabinAutomationStateBar`|Driver assistance and cameras|C V|Glance|4|||||Persistent, identical on every screen.
+`CabinAdasSettingsList`|Driver assistance and cameras|C|VehicleAdjust|4|||||All assistance and alert settings in one shallow list that shows what is on and off, generated from the enabled, state and warning property triples, with a one-action personal profile.
+`CabinDriverAttentionAlert`|Driver assistance and cameras|C V|Glance|4|||y||Escalates visual, then haptic, then audible through the alert policy in `cabin-compliance`.
+`CabinCruiseStatus`|Driver assistance and cameras|C|Glance|4|||y||Set speed and following gap.
+`CabinCameraView`|Driver assistance and cameras|C V|Glance|4|||y||Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant.
+`CabinParkingSensorOverlay`|Driver assistance and cameras|C|Glance|4|||y||
+`CabinHomeScaffold`|Launcher|C|Glance|3|CabinHomeSplitScreen|||H1 Split|Pinned driving zone plus card area. Slots are stable across updates.
+`CabinDrivingZone`|Launcher|C V|Glance|3|||||Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive. Apps never cover it.
+`CabinDock`|Launcher|C V|NavigateSimple|2|||||Pinned plus recents; editable when parked.
+`CabinAppGrid` and `CabinAppIcon`|Launcher|C V|NavigateSimple|3|||y||Apps blocked by terms of service or restrictions show greyed.
+`CabinWidgetHost`|Launcher|C|NavigateSimple|3|||y||Hosts app widgets as cards.
+`CabinWidgetEditMode`|Launcher|C|ParkedOnly|3|||y||Includes the picker.
+`CabinRecentsSwitcher`|Launcher|C|NavigateSimple|3|||y||
+`CabinControlCenter`|Launcher|C V|NavigateSimple|2|||||Pull-down quick controls; editable when parked.
+`CabinCalmMode`|Launcher|C|Glance|3|||||Reduced screen: time, media line, next turn.
+`CabinSuggestionCard`|Launcher|C|NavigateSimple|3|||y||
+`CabinWallpaperPicker`|Launcher|C|ParkedOnly|5|||y||
+`CabinPreference` family|Settings|C V|StatusDeepLinkSettings|1|||y||Parity with the car-ui-lib set: basic, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text) and the UX-restrictable variant.
+`CabinSettingsScaffold`|Settings|C V|NavigateSimple|3|||y||Two-pane menu and detail.
+`CabinSettingsSearch`|Settings|C|OpenKeyboard|3|||y||
+`CabinEntityHeader`|Settings|C V|Glance|3|||||App, device or profile header.
+`CabinUnitsSettings`|Settings|C|StatusDeepLinkSettings|4|||||Bound to the seven display-unit properties.
+`CabinProfileSwitcher`|Users and setup|C V|NavigateSimple|2|||y||Includes the guest entry required by the CDD.
+`CabinProfileCard`|Users and setup|C V|Glance|2|||y||
+`CabinKeyguard`|Users and setup|V|ParkedOnly|2|||y||PIN and pattern, with the passenger-display variant.
+`CabinSetupScaffold`|Users and setup|C V|ParkedOnly|5|||y||Onboarding, terms, account linking, privacy notice.
+`CabinPassengerScaffold`|Passenger and rear displays|C V|Glance|5|||y||Chrome for a passenger display; own occupant zone.
+`CabinZoneMediaControl`|Passenger and rear displays|C|MediaTransport|5|||y||Zone media and volume.
+`CabinDisplayLock`|Passenger and rear displays|C V|NavigateSimple|5|||y||Driver locks a rear display.
+`CabinHandoffAction`|Passenger and rear displays|C|NavigateSimple|5|||y||Send content to another display.
+`CabinSystemBar`|System chrome|V C|NavigateSimple|2|||||Refactor from one view into a host plus the elements below.
+System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home, app grid, assistant, control center, notification chip, dock slot, split control, user name panel, volume, OEM extension slot.
+`CabinStatusBar`|System chrome|V C|StatusDeepLink|done||CabinStatusRow|||
+`CabinStatusIcons`|System chrome|V C|Glance|2|CabinStatusBar|||some icons|Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi.
+`CabinPrivacyChip`|System chrome|V C|StatusDeepLinkInformational|2|||y||Microphone and camera.
+`CabinHeadsUpNotification`|System chrome|V C|NavigateSimple|2|||y||Two actions at most.
+`CabinNotificationCenter`|System chrome|V C|NavigateSimple|2|||y||
+`CabinNotificationCard`|System chrome|V C|NavigateSimple|2|||||Play and mute actions for car-extended notifications (CDD 3.8.3).
+`CabinQuickControls`|System chrome|V C|per row|2|||y||Quick control rows in the style of car-qc-lib.
+`CabinVolumeDialog`|System chrome|V C|MediaTransport|2|||y||One row per volume group.
+`CabinBrightnessControl`|System chrome|V C|VehicleQuick|2|||y||
+`CabinUserSwitcher`|System chrome|V|NavigateSimple|2|||y||Full-screen grid and transition.
+`CabinSystemDialog`|System chrome|V|NavigateSimple|2|||||
+`CabinSystemToast`|System chrome|V|Glance|2|||||
+`CabinBlockingScreen`|System chrome|V C|Glance|2|||||Shown over a non-optimized activity while driving; keeps media and call controls reachable.
+`CabinHardKeyFeedback`|System chrome|V C|Glance|2|||||Brief on-screen confirmation when a physical control changes volume, temperature or drive mode, so hardware and screen never disagree.
+`CabinDisplayInputLock`|System chrome|V C|NavigateSimple|2|||y||Screen-cleaning mode.
+`CabinPowerMenu`|System chrome|V|ParkedOnly|5|||y||
+`CabinUpdateProgress`|System chrome|V C|Glance|5|||y||Update install, a plain "what changed" card, and settings carried over.
+`CabinPanelHost`|System chrome|V|n/a|2|||||Glue that lets Cabin chrome live in Scalable UI task and decor panels, plus a reference `window_states` configuration.
+`CabinArcGauge`, `CabinLinearGauge`, `CabinRadialGauge`|Cluster and gauges|C|Glance|5|||y||Canvas primitives with needle and tick scale.
+`CabinSpeedDisplay`|Cluster and gauges|C|Glance|5|||y||Digital and dial; unit from the display-units property.
+`CabinPowerMeter`|Cluster and gauges|C|Glance|5|||y||Power and regen; tachometer variant.
+`CabinGearIndicator`|Cluster and gauges|C|Glance|5|||y||
+`CabinSpeedLimitIndicator`|Cluster and gauges|C|Glance|5|||y||
+`CabinTelltaleStrip`|Cluster and gauges|C|Glance|5|||y||Secondary indicators only, ISO 2575 color meaning, minimum text height check.
+`CabinClusterNavCard`|Cluster and gauges|C|Glance|5|||y||
+`CabinClusterMediaCard`|Cluster and gauges|C|Glance|5|||y||
+`CabinClusterAssistView`|Cluster and gauges|C|Glance|5|||||Lane and lead vehicle, minimal.
+`CabinClusterWarningOverlay`|Cluster and gauges|C|Glance|5|||y||
+`CabinClusterModeSwitcher`|Cluster and gauges|C|Glance|5|||y||Full, minimal and calm.
+`CabinHudPrimitives`|Cluster and gauges|C|Glance|5|||y||Speed, next turn, limit. Nothing else.
+`CabinClusterTheme`|Cluster and gauges|C|n/a|5|||y||The six looks applied to the cluster.
+"""
+
+COLUMNS = ("label", "section", "stacks", "gate", "phase", "impl", "parts", "scaffold", "partial", "notes")
+
+
+def load_catalog() -> list[dict]:
+    rows: list[dict] = []
+    seen: set[str] = set()
+    for raw_line in _RAW.strip().splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split("|")
+        if len(parts) != len(COLUMNS):
+            raise ValueError(f"Bad catalog row ({len(parts)} cols): {line}")
+        row = dict(zip(COLUMNS, (p.strip() for p in parts)))
+        if row["label"] in seen:
+            raise ValueError(f"Duplicate catalog label: {row['label']}")
+        seen.add(row["label"])
+        row["impl"] = [s for s in row["impl"].split(",") if s.strip()]
+        row["parts"] = [s.strip() for s in row["parts"].split(",") if s.strip()]
+        row["impl"] = [s.strip() for s in row["impl"]]
+        row["scaffold"] = row["scaffold"] == "y"
+        rows.append(row)
+    return rows

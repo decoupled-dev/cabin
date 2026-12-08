@@ -1,0 +1,3393 @@
+{
+  "version": 1,
+  "source": "tools/cabin_catalog.py",
+  "entries": [
+    {
+      "label": "CabinButton",
+      "symbols": [
+        "CabinButton"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinIconButton",
+      "symbols": [
+        "CabinIconButton"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinToggleButton",
+      "symbols": [
+        "CabinToggleButton"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "per use",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinSegmentedControl",
+      "symbols": [
+        "CabinSegmentedControl"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "per use",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinHoldToConfirmButton",
+      "symbols": [
+        "CabinHoldToConfirmButton"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinChip and CabinChipGroup",
+      "symbols": [
+        "CabinChip",
+        "CabinChipGroup"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C"
+      ],
+      "gate": "FilterOrSort or NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSwitch",
+      "symbols": [
+        "CabinSwitch"
+      ],
+      "parts": [
+        "CabinSwitchRow"
+      ],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "per use",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinCheckbox",
+      "symbols": [
+        "CabinCheckbox"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "per use",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinRadio and CabinRadioGroup",
+      "symbols": [
+        "CabinRadio",
+        "CabinRadioGroup"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "per use",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinMultiPositionSelector",
+      "symbols": [
+        "CabinMultiPositionSelector"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "per use",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinActionSlot",
+      "symbols": [
+        "CabinActionSlot"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "per action",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinMenu",
+      "symbols": [
+        "CabinMenu"
+      ],
+      "parts": [],
+      "section": "Actions and selection",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinSlider",
+      "symbols": [
+        "CabinSlider"
+      ],
+      "parts": [],
+      "section": "Input",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "per use",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinStepper",
+      "symbols": [
+        "CabinStepper"
+      ],
+      "parts": [],
+      "section": "Input",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "per use",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinTextField",
+      "symbols": [
+        "CabinTextField"
+      ],
+      "parts": [],
+      "section": "Input",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "OpenKeyboard",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinSearchField",
+      "symbols": [
+        "CabinSearchField"
+      ],
+      "parts": [],
+      "section": "Input",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "OpenKeyboard",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinPinField",
+      "symbols": [
+        "CabinPinField"
+      ],
+      "parts": [],
+      "section": "Input",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "2",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinNumericKeypad",
+      "symbols": [
+        "CabinNumericKeypad"
+      ],
+      "parts": [],
+      "section": "Input",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "2",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinDialPad",
+      "symbols": [
+        "CabinDialPad"
+      ],
+      "parts": [],
+      "section": "Input",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "OpenKeyboard",
+      "phase": "3",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinPicker",
+      "symbols": [
+        "CabinPicker"
+      ],
+      "parts": [
+        "CabinTimePicker"
+      ],
+      "section": "Input",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "3",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinDateTimePicker",
+      "symbols": [
+        "CabinDateTimePicker"
+      ],
+      "parts": [],
+      "section": "Input",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinBackdrop",
+      "symbols": [
+        "CabinBackdrop"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinPanel",
+      "symbols": [
+        "CabinPanel"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinCard",
+      "symbols": [
+        "CabinCard"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinDivider",
+      "symbols": [
+        "CabinDivider"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinSectionHeader",
+      "symbols": [
+        "CabinSectionHeader"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinScrim",
+      "symbols": [
+        "CabinScrim"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinSheet",
+      "symbols": [
+        "CabinSheet"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinExpandableSection",
+      "symbols": [
+        "CabinExpandableSection"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinAdaptiveScaffold",
+      "symbols": [
+        "CabinAdaptiveScaffold"
+      ],
+      "parts": [
+        "CabinSizeClassSwitcher"
+      ],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinPagedList",
+      "symbols": [
+        "CabinPagedList"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinListItem",
+      "symbols": [
+        "CabinListItem"
+      ],
+      "parts": [
+        "CabinListHeader"
+      ],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinGrid",
+      "symbols": [
+        "CabinGrid"
+      ],
+      "parts": [
+        "CabinGridCell"
+      ],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinKeyValueRow",
+      "symbols": [
+        "CabinKeyValueRow"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinAppBar",
+      "symbols": [
+        "CabinAppBar"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinTabs",
+      "symbols": [
+        "CabinTabs"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinBackButton",
+      "symbols": [
+        "CabinBackButton"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinPager and CabinPageIndicator",
+      "symbols": [
+        "CabinPager",
+        "CabinPageIndicator"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinNavigationRail",
+      "symbols": [
+        "CabinNavigationRail"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinFocusArea",
+      "symbols": [
+        "CabinFocusArea"
+      ],
+      "parts": [],
+      "section": "Surfaces and layout",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinDialog",
+      "symbols": [
+        "CabinDialog"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinToast",
+      "symbols": [
+        "CabinToast"
+      ],
+      "parts": [
+        "CabinToastHost"
+      ],
+      "section": "Feedback and status",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinBanner",
+      "symbols": [
+        "CabinBanner"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinProgressBar",
+      "symbols": [
+        "CabinProgressBar"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinProgressRing",
+      "symbols": [
+        "CabinProgressRing"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSkeleton",
+      "symbols": [
+        "CabinSkeleton"
+      ],
+      "parts": [
+        "CabinSkeletonLines"
+      ],
+      "section": "Feedback and status",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinStateMessage",
+      "symbols": [
+        "CabinStateMessage"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinRestrictedHint",
+      "symbols": [
+        "CabinRestrictedHint"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinBadge",
+      "symbols": [
+        "CabinBadge"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinStatusPill",
+      "symbols": [
+        "CabinStatusPill"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "1",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinStepProgress",
+      "symbols": [
+        "CabinStepProgress"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "3",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinLabel",
+      "symbols": [
+        "CabinLabel"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSignalText",
+      "symbols": [
+        "CabinSignalText",
+        "cabinSignalText"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinLevelDots",
+      "symbols": [
+        "CabinLevelDots"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinIcons",
+      "symbols": [
+        "CabinIcons"
+      ],
+      "parts": [],
+      "section": "Feedback and status",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "n/a",
+      "phase": "1 to 4",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinClimateBar",
+      "symbols": [
+        "CabinClimateBar"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "HvacQuick",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinClimateTile",
+      "symbols": [
+        "CabinClimateTile"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "HvacPeek",
+      "phase": "done",
+      "compose": "Spec",
+      "views": "Spec",
+      "partial": null
+    },
+    {
+      "label": "CabinZoneTemperature",
+      "symbols": [
+        "CabinZoneTemperature"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "HvacQuick",
+      "phase": "2",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinFanSelector",
+      "symbols": [
+        "CabinFanSelector"
+      ],
+      "parts": [
+        "CabinFanButton"
+      ],
+      "section": "Climate",
+      "stacks": [
+        "C"
+      ],
+      "gate": "HvacAdjust",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinClimateModeToggle",
+      "symbols": [
+        "CabinClimateModeToggle"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C"
+      ],
+      "gate": "HvacQuick",
+      "phase": "3",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinDefrostControls",
+      "symbols": [
+        "CabinDefrostControls"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "HvacQuick",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinSeatClimateControl",
+      "symbols": [
+        "CabinSeatClimateControl",
+        "CabinSeatHeatButton"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "HvacQuick",
+      "phase": "3",
+      "compose": "Kit",
+      "views": "New",
+      "partial": "heat only"
+    },
+    {
+      "label": "CabinAirflowSelector",
+      "symbols": [
+        "CabinAirflowSelector"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C"
+      ],
+      "gate": "HvacAdjust",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinClimatePanel",
+      "symbols": [
+        "CabinClimatePanel",
+        "CabinClimateScreen"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "HvacAdjust",
+      "phase": "3",
+      "compose": "Kit",
+      "views": "New",
+      "partial": "screen"
+    },
+    {
+      "label": "CabinAirQualityCard",
+      "symbols": [
+        "CabinAirQualityCard"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinPreconditionScheduler",
+      "symbols": [
+        "CabinPreconditionScheduler"
+      ],
+      "parts": [],
+      "section": "Climate",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinMediaNowPlaying",
+      "symbols": [
+        "CabinMediaNowPlaying"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "MediaTransport",
+      "phase": "done",
+      "compose": "Spec",
+      "views": "Spec",
+      "partial": null
+    },
+    {
+      "label": "CabinNowPlayingCard",
+      "symbols": [
+        "CabinNowPlayingCard"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "MediaTransport",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinMiniPlayer",
+      "symbols": [
+        "CabinMiniPlayer"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "MediaTransport",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinMediaTransport",
+      "symbols": [
+        "CabinMediaTransport"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "MediaTransport",
+      "phase": "3",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinMediaProgress",
+      "symbols": [
+        "CabinMediaProgress"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "MediaTransport",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinTrackInfo and CabinArtwork",
+      "symbols": [
+        "CabinTrackInfo",
+        "CabinArtwork"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinMediaBrowse",
+      "symbols": [
+        "CabinMediaBrowse",
+        "CabinMediaBrowseEntry"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "MediaComplex",
+      "phase": "3",
+      "compose": "Kit",
+      "views": null,
+      "partial": "entry only"
+    },
+    {
+      "label": "CabinQueueList",
+      "symbols": [
+        "CabinQueueList"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "MediaComplex",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSourceSwitcher",
+      "symbols": [
+        "CabinSourceSwitcher"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinRadioCard",
+      "symbols": [
+        "CabinRadioCard"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "MediaTransport",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinRadioPresets",
+      "symbols": [
+        "CabinRadioPresets"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "MediaTransport",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinAudioSettingsPanel",
+      "symbols": [
+        "CabinAudioSettingsPanel"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinMediaErrorState",
+      "symbols": [
+        "CabinMediaErrorState"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "New",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinVideoPlayerChrome",
+      "symbols": [
+        "CabinVideoPlayerChrome"
+      ],
+      "parts": [],
+      "section": "Media",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinMapContainer",
+      "symbols": [
+        "CabinMapContainer"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinNextTurnCard",
+      "symbols": [
+        "CabinNextTurnCard"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinEtaChip",
+      "symbols": [
+        "CabinEtaChip"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinLaneGuidance",
+      "symbols": [
+        "CabinLaneGuidance"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSpeedLimitBadge",
+      "symbols": [
+        "CabinSpeedLimitBadge"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinRouteCard",
+      "symbols": [
+        "CabinRouteCard"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinTripSummary",
+      "symbols": [
+        "CabinTripSummary"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinPlaceCard",
+      "symbols": [
+        "CabinPlaceCard"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinPoiChips",
+      "symbols": [
+        "CabinPoiChips"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "FilterOrSort",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinNavSearch",
+      "symbols": [
+        "CabinNavSearch"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "OpenKeyboard",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinWaypointList",
+      "symbols": [
+        "CabinWaypointList"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "MediaComplex",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinChargingStopCard",
+      "symbols": [
+        "CabinChargingStopCard"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinNavWidget",
+      "symbols": [
+        "CabinNavWidget"
+      ],
+      "parts": [],
+      "section": "Navigation chrome",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinDialer",
+      "symbols": [
+        "CabinDialer"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C"
+      ],
+      "gate": "OpenComplexApp",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinIncomingCallAlert",
+      "symbols": [
+        "CabinIncomingCallAlert"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinInCallCard",
+      "symbols": [
+        "CabinInCallCard"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinMinimizedCall",
+      "symbols": [
+        "CabinMinimizedCall"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "New",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinContactList and CabinContactRow",
+      "symbols": [
+        "CabinContactList",
+        "CabinContactRow"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinMessageAlert",
+      "symbols": [
+        "CabinMessageAlert"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinConversationList",
+      "symbols": [
+        "CabinConversationList"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinCannedReplyChips",
+      "symbols": [
+        "CabinCannedReplyChips"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinBluetoothPairingFlow",
+      "symbols": [
+        "CabinBluetoothPairingFlow"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinDeviceList",
+      "symbols": [
+        "CabinDeviceList"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinProjectionCard",
+      "symbols": [
+        "CabinProjectionCard"
+      ],
+      "parts": [],
+      "section": "Communications",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinAssistantSurface",
+      "symbols": [
+        "CabinAssistantSurface"
+      ],
+      "parts": [],
+      "section": "Voice and assistant",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinVoiceMicButton",
+      "symbols": [
+        "CabinVoiceMicButton"
+      ],
+      "parts": [],
+      "section": "Voice and assistant",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinListeningIndicator",
+      "symbols": [
+        "CabinListeningIndicator"
+      ],
+      "parts": [],
+      "section": "Voice and assistant",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinSuggestionChips",
+      "symbols": [
+        "CabinSuggestionChips"
+      ],
+      "parts": [],
+      "section": "Voice and assistant",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinVoiceResultCard",
+      "symbols": [
+        "CabinVoiceResultCard"
+      ],
+      "parts": [],
+      "section": "Voice and assistant",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinVoiceConfirm",
+      "symbols": [
+        "CabinVoiceConfirm"
+      ],
+      "parts": [],
+      "section": "Voice and assistant",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinQuickControlTile",
+      "symbols": [
+        "CabinQuickControlTile"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleQuick",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinPositionControl",
+      "symbols": [
+        "CabinPositionControl"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "New",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinDoorLockControl",
+      "symbols": [
+        "CabinDoorLockControl"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "VehicleQuick",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinWindowControl",
+      "symbols": [
+        "CabinWindowControl"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinMirrorControl",
+      "symbols": [
+        "CabinMirrorControl"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinTrunkControl",
+      "symbols": [
+        "CabinTrunkControl"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinLightControl",
+      "symbols": [
+        "CabinLightControl"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleQuick",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinWiperSettings",
+      "symbols": [
+        "CabinWiperSettings"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinDriveModeSelector",
+      "symbols": [
+        "CabinDriveModeSelector"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "VehicleQuick",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinRegenSelector",
+      "symbols": [
+        "CabinRegenSelector"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleQuick",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSeatAdjust and CabinSeatMemory",
+      "symbols": [
+        "CabinSeatAdjust",
+        "CabinSeatMemory"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSteeringAdjust",
+      "symbols": [
+        "CabinSteeringAdjust"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinAmbientLightCard",
+      "symbols": [
+        "CabinAmbientLightCard"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinTirePressureCard",
+      "symbols": [
+        "CabinTirePressureCard"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinVehicleStatusCard",
+      "symbols": [
+        "CabinVehicleStatusCard"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinWarningList",
+      "symbols": [
+        "CabinWarningList"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinTripComputerCard",
+      "symbols": [
+        "CabinTripComputerCard"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinValetModeFlow",
+      "symbols": [
+        "CabinValetModeFlow"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinVehicleModelSlot",
+      "symbols": [
+        "CabinVehicleModelSlot"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinEnergyCard",
+      "symbols": [
+        "CabinEnergyCard"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "done",
+      "compose": "Kit",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinRangeDisplay",
+      "symbols": [
+        "CabinRangeDisplay"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinChargeSessionCard",
+      "symbols": [
+        "CabinChargeSessionCard"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinChargeLimitControl",
+      "symbols": [
+        "CabinChargeLimitControl"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinChargingSchedule",
+      "symbols": [
+        "CabinChargingSchedule"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinChargePortControl",
+      "symbols": [
+        "CabinChargePortControl"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinChargingStationCard",
+      "symbols": [
+        "CabinChargingStationCard"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinEnergyFlowDiagram",
+      "symbols": [
+        "CabinEnergyFlowDiagram"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinConsumptionChart",
+      "symbols": [
+        "CabinConsumptionChart"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinTripChargePlanner",
+      "symbols": [
+        "CabinTripChargePlanner"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "OpenComplexApp",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinFuelLevel",
+      "symbols": [
+        "CabinFuelLevel"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinAdasStatusChip",
+      "symbols": [
+        "CabinAdasStatusChip"
+      ],
+      "parts": [],
+      "section": "Driver assistance and cameras",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinAutomationStateBar",
+      "symbols": [
+        "CabinAutomationStateBar"
+      ],
+      "parts": [],
+      "section": "Driver assistance and cameras",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "New",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinAdasSettingsList",
+      "symbols": [
+        "CabinAdasSettingsList"
+      ],
+      "parts": [],
+      "section": "Driver assistance and cameras",
+      "stacks": [
+        "C"
+      ],
+      "gate": "VehicleAdjust",
+      "phase": "4",
+      "compose": "New",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinDriverAttentionAlert",
+      "symbols": [
+        "CabinDriverAttentionAlert"
+      ],
+      "parts": [],
+      "section": "Driver assistance and cameras",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinCruiseStatus",
+      "symbols": [
+        "CabinCruiseStatus"
+      ],
+      "parts": [],
+      "section": "Driver assistance and cameras",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinCameraView",
+      "symbols": [
+        "CabinCameraView"
+      ],
+      "parts": [],
+      "section": "Driver assistance and cameras",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinParkingSensorOverlay",
+      "symbols": [
+        "CabinParkingSensorOverlay"
+      ],
+      "parts": [],
+      "section": "Driver assistance and cameras",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinHomeScaffold",
+      "symbols": [
+        "CabinHomeScaffold",
+        "CabinHomeSplitScreen"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "3",
+      "compose": "Kit",
+      "views": null,
+      "partial": "H1 Split"
+    },
+    {
+      "label": "CabinDrivingZone",
+      "symbols": [
+        "CabinDrivingZone"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "3",
+      "compose": "New",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinDock",
+      "symbols": [
+        "CabinDock"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Kit",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinAppGrid and CabinAppIcon",
+      "symbols": [
+        "CabinAppGrid",
+        "CabinAppIcon"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinWidgetHost",
+      "symbols": [
+        "CabinWidgetHost"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinWidgetEditMode",
+      "symbols": [
+        "CabinWidgetEditMode"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinRecentsSwitcher",
+      "symbols": [
+        "CabinRecentsSwitcher"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinControlCenter",
+      "symbols": [
+        "CabinControlCenter"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "New",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinCalmMode",
+      "symbols": [
+        "CabinCalmMode"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "3",
+      "compose": "New",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSuggestionCard",
+      "symbols": [
+        "CabinSuggestionCard"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinWallpaperPicker",
+      "symbols": [
+        "CabinWallpaperPicker"
+      ],
+      "parts": [],
+      "section": "Launcher",
+      "stacks": [
+        "C"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinPreference family",
+      "symbols": [
+        "CabinPreference"
+      ],
+      "parts": [],
+      "section": "Settings",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "StatusDeepLinkSettings",
+      "phase": "1",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinSettingsScaffold",
+      "symbols": [
+        "CabinSettingsScaffold"
+      ],
+      "parts": [],
+      "section": "Settings",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinSettingsSearch",
+      "symbols": [
+        "CabinSettingsSearch"
+      ],
+      "parts": [],
+      "section": "Settings",
+      "stacks": [
+        "C"
+      ],
+      "gate": "OpenKeyboard",
+      "phase": "3",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinEntityHeader",
+      "symbols": [
+        "CabinEntityHeader"
+      ],
+      "parts": [],
+      "section": "Settings",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "3",
+      "compose": "New",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinUnitsSettings",
+      "symbols": [
+        "CabinUnitsSettings"
+      ],
+      "parts": [],
+      "section": "Settings",
+      "stacks": [
+        "C"
+      ],
+      "gate": "StatusDeepLinkSettings",
+      "phase": "4",
+      "compose": "New",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinProfileSwitcher",
+      "symbols": [
+        "CabinProfileSwitcher"
+      ],
+      "parts": [],
+      "section": "Users and setup",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinProfileCard",
+      "symbols": [
+        "CabinProfileCard"
+      ],
+      "parts": [],
+      "section": "Users and setup",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinKeyguard",
+      "symbols": [
+        "CabinKeyguard"
+      ],
+      "parts": [],
+      "section": "Users and setup",
+      "stacks": [
+        "V"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "2",
+      "compose": null,
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinSetupScaffold",
+      "symbols": [
+        "CabinSetupScaffold"
+      ],
+      "parts": [],
+      "section": "Users and setup",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinPassengerScaffold",
+      "symbols": [
+        "CabinPassengerScaffold"
+      ],
+      "parts": [],
+      "section": "Passenger and rear displays",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinZoneMediaControl",
+      "symbols": [
+        "CabinZoneMediaControl"
+      ],
+      "parts": [],
+      "section": "Passenger and rear displays",
+      "stacks": [
+        "C"
+      ],
+      "gate": "MediaTransport",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinDisplayLock",
+      "symbols": [
+        "CabinDisplayLock"
+      ],
+      "parts": [],
+      "section": "Passenger and rear displays",
+      "stacks": [
+        "C",
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinHandoffAction",
+      "symbols": [
+        "CabinHandoffAction"
+      ],
+      "parts": [],
+      "section": "Passenger and rear displays",
+      "stacks": [
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSystemBar",
+      "symbols": [
+        "CabinSystemBar"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Spec",
+      "views": "Spec",
+      "partial": null
+    },
+    {
+      "label": "System bar elements",
+      "symbols": [],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "New",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinStatusBar",
+      "symbols": [
+        "CabinStatusBar"
+      ],
+      "parts": [
+        "CabinStatusRow"
+      ],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "StatusDeepLink",
+      "phase": "done",
+      "compose": "Spec",
+      "views": "Spec",
+      "partial": null
+    },
+    {
+      "label": "CabinStatusIcons",
+      "symbols": [
+        "CabinStatusIcons",
+        "CabinStatusBar"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "2",
+      "compose": "Spec",
+      "views": "Spec",
+      "partial": "some icons"
+    },
+    {
+      "label": "CabinPrivacyChip",
+      "symbols": [
+        "CabinPrivacyChip"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "StatusDeepLinkInformational",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinHeadsUpNotification",
+      "symbols": [
+        "CabinHeadsUpNotification"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinNotificationCenter",
+      "symbols": [
+        "CabinNotificationCenter"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinNotificationCard",
+      "symbols": [
+        "CabinNotificationCard"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "New",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinQuickControls",
+      "symbols": [
+        "CabinQuickControls"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "per row",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinVolumeDialog",
+      "symbols": [
+        "CabinVolumeDialog"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "MediaTransport",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinBrightnessControl",
+      "symbols": [
+        "CabinBrightnessControl"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "VehicleQuick",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinUserSwitcher",
+      "symbols": [
+        "CabinUserSwitcher"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": null,
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinSystemDialog",
+      "symbols": [
+        "CabinSystemDialog"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": null,
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinSystemToast",
+      "symbols": [
+        "CabinSystemToast"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V"
+      ],
+      "gate": "Glance",
+      "phase": "2",
+      "compose": null,
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinBlockingScreen",
+      "symbols": [
+        "CabinBlockingScreen"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "2",
+      "compose": "New",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinHardKeyFeedback",
+      "symbols": [
+        "CabinHardKeyFeedback"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "2",
+      "compose": "New",
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinDisplayInputLock",
+      "symbols": [
+        "CabinDisplayInputLock"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "NavigateSimple",
+      "phase": "2",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinPowerMenu",
+      "symbols": [
+        "CabinPowerMenu"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V"
+      ],
+      "gate": "ParkedOnly",
+      "phase": "5",
+      "compose": null,
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinUpdateProgress",
+      "symbols": [
+        "CabinUpdateProgress"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V",
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": "Scaffold",
+      "partial": null
+    },
+    {
+      "label": "CabinPanelHost",
+      "symbols": [
+        "CabinPanelHost"
+      ],
+      "parts": [],
+      "section": "System chrome",
+      "stacks": [
+        "V"
+      ],
+      "gate": "n/a",
+      "phase": "2",
+      "compose": null,
+      "views": "New",
+      "partial": null
+    },
+    {
+      "label": "CabinArcGauge, CabinLinearGauge, CabinRadialGauge",
+      "symbols": [
+        "CabinArcGauge",
+        "CabinLinearGauge",
+        "CabinRadialGauge"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSpeedDisplay",
+      "symbols": [
+        "CabinSpeedDisplay"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinPowerMeter",
+      "symbols": [
+        "CabinPowerMeter"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinGearIndicator",
+      "symbols": [
+        "CabinGearIndicator"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSpeedLimitIndicator",
+      "symbols": [
+        "CabinSpeedLimitIndicator"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinTelltaleStrip",
+      "symbols": [
+        "CabinTelltaleStrip"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinClusterNavCard",
+      "symbols": [
+        "CabinClusterNavCard"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinClusterMediaCard",
+      "symbols": [
+        "CabinClusterMediaCard"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinClusterAssistView",
+      "symbols": [
+        "CabinClusterAssistView"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "New",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinClusterWarningOverlay",
+      "symbols": [
+        "CabinClusterWarningOverlay"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinClusterModeSwitcher",
+      "symbols": [
+        "CabinClusterModeSwitcher"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinHudPrimitives",
+      "symbols": [
+        "CabinHudPrimitives"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinClusterTheme",
+      "symbols": [
+        "CabinClusterTheme"
+      ],
+      "parts": [],
+      "section": "Cluster and gauges",
+      "stacks": [
+        "C"
+      ],
+      "gate": "n/a",
+      "phase": "5",
+      "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    }
+  ]
+}

@@ -7,13 +7,18 @@ This is the target catalog for Cabin 1.0: every component, which stack it ships
 on, how the Restriction Engine gates it, what exists today, and what it takes
 to finish. It replaces the 335-entry scaffold inventory as the planning source.
 
+The table rows are generated from `tools/cabin_catalog.py`
+by `python3 tools/generate_cabin_catalog.py`, which also writes
+`components/cabin.catalog.json`. Edit
+rows there, not here; prose outside the tables is hand-written.
+
 ## How to read the tables
 
 | Column | Meaning |
 | --- | --- |
 | **Stacks** | `C` Compose (`cabin-compose` kit, or `cabin-screens` / `cabin-gauges`), `V` Views (`cabin-views`, the SystemUI and build-tree path) |
 | **Gate** | Interaction class from `CabinInteraction` that the component declares to the Restriction Engine |
-| **Today** | `Kit` hand-written in `compose.kit` · `Spec` hand-written against a spec (ADR 0005 era) · `Scaffold` generated grey-tile placeholder · `New` not in the inventory |
+| **Today** | Computed from the code, per stack: `Kit` hand-written (`compose.kit`, `cabin-screens`, `cabin-gauges`, or a hand-written `Cabin…View`) · `Spec` hand-written against a spec (ADR 0005 era) · `Scaffold` only a frozen generated placeholder · `New` nothing yet. When the stacks differ it reads like `Kit (C), New (V)`. A word after the status (`heat only`) marks a partial implementation |
 | **Phase** | Release phase from the [implementation plan](README.md#5-phases) |
 
 Counts (table rows; a few rows group close variants): 55 primitives, 116 cards
@@ -71,29 +76,29 @@ SystemUI and car-ui-lib migrations need them.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinButton` | C V | NavigateSimple | Kit (C), Scaffold (V) | 1 | Filled, tonal, outline and text styles. Resolve the name clash with the frozen scaffold in `compose.action`. |
-| `CabinIconButton` | C V | NavigateSimple | Kit | 1 | Icon sizes 44, 36 and 24 dp per Design for Driving. |
-| `CabinToggleButton` | C V | per use | Kit | 1 | State must be readable without color alone. |
-| `CabinSegmentedControl` | C V | per use | Kit (C) | 1 | Max five segments; replaces ButtonGroup. |
-| `CabinHoldToConfirmButton` | C V | VehicleAdjust | Kit | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending. |
+| `CabinIconButton` | C V | NavigateSimple | Kit (C), New (V) | 1 | Icon sizes 44, 36 and 24 dp per Design for Driving. |
+| `CabinToggleButton` | C V | per use | Kit (C), New (V) | 1 | State must be readable without color alone. |
+| `CabinSegmentedControl` | C V | per use | Kit (C), New (V) | 1 | Max five segments; replaces ButtonGroup. |
+| `CabinHoldToConfirmButton` | C V | VehicleAdjust | Kit (C), New (V) | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending. |
 | `CabinChip` and `CabinChipGroup` | C | FilterOrSort or NavigateSimple | Kit | 1 | Assist, filter and suggestion variants. Matches Car App Library 1.9 chips. |
-| `CabinSwitch` | C V | per use | Kit | 1 | |
-| `CabinCheckbox` | C V | per use | Kit | 1 | car-ui-lib checkbox list item parity. |
-| `CabinRadio` and `CabinRadioGroup` | C V | per use | Kit | 1 | |
-| `CabinMultiPositionSelector` | C V | per use | Kit | 1 | Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle. |
-| `CabinActionSlot` | C V | per action | Kit | 1 | A user-pinned shortcut slot (dock, control center, steering-wheel key mapping). A small fixed number of slots, not a free canvas. |
-| `CabinMenu` | C V | NavigateSimple | Kit | 1 | Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Compose kit caps rows with a fixed maxItems; no drive-state limit yet. |
+| `CabinSwitch` | C V | per use | Kit (C), Scaffold (V) | 1 | |
+| `CabinCheckbox` | C V | per use | Kit (C), New (V) | 1 | car-ui-lib checkbox list item parity. |
+| `CabinRadio` and `CabinRadioGroup` | C V | per use | Kit (C), New (V) | 1 | |
+| `CabinMultiPositionSelector` | C V | per use | Kit (C), New (V) | 1 | Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle. |
+| `CabinActionSlot` | C V | per action | Kit (C), New (V) | 1 | A user-pinned shortcut slot (dock, control center, steering-wheel key mapping). A small fixed number of slots, not a free canvas. |
+| `CabinMenu` | C V | NavigateSimple | Kit (C), New (V) | 1 | Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Compose kit caps rows with a fixed maxItems; no drive-state limit yet. |
 
 ### Input
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinSlider` | C V | per use | Kit | 1 | Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion. |
+| `CabinSlider` | C V | per use | Kit (C), Scaffold (V) | 1 | Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion. |
 | `CabinStepper` | C V | per use | Kit (C), Scaffold (V) | 1 | Press-and-hold repeat built in (absorbs PressHoldRepeater). |
-| `CabinTextField` | C V | OpenKeyboard | Kit | 1 | Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH. Compose kit has maxLength; not yet wired to LIMIT_STRING_LENGTH. |
-| `CabinSearchField` | C V | OpenKeyboard | Kit | 1 | Voice first; keyboard only when parked. Absorbs Autocomplete. |
-| `CabinPinField` | C V | ParkedOnly | Kit | 2 | Keyguard and valet. |
-| `CabinNumericKeypad` | C V | ParkedOnly | Kit | 2 | |
-| `CabinDialPad` | C V | OpenKeyboard | Kit | 3 | Honors NO_DIALPAD. Compose kit does not read NO_DIALPAD yet. |
+| `CabinTextField` | C V | OpenKeyboard | Kit (C), New (V) | 1 | Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH. Compose kit has maxLength; not yet wired to LIMIT_STRING_LENGTH. |
+| `CabinSearchField` | C V | OpenKeyboard | Kit (C), New (V) | 1 | Voice first; keyboard only when parked. Absorbs Autocomplete. |
+| `CabinPinField` | C V | ParkedOnly | Kit (C), New (V) | 2 | Keyguard and valet. |
+| `CabinNumericKeypad` | C V | ParkedOnly | Kit (C), New (V) | 2 | |
+| `CabinDialPad` | C V | OpenKeyboard | Kit (C), New (V) | 3 | Honors NO_DIALPAD. Compose kit does not read NO_DIALPAD yet. |
 | `CabinPicker` | C | ParkedOnly | Kit | 3 | One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. Compose kit is the stepped list picker plus CabinTimePicker; no wheel, no date. |
 | `CabinDateTimePicker` | C | ParkedOnly | Scaffold | 4 | Charging and preconditioning schedules. |
 
@@ -102,44 +107,44 @@ SystemUI and car-ui-lib migrations need them.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinBackdrop` | C | Glance | Kit | done | |
-| `CabinPanel` | C V | Glance | Kit (C) | 1 | Edge style from the look (none, line, glass). Resolve scaffold name clash. |
-| `CabinCard` | C V | NavigateSimple | Kit | 1 | Clickable container; absorbs Tile and SelectionCard. |
-| `CabinDivider` | C V | Glance | Kit | 1 | |
-| `CabinSectionHeader` | C V | Glance | Kit | 1 | Design for Driving subheader. |
-| `CabinScrim` | C V | Glance | Kit | 1 | |
-| `CabinSheet` | C V | NavigateSimple | Kit | 2 | Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer. |
+| `CabinPanel` | C V | Glance | Kit (C), New (V) | 1 | Edge style from the look (none, line, glass). Resolve scaffold name clash. |
+| `CabinCard` | C V | NavigateSimple | Kit (C), New (V) | 1 | Clickable container; absorbs Tile and SelectionCard. |
+| `CabinDivider` | C V | Glance | Kit (C), New (V) | 1 | |
+| `CabinSectionHeader` | C V | Glance | Kit (C), New (V) | 1 | Design for Driving subheader. |
+| `CabinScrim` | C V | Glance | Kit (C), New (V) | 1 | |
+| `CabinSheet` | C V | NavigateSimple | Kit (C), New (V) | 2 | Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer. |
 | `CabinExpandableSection` | C | NavigateSimple | Kit | 3 | Merges Accordion and ExpandableContainer. |
 | `CabinAdaptiveScaffold` | C | Glance | Kit | 1 | Single pane, list-detail, supporting pane, split. Add breakpoints at 690, 840, 1280 and 1920 dp wide to match the AOSP OEM token overlays. |
-| `CabinPagedList` | C V | NavigateSimple | Kit | 1 | Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Compose kit has page buttons and content limit; alphabet jump pending. |
-| `CabinListItem` | C V | NavigateSimple | Kit | 1 | Content, header, checkbox, radio, switch and two-action variants. |
-| `CabinGrid` | C V | NavigateSimple | Kit | 1 | Adaptive columns; app and media grids. |
-| `CabinKeyValueRow` | C V | Glance | Kit | 1 | Merges InfoRow and DescriptionList. |
-| `CabinAppBar` | C V | NavigateSimple | Kit | 1 | Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Compose kit has nav modes, title, actions, tabs, progress; search mode pending. |
-| `CabinTabs` | C V | NavigateSimple | Kit | 1 | |
-| `CabinBackButton` | C V | NavigateSimple | Kit | 1 | Includes the hardware back handler. Compose kit lacks the hardware back handler (needs activity-compose). |
+| `CabinPagedList` | C V | NavigateSimple | Kit (C), Scaffold (V) | 1 | Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Compose kit has page buttons and content limit; alphabet jump pending. |
+| `CabinListItem` | C V | NavigateSimple | Kit (C), Scaffold (V) | 1 | Content, header, checkbox, radio, switch and two-action variants. |
+| `CabinGrid` | C V | NavigateSimple | Kit (C), New (V) | 1 | Adaptive columns; app and media grids. |
+| `CabinKeyValueRow` | C V | Glance | Kit (C), New (V) | 1 | Merges InfoRow and DescriptionList. |
+| `CabinAppBar` | C V | NavigateSimple | Kit (C), New (V) | 1 | Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Compose kit has nav modes, title, actions, tabs, progress; search mode pending. |
+| `CabinTabs` | C V | NavigateSimple | Kit (C), New (V) | 1 | |
+| `CabinBackButton` | C V | NavigateSimple | Kit (C), New (V) | 1 | Includes the hardware back handler. Compose kit lacks the hardware back handler (needs activity-compose). |
 | `CabinPager` and `CabinPageIndicator` | C | NavigateSimple | Kit | 3 | Absorbs Carousel. |
 | `CabinNavigationRail` | C | NavigateSimple | Kit | 3 | In-app navigation. Absorbs BottomBar. |
-| `CabinFocusArea` | C V | Glance | Kit | 1 | Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit groups and draws the ring only; nudge and parking pending. |
+| `CabinFocusArea` | C V | Glance | Kit (C), Scaffold (V) | 1 | Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit groups and draws the ring only; nudge and parking pending. |
 
 ### Feedback and status
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinDialog` | C V | NavigateSimple | Kit | 1 | Alert, confirm and list-select. AlertDialogBuilder parity. Two actions at most while moving. |
-| `CabinToast` | C V | Glance | Kit | 1 | Merges Snackbar. One line, one optional action. |
-| `CabinBanner` | C V | Glance | Kit | 1 | Merges InlineMessage and Callout. Severity uses the locked safety tier. Compose kit: one CabinBanner on CabinSeverity (Info, Success, Warning, Error); CabinSeverity is shared by toast, pill and state message. |
-| `CabinProgressBar` | C V | Glance | Kit (C) | 1 | |
+| `CabinDialog` | C V | NavigateSimple | Kit (C), Scaffold (V) | 1 | Alert, confirm and list-select. AlertDialogBuilder parity. Two actions at most while moving. |
+| `CabinToast` | C V | Glance | Kit (C), New (V) | 1 | Merges Snackbar. One line, one optional action. |
+| `CabinBanner` | C V | Glance | Kit (C), New (V) | 1 | Merges InlineMessage and Callout. Severity uses the locked safety tier. Compose kit: one CabinBanner on CabinSeverity (Info, Success, Warning, Error); CabinSeverity is shared by toast, pill and state message. |
+| `CabinProgressBar` | C V | Glance | Kit (C), New (V) | 1 | |
 | `CabinProgressRing` | C | Glance | Kit | 1 | |
 | `CabinSkeleton` | C | Glance | Kit | 1 | Loading placeholder; absorbs LoadingCollection. |
-| `CabinStateMessage` | C V | Glance | Kit | 1 | Empty, error, offline, signed-out, expired-plan and no-permission variants with one resolution action. Service failures are among the most reported problems on AAOS cars. |
-| `CabinRestrictedHint` | C V | Glance | Kit (C) | 1 | The single way to say "not while driving". |
-| `CabinBadge` | C V | Glance | Kit | 1 | Merges Tag. |
-| `CabinStatusPill` | C V | Glance | Kit | 1 | |
+| `CabinStateMessage` | C V | Glance | Kit (C), New (V) | 1 | Empty, error, offline, signed-out, expired-plan and no-permission variants with one resolution action. Service failures are among the most reported problems on AAOS cars. |
+| `CabinRestrictedHint` | C V | Glance | Kit (C), New (V) | 1 | The single way to say "not while driving". |
+| `CabinBadge` | C V | Glance | Kit (C), New (V) | 1 | Merges Tag. |
+| `CabinStatusPill` | C V | Glance | Kit (C), New (V) | 1 | |
 | `CabinStepProgress` | C | Glance | Kit | 3 | Setup and pairing flows. |
 | `CabinLabel` | C | Glance | Kit | done | |
 | `CabinSignalText` | C | Glance | Kit | done | Renders Value, Stale, Unavailable and Fault. |
 | `CabinLevelDots` | C | Glance | Kit | done | |
-| `CabinIcons` | C V | n/a | Kit (about 30) | 1 to 4 | Grow to the full set the catalog needs; original drawings only. |
+| `CabinIcons` | C V | n/a | Kit (C), New (V) | 1 to 4 | Grow to the full set the catalog needs; original drawings only. |
 
 ## Tier 2: cards and domain controls
 
@@ -156,13 +161,13 @@ out vent aiming and temperature buried in menus.
 | --- | --- | --- | --- | --- | --- |
 | `CabinClimateBar` | C V | HvacQuick | Scaffold | 2 | Persistent strip: driver and passenger temperature at the corners, seat heat, defrost. Positions never move. Hostable as a Scalable UI decor panel. |
 | `CabinClimateTile` | C V | HvacPeek | Spec | done | |
-| `CabinZoneTemperature` | C V | HvacQuick | Kit (C) | 2 | Plus and minus targets at least 76 dp (Polestar 3 was faulted for small ones). |
+| `CabinZoneTemperature` | C V | HvacQuick | Kit (C), New (V) | 2 | Plus and minus targets at least 76 dp (Polestar 3 was faulted for small ones). |
 | `CabinFanSelector` | C | HvacAdjust | Kit | done | |
 | `CabinClimateModeToggle` | C | HvacQuick | Kit | 3 | Add max A/C, eco and auto recirculation. |
 | `CabinDefrostControls` | C V | HvacQuick | Scaffold | 2 | Front, rear, max and mirror heat. Always allowed. |
-| `CabinSeatClimateControl` | C V | HvacQuick | Kit (heat only) | 3 | Heat and ventilation levels; steering-wheel heat. |
+| `CabinSeatClimateControl` | C V | HvacQuick | Kit (C, heat only), New (V) | 3 | Heat and ventilation levels; steering-wheel heat. |
 | `CabinAirflowSelector` | C | HvacAdjust | Scaffold | 3 | Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming. |
-| `CabinClimatePanel` | C V | HvacAdjust | Kit (screen) | 3 | Full panel as an overlay over any app. |
+| `CabinClimatePanel` | C V | HvacAdjust | Kit (C, screen), New (V) | 3 | Full panel as an overlay over any app. |
 | `CabinAirQualityCard` | C | Glance | Scaffold | 4 | |
 | `CabinPreconditionScheduler` | C | ParkedOnly | Scaffold | 4 | |
 
@@ -314,7 +319,7 @@ criticized; moving learned controls in an update is resented.
 | --- | --- | --- | --- | --- | --- |
 | `CabinHomeScaffold` | C | Glance | Kit (H1 Split) | 3 | Pinned driving zone plus card area. Slots are stable across updates. |
 | `CabinDrivingZone` | C V | Glance | New | 3 | Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive. Apps never cover it. |
-| `CabinDock` | C V | NavigateSimple | Kit (C) | 2 | Pinned plus recents; editable when parked. |
+| `CabinDock` | C V | NavigateSimple | Kit (C), New (V) | 2 | Pinned plus recents; editable when parked. |
 | `CabinAppGrid` and `CabinAppIcon` | C V | NavigateSimple | Scaffold | 3 | Apps blocked by terms of service or restrictions show greyed. |
 | `CabinWidgetHost` | C | NavigateSimple | Scaffold | 3 | Hosts app widgets as cards. |
 | `CabinWidgetEditMode` | C | ParkedOnly | Scaffold | 3 | Includes the picker. |
@@ -369,7 +374,7 @@ disabled).
 | `CabinSystemBar` | V C | NavigateSimple | Spec | 2 | Refactor from one view into a host plus the elements below. |
 | System bar elements | V C | NavigateSimple | New | 2 | Home, passenger home, app grid, assistant, control center, notification chip, dock slot, split control, user name panel, volume, OEM extension slot. |
 | `CabinStatusBar` | V C | StatusDeepLink | Spec | done | |
-| `CabinStatusIcons` | V C | Glance | Partial | 2 | Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi. |
+| `CabinStatusIcons` | V C | Glance | Spec (some icons) | 2 | Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi. |
 | `CabinPrivacyChip` | V C | StatusDeepLinkInformational | Scaffold | 2 | Microphone and camera. |
 | `CabinHeadsUpNotification` | V C | NavigateSimple | Scaffold | 2 | Two actions at most. |
 | `CabinNotificationCenter` | V C | NavigateSimple | Scaffold | 2 | |

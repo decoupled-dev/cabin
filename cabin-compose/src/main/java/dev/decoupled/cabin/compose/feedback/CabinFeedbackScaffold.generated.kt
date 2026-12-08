@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.feedback.*
 
 /**
- * Experimental scaffold: Dialog.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinDialog(
-    state: CabinDialogState = CabinDialogState(),
-    onAction: (CabinDialogAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Dialog" },
-        family = "feedback",
-        testTag = "cabin_dialog",
-        interaction = CabinDialogInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinDialogAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Snackbar.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -67,29 +44,6 @@ fun CabinSnackbar(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinSnackbarAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Toast.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinToast(
-    state: CabinToastState = CabinToastState(),
-    onAction: (CabinToastAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Toast" },
-        family = "feedback",
-        testTag = "cabin_toast",
-        interaction = CabinToastInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinToastAction.Activate) },
         modifier = modifier,
     )
 }
@@ -182,52 +136,6 @@ fun CabinCircularProgress(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinCircularProgressAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Skeleton.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSkeleton(
-    state: CabinSkeletonState = CabinSkeletonState(),
-    onAction: (CabinSkeletonAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Skeleton" },
-        family = "feedback",
-        testTag = "cabin_skeleton",
-        interaction = CabinSkeletonInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinSkeletonAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Step progress.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinStepProgress(
-    state: CabinStepProgressState = CabinStepProgressState(),
-    onAction: (CabinStepProgressAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Step progress" },
-        family = "feedback",
-        testTag = "cabin_step_progress",
-        interaction = CabinStepProgressInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinStepProgressAction.Activate) },
         modifier = modifier,
     )
 }
@@ -343,52 +251,6 @@ fun CabinDrivingRestrictedState(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinDrivingRestrictedStateAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Badge.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinBadge(
-    state: CabinBadgeState = CabinBadgeState(),
-    onAction: (CabinBadgeAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Badge" },
-        family = "feedback",
-        testTag = "cabin_badge",
-        interaction = CabinBadgeInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinBadgeAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Status pill.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinStatusPill(
-    state: CabinStatusPillState = CabinStatusPillState(),
-    onAction: (CabinStatusPillAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Status pill" },
-        family = "feedback",
-        testTag = "cabin_status_pill",
-        interaction = CabinStatusPillInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinStatusPillAction.Activate) },
         modifier = modifier,
     )
 }

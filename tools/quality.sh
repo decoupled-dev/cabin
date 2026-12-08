@@ -38,9 +38,11 @@ fast() {
   step "Soong thin deps";         python3 tools/check_soong_thin_deps.py
   step "Token codegen drift";     python3 tools/generate_cabin_tokens.py --check
   step "Component codegen drift"; python3 tools/generate_cabin_components.py --check
+  step "Catalog drift";           python3 tools/generate_cabin_catalog.py --check
   step "Tool tests"
   python3 tools/test_generate_cabin_tokens.py
   python3 tools/test_generate_cabin_components.py
+  python3 tools/test_generate_cabin_catalog.py
   python3 tools/test_check_cabin_rules.py
 }
 

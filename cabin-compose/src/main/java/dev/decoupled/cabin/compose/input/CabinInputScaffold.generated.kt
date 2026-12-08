@@ -26,75 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.input.*
 
 /**
- * Experimental scaffold: Text field.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinTextField(
-    state: CabinTextFieldState = CabinTextFieldState(),
-    onAction: (CabinTextFieldAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Text field" },
-        family = "input",
-        testTag = "cabin_text_field",
-        interaction = CabinTextFieldInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinTextFieldAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Search field.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSearchField(
-    state: CabinSearchFieldState = CabinSearchFieldState(),
-    onAction: (CabinSearchFieldAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Search field" },
-        family = "input",
-        testTag = "cabin_search_field",
-        interaction = CabinSearchFieldInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinSearchFieldAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: PIN field.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinPinField(
-    state: CabinPinFieldState = CabinPinFieldState(),
-    onAction: (CabinPinFieldAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "PIN field" },
-        family = "input",
-        testTag = "cabin_pin_field",
-        interaction = CabinPinFieldInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinPinFieldAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: OTP field.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -187,52 +118,6 @@ fun CabinMaskedInput(
 }
 
 /**
- * Experimental scaffold: Numeric keypad.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinNumericKeypad(
-    state: CabinNumericKeypadState = CabinNumericKeypadState(),
-    onAction: (CabinNumericKeypadAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Numeric keypad" },
-        family = "input",
-        testTag = "cabin_numeric_keypad",
-        interaction = CabinNumericKeypadInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinNumericKeypadAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Dial pad.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinDialPad(
-    state: CabinDialPadState = CabinDialPadState(),
-    onAction: (CabinDialPadAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Dial pad" },
-        family = "input",
-        testTag = "cabin_dial_pad",
-        interaction = CabinDialPadInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinDialPadAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Rotary text entry.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -256,29 +141,6 @@ fun CabinRotaryTextEntry(
 }
 
 /**
- * Experimental scaffold: Slider.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSlider(
-    state: CabinSliderState = CabinSliderState(),
-    onAction: (CabinSliderAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Slider" },
-        family = "input",
-        testTag = "cabin_slider",
-        interaction = CabinSliderInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinSliderAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Range slider.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -297,29 +159,6 @@ fun CabinRangeSlider(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinRangeSliderAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Stepper.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinStepper(
-    state: CabinStepperState = CabinStepperState(),
-    onAction: (CabinStepperAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Stepper" },
-        family = "input",
-        testTag = "cabin_stepper",
-        interaction = CabinStepperInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinStepperAction.Activate) },
         modifier = modifier,
     )
 }
@@ -389,29 +228,6 @@ fun CabinDatePicker(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinDatePickerAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Time picker.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinTimePicker(
-    state: CabinTimePickerState = CabinTimePickerState(),
-    onAction: (CabinTimePickerAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Time picker" },
-        family = "input",
-        testTag = "cabin_time_picker",
-        interaction = CabinTimePickerInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinTimePickerAction.Activate) },
         modifier = modifier,
     )
 }

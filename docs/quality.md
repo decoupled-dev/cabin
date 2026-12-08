@@ -28,6 +28,7 @@ run means a green CI run.
 | fast | Cabin rules (below) | `tools/check_cabin_rules.py` | new finding |
 | fast | Soong thin deps, no umbrella module, SystemUI stays Views-only | `tools/check_soong_thin_deps.py` | violation |
 | fast | Generated tokens and scaffolds match their sources | `generate_cabin_*.py --check` | drift |
+| fast | Catalog tables match `tools/cabin_catalog.py`; every public kit composable is cataloged; no row names a missing symbol | `tools/generate_cabin_catalog.py --check` | drift / gate |
 | fast | Token gates: safety lock, 4.5:1 contrast, required roles | `tools/cabin_looks.py` (via token codegen) | violation |
 | fast | Tool self-tests | `tools/test_*.py` | failure |
 | static | Kotlin style, complexity, formatting (ktlint rules) | detekt + `config/detekt/detekt.yml` | new finding |
@@ -103,6 +104,7 @@ rule findings.
 ./gradlew apiDump                     # accept an intended public API change
 python3 tools/license_headers.py --fix
 python3 tools/generate_cabin_tokens.py && python3 tools/generate_cabin_components.py
+python3 tools/generate_cabin_catalog.py    # after kit changes or tools/cabin_catalog.py edits
 ```
 
 Reports: `<module>/build/reports/detekt/`, `<module>/build/reports/lint-results-debug.html`.

@@ -21,56 +21,60 @@ tools/generate_cabin_components.py. Edit this list, then regenerate.
 from __future__ import annotations
 
 # id|typeName|family|title|interaction|stacks|variants|telemetry|handwritten|module
+#
+# handwritten: "true" (ADR 0005 spec component, no scaffold), "kit" (a
+# hand-written compose.kit composable owns the name, so no Compose scaffold
+# is generated; foundation models and Views scaffolds stay), or "false".
 _RAW = """
 system-bar|SystemBar|systemui|System bar|NavigateSimple|compose,views||false|true|compose
 status-bar|StatusBar|systemui|Status bar|Glance|compose,views||false|true|compose
 climate-tile|ClimateTile|hvac|Climate tile|HvacAdjust|compose,views||true|true|compose
 media-now-playing|MediaNowPlaying|media|Now playing|MediaTransport|compose,views||true|true|compose
-button|Button|action|Button|NavigateSimple|compose,views|filled,tonal,outlined,text,icon|false|false|compose
+button|Button|action|Button|NavigateSimple|compose,views|filled,tonal,outlined,text,icon|false|kit|compose
 fab|Fab|action|FAB|NavigateSimple|compose|standard,extended|false|false|compose
 button-group|ButtonGroup|action|Button group|NavigateSimple|compose||false|false|compose
-toggle-button|ToggleButton|action|Toggle button|NavigateSimple|compose||false|false|compose
+toggle-button|ToggleButton|action|Toggle button|NavigateSimple|compose||false|kit|compose
 segmented-button|SegmentedButton|action|Segmented button|NavigateSimple|compose||false|false|compose
 split-button|SplitButton|action|Split button|NavigateSimple|compose||false|false|compose
 long-press-button|LongPressButton|action|Long-press button|NavigateSimple|compose||false|false|compose
 action-row|ActionRow|action|Rotary action row|NavigateSimple|compose||false|false|compose
-hold-to-confirm|HoldToConfirmButton|action|Hold-to-confirm|VehicleAdjust|compose||false|false|compose
+hold-to-confirm|HoldToConfirmButton|action|Hold-to-confirm|VehicleAdjust|compose||false|kit|compose
 safety-action|SafetyActionButton|action|Safety-critical action|VehicleAdjust|compose||false|false|compose
 press-hold-repeater|PressHoldRepeater|action|Press-and-hold repeater|NavigateSimple|compose,views||false|false|compose
-switch|Switch|selection|Switch|NavigateSimple|compose,views||false|false|compose
-checkbox|Checkbox|selection|Checkbox|NavigateSimple|compose||false|false|compose
-radio|Radio|selection|Radio|NavigateSimple|compose||false|false|compose
-radio-group|RadioGroup|selection|Radio group|NavigateSimple|compose||false|false|compose
-chip|Chip|selection|Chip|FilterOrSort|compose|filter,input,assist,suggestion|false|false|compose
-chip-group|ChipGroup|selection|Chip group|FilterOrSort|compose||false|false|compose
+switch|Switch|selection|Switch|NavigateSimple|compose,views||false|kit|compose
+checkbox|Checkbox|selection|Checkbox|NavigateSimple|compose||false|kit|compose
+radio|Radio|selection|Radio|NavigateSimple|compose||false|kit|compose
+radio-group|RadioGroup|selection|Radio group|NavigateSimple|compose||false|kit|compose
+chip|Chip|selection|Chip|FilterOrSort|compose|filter,input,assist,suggestion|false|kit|compose
+chip-group|ChipGroup|selection|Chip group|FilterOrSort|compose||false|kit|compose
 selection-card|SelectionCard|selection|Selection card|NavigateSimple|compose||false|false|compose
 multi-select-toolbar|MultiSelectToolbar|selection|Multi-select toolbar|FilterOrSort|compose||false|false|compose
 toggle-tile|ToggleTile|selection|Toggle tile|NavigateSimple|compose||false|false|compose
 tri-state-toggle|TriStateToggle|selection|Tri-state toggle|NavigateSimple|compose||false|false|compose
-multi-position-selector|MultiPositionSelector|selection|Multi-position selector|NavigateSimple|compose||false|false|compose
+multi-position-selector|MultiPositionSelector|selection|Multi-position selector|NavigateSimple|compose||false|kit|compose
 navigation-dock|NavigationDock|navigation|Navigation dock|NavigateSimple|compose,views||false|false|compose
-navigation-rail|NavigationRail|navigation|Navigation rail|NavigateSimple|compose||false|false|compose
+navigation-rail|NavigationRail|navigation|Navigation rail|NavigateSimple|compose||false|kit|compose
 bottom-bar|BottomBar|navigation|Bottom bar|NavigateSimple|compose||false|false|compose
 side-drawer|SideDrawer|navigation|Side drawer|OpenComplexApp|compose||false|false|compose
 top-bar|TopBar|navigation|Top app bar|NavigateSimple|compose,views||false|false|compose
-tabs|Tabs|navigation|Tabs|NavigateSimple|compose|fixed,scrollable,icon-only|false|false|compose
+tabs|Tabs|navigation|Tabs|NavigateSimple|compose|fixed,scrollable,icon-only|false|kit|compose
 breadcrumbs|Breadcrumbs|navigation|Breadcrumbs|NavigateSimple|compose||false|false|compose
 back-affordance|BackAffordance|navigation|Back / up|NavigateSimple|compose,views||false|false|compose
 hardware-back-handler|HardwareBackHandler|navigation|Hardware back handler|NavigateSimple|compose||false|false|compose
-page-indicator|PageIndicator|navigation|Page indicator|Glance|compose||false|false|compose
-pager|Pager|navigation|Pager|NavigateSimple|compose||false|false|compose
+page-indicator|PageIndicator|navigation|Page indicator|Glance|compose||false|kit|compose
+pager|Pager|navigation|Pager|NavigateSimple|compose||false|kit|compose
 carousel|Carousel|navigation|Carousel|NavigateSimple|compose||false|false|compose
 wizard-stepper|WizardStepper|navigation|Wizard stepper|OpenComplexApp|compose||false|false|compose
 deep-link-helper|DeepLinkHelper|navigation|Deep-link helper|StatusDeepLinkInformational|compose||false|false|compose
 surface|Surface|surface|Surface|Glance|compose||false|false|compose
-card|Card|surface|Card|Glance|compose|filled,outlined,elevated|false|false|compose
+card|Card|surface|Card|Glance|compose|filled,outlined,elevated|false|kit|compose
 tile|Tile|surface|Tile|NavigateSimple|compose||false|false|compose
-banner|Banner|surface|Banner|StatusDeepLinkInformational|compose||false|false|compose
-panel|Panel|surface|Panel|Glance|compose||false|false|compose
+banner|Banner|surface|Banner|StatusDeepLinkInformational|compose||false|kit|compose
+panel|Panel|surface|Panel|Glance|compose||false|kit|compose
 section-container|SectionContainer|surface|Section container|Glance|compose||false|false|compose
 expandable-container|ExpandableContainer|surface|Expandable container|NavigateSimple|compose||false|false|compose
 accordion|Accordion|surface|Accordion|NavigateSimple|compose||false|false|compose
-divider|Divider|surface|Divider|Glance|compose||false|false|compose
+divider|Divider|surface|Divider|Glance|compose||false|kit|compose
 spacer|Spacer|surface|Spacer|Glance|compose||false|false|compose
 scrim-overlay|ScrimOverlay|surface|Scrim|Glance|compose||false|false|compose
 paged-scroll|PagedScroll|surface|Paged scroll|NavigateSimple|compose,views||false|false|compose
@@ -81,8 +85,8 @@ pull-free-refresh|PullFreeRefresh|surface|Pull-free refresh|NavigateSimple|compo
 bottom-sheet|BottomSheet|surface|Bottom sheet|OpenComplexApp|compose||false|false|compose
 side-sheet|SideSheet|surface|Side sheet|OpenComplexApp|compose||false|false|compose
 modal-drawer|ModalDrawer|surface|Modal drawer|OpenComplexApp|compose||false|false|compose
-list-item|ListItem|collection|List item|NavigateSimple|compose,views|one-line,two-line,three-line|false|false|compose
-paged-list|PagedList|collection|Paged list|NavigateSimple|compose,views||false|false|compose
+list-item|ListItem|collection|List item|NavigateSimple|compose,views|one-line,two-line,three-line|false|kit|compose
+paged-list|PagedList|collection|Paged list|NavigateSimple|compose,views||false|kit|compose
 sectioned-list|SectionedList|collection|Sectioned list|NavigateSimple|compose||false|false|compose
 grouped-list|GroupedList|collection|Grouped list|NavigateSimple|compose||false|false|compose
 jump-list|JumpList|collection|Jump list|FilterOrSort|compose||false|false|compose
@@ -90,7 +94,7 @@ app-grid|AppGrid|collection|App grid|OpenComplexApp|compose||false|false|compose
 media-grid|MediaGrid|collection|Media grid|MediaComplex|compose||false|false|compose
 adaptive-grid|AdaptiveGrid|collection|Adaptive grid|NavigateSimple|compose||false|false|compose
 data-table|DataTable|collection|Data table|OpenComplexApp|compose||false|false|compose
-key-value-row|KeyValueRow|collection|Key-value row|Glance|compose||false|false|compose
+key-value-row|KeyValueRow|collection|Key-value row|Glance|compose||false|kit|compose
 info-row|InfoRow|collection|Info row|Glance|compose||false|false|compose
 description-list|DescriptionList|collection|Description list|Glance|compose||false|false|compose
 timeline-list|TimelineList|collection|Timeline list|Glance|compose||false|false|compose
@@ -100,23 +104,23 @@ search-result-list|SearchResultList|collection|Search result list|OpenComplexApp
 empty-state|EmptyState|collection|Empty state|Glance|compose||false|false|compose
 error-state|ErrorState|collection|Error state|Glance|compose||false|false|compose
 loading-collection|LoadingCollection|collection|Loading collection|Glance|compose||false|false|compose
-text-field|TextField|input|Text field|OpenKeyboard|compose|filled,outlined|false|false|compose
-search-field|SearchField|input|Search field|OpenKeyboard|compose||false|false|compose
-pin-field|PinField|input|PIN field|OpenKeyboard|compose||false|false|compose
+text-field|TextField|input|Text field|OpenKeyboard|compose|filled,outlined|false|kit|compose
+search-field|SearchField|input|Search field|OpenKeyboard|compose||false|kit|compose
+pin-field|PinField|input|PIN field|OpenKeyboard|compose||false|kit|compose
 otp-field|OtpField|input|OTP field|OpenKeyboard|compose||false|false|compose
 multiline-text|MultilineText|input|Multi-line text|OpenKeyboard|compose||false|false|compose
 autocomplete|Autocomplete|input|Autocomplete|OpenKeyboard|compose||false|false|compose
 masked-input|MaskedInput|input|Masked input|OpenKeyboard|compose||false|false|compose
-numeric-keypad|NumericKeypad|input|Numeric keypad|OpenKeyboard|compose||false|false|compose
-dial-pad|DialPad|input|Dial pad|OpenKeyboard|compose||false|false|compose
+numeric-keypad|NumericKeypad|input|Numeric keypad|OpenKeyboard|compose||false|kit|compose
+dial-pad|DialPad|input|Dial pad|OpenKeyboard|compose||false|kit|compose
 rotary-text-entry|RotaryTextEntry|input|Rotary text entry|OpenKeyboard|compose||false|false|compose
-slider|Slider|input|Slider|NavigateSimple|compose,views||false|false|compose
+slider|Slider|input|Slider|NavigateSimple|compose,views||false|kit|compose
 range-slider|RangeSlider|input|Range slider|NavigateSimple|compose||false|false|compose
-stepper|Stepper|input|Stepper|NavigateSimple|compose,views||false|false|compose
+stepper|Stepper|input|Stepper|NavigateSimple|compose,views||false|kit|compose
 number-picker|NumberPicker|input|Number picker|NavigateSimple|compose||false|false|compose
 dial-knob|DialKnob|input|Dial / knob|NavigateSimple|compose||false|false|compose
 date-picker|DatePicker|input|Date picker|OpenComplexApp|compose||false|false|compose
-time-picker|TimePicker|input|Time picker|OpenComplexApp|compose||false|false|compose
+time-picker|TimePicker|input|Time picker|OpenComplexApp|compose||false|kit|compose
 duration-picker|DurationPicker|input|Duration picker|OpenComplexApp|compose||false|false|compose
 dropdown|Dropdown|input|Dropdown|OpenComplexApp|compose||false|false|compose
 list-picker|ListPicker|input|List picker|OpenComplexApp|compose||false|false|compose
@@ -128,22 +132,22 @@ listening-indicator|ListeningIndicator|input|Listening indicator|Glance|compose|
 transcription-field|TranscriptionField|input|Transcription field|OpenKeyboard|compose||false|false|compose
 rating-input|RatingInput|input|Rating input|NavigateSimple|compose||false|false|compose
 gesture-pad|GesturePad|input|Gesture pad|NavigateSimple|compose||false|false|compose
-dialog|Dialog|feedback|Dialog|OpenComplexApp|compose,views|alert,confirmation,list,input|false|false|compose
+dialog|Dialog|feedback|Dialog|OpenComplexApp|compose,views|alert,confirmation,list,input|false|kit|compose
 snackbar|Snackbar|feedback|Snackbar|Glance|compose||false|false|compose
-toast|Toast|feedback|Toast|Glance|compose||false|false|compose
+toast|Toast|feedback|Toast|Glance|compose||false|kit|compose
 inline-message|InlineMessage|feedback|Inline message|Glance|compose||false|false|compose
 callout|Callout|feedback|Callout|Glance|compose||false|false|compose
 linear-progress|LinearProgress|feedback|Linear progress|Glance|compose||false|false|compose
 circular-progress|CircularProgress|feedback|Circular progress|Glance|compose||false|false|compose
-skeleton|Skeleton|feedback|Skeleton|Glance|compose||false|false|compose
-step-progress|StepProgress|feedback|Step progress|Glance|compose||false|false|compose
+skeleton|Skeleton|feedback|Skeleton|Glance|compose||false|kit|compose
+step-progress|StepProgress|feedback|Step progress|Glance|compose||false|kit|compose
 context-menu|ContextMenu|feedback|Context menu|OpenComplexApp|compose||false|false|compose
 tooltip|Tooltip|feedback|Tooltip|Glance|compose||false|false|compose
 offline-state|OfflineState|feedback|Offline state|Glance|compose||false|false|compose
 no-permission-state|NoPermissionState|feedback|No-permission state|Glance|compose||false|false|compose
 driving-restricted-state|DrivingRestrictedState|feedback|Driving-restricted state|ParkedOnly|compose||false|false|compose
-badge|Badge|feedback|Badge|Glance|compose||false|false|compose
-status-pill|StatusPill|feedback|Status pill|Glance|compose||false|false|compose
+badge|Badge|feedback|Badge|Glance|compose||false|kit|compose
+status-pill|StatusPill|feedback|Status pill|Glance|compose||false|kit|compose
 tag|Tag|feedback|Tag|Glance|compose||false|false|compose
 splash-screen|SplashScreen|feedback|Splash / loading screen|Glance|compose||false|false|compose
 preference|Preference|settings|Preference row|StatusDeepLinkSettings|compose,views|switch,checkbox,list,slider,edit-text|false|false|compose
@@ -356,7 +360,7 @@ cluster-info-panel|ClusterInfoPanel|gauges|Cluster info panel|Glance|compose||fa
 cluster-mode-switcher|ClusterModeSwitcher|gauges|Cluster mode switcher|NavigateSimple|compose||false|false|gauges
 hud-primitive|HudPrimitive|gauges|HUD primitive|Glance|compose||false|false|gauges
 cluster-theme-set|ClusterThemeSet|gauges|Cluster theme set|Glance|compose||false|false|gauges
-focus-area|FocusArea|navigation|Focus area|NavigateSimple|compose,views||false|false|compose
+focus-area|FocusArea|navigation|Focus area|NavigateSimple|compose,views||false|kit|compose
 """
 
 
@@ -370,6 +374,8 @@ def load_inventory() -> list[dict]:
         parts = line.split("|")
         if len(parts) != 10:
             raise ValueError(f"Bad inventory row ({len(parts)} cols): {line}")
+        if parts[8].lower() not in {"true", "false", "kit"}:
+            raise ValueError(f"Bad handwritten value {parts[8]!r}: {line}")
         (
             ident,
             type_name,
@@ -396,6 +402,7 @@ def load_inventory() -> list[dict]:
                 "variants": [v for v in variants.split(",") if v],
                 "telemetry": telemetry.lower() == "true",
                 "handwritten": handwritten.lower() == "true",
+                "kit": handwritten.lower() == "kit",
                 "module": module,
             }
         )

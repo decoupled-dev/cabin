@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.action.*
 
 /**
- * Experimental scaffold: Button.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinButton(
-    state: CabinButtonState = CabinButtonState(),
-    onAction: (CabinButtonAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Button" },
-        family = "action",
-        testTag = "cabin_button",
-        interaction = CabinButtonInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinButtonAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: FAB.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -90,29 +67,6 @@ fun CabinButtonGroup(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinButtonGroupAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Toggle button.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinToggleButton(
-    state: CabinToggleButtonState = CabinToggleButtonState(),
-    onAction: (CabinToggleButtonAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Toggle button" },
-        family = "action",
-        testTag = "cabin_toggle_button",
-        interaction = CabinToggleButtonInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinToggleButtonAction.Activate) },
         modifier = modifier,
     )
 }
@@ -205,29 +159,6 @@ fun CabinActionRow(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinActionRowAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Hold-to-confirm.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinHoldToConfirmButton(
-    state: CabinHoldToConfirmButtonState = CabinHoldToConfirmButtonState(),
-    onAction: (CabinHoldToConfirmButtonAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Hold-to-confirm" },
-        family = "action",
-        testTag = "cabin_hold_to_confirm",
-        interaction = CabinHoldToConfirmButtonInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinHoldToConfirmButtonAction.Activate) },
         modifier = modifier,
     )
 }

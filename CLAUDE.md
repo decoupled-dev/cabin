@@ -58,7 +58,8 @@ python3 tools/aosp_compile_check.py --aosp /home/dc/Abhinav/aosp-17
 
 # Regenerate after editing sources of truth
 python3 tools/generate_cabin_tokens.py       # after tokens/cabin.tokens.json
-python3 tools/generate_cabin_components.py   # after components/cabin.components.yaml
+python3 tools/generate_cabin_components.py   # after tools/cabin_components_inventory.py
+python3 tools/generate_cabin_catalog.py      # after tools/cabin_catalog.py or new kit composables
 
 # Sample app
 ./gradlew :catalog:installDebug

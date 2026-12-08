@@ -42,7 +42,8 @@ class GenerateCabinComponentsTest(unittest.TestCase):
     def test_demo_emits_ui_state(self) -> None:
         text = gen.catalog_demo(load_inventory())
         self.assertIn("ui: CabinComponentUiState", text)
-        self.assertIn("CabinButtonState(", text)
+        self.assertIn("CabinFabState(", text)
+        self.assertNotIn("CabinButtonState(", text)
 
     def test_gauges_are_opt_in_module(self) -> None:
         gauges = [i for i in load_inventory() if i["module"] == "gauges"]
@@ -51,6 +52,26 @@ class GenerateCabinComponentsTest(unittest.TestCase):
 
     def test_check_drift_clean_after_generate(self) -> None:
         self.assertEqual(gen.check_drift(), 0)
+
+    def test_no_name_in_both_kit_and_compose_scaffold(self) -> None:
+        import generate_cabin_catalog as catalog
+
+        kit = catalog.scan_code()["kit"]
+        items = load_inventory()
+        clashes = [
+            i["id"] for i in items
+            if not i["handwritten"] and not i["kit"] and f"Cabin{i['typeName']}" in kit
+        ]
+        self.assertEqual(clashes, [], "mark these inventory rows handwritten=kit")
+        orphans = [i["id"] for i in items if i["kit"] and f"Cabin{i['typeName']}" not in kit]
+        self.assertEqual(orphans, [], "kit rows without a hand-written composable")
+        compose_out = "".join(
+            text for path, text in gen.collect_outputs(items).items()
+            if "/cabin/compose/" in path.as_posix()
+        )
+        for item in items:
+            if item["kit"]:
+                self.assertNotIn(f"fun Cabin{item['typeName']}(", compose_out)
 
 
 if __name__ == "__main__":

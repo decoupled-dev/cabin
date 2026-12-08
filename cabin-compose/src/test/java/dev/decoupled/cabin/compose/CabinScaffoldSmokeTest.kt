@@ -21,12 +21,12 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import dev.decoupled.cabin.compliance.VehicleUiState
-import dev.decoupled.cabin.compose.action.CabinButton
+import dev.decoupled.cabin.compose.action.CabinFab
 import dev.decoupled.cabin.compose.layout.CabinAdaptiveScaffold
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.foundation.CabinScaffold
 import dev.decoupled.cabin.foundation.CabinWindowSizeClass
-import dev.decoupled.cabin.foundation.components.action.CabinButtonAction
+import dev.decoupled.cabin.foundation.components.action.CabinFabAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -44,27 +44,27 @@ class CabinScaffoldSmokeTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun parked_buttonActivateFires() {
-        val actions = mutableListOf<CabinButtonAction>()
+    fun parked_fabActivateFires() {
+        val actions = mutableListOf<CabinFabAction>()
         composeRule.setContent {
             CabinTheme(vehicleState = VehicleUiState.parked()) {
-                CabinButton(onAction = { actions += it })
+                CabinFab(onAction = { actions += it })
             }
         }
-        composeRule.onNodeWithTag("cabin_button").assertIsDisplayed()
-        composeRule.onNodeWithTag("cabin_button_activate").performClick()
-        assertEquals(listOf(CabinButtonAction.Activate), actions)
+        composeRule.onNodeWithTag("cabin_fab").assertIsDisplayed()
+        composeRule.onNodeWithTag("cabin_fab_activate").performClick()
+        assertEquals(listOf(CabinFabAction.Activate), actions)
     }
 
     @Test
-    fun moving_complexDialogDoesNotActivate() {
-        val actions = mutableListOf<dev.decoupled.cabin.foundation.components.feedback.CabinDialogAction>()
+    fun moving_complexContextMenuDoesNotActivate() {
+        val actions = mutableListOf<dev.decoupled.cabin.foundation.components.feedback.CabinContextMenuAction>()
         composeRule.setContent {
             CabinTheme(vehicleState = VehicleUiState.moving()) {
-                dev.decoupled.cabin.compose.feedback.CabinDialog(onAction = { actions += it })
+                dev.decoupled.cabin.compose.feedback.CabinContextMenu(onAction = { actions += it })
             }
         }
-        composeRule.onNodeWithTag("cabin_dialog_activate").performClick()
+        composeRule.onNodeWithTag("cabin_context_menu_activate").performClick()
         assertTrue(actions.isEmpty())
     }
 
@@ -90,13 +90,13 @@ class CabinScaffoldSmokeTest {
     fun focused_showsFamilyMark() {
         composeRule.setContent {
             CabinTheme(vehicleState = VehicleUiState.parked()) {
-                CabinButton(
-                    state = dev.decoupled.cabin.foundation.components.action.CabinButtonState(
+                CabinFab(
+                    state = dev.decoupled.cabin.foundation.components.action.CabinFabState(
                         ui = dev.decoupled.cabin.foundation.CabinComponentUiState(focused = true),
                     ),
                 )
             }
         }
-        composeRule.onNodeWithTag("cabin_button_mark").assertIsDisplayed()
+        composeRule.onNodeWithTag("cabin_fab_mark").assertIsDisplayed()
     }
 }

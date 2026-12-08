@@ -338,6 +338,7 @@ def catalog_registry(
         "    val stacks: List<String>,",
         "    val variants: List<String>,",
         "    val handwritten: Boolean,",
+        "    val kit: Boolean,",
         "    val module: String,",
         "    val testTag: String,",
         ")",
@@ -349,13 +350,14 @@ def catalog_registry(
         stacks = ", ".join(f'"{s}"' for s in item["stacks"])
         variants = ", ".join(f'"{v}"' for v in item["variants"])
         hw = "true" if item["handwritten"] else "false"
+        kit = "true" if item["kit"] else "false"
         tag = f"cabin_{item['id'].replace('-', '_')}"
         lines.append(
             f"        {entry_type}("
             f'id = "{item["id"]}", typeName = "{item["typeName"]}", '
             f'family = "{item["family"]}", title = "{item["title"]}", '
             f'interaction = "{item["interaction"]}", stacks = listOf({stacks}), '
-            f"variants = listOf({variants}), handwritten = {hw}, "
+            f"variants = listOf({variants}), handwritten = {hw}, kit = {kit}, "
             f'module = "{item["module"]}", testTag = "{tag}"),'
         )
     lines += [
@@ -374,7 +376,7 @@ def catalog_demo(
     package: str = "dev.decoupled.cabin.catalog",
     fun_name: str = "CatalogComponentDemo",
 ) -> str:
-    generated = [i for i in items if not i["handwritten"]]
+    generated = [i for i in items if not i["handwritten"] and not i["kit"]]
     imports: set[str] = {
         "import androidx.compose.runtime.Composable",
         "import androidx.compose.ui.Modifier",
@@ -430,14 +432,17 @@ def coverage_md(items: list[dict]) -> str:
         "# Component coverage map (generated)",
         "",
         "Experimental scaffold status. Existing System/Status bars, ClimateTile,",
-        "and MediaNowPlaying remain Alpha / handwritten. Everything else is a",
+        "and MediaNowPlaying remain Alpha / handwritten. Rows marked `kit` have a",
+        "hand-written `compose.kit` composable and no Compose scaffold (their",
+        "foundation models and Views scaffolds stay). Everything else is a",
         "callable stub: renders, exposes Activate, honors Restriction Engine.",
+        "Planning status lives in [the component plan](../plan/components.md).",
         "",
         "| Id | Family | Compose | Views | Interaction | Module | Notes |",
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for item in items:
-        compose = "handwritten" if item["handwritten"] else "scaffold"
+        compose = "handwritten" if item["handwritten"] else "kit" if item["kit"] else "scaffold"
         views = "scaffold" if "views" in item["stacks"] else "—"
         if item["handwritten"] and "views" in item["stacks"]:
             views = "Alpha"
@@ -487,9 +492,11 @@ def collect_outputs(items: list[dict]) -> dict[Path, str]:
                 family_items
             )
         else:
-            outputs[COMPOSE_DIR / fname / f"Cabin{fname.capitalize()}Scaffold.generated.kt"] = (
-                compose_scaffolds(family, family_items)
-            )
+            compose_items = [i for i in family_items if not i["kit"]]
+            if compose_items:
+                outputs[COMPOSE_DIR / fname / f"Cabin{fname.capitalize()}Scaffold.generated.kt"] = (
+                    compose_scaffolds(family, compose_items)
+                )
         views_items = [i for i in family_items if "views" in i["stacks"]]
         if views_items:
             outputs[VIEWS_DIR / fname / f"Cabin{fname.capitalize()}Views.generated.kt"] = (
