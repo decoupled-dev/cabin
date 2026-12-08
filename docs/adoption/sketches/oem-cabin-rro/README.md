@@ -6,6 +6,11 @@ rebrands Cabin Theme Kit without forking widgets ([ADR 0003](../../adr/0003-toke
 
 Not a buildable product module in this repo — copy into the OEM Android tree.
 
+For the AAOS OEM design token shared library (stock car apps), don't start
+from this sketch: use the generated token base + RRO pairs in
+[`overlays/`](../../../../overlays/README.md) (one per look, plus a sample
+brand), produced by `tools/generate_cabin_overlays.py`.
+
 ## Layout
 
 ```text
@@ -44,16 +49,14 @@ runtime_resource_overlay {
 
 ```xml
 <resources>
-    <!-- Brand-facing only -->
-    <color name="cabin_color_semantic_primary">#1565C0</color>
-    <color name="cabin_color_semantic_onPrimary">#FFFFFF</color>
+    <!-- Brand-facing only. Theme.Cabin binds the default look, so remap
+         the default look's primary (values/ and values-night/ as needed). -->
+    <color name="cabin_look_default_primary">#1565C0</color>
+    <color name="cabin_look_default_onPrimary">#FFFFFF</color>
 
-    <!-- Do NOT override for decoration:
-         cabin_color_scheme_warning
-         cabin_color_scheme_error
-         cabin_color_semantic_warning
-         cabin_color_semantic_error
-         night contrast-locked charging -->
+    <!-- Do NOT override (locked safety tier, same under every look):
+         cabin_safety_warning, cabin_safety_error, cabin_safety_charging
+         and their *Container colors -->
 </resources>
 ```
 

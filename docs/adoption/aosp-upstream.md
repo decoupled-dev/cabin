@@ -41,7 +41,7 @@ Samples, catalog, `apps/www` and `website/` never get an `Android.bp`
 | Build | Same sources build with Gradle and Soong | Gradle verified; AOSP 17 toolchain compile verified (`aosp_compile_check.py`); full `m` pending |
 | Deps | AOSP prebuilts only: `androidx.compose.runtime_runtime`, `androidx.compose.ui_ui`, `androidx.compose.foundation_foundation`, `androidx.compose.material3_material3`; compiler plugin `kotlin-compose-compiler-plugin` | Names verified in the AOSP 17 tree |
 | Car APIs | `android.car` as an optional `libs` entry, never packaged | `cabin-compliance` |
-| Tokens | Roles named after Material 3 roles, the same vocabulary as the AAOS OEM design tokens | Names verified (see mapping below); RRO generation planned |
+| Tokens | Roles named after Material 3 roles, the same vocabulary as the AAOS OEM design tokens | Names verified (see mapping below); one generated OEM design token RRO per look in [`overlays/`](../../overlays/README.md) |
 | Safety | Locked warning/error/charging; 4.5:1 text contrast; 76 dp targets; Restriction Engine gates | Enforced at codegen and in tests |
 | Assets | No GMS, no network, no downloadable fonts; libraries ship no fonts | Showcase bundles OFL fonts only |
 | Licensing | Apache-2.0 header on new source files | New kit and screens files |
@@ -52,7 +52,10 @@ Samples, catalog, `apps/www` and `website/` never get an `Android.bp`
 
 Verified against `packages/services/Car/car_product/rro/oem-design-tokens` in
 AOSP 17. AAOS names are `oemColor<M3 role>`, `oemShapeCorner*` and
-`oemTextAppearance<M3 type role>`.
+`oemTextAppearance<M3 type role>`. In the template RRO they are `OemStyle`
+items in the `com.android.oem.tokens` namespace (`colorPrimary`,
+`shapeCornerLarge`, …) backed by base resources such as `color_primary` and
+`shape_corner_large`; the generated overlays use those names.
 
 | Cabin look role | AAOS OEM token |
 | --- | --- |
@@ -67,8 +70,12 @@ AOSP 17. AAOS names are `oemColor<M3 role>`, `oemShapeCorner*` and
 | safety `warning`, `charging` | none (Cabin extension, locked) |
 | shape `large` / `medium` / `control` | `oemShapeCornerLarge` / `oemShapeCornerMedium` / `oemShapeCornerFull` (pill) or `oemShapeCornerSmall` |
 
-Next step (planned): generate one OEM design token RRO per look from
-`cabin.tokens.json`, so a device can apply a Cabin look to stock AAOS apps too.
+Done: `tools/generate_cabin_overlays.py` generates one OEM design token base +
+RRO pair per look from `cabin.tokens.json`, shaped like the AOSP 17 template,
+so a device can apply a Cabin look to stock AAOS apps too. Output and the
+roles with no AAOS token: [`overlays/README.md`](../../overlays/README.md).
+Every resource directory compiles with `aapt2 compile`; the modules have not
+been built in an AOSP tree yet.
 
 ## Not done yet
 

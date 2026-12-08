@@ -148,8 +148,12 @@ Codegen (`tools/cabin_looks.py`) fails when:
   composited over the background first)
 - a safety color is below 4.5:1 on any look's background or surface
 
-Outputs: `CabinLooks.generated.kt` (framework-free, `cabin-tokens`) and
-`tokens/generated/cabin.looks.css`.
+Outputs: `CabinLooks.generated.kt` (framework-free, `cabin-tokens`),
+`tokens/generated/cabin.looks.css`, and the Views look resources in
+`cabin-views/src/main/res/values{,-night}/cabin_look_*.generated.xml`
+(`ThemeOverlay.Cabin.Look.*`, see [Theme Kit](../adoption/theme-kit.md#looks)).
+`tools/generate_cabin_overlays.py` turns the same looks into AAOS OEM design
+token RROs under [`overlays/`](../../overlays/README.md).
 
 The contrast check corrected two canvas values: day warning `#9A6400` → `#905D00`
 and day charging `#1E8C4E` → `#1A7742` (both were under 4.5:1 on light backgrounds).

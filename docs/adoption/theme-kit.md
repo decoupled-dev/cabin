@@ -1,14 +1,17 @@
 # Theme Kit (Views-first)
 
-Alpha **Theme Kit** lives in `cabin-views` / `CabinViews`. It resolves
-`cabin-tokens` semantic and day/night scheme roles onto theme attributes so
-widgets never hardcode hex and OEMs brand without forking chrome
-([ADR 0003](../adr/0003-tokens-via-overlay-rro.md)).
+Alpha **Theme Kit** lives in `cabin-views` / `CabinViews`. It resolves the
+Cabin looks (`cabin.look.*`), the locked safety tier (`cabin.safety.*`) and
+the remaining semantic tokens onto theme attributes so widgets never hardcode
+hex and OEMs brand without forking chrome
+([ADR 0003](../adr/0003-tokens-via-overlay-rro.md),
+[ADR 0006](../adr/0006-material3-looks-and-tiers.md)).
 
 > System Bar / Status Bar Views chrome also lives in `cabin-views` and consumes
 > Theme Kit for day/night container / outline / safety roles (MVP #4).
-> Compose mirrors the same roles via `resolveCabinColors` / `CabinTheme` in
-> `cabin-compose` (**Experimental**; no Views theme attrs).
+> Compose resolves the same looks through `CabinTheme` in `cabin-compose`
+> (**Experimental**). Under the same look, Views and Compose resolve the same
+> colors; a Robolectric parity test checks every look in day and night.
 
 ## Artifacts
 
@@ -24,23 +27,69 @@ Material, or Compose.
 
 ## What resolves
 
-| Theme attr | Token resource | Day/night |
+All look and safety roles flip day/night through `values` / `values-night`.
+The look column mirrors Compose's `CabinLookTheme.toCabinColors()`.
+
+| Theme attr | Source | Notes |
 | --- | --- | --- |
-| `cabin_colorPrimary` / `OnPrimary` | `cabin_color_semantic_*` | Semantic (stub baseline) |
-| `cabin_colorSecondary` / `OnSecondary` | semantic | Semantic |
-| `cabin_colorSurface` / `OnSurface` / `SurfaceVariant` | `cabin_color_scheme_*` | **Yes** (`values-night`) |
-| `cabin_colorOutline` | scheme | **Yes** |
-| `cabin_colorContainer` / `OnContainer` | scheme | **Yes** |
-| `cabin_colorWarning` / `Error` / `Charging` | scheme | **Yes** (night contrast-locked) |
-| `cabin_colorSuccess` / `Climate` / `MediaAccent` / `Scrim` | semantic | Semantic |
+| `cabin_colorPrimary` / `OnPrimary` | look `primary` / `onPrimary` | Brand overlays remap these |
+| `cabin_colorSecondary` / `OnSecondary` | look `primaryContainer` / `onPrimaryContainer` | |
+| `cabin_colorBackground` | look `background` | New |
+| `cabin_colorSurface` / `OnSurface` | look `background` / `onSurface` | |
+| `cabin_colorSurfaceVariant` / `SurfaceContainerHigh` | look `surfaceContainerHigh` | `SurfaceContainerHigh` is new |
+| `cabin_colorOnSurfaceVariant` / `OnSurfaceMuted` | look roles | New |
+| `cabin_colorOutline` | look `outline` | |
+| `cabin_colorContainer` / `OnContainer` | look `surface` / `onSurface` | Glass surfaces are translucent |
+| `cabin_colorPrimaryContainer` / `OnPrimaryContainer` | look roles | New |
+| `cabin_colorFocusRing` | look `primary` | |
+| `cabin_colorWarning` / `Error` / `Charging` | `cabin.safety.*` | Locked; never from a look |
+| `cabin_colorWarningContainer` / `ErrorContainer` / `ChargingContainer` | `cabin.safety.*` | New; locked |
+| `cabin_colorSuccess` / `Climate` / `MediaAccent` / `Scrim` / `Critical` / `AdasActive` / `Privacy` | `cabin_color_semantic_*` | Looks don't define these |
+| `cabin_shapeCornerLarge` / `Medium` / `Control` | look `shape.*` (dp) | New; control >= 999dp means pill |
 
 Styles:
 
-- `Theme.Cabin` / `Theme.Cabin.DayNight` — platform DayNight parent + token attrs
-- `ThemeOverlay.Cabin` — layer Cabin attrs on an existing host theme (SystemUI)
+- `Theme.Cabin` / `Theme.Cabin.DayNight` — platform DayNight parent, default look (Quiet)
+- `ThemeOverlay.Cabin` — layer Cabin attrs on an existing host theme (SystemUI), default look
+- `ThemeOverlay.Cabin.Look.{Quiet,Precision,Warm,Glass,Graphic,Mono}` — generated look overlays
 - `ThemeOverlay.Cabin.OemBrandDemo` — illustrative brand remap (primary only)
 
-Kotlin: `CabinThemes`, `CabinThemeResolver.resolveColors(context)`.
+Kotlin: `CabinThemes` (`lookOverlay(look)`), `CabinThemeResolver.resolveColors(context)`,
+`resolveLookColors(context)`, `resolveShape(context)`, `wrap(context, look)`.
+
+## Looks
+
+The six looks from `tokens/cabin.tokens.json` are generated into
+`cabin-views/src/main/res/values{,-night}/cabin_look_*.generated.xml` by
+`tools/generate_cabin_tokens.py`; `--check` guards them. Each
+`ThemeOverlay.Cabin.Look.*` inherits `ThemeOverlay.Cabin` and rebinds the look
+roles and corner radii. It cannot change warning, error or charging.
+
+`Theme.Cabin` and `ThemeOverlay.Cabin` bind the default look
+(`cabin.look.default`, Quiet) through the generated `cabin_look_default_*`
+aliases, so an app that never picks a look matches Compose's default.
+
+Apply a look:
+
+```xml
+<!-- On a subtree, or on an activity over Theme.Cabin -->
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:theme="@style/ThemeOverlay.Cabin.Look.Warm" />
+```
+
+```kotlin
+val warm = CabinThemeResolver.wrap(context, CabinLook.Warm)
+val colors = CabinThemeResolver.resolveColors(warm)
+val radii = CabinThemeResolver.resolveShape(warm)
+```
+
+Layer a brand overlay on top of the look (`ThemeOverlay.Cabin.Look.Warm`, then
+your brand overlay), not underneath; the look overlay rebinds `primary`.
+
+Fonts are not part of the Views look overlays: Cabin libraries ship no fonts.
+Apply the look's type families through your product's text appearances.
 
 ## Apply (Gradle apps)
 
@@ -101,9 +150,12 @@ runtime_resource_overlay {
 }
 ```
 
-RRO `res/values/colors.xml` overrides CabinTokens color resources (or product
-theme overlays remapping the same `cabin_*` attrs). Do **not** overlay layout
-XML for bars just to change brand colors.
+RRO `res/values/colors.xml` overrides the color resources Theme Kit binds
+(`cabin_look_default_primary`, `cabin_look_<look>_*`) or product theme
+overlays remap the same `cabin_*` attrs. Since the default theme binds the
+default look, an RRO that overrides `cabin_color_semantic_primary` no longer
+changes `cabin_colorPrimary`. Never overlay `cabin_safety_*`. Do **not**
+overlay layout XML for bars just to change brand colors.
 
 Optional: `OemCabinTokens` Soong module depending on `CabinTokens` that
 supplies brand color resources; Theme Kit attrs continue to point at stable
@@ -112,11 +164,21 @@ resource names.
 Sketch XML for an RRO color remap:
 [`sketches/oem-cabin-rro/`](sketches/oem-cabin-rro/README.md).
 
+### Stock AAOS apps (OEM design token RROs)
+
+To apply a Cabin look to apps that read the AAOS OEM design tokens
+(`com.android.oem.tokens`), use the generated token base + RRO pairs in
+[`overlays/oem-design-tokens/`](../../overlays/README.md), one per look, shaped
+like AOSP's `car_product/rro/oem-design-tokens` template. A sample brand on top
+of Warm lives in `overlays/brand-sample/`, generated from
+`tokens/brands/northwind-motors.json`; the generator refuses safety overrides.
+Regenerate with `python3 tools/generate_cabin_overlays.py`.
+
 ### Locked roles
 
 | Role | Rule |
 | --- | --- |
-| `warning` / `error` | Safety-adjacent — no decorative remaps |
+| `warning` / `error` / `charging` (+ containers) | Locked safety tier — same under every look; no decorative remaps |
 | Night `warning` / `error` / `charging` | Contrast-locked (no soft-wash) |
 | `onSurface` / `onContainer` | Neutral body text — never domain accents |
 
@@ -142,8 +204,9 @@ Theme-only experiments can omit `CabinCompliance`; restriction-aware bars need i
 ./gradlew :cabin-views:test
 ```
 
-Day/night scheme resolution + OEM overlay smoke are covered by Robolectric
-unit tests ([testing](../testing.md)).
+Day/night resolution, look parity with `CabinLooks` for every look (colors,
+safety, corner radii) and OEM overlay smoke are covered by Robolectric unit
+tests (`CabinThemeResolverTest`, `CabinLookParityTest`; [testing](../testing.md)).
 
 ## Related
 

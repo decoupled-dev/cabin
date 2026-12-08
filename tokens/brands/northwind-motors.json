@@ -1,0 +1,16 @@
+{
+  "comment": "Fictional sample brand for tools/generate_cabin_overlays.py. Overrides look roles only; safety roles are refused.",
+  "name": "Northwind Motors",
+  "id": "northwind",
+  "look": "warm",
+  "override": {
+    "night": {
+      "primary": "#8CC4E8",
+      "onPrimary": "#08263A"
+    },
+    "day": {
+      "primary": "#1D5A85",
+      "onPrimary": "#FFFFFF"
+    }
+  }
+}
