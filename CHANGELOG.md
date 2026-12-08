@@ -1,0 +1,85 @@
+# Changelog
+
+All notable changes to Cabin. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/) as set out in
+[ADR 0010](docs/adr/0010-release-and-support-policy.md): every `cabin-*`
+artifact ships under one version, and before 1.0 a minor version may break
+Experimental APIs.
+
+## [Unreleased]
+
+## [0.2.0] - unreleased
+
+First version prepared for Maven Central (`dev.decoupled.cabin:cabin-*`).
+Not tagged yet; see [docs/releasing.md](docs/releasing.md).
+
+### Added
+
+- **Looks.** Six look presets (Quiet default, Precision, Warm, Glass,
+  Graphic, Mono) over one token schema, with a locked safety tier that no look
+  or brand can remap (ADR 0006). Compose: `CabinTheme(look = …)` on
+  Material 3. Views: generated `ThemeOverlay.Cabin.Look.*`, new
+  `cabin_color*` roles and `cabin_shapeCorner*` attributes, and
+  `CabinThemeResolver.wrap(base, look)`.
+- **Compose kit** (`compose.kit`, Experimental):
+  - settings and detail primitives: `CabinSwitch`, `CabinSwitchRow`,
+    `CabinListItem`, `CabinSectionHeader`, `CabinChip`, `CabinChipGroup`,
+    `CabinSlider`, `CabinBadge`;
+  - layout, list and navigation: `CabinCard`, `CabinDivider`,
+    `CabinKeyValueRow`, `CabinScrim`, `CabinSheet`, `CabinExpandableSection`,
+    `CabinFocusArea`, `CabinListHeader`, `CabinPagedList`, `CabinGrid`,
+    `CabinAppBar`, `CabinBackButton`, `CabinTabs`, `CabinPager`,
+    `CabinPageIndicator`, `CabinNavigationRail`;
+  - selection and entry: `CabinCheckbox`, `CabinRadio`, `CabinRadioGroup`,
+    `CabinMultiPositionSelector`, `CabinHoldToConfirmButton`,
+    `CabinActionSlot`, `CabinMenu`, `CabinTextField`, `CabinSearchField`,
+    `CabinPinField`, `CabinNumericKeypad`, `CabinDialPad`, `CabinPicker`,
+    `CabinTimePicker`;
+  - feedback: `CabinBanner`, `CabinDialog`, `CabinToast`, `CabinToastHost`,
+    `CabinStatusPill`, `CabinStateMessage`, `CabinProgressRing`,
+    `CabinSkeleton`, `CabinStepProgress`, on one `CabinSeverity`;
+  - domain cards and reference screens (Home, Media, Climate) in the opt-in
+    `cabin-screens`.
+- **Rotary and focus foundation.** `Modifier.cabinFocusIndication`; a
+  `CabinFocusArea` that restores its last focused child and nudges between
+  areas; rotary adjust on `CabinSlider`, `CabinStepper`, `CabinPicker` and
+  `CabinMultiPositionSelector`, gated like touch. Views: `CabinFocus` ring and
+  explicit focus order on the bars, climate tile and now playing. Limits under
+  AAOS RotaryService are in [docs/platforms/rotary.md](docs/platforms/rotary.md).
+- **OEM design-token overlays.** `tools/generate_cabin_overlays.py` emits one
+  RRO per look shaped like AOSP's `oem-design-tokens` template, plus a sample
+  second brand (`overlays/`).
+- **Compliance.** `CarUxRestrictions` adapter, `HvacQuick` and `VehicleQuick`
+  interaction classes, drive-state simulator in the catalog.
+- **Catalog.** `tools/cabin_catalog.py` is the component catalog (ADR 0007);
+  the status in `docs/plan/components.md` and `components/cabin.catalog.json`
+  is computed from the code.
+- **Quality.** `tools/quality.sh` pipeline (license headers, Cabin rules,
+  Soong thin deps, codegen drift, detekt, Android Lint, public API check, unit
+  tests) and a Roborazzi golden screenshot gate for the reference screens.
+- **Publishing.** Maven publications for the seven libraries, a local
+  publication check (`tools/check_publication.py`) and a tag-triggered release
+  workflow.
+
+### Changed
+
+- **Views default colors (Alpha behavior change).** `Theme.Cabin` and
+  `ThemeOverlay.Cabin` now resolve the Quiet look instead of the old base
+  palette, so Views and Compose share one default. Warning, error and charging
+  come from the locked safety tier (night warning `#FFB300` → `#FFB020`).
+  Brand RROs should target `cabin_look_default_*`; overriding
+  `cabin_color_semantic_primary` no longer changes `cabin_colorPrimary`.
+- `CabinFocusArea` gained `defaultFocus` and `initialFocus` parameters
+  (binary change to an Experimental API).
+- Tokens are marked `alpha` (no longer a planned stub).
+
+### Removed
+
+- **Experimental scaffold composables** whose names now belong to
+  `compose.kit` (36, for example `compose.action.CabinButton`,
+  `compose.feedback.CabinDialog`). Use the `compose.kit` versions. Their
+  foundation `*State` models and Views scaffolds remain.
+- The title/tone `CabinBanner(title, tone, …)` and the public
+  `CabinNoticeTone`, `CabinNoticeColors` and `noticeColors`; use
+  `CabinBanner(message, severity, …)` with `CabinSeverity`.

@@ -10,17 +10,17 @@ the [implementation plan](plan/README.md) (accepted 2026-12-07) with its
 | Track | What landed | Status |
 | --- | --- | --- |
 | **Docs and contracts** | Product stance, pillars, compliance suite, token schema, specs, ADRs 0001 to 0010, agent skills | Done |
-| **MVP v0.1** ([mvp.md](mvp.md)) | `cabin-tokens`, Restriction Engine, Theme Kit, Views System Bar and Status Bar, Soong modules | Alpha. Open item: Maven publishing |
-| **Compose kit foundation** ([ADR 0005](adr/0005-compose-first-kit-foundation.md)) | `cabin-foundation`, `cabin-compose` theme and bars, `cabin-gauges`, 331 generated scaffolds | Experimental. Scaffolds are frozen placeholders |
-| **v0.2 slice** ([ADR 0006](adr/0006-material3-looks-and-tiers.md)) | Material 3 theme, six looks (Quiet default), about 30 hand-written kit primitives and cards, Home, Media and Climate reference screens in `cabin-screens`, `CarUxRestrictions` adapter | Experimental |
-| **Quality** ([quality.md](quality.md)) | Cabin rules, detekt, Android Lint, public API check, AOSP compile check | In CI (compile check is local) |
+| **MVP v0.1** ([mvp.md](mvp.md)) | `cabin-tokens`, Restriction Engine, Theme Kit, Views System Bar and Status Bar, Soong modules | Alpha. Maven publishing set up; first upload pending ([releasing](releasing.md)) |
+| **Compose kit foundation** ([ADR 0005](adr/0005-compose-first-kit-foundation.md)) | `cabin-foundation`, `cabin-compose` theme and bars, `cabin-gauges`, about 300 generated scaffolds (Compose and gauges) | Experimental. Scaffolds are frozen placeholders; 36 names moved to the kit |
+| **v0.2 slice** ([ADR 0006](adr/0006-material3-looks-and-tiers.md)) | Material 3 theme, six looks (Quiet default) on Compose and Views, about 80 hand-written kit composables, Home, Media and Climate reference screens in `cabin-screens`, `CarUxRestrictions` adapter, rotary foundation, OEM token overlays | Experimental (Views theming Alpha) |
+| **Quality** ([quality.md](quality.md)) | Cabin rules, detekt, Android Lint, public API check, computed catalog, golden screenshots, AOSP compile check | In CI (compile check is local) |
 | **Samples and sites** | `catalog/`, `samples/kitchen-sink`, Docusaurus docs shell, marketing site | Samples; site redesign in progress |
 
 ## Next
 
 Phases from the [implementation plan](plan/README.md#5-phases), accepted in
 [ADR 0007](adr/0007-catalog-and-domain-scope.md) to
-[ADR 0010](adr/0010-release-and-support-policy.md). Phase 0 is in progress.
+[ADR 0010](adr/0010-release-and-support-policy.md). Phase 0 is done in code; the `v0.2.0` tag and Maven Central upload are pending.
 
 | Phase | Release | Focus |
 | --- | --- | --- |

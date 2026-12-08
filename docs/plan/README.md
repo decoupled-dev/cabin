@@ -224,9 +224,16 @@ Phase 0 work items in order:
    scaffolds.)
 4. Golden screenshot gate on the existing three screens. (Done 2026-12-08:
    Roborazzi, 38 goldens, in `tools/quality.sh test`.)
-5. Views look parity and overlay generator.
-6. Rotary and focus foundation; pass over the existing kit.
+5. Views look parity and overlay generator. (Done 2026-12-08: six looks on
+   Views with Quiet as the shared default; per-look OEM token RROs and a
+   sample brand in `overlays/`.)
+6. Rotary and focus foundation; pass over the existing kit. (Done
+   2026-12-08 as a foundation; limits under RotaryService in
+   [rotary](../platforms/rotary.md).)
 7. Maven publishing and a first tagged release with a changelog.
+   (Publishing, changelog and release workflow done 2026-12-08; the `v0.2.0`
+   tag and the Maven Central upload wait on the Central namespace and signing
+   setup in [releasing](../releasing.md).)
 
 ## 6. Risks
 
