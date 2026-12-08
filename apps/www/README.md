@@ -1,8 +1,8 @@
 # Cabin marketing site (`apps/www`)
 
-User-facing marketing site for **Cabin** — Material Design 3–class polish for
-the automobile cabin story. Dark-first, motion-aware, separate from the
-developer docs shell.
+User-facing marketing site for **Cabin**. The car screens are the hero: the
+reference screens render live in the browser, in all six looks, from the
+generated tokens. Separate from the developer docs shell.
 
 | Surface | Path | Audience |
 | --- | --- | --- |
@@ -10,17 +10,19 @@ developer docs shell.
 | **Developer docs** | repo `website/` → [GitHub Pages](https://decoupled-dev.github.io/cabin/) | Engineers integrating Cabin |
 
 This package has **zero** dependency on Android `cabin-tokens` /
-`cabin-compliance` Gradle modules. Visual tokens here are CSS inspired by
-[`tokens/cabin.tokens.json` (generated CSS: `src/styles/cabin.tokens.css`)](../../tokens/cabin.tokens.json).
+`cabin-compliance` Gradle modules. Colors, radii and type come from generated
+CSS (`src/styles/cabin.looks.css`, from
+[`tokens/cabin.tokens.json`](../../tokens/cabin.tokens.json)).
 
-## Pages (v1)
+## Pages (v2)
 
-- `/` — Home hero + pillars
-- `/foundations` — Color / Type / Space / Motion (live day/night, codegen CSS)
-- `/use-cases` — Parked / Moving / Charging full-bleed HMI stages
-- `/components` — Bars / Climate / Media, kit inspector, composed screens
-- `/compliance` — Safety-by-default story
-- `/develop` — Get started → docs
+- `/`: live Home screen with the look switcher, six looks, driving restrictions, locked safety tier, two toolkits, AOSP bar
+- `/looks`: one look at a time on Home / Media / Climate, with its token values (`?look=warm`)
+- `/kit`: primitives, cards and reference screens, live in any look
+- `/develop`: module status and dependencies, Gradle and Soong paths, quality gates, agent skills
+
+The v1 routes (`/foundations`, `/use-cases`, `/components`, `/compliance`)
+redirect permanently (see `next.config.ts`).
 
 ## Local development
 
@@ -60,12 +62,9 @@ keep docs on `decoupled-dev.github.io/cabin/`.
 **Authoritative craft brief:** [DESIGN.md](./DESIGN.md) — read before changing
 layout, color, motion, or copy (anti-vibecode).
 
-- Night-leaning default with Day/Night segmented control in the header (Cabin day/night story)
-- Semantic color roles aligned with Cabin (primary green, charging, climate)
-- Typography: Syne (display) + Source Sans 3 (body)
-- Hero visual: one instrument composition (status + content + system) with brand story and HMI tiles
-- Motion: short Material-like brand/entrance and reveals — no ambient blob loops
-- Palette: night cabin black + forest/teal accents — safety warning/error/charging stay crisp at night; domain accents off body copy; no purple brand wash
+- The site wears the Quiet look (the default preset): paper in day, warm graphite at night, one scheme toggle in the header
+- Manrope for the site; IBM Plex Mono for labels; each look's own typeface inside its screens
+- The HMI renderer (`src/components/hmi/`) draws the reference screens at 1920 × 720 dp and scales them to fit
 
 ## Explicit non-goals
 

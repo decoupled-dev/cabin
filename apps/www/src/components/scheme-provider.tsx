@@ -43,9 +43,16 @@ function readStoredScheme(): Scheme {
   return stored === "day" || stored === "night" ? stored : "night";
 }
 
+/** The site wears the Quiet look; its scheme follows the one header toggle. */
+function applyScheme(scheme: Scheme) {
+  const root = document.documentElement;
+  root.setAttribute("data-scheme", scheme);
+  root.setAttribute("data-cabin-scheme", scheme);
+}
+
 function writeScheme(scheme: Scheme) {
   window.localStorage.setItem(STORAGE_KEY, scheme);
-  document.documentElement.setAttribute("data-scheme", scheme);
+  applyScheme(scheme);
   emit();
 }
 
@@ -57,7 +64,7 @@ export function SchemeProvider({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-scheme", scheme);
+    applyScheme(scheme);
   }, [scheme]);
 
   const setScheme = useCallback((next: Scheme) => {

@@ -11,7 +11,9 @@ When editing the marketing site, follow the authoritative craft brief:
 
 → **[apps/www/DESIGN.md](../../apps/www/DESIGN.md)** (anti-vibecode / craft checklist)
 
-That brief locks brand (night cabin + forest primary), bans generic AI landing
-patterns, and requires day/night, HMI preview fidelity, and calm automotive copy.
+That brief (v2) puts the live reference screens first: the site wears the
+Quiet look, renders Home / Media / Climate in all six looks from generated
+tokens, bans generic AI landing patterns, and requires honest status and calm
+automotive copy.
 The docs shell stays restrained OSS documentation chrome — it is not governed by
 the marketing DESIGN.md.

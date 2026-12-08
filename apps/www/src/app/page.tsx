@@ -1,170 +1,122 @@
-import { ButtonLink } from "@/components/button-link";
-import { CabinHmiPreview } from "@/components/cabin-hmi-preview";
-import { Reveal } from "@/components/reveal";
-import { InstrumentWell } from "@/components/instrument-frame";
-import { PageFrame, SectionHeading } from "@/components/site-chrome";
-import { DOCS_URL } from "@/lib/site";
+import Link from "next/link";
+import { Configurator, HeroBento, LockedSafety, SafetyGear } from "@/components/home-sections";
+import { GITHUB_URL } from "@/lib/site";
 
-const reasons = [
-  {
-    title: "Built for the road",
-    body: "Driving state, distraction limits, glance budgets, and day/night cabin light are first-class — not afterthoughts.",
-  },
-  {
-    title: "Compose and Views",
-    body: "Two skins, one language. Views for system UI; a Material 3 Compose kit and reference screens for apps — sharing tokens and the Restriction Engine.",
-  },
-  {
-    title: "Theme, don't redesign",
-    body: "Six look presets over one token schema, Quiet by default. Warning, error, and charging stay locked in every look.",
-  },
-] as const;
-
-const pillars = [
-  {
-    name: "Glanceable",
-    copy: "Readable in under a second — at speed, day or night.",
-  },
-  {
-    name: "Quiet",
-    copy: "Fewer elements. Stronger hierarchy. Motion that earns trust.",
-  },
-  {
-    name: "Safe by default",
-    copy: "Driving and UX restrictions shape the UI — not a bolt-on.",
-  },
-  {
-    name: "One language, two skins",
-    copy: "Compose and Views share meaning; OEM brand sits on tokens.",
-  },
-  {
-    name: "Thin by design",
-    copy: "Adopt one module without dragging the rest into the image.",
-  },
-] as const;
+const SPECS: [string, string][] = [
+  ["Toolkits", "Jetpack Compose on Material 3 · Android Views"],
+  ["Build", "Soong against AOSP prebuilts · Gradle"],
+  ["Modules", "Seven, no umbrella. Adopt one at a time"],
+  ["Looks", "Quiet (default), Precision, Warm, Glass, Graphic, Mono"],
+  ["Touch target", "76 dp minimum, every look"],
+  ["Safety tier", "Warning, error, charging. Locked across looks"],
+  ["Driving rules", "Restriction Engine over CarUxRestrictions, fails closed"],
+  ["Dependencies", "No Google Mobile Services, no network, no bundled fonts"],
+  ["License", "Apache-2.0"],
+  ["Status", "Tokens, compliance, Views: Alpha. Compose, screens: Experimental"],
+];
 
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate bg-background px-4 pb-10 pt-5 sm:px-6 sm:pb-12 sm:pt-6 lg:px-8 lg:pb-14 lg:pt-7">
-        <CabinHmiPreview>
-          <h1 className="font-display text-display text-on-surface animate-brand-in">
-            Cabin
-          </h1>
-          <p
-            className="mt-4 max-w-lg font-display text-headline text-on-surface animate-fade-rise text-balance"
-            style={{ animationDelay: "60ms" }}
-          >
-            The design platform for the automobile cabin
-          </p>
-          <p
-            className="mt-4 max-w-md text-body text-on-surface-variant animate-fade-rise text-balance"
-            style={{ animationDelay: "100ms" }}
-          >
-            Material Design 3–class craft for Android Automotive OS — calm,
-            legible, inevitable. Dual-stack UI with compliance as design
-            material.
-          </p>
-          <div
-            className="mt-8 flex flex-wrap items-center gap-3 animate-fade-rise"
-            style={{ animationDelay: "140ms" }}
-          >
-            <ButtonLink href="/develop">Get started</ButtonLink>
-            <ButtonLink href="/use-cases" variant="secondary">
-              Use cases
-            </ButtonLink>
+      <HeroBento />
+      <Configurator />
+      <SafetyGear />
+      <LockedSafety />
+
+      <section className="container-site mt-36">
+        <h2 className="max-w-[20ch] text-display">Compose for apps, Views for the platform</h2>
+        <p className="mt-5 max-w-[60ch] text-lead text-ink-2">
+          Both read the same tokens and ask the same Restriction Engine. SystemUI and build-tree code stay on Views
+          and Soong.
+        </p>
+        <div className="mt-12 grid gap-2 lg:grid-cols-2">
+          <CodeTile
+            label="Apps · Jetpack Compose"
+            status="Experimental"
+            code={`CabinTheme(look = CabinLook.Warm) {
+    CabinScreenFrame(status, climate, onClimateAction,
+        dockItems, selectedDestination, onDestinationSelect) {
+        CabinHomeSplitScreen(
+            media, onMediaAction,
+            energy, quickControls, onQuickControlChange,
+            nextTurn = nextTurn,
+        )
+    }
+}`}
+          />
+          <CodeTile
+            label="SystemUI · Views + Soong"
+            status="Alpha"
+            code={`// Android.bp
+android_app {
+    name: "MyCarSystemUI",
+    static_libs: [
+        "CabinTokens",
+        "CabinCompliance",
+        "CabinViews",
+    ],
+}
+
+<!-- themes.xml -->
+<style name="Theme.MyCar" parent="Theme.Cabin" />`}
+          />
+        </div>
+      </section>
+
+      <section className="container-site mt-36">
+        <div className="grid gap-10 xl:grid-cols-12">
+          <div className="xl:col-span-4">
+            <h2 className="text-display">Specifications</h2>
+            <p className="mt-5 max-w-[34ch] text-caption text-ink-3">
+              Built to the bar AOSP sets for code that ships inside the platform, and checked in CI.
+            </p>
           </div>
-        </CabinHmiPreview>
-      </section>
-
-      <section className="border-t border-[var(--outline-subtle)] bg-background">
-        <PageFrame className="py-16 sm:py-20">
-          <Reveal>
-            <SectionHeading
-              kicker="Why Cabin"
-              title="Not Material with bigger buttons — an automotive-native system Android teams already understand."
-            />
-          </Reveal>
-          <Reveal className="mt-10" delayMs={40}>
-            <InstrumentWell>
-              <div className="grid md:grid-cols-3">
-                {reasons.map((item, i) => (
-                  <article
-                    key={item.title}
-                    className={`px-6 py-7 sm:px-7 ${
-                      i > 0
-                        ? "border-t border-[var(--outline-subtle)] md:border-t-0 md:border-l"
-                        : ""
-                    }`}
-                  >
-                    <p className="text-status tabular-nums text-primary">
-                      0{i + 1}
-                    </p>
-                    <h3 className="mt-4 font-display text-title text-on-surface">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-body text-on-surface-variant">
-                      {item.body}
-                    </p>
-                  </article>
-                ))}
+          <dl className="xl:col-span-8">
+            {SPECS.map(([k, v]) => (
+              <div key={k} className="grid gap-1 border-t border-line py-5 sm:grid-cols-[220px_1fr] sm:gap-8">
+                <dt className="text-caption text-ink-3">{k}</dt>
+                <dd className="text-[1.0625rem] font-medium">{v}</dd>
               </div>
-            </InstrumentWell>
-          </Reveal>
-        </PageFrame>
-      </section>
-
-      <section className="border-t border-[var(--outline-subtle)]">
-        <PageFrame className="py-16 sm:py-20">
-          <Reveal>
-            <SectionHeading
-              kicker="Product pillars"
-              title="Every surface must pass."
-            />
-          </Reveal>
-          <ol className="mt-10 grid gap-0 border-t border-[var(--outline-subtle)] sm:grid-cols-2 lg:grid-cols-5">
-            {pillars.map((pillar, i) => (
-              <li
-                key={pillar.name}
-                className="h-full border-b border-[var(--outline-subtle)] py-6 sm:border-r sm:px-5 lg:border-b-0 first:sm:pl-0 last:sm:border-r-0 last:sm:pr-0"
-              >
-                <Reveal delayMs={Math.min(i * 30, 90)}>
-                  <p className="text-status tabular-nums text-primary">
-                    0{i + 1}
-                  </p>
-                  <h3 className="mt-3 font-display text-title text-on-surface">
-                    {pillar.name}
-                  </h3>
-                  <p className="mt-2 text-status text-on-surface-variant">
-                    {pillar.copy}
-                  </p>
-                </Reveal>
-              </li>
             ))}
-          </ol>
-        </PageFrame>
+          </dl>
+        </div>
       </section>
 
-      <section className="border-t border-[var(--outline-subtle)] bg-[var(--hmi-bezel)]">
-        <PageFrame className="flex flex-col gap-8 py-16 sm:flex-row sm:items-end sm:justify-between sm:py-20">
-          <Reveal>
-            <SectionHeading
-              kicker="Next"
-              title="Explore use cases, foundations, or jump to developer docs."
-            />
-          </Reveal>
-          <Reveal delayMs={40}>
+      <section className="mx-2 mt-36 overflow-hidden rounded-xl bg-surface">
+        <div className="flex flex-col gap-10 px-6 py-20 sm:px-10 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="max-w-[14ch] text-hero">Start with the tokens</h2>
+          <div className="flex flex-col gap-6 lg:items-end">
+            <p className="max-w-[40ch] text-caption text-ink-3 lg:text-right">
+              Not on Maven Central yet. Build from source, or sync the repo into your AOSP tree.
+            </p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/use-cases" variant="secondary">
-                Use cases
-              </ButtonLink>
-              <ButtonLink href={DOCS_URL} external>
-                Open docs
-              </ButtonLink>
+              <Link
+                href="/develop"
+                className="inline-flex h-12 items-center rounded-full bg-accent px-7 text-[0.9375rem] font-semibold text-on-accent transition-opacity hover:opacity-90"
+              >
+                Get started
+              </Link>
+              <a href={GITHUB_URL} className="btn-secondary">
+                View on GitHub
+              </a>
             </div>
-          </Reveal>
-        </PageFrame>
+          </div>
+        </div>
       </section>
     </>
+  );
+}
+
+function CodeTile({ label, status, code }: { label: string; status: string; code: string }) {
+  return (
+    <div className="flex flex-col overflow-hidden rounded-xl bg-surface">
+      <div className="flex items-center justify-between px-6 pt-5">
+        <span className="text-caption font-semibold">{label}</span>
+        <span className="text-caption text-ink-3">{status}</span>
+      </div>
+      <pre className="overflow-x-auto px-6 pb-7 pt-5 font-mono text-[0.8125rem] leading-[1.75] text-ink-2">
+        <code>{code}</code>
+      </pre>
+    </div>
   );
 }

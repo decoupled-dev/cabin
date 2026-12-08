@@ -1,191 +1,182 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/button-link";
-import { Reveal } from "@/components/reveal";
-import { InstrumentWell } from "@/components/instrument-frame";
-import { PageFrame, SectionHeading } from "@/components/site-chrome";
-import { CATALOG_URL, DOCS_URL, GITHUB_URL } from "@/lib/site";
+import { GlyphArrowRight } from "@/components/glyphs";
+import { PageHead, Section, SectionHead } from "@/components/section";
+import { CATALOG_URL, DOCS_URL, GITHUB_URL, SKILLS_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Develop",
   description:
-    "Get started with Cabin — tokens, Restriction Engine, Theme Kit, the Material 3 Compose kit, reference screens, and dual Gradle/Soong distribution.",
+    "Adopt Cabin one module at a time: Gradle for apps, Soong for SystemUI and the build tree. Module status, dependencies and quality gates.",
 };
 
-const steps = [
-  {
-    title: "Read the contracts",
-    body: "Start with vision, MVP v0.1, and ADR 0006 (Material 3 base, six looks, three tiers) so library scope stays deliberate and thin.",
-  },
-  {
-    title: "Tokens, compliance, chrome",
-    body: "Alpha: cabin-tokens, cabin-compliance, cabin-views (Theme Kit + System/Status bars). Experimental: cabin-foundation, cabin-compose (Material 3 theme, looks, kit), cabin-screens (Home / Media / Climate), cabin-gauges.",
-  },
-  {
-    title: "Pick your consumption path",
-    body: "Apps: Gradle / Maven. SystemUI and build-tree: Soong Android.bp — Views-first, never Gradle-implementation into platform chrome. Compose and screens are app dependencies only.",
-  },
+const MODULES = [
+  { gradle: "cabin-tokens", soong: "CabinTokens", status: "Alpha", deps: "None", use: "Apps and platform" },
+  { gradle: "cabin-compliance", soong: "CabinCompliance", status: "Alpha", deps: "tokens", use: "Apps and platform" },
+  { gradle: "cabin-views", soong: "CabinViews", status: "Alpha", deps: "tokens, compliance, foundation", use: "SystemUI, platform apps" },
+  { gradle: "cabin-foundation", soong: "CabinFoundation", status: "Experimental", deps: "tokens, compliance", use: "Pulled in by Views and Compose" },
+  { gradle: "cabin-compose", soong: "CabinCompose", status: "Experimental", deps: "tokens, compliance, foundation, Material 3", use: "Apps" },
+  { gradle: "cabin-screens", soong: "CabinScreens", status: "Experimental", deps: "compose", use: "Apps only" },
+  { gradle: "cabin-gauges", soong: "CabinGauges", status: "Experimental", deps: "tokens, compliance, foundation, compose", use: "Cluster apps only" },
 ] as const;
 
 export default function DevelopPage() {
   return (
-    <div className="bg-background">
-      <PageFrame className="pb-24 pt-14 sm:pt-20">
-        <Reveal>
-          <SectionHeading
-            as="h1"
-            size="display"
-            kicker="Develop"
-            title="Build on Cabin"
+    <>
+      <PageHead
+        eyebrow="Develop"
+        title="Adopt one module at a time."
+        body="Gradle for apps, Soong for SystemUI and the build tree. Take the tokens alone, or the whole kit. Nothing pulls in what you didn't ask for."
+      />
+
+      <section className="container-site mt-14">
+        <div className="flex flex-col gap-3 rounded-3xl bg-surface p-6 ring-1 ring-inset ring-line md:flex-row md:items-center md:gap-8 md:p-8">
+          <span className="shrink-0 rounded-full bg-accent-container px-3 py-1 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-on-accent-container">
+            Status
+          </span>
+          <p className="text-small text-ink-2">
+            Tokens, compliance and Views are <strong className="font-semibold text-ink">Alpha</strong>. Foundation,
+            Compose, screens and gauges are <strong className="font-semibold text-ink">Experimental</strong>. Nothing
+            is on Maven Central yet: build from source, or sync the repo into your tree.
+          </p>
+        </div>
+      </section>
+
+      <Section className="!mt-24">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Path
+            label="Apps"
+            title="Jetpack Compose, with Gradle"
+            body="Material 3 kit, look presets and reference screens. Try everything in the catalog Showcase first."
+            code={`git clone ${GITHUB_URL}
+cd cabin
+./gradlew :catalog:installDebug
+
+// build.gradle.kts (coordinates planned)
+implementation("dev.decoupled.cabin:cabin-compose")`}
           />
-          <p className="mt-5 max-w-2xl text-body text-on-surface-variant text-balance">
-            Developer documentation lives on the docs site — this marketing
-            surface stays focused on the product story. Deep-link when you are
-            ready to integrate.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href={DOCS_URL} external>
-              Open developer docs
-            </ButtonLink>
-            <ButtonLink href={GITHUB_URL} variant="secondary" external>
-              View on GitHub
-            </ButtonLink>
-          </div>
-        </Reveal>
+          <Path
+            label="Platform"
+            title="Views and Soong, for SystemUI"
+            body="Platform chrome stays on Views. Sync Cabin as a repo project and depend on the thin Soong modules."
+            code={`# repo manifest (illustrative path)
+<project path="external/cabin" … />
 
-        <ol className="mt-16 grid gap-0 md:grid-cols-3">
-          {steps.map((step, i) => (
-            <li
-              key={step.title}
-              className={`border-[var(--outline-subtle)] py-8 ${
-                i > 0
-                  ? "border-t md:border-t-0 md:border-l md:pl-8"
-                  : "md:pr-8"
-              } ${i === 1 ? "md:px-8" : ""}`}
-            >
-              <Reveal delayMs={Math.min(i * 40, 80)}>
-                <p className="text-status tabular-nums text-primary">
-                  Step {i + 1}
-                </p>
-                <h2 className="mt-3 font-display text-title text-on-surface">
-                  {step.title}
-                </h2>
-                <p className="mt-3 text-body text-on-surface-variant">
-                  {step.body}
-                </p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+// Android.bp
+static_libs: ["CabinTokens", "CabinCompliance", "CabinViews"]
 
-        <Reveal className="mt-8">
-          <InstrumentWell>
-            <div className="grid gap-0 lg:grid-cols-2">
-              <div className="border-b border-[var(--outline-subtle)] px-6 py-8 lg:border-b-0 lg:border-r">
-                <h2 className="font-display text-headline text-on-surface">
-                  Dual distribution
-                </h2>
-                <p className="mt-3 text-body text-on-surface-variant">
-                  Thin artifacts by design. Samples, catalog, and websites never
-                  leak into product images.
-                </p>
-              </div>
-              <dl className="grid gap-0 sm:grid-cols-2">
-                <div className="border-b border-[var(--outline-subtle)] px-6 py-8 sm:border-b-0 sm:border-r">
-                  <dt className="kicker text-on-surface-variant">
-                    App developers
-                  </dt>
-                  <dd className="mt-3 text-body text-on-surface">
-                    Gradle → Maven
-                    <br />
-                    <span className="text-status text-on-surface-variant">
-                      cabin-tokens · cabin-compliance · cabin-views ·
-                      cabin-compose · cabin-screens
-                    </span>
-                  </dd>
-                </div>
-                <div className="px-6 py-8">
-                  <dt className="kicker text-on-surface-variant">
-                    Platform / SystemUI
-                  </dt>
-                  <dd className="mt-3 text-body text-on-surface">
-                    Soong → Android.bp
-                    <br />
-                    <span className="text-status text-on-surface-variant">
-                      CabinTokens · CabinCompliance · CabinViews
-                    </span>
-                    <br />
-                    <span className="text-status text-on-surface-variant">
-                      Apps in the tree: CabinCompose · CabinScreens
-                    </span>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </InstrumentWell>
-        </Reveal>
+# compile against your tree, no writes to it
+python3 tools/aosp_compile_check.py --aosp <tree>`}
+          />
+        </div>
+      </Section>
 
-        <Reveal className="mt-8">
-          <InstrumentWell>
-            <div className="px-6 py-8">
-              <h2 className="font-display text-headline text-on-surface">
-                Toward external/cabin
-              </h2>
-              <p className="mt-3 max-w-2xl text-body text-on-surface-variant">
-                The long-term target is an AOSP drop next to car-ui-lib and the
-                AAOS OEM design tokens. Look roles use the same Material 3 names
-                as those tokens.
-              </p>
-            </div>
-            <dl className="grid border-t border-[var(--outline-subtle)] sm:grid-cols-3">
-              {[
-                {
-                  label: "Verified",
-                  value:
-                    "All seven Soong modules compile with an AOSP 17 tree's own toolchain, against AOSP prebuilts only.",
-                },
-                {
-                  label: "Enforced",
-                  value:
-                    "Apache-2.0 headers, no GMS or bundled fonts, token-only color, thin Soong deps — checked by the quality pipeline in CI.",
-                },
-                {
-                  label: "Planned",
-                  value:
-                    "A full m build in a clean tree, a public API dump, and one OEM design token RRO per look.",
-                },
-              ].map((cell, i) => (
-                <div
-                  key={cell.label}
-                  className={`px-6 py-6 ${
-                    i > 0
-                      ? "border-t border-[var(--outline-subtle)] sm:border-t-0 sm:border-l"
-                      : ""
-                  }`}
-                >
-                  <dt className="kicker text-on-surface-variant">{cell.label}</dt>
-                  <dd className="mt-3 text-status text-on-surface">{cell.value}</dd>
-                </div>
+      <Section>
+        <SectionHead
+          eyebrow="Modules"
+          title="Seven modules, no umbrella."
+          body="Tokens, compliance and foundation carry no UI framework. Compose and Views never depend on each other. Screens and gauges are opt-in and never ship into SystemUI."
+        />
+        <div className="mt-14 overflow-x-auto rounded-3xl ring-1 ring-inset ring-line">
+          <table className="w-full min-w-[760px] text-left text-small">
+            <thead className="text-ink-3">
+              <tr className="border-b border-line">
+                <th className="px-6 py-4 font-medium">Gradle</th>
+                <th className="px-6 py-4 font-medium">Soong</th>
+                <th className="px-6 py-4 font-medium">Status</th>
+                <th className="px-6 py-4 font-medium">Depends on</th>
+                <th className="px-6 py-4 font-medium">Use in</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MODULES.map((m) => (
+                <tr key={m.gradle} className="border-b border-line last:border-0">
+                  <td className="px-6 py-4 font-mono text-[0.8125rem] text-ink">{m.gradle}</td>
+                  <td className="px-6 py-4 font-mono text-[0.8125rem] text-ink-2">{m.soong}</td>
+                  <td className="px-6 py-4">
+                    <span
+                      className={`rounded-full px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.06em] ${
+                        m.status === "Alpha" ? "bg-accent-container text-on-accent-container" : "text-ink-3 ring-1 ring-inset ring-line"
+                      }`}
+                    >
+                      {m.status}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 text-ink-2">{m.deps}</td>
+                  <td className="px-6 py-4 text-ink-2">{m.use}</td>
+                </tr>
               ))}
-            </dl>
-          </InstrumentWell>
-        </Reveal>
+            </tbody>
+          </table>
+        </div>
+      </Section>
 
-        <Reveal className="mt-10">
-          <p className="max-w-2xl text-body text-on-surface-variant text-balance">
-            See the kit running in{" "}
-            <a
-              href={CATALOG_URL}
-              className="text-on-surface underline-offset-4 hover:underline"
-              rel="noreferrer"
-            >
-              the catalog Showcase
-            </a>
-            : Home, Media, and Climate in each look, day and night, stepping
-            from Parked to Restricted. Sample only — never a cabin-* or
-            SystemUI dependency.
-          </p>
-        </Reveal>
-      </PageFrame>
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow">Quality</p>
+            <h2 className="mt-5 text-headline">The rules are checked, not just written.</h2>
+            <p className="mt-4 max-w-[52ch] text-small text-ink-2">
+              One script runs the same gates locally and in CI: token and component drift, license headers, thin
+              Soong dependencies, no color literals, detekt, Android Lint, public API dumps and unit tests.
+            </p>
+            <pre className="code-block mt-6 ring-1 ring-inset ring-line">
+              <code>{`tools/quality.sh fast     # Cabin rules, under a second
+tools/quality.sh static   # + detekt, Lint, API check
+tools/quality.sh          # everything, incl. unit tests`}</code>
+            </pre>
+          </div>
+          <div>
+            <p className="eyebrow">For coding agents</p>
+            <h2 className="mt-5 text-headline">Written to be read by agents too.</h2>
+            <p className="mt-4 max-w-[52ch] text-small text-ink-2">
+              Cabin ships agent skills for tokens, compliance, Compose, Views, Soong and component specs, plus an{" "}
+              <code className="font-mono text-[0.8125rem]">llms.txt</code> map. An agent building a car UI gets the
+              same rules a person does.
+            </p>
+            <pre className="code-block mt-6 ring-1 ring-inset ring-line">
+              <code>{`skills/
+  cabin-overview/     cabin-compose/
+  cabin-tokens/       cabin-views/
+  cabin-compliance/   cabin-soong/
+  cabin-component-spec/`}</code>
+            </pre>
+          </div>
+        </div>
+      </Section>
+
+      <section className="container-site mt-36">
+        <div className="grid gap-px overflow-hidden rounded-3xl bg-line ring-1 ring-inset ring-line md:grid-cols-4">
+          <LinkTile href={DOCS_URL} title="Documentation" body="Specs, ADRs, adoption guides." />
+          <LinkTile href={GITHUB_URL} title="Source" body="Apache-2.0 on GitHub." />
+          <LinkTile href={CATALOG_URL} title="Catalog sample" body="Every look, day and night, parked to driving." />
+          <LinkTile href={SKILLS_URL} title="Agent skills" body="Load them in your coding agent." />
+        </div>
+      </section>
+    </>
+  );
+}
+
+function Path({ label, title, body, code }: { label: string; title: string; body: string; code: string }) {
+  return (
+    <div className="flex flex-col rounded-3xl bg-surface p-7 ring-1 ring-inset ring-line md:p-9">
+      <p className="eyebrow">{label}</p>
+      <h2 className="mt-4 text-headline">{title}</h2>
+      <p className="mt-3 text-small text-ink-2">{body}</p>
+      <pre className="mt-8 overflow-x-auto rounded-2xl bg-bg p-5 font-mono text-[0.8125rem] leading-[1.75] text-ink-2 ring-1 ring-inset ring-line">
+        <code>{code}</code>
+      </pre>
     </div>
+  );
+}
+
+function LinkTile({ href, title, body }: { href: string; title: string; body: string }) {
+  return (
+    <a href={href} className="group flex flex-col justify-between gap-10 bg-bg p-7 transition-colors duration-200 hover:bg-surface">
+      <GlyphArrowRight className="size-5 -rotate-45 text-ink-3 transition-colors group-hover:text-ink" />
+      <div>
+        <h3 className="text-title">{title}</h3>
+        <p className="mt-1 text-small text-ink-3">{body}</p>
+      </div>
+    </a>
   );
 }

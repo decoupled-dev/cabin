@@ -1,194 +1,94 @@
-@import "../styles/cabin.tokens.css";
 @import "../styles/cabin.looks.css";
+@import "../styles/hmi.css";
+@import "../styles/kit.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /*
-  Cabin marketing site styles.
-  Semantic / scheme color roles come from generated CSS (tokens/cabin.tokens.json).
-  Do not hand-edit cabin roles — regenerate: python3 tools/generate_cabin_tokens.py
-  This app does NOT depend on Android cabin-* modules.
+  Cabin marketing site. The site wears the Quiet look (the default preset):
+  every site color is a Quiet role from generated cabin.looks.css, set on
+  <html data-cabin-look="quiet" data-cabin-scheme="…">. Day/night follows the
+  one header toggle. Presentation-only derivations use color-mix; no hex.
+  Regenerate roles with: python3 tools/generate_cabin_tokens.py
 */
 
-:root,
+:root {
+  --site-bg: var(--cabin-look-background);
+  --site-surface: var(--cabin-look-surface);
+  --site-surface-high: var(--cabin-look-surface-container-high);
+  --site-line: color-mix(in oklab, var(--cabin-look-on-surface) 12%, transparent);
+  --site-line-strong: var(--cabin-look-outline);
+  --site-ink: var(--cabin-look-on-surface);
+  --site-ink-2: var(--cabin-look-on-surface-variant);
+  --site-ink-3: var(--cabin-look-on-surface-muted);
+  --site-accent: var(--cabin-look-primary);
+  --site-on-accent: var(--cabin-look-on-primary);
+  --site-accent-container: var(--cabin-look-primary-container);
+  --site-on-accent-container: var(--cabin-look-on-primary-container);
+  --site-header: color-mix(in oklab, var(--cabin-look-background) 86%, transparent);
+  --site-stage: color-mix(in oklab, var(--cabin-look-background) 70%, var(--cabin-look-surface));
+  --site-shadow: 0 1px 0 color-mix(in oklab, var(--cabin-look-on-surface) 6%, transparent),
+    0 40px 80px -30px color-mix(in oklab, black 55%, transparent);
+}
+
 [data-scheme="night"] {
   color-scheme: dark;
-
-  /* Presentation-only (not in Android stub) — derived from generated roles, no hand hex */
-  --background: color-mix(in srgb, var(--surface) 54%, black);
-  --surface-high: color-mix(in srgb, var(--surface) 82%, var(--on-surface));
-  --on-surface-variant: color-mix(in srgb, var(--on-surface) 58%, var(--surface));
-  --outline-subtle: color-mix(in srgb, var(--on-surface) 10%, transparent);
-  /* Night brand: quiet forest lift from semantic primary — glanceable, not neon */
-  --primary: color-mix(in srgb, var(--cabin-color-semantic-primary) 72%, white);
-  --primary-container: var(--cabin-color-semantic-primary);
-  --on-primary: color-mix(in srgb, var(--cabin-color-semantic-on-primary) 12%, black);
-  --hmi-bezel: color-mix(in srgb, var(--surface) 42%, black);
-  --elev-1: 0 1px 0 color-mix(in srgb, var(--on-surface) 4%, transparent),
-    0 8px 20px color-mix(in srgb, black 38%, transparent);
-  --elev-2: 0 1px 0 color-mix(in srgb, var(--on-surface) 5%, transparent),
-    0 16px 36px color-mix(in srgb, black 46%, transparent);
-  --nav-bg: color-mix(in srgb, var(--background) 97%, var(--surface));
-  --foreground: var(--on-surface);
-  --rail: var(--primary);
-  --control-fill: color-mix(in srgb, var(--surface-high) 88%, var(--surface));
 }
 
 [data-scheme="day"] {
   color-scheme: light;
-
-  --background: color-mix(in srgb, var(--surface) 82%, var(--outline));
-  --surface-high: var(--container);
-  --on-surface-variant: color-mix(in srgb, var(--on-surface) 52%, var(--surface));
-  --outline-subtle: color-mix(in srgb, var(--on-surface) 12%, transparent);
-  --primary: var(--cabin-color-semantic-primary);
-  --primary-container: color-mix(in srgb, var(--cabin-color-semantic-primary) 88%, white);
-  --on-primary: var(--cabin-color-semantic-on-primary);
-  --hmi-bezel: color-mix(in srgb, var(--surface-variant) 62%, var(--outline));
-  --elev-1: 0 1px 0 color-mix(in srgb, white 70%, transparent),
-    0 6px 16px color-mix(in srgb, var(--on-surface) 7%, transparent);
-  --elev-2: 0 1px 0 color-mix(in srgb, white 85%, transparent),
-    0 14px 28px color-mix(in srgb, var(--on-surface) 11%, transparent);
-  --nav-bg: color-mix(in srgb, var(--surface) 96%, white);
-  --foreground: var(--on-surface);
-  --rail: var(--primary);
-  --control-fill: var(--container);
+  --site-shadow: 0 1px 0 color-mix(in oklab, white 70%, transparent),
+    0 40px 80px -36px color-mix(in oklab, var(--cabin-look-on-surface) 30%, transparent);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--on-surface);
-  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--site-bg);
+  color: var(--site-ink);
+  font-family: var(--font-hanken), system-ui, sans-serif;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+  transition: background-color 420ms cubic-bezier(0.2, 0, 0, 1), color 420ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--primary) 38%, transparent);
-  color: var(--on-surface);
+  background: color-mix(in oklab, var(--site-accent) 40%, transparent);
+  color: var(--site-ink);
 }
 
 :focus-visible {
-  outline: var(--cabin-focus-ring-width) solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
 }
 
 @layer components {
-  /* Kit primitives demo: native range drawn as a Cabin slider thumb. */
-  .cabin-range {
-    appearance: none;
-    height: 3rem;
-    background: transparent;
+  .container-site {
+    @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10;
   }
 
-  .cabin-range::-webkit-slider-runnable-track {
-    background: transparent;
+  .eyebrow {
+    @apply text-caption font-medium text-ink-3;
   }
 
-  .cabin-range::-moz-range-track {
-    background: transparent;
+  .link-quiet {
+    @apply text-ink-2 underline decoration-line underline-offset-[6px] transition-colors duration-200 hover:text-ink hover:decoration-ink-3;
   }
 
-  .cabin-range::-webkit-slider-thumb {
-    appearance: none;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 9999px;
-    background: var(--primary);
-    border: 3px solid var(--surface);
+  .btn-primary {
+    @apply inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[0.9375rem] font-semibold text-bg transition-[transform,opacity] duration-200 ease-cabin hover:opacity-90 active:scale-[0.98];
   }
 
-  .cabin-range::-moz-range-thumb {
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 9999px;
-    background: var(--primary);
-    border: 3px solid var(--surface);
+  .btn-secondary {
+    @apply inline-flex h-12 items-center gap-2 rounded-full px-5 text-[0.9375rem] font-semibold text-ink-2 ring-1 ring-inset ring-line-strong transition-colors duration-200 hover:text-ink hover:ring-ink-3;
   }
 
-  .cabin-range:disabled::-webkit-slider-thumb {
-    background: var(--on-surface-variant);
-  }
-
-  .cabin-range:disabled::-moz-range-thumb {
-    background: var(--on-surface-variant);
-  }
-
-  .kicker {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    line-height: 1.3;
-    text-transform: uppercase;
-  }
-
-  .page-frame {
-    margin-inline: auto;
-    width: 100%;
-    max-width: 76rem;
-    padding-inline: 1.25rem;
-  }
-
-  @media (min-width: 640px) {
-    .page-frame {
-      padding-inline: 2rem;
-    }
-  }
-
-  .instrument {
-    overflow: hidden;
-    border: 1px solid var(--outline-subtle);
-    border-radius: 0.75rem;
-    background: var(--hmi-bezel);
-    box-shadow: var(--elev-2);
-  }
-
-  .instrument-well {
-    overflow: hidden;
-    border: 1px solid var(--outline-subtle);
-    border-radius: 0.5rem;
-    background: var(--surface);
-  }
-
-  .hairline {
-    border-color: var(--outline-subtle);
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 400ms cubic-bezier(0.2, 0, 0, 1),
-      transform 400ms cubic-bezier(0.2, 0, 0, 1);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Foundations motion demo — duration comes from token var inline */
-@keyframes cabin-pulse {
-  from {
-    opacity: 0.35;
-    transform: scale(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
+  .code-block {
+    @apply overflow-x-auto rounded-xl bg-surface p-6 font-mono text-[0.8125rem] leading-[1.75] text-ink-2;
   }
 }
 
@@ -196,19 +96,10 @@ body {
   html {
     scroll-behavior: auto;
   }
-
-  .reveal,
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .animate-fade-rise,
-  .animate-brand-in,
-  .animate-fade-in,
-  .animate-hmi-line,
-  .animate-rail-in {
-    animation: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
   }
 }

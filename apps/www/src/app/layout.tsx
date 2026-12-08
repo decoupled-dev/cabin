@@ -1,64 +1,102 @@
 import type { Metadata } from "next";
-import { Syne, Source_Sans_3 } from "next/font/google";
+import {
+  Figtree,
+  Hanken_Grotesk,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  Instrument_Sans,
+  Instrument_Serif,
+  Manrope,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+} from "next/font/google";
 import { SchemeProvider } from "@/components/scheme-provider";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { SiteRail } from "@/components/site-rail";
 import "./globals.css";
 
-const display = Syne({
+/*
+ * Hanken Grotesk is the site face. The other families are the look presets'
+ * typefaces (tokens/cabin.tokens.json), loaded only so the
+ * HMI renders can show each look honestly; they are not preloaded.
+ */
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap", preload: false });
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-display",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
-  weight: ["600", "700", "800"],
+});
+const plex = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-plex",
+  display: "swap",
+  preload: false,
+});
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", preload: false });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap", preload: false });
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap", preload: false });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap", preload: false });
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
+  display: "swap",
+  preload: false,
 });
 
-const body = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
+
+const fontVars = [hanken, manrope, plexMono, plex, jakarta, figtree, grotesk, instrument, instrumentSerif]
+  .map((f) => f.variable)
+  .join(" ");
 
 export const metadata: Metadata = {
   title: {
-    default: "Cabin — Design language for the automobile cabin",
+    default: "Cabin: the design language for Android Automotive",
     template: "%s · Cabin",
   },
   description:
-    "Cabin is an open-source AAOS design language and dual UI kit — glanceable, quiet, and safe by default. Compose and Views as peers, with compliance built in.",
+    "Cabin is an open-source design language and UI kit for Android Automotive OS. Carmakers theme it with tokens instead of redesigning it, and driving restrictions are built into every control.",
   metadataBase: new URL("https://cabin.decoupled.dev"),
   openGraph: {
-    title: "Cabin — Design language for the automobile cabin",
+    title: "Cabin: the design language for Android Automotive",
     description:
-      "Material Design 3–class craft for Android Automotive OS. Quiet, premium, compliance-first.",
+      "Open-source design language and UI kit for AAOS. Six looks over one token schema, Compose and Views, compliance built in.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/* Applies the stored scheme before first paint, so day visitors don't see a night flash. */
+const schemeScript = `try{var s=localStorage.getItem("cabin-www-scheme");if(s==="day"||s==="night"){var d=document.documentElement;d.setAttribute("data-scheme",s);d.setAttribute("data-cabin-scheme",s)}}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
       data-scheme="night"
-      className={`${display.variable} ${body.variable}`}
+      data-cabin-look="quiet"
+      data-cabin-scheme="night"
+      className={fontVars}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background font-sans text-on-surface antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: schemeScript }} />
+      </head>
+      <body className="min-h-screen bg-bg font-sans text-ink antialiased">
         <SchemeProvider>
           <a
             href="#content"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
           >
             Skip to content
           </a>
-          <SiteHeader />
-          <main id="content" className="pt-16">
-            {children}
-          </main>
-          <SiteFooter />
+          <SiteRail />
+          <div className="lg:pl-[248px]">
+            <main id="content">{children}</main>
+            <SiteFooter />
+          </div>
         </SchemeProvider>
       </body>
     </html>

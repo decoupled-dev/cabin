@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import { Workbench } from "@/components/workbench/workbench";
+
+export const metadata: Metadata = {
+  title: "Components",
+  description: "Every Cabin kit component, live: pick a look and a drive state and use it.",
+};
+
+export default function WorkbenchPage() {
+  return <Workbench />;
+}

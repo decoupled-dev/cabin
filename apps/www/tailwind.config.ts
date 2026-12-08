@@ -1,95 +1,56 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   darkMode: ["class", '[data-scheme="night"]'],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        surface: "var(--surface)",
-        "surface-variant": "var(--surface-variant)",
-        "on-surface": "var(--on-surface)",
-        "on-surface-variant": "var(--on-surface-variant)",
-        primary: "var(--primary)",
-        "on-primary": "var(--on-primary)",
-        secondary: "var(--secondary)",
-        outline: "var(--outline)",
-        container: "var(--container)",
-        "on-container": "var(--on-container)",
-        charging: "var(--charging)",
-        climate: "var(--climate)",
-        warning: "var(--warning)",
-        error: "var(--error)",
-        success: "var(--success)",
+        bg: "var(--site-bg)",
+        surface: "var(--site-surface)",
+        "surface-high": "var(--site-surface-high)",
+        stage: "var(--site-stage)",
+        line: "var(--site-line)",
+        "line-strong": "var(--site-line-strong)",
+        ink: "var(--site-ink)",
+        "ink-2": "var(--site-ink-2)",
+        "ink-3": "var(--site-ink-3)",
+        accent: "var(--site-accent)",
+        "on-accent": "var(--site-on-accent)",
+        "accent-container": "var(--site-accent-container)",
+        "on-accent-container": "var(--site-on-accent-container)",
+        warning: "var(--cabin-safety-warning)",
+        error: "var(--cabin-safety-error)",
+        charging: "var(--cabin-safety-charging)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
-        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        sans: ["var(--font-hanken)", "system-ui", "sans-serif"],
+        mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {
-        /* Brand-first: display dominates; headline supports, never competes */
-        display: [
-          "clamp(3.5rem, 9vw, 6.25rem)",
-          { lineHeight: "0.92", letterSpacing: "-0.045em", fontWeight: "700" },
-        ],
-        headline: [
-          "clamp(1.625rem, 2.8vw, 2.25rem)",
-          { lineHeight: "1.18", letterSpacing: "-0.025em", fontWeight: "600" },
-        ],
-        title: ["1.25rem", { lineHeight: "1.3", fontWeight: "600" }],
-        body: ["1.0625rem", { lineHeight: "1.55", fontWeight: "400" }],
-        label: ["0.9375rem", { lineHeight: "1.3", fontWeight: "600" }],
-        status: ["0.8125rem", { lineHeight: "1.3", fontWeight: "500" }],
+        hero: ["clamp(2.75rem, 5.4vw, 5.5rem)", { lineHeight: "0.98", letterSpacing: "-0.04em", fontWeight: "500" }],
+        display: ["clamp(2.25rem, 4vw, 4rem)", { lineHeight: "1", letterSpacing: "-0.035em", fontWeight: "500" }],
+        headline: ["clamp(1.5rem, 2.2vw, 2.125rem)", { lineHeight: "1.12", letterSpacing: "-0.025em", fontWeight: "500" }],
+        title: ["1.25rem", { lineHeight: "1.35", letterSpacing: "-0.01em", fontWeight: "600" }],
+        lead: ["clamp(1.125rem, 1.5vw, 1.375rem)", { lineHeight: "1.5", letterSpacing: "-0.01em" }],
+        body: ["1.0625rem", { lineHeight: "1.65" }],
+        small: ["0.9375rem", { lineHeight: "1.55" }],
+        caption: ["0.875rem", { lineHeight: "1.45" }],
       },
       boxShadow: {
-        elev1: "var(--elev-1)",
-        elev2: "var(--elev-2)",
+        stage: "var(--site-shadow)",
       },
       transitionTimingFunction: {
         cabin: "cubic-bezier(0.2, 0, 0, 1)",
-        precise: "cubic-bezier(0.4, 0, 0.2, 1)",
       },
       keyframes: {
-        "fade-rise": {
-          from: { opacity: "0", transform: "translateY(10px)" },
+        rise: {
+          from: { opacity: "0", transform: "translateY(16px)" },
           to: { opacity: "1", transform: "translateY(0)" },
-        },
-        "brand-in": {
-          from: {
-            opacity: "0",
-            transform: "translateY(12px)",
-          },
-          to: {
-            opacity: "1",
-            transform: "translateY(0)",
-          },
-        },
-        "fade-in": {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
-        },
-        "hmi-line": {
-          from: { transform: "scaleX(0)" },
-          to: { transform: "scaleX(1)" },
-        },
-        "rail-in": {
-          from: { transform: "scaleX(0)" },
-          to: { transform: "scaleX(1)" },
         },
       },
       animation: {
-        /* Short Material-like entrance only — no bounce / elastic / ambient loops */
-        "fade-rise": "fade-rise 420ms cubic-bezier(0.2, 0, 0, 1) both",
-        "brand-in": "brand-in 480ms cubic-bezier(0.2, 0, 0, 1) both",
-        "fade-in": "fade-in 360ms cubic-bezier(0.2, 0, 0, 1) both",
-        "hmi-line": "hmi-line 500ms cubic-bezier(0.2, 0, 0, 1) both",
-        "rail-in": "rail-in 560ms cubic-bezier(0.2, 0, 0, 1) both",
+        rise: "rise 700ms cubic-bezier(0.2, 0, 0, 1) both",
       },
     },
   },
