@@ -86,6 +86,7 @@ const sidebars: SidebarsConfig = {
         'pre-implementation',
         'support-matrix',
         'quality',
+        'releasing',
         'adr/README',
         'adr/material3-looks-and-tiers',
         'adr/catalog-and-domain-scope',

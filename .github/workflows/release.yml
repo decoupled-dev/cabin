@@ -1,0 +1,110 @@
+# Cabin release (ADR 0010; steps in docs/releasing.md).
+#
+# Runs on a pushed tag vX.Y.Z that matches VERSION_NAME in gradle.properties:
+#   1. full quality pipeline (tools/quality.sh)
+#   2. signed publish of the seven cabin-* artifacts to a local repository,
+#      checked by tools/check_publication.py --signed
+#   3. upload of that repository to the Maven Central Portal as a bundle that
+#      waits for a manual "Publish" click (USER_MANAGED); skipped when the
+#      Central secrets are absent
+#   4. GitHub release with the catalog APK, the software bill of materials,
+#      NOTICE and the changelog section for the version
+#
+# Secrets: SIGNING_KEY (ASCII-armored private key), SIGNING_PASSWORD,
+# CENTRAL_USERNAME and CENTRAL_TOKEN (Central Portal user token).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Release ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gradle/actions/wrapper-validation@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-34"
+      - run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Tag matches VERSION_NAME
+        run: |
+          version="$(sed -n 's/^VERSION_NAME=//p' gradle.properties)"
+          test "v${version}" = "${GITHUB_REF_NAME}" \
+            || { echo "tag ${GITHUB_REF_NAME} does not match VERSION_NAME ${version}"; exit 1; }
+          grep -q "^## \[${version}\]" CHANGELOG.md \
+            || { echo "CHANGELOG.md has no section for ${version}"; exit 1; }
+
+      - name: Quality pipeline
+        run: tools/quality.sh
+
+      - name: Signed publish to build/repo
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          ./gradlew --console=plain publishAllPublicationsToLocalBuildRepository
+          python3 tools/check_publication.py --signed
+
+      - name: Upload bundle to Maven Central (manual publish in the portal)
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
+        run: |
+          if [ -z "${CENTRAL_USERNAME}" ] || [ -z "${CENTRAL_TOKEN}" ]; then
+            echo "Central secrets not set; skipping upload."
+            exit 0
+          fi
+          (cd build/repo && zip -qr ../central-bundle.zip dev)
+          auth="$(printf '%s:%s' "${CENTRAL_USERNAME}" "${CENTRAL_TOKEN}" | base64 -w0)"
+          curl --fail-with-body -sS \
+            -H "Authorization: Bearer ${auth}" \
+            --form "bundle=@build/central-bundle.zip" \
+            "https://central.sonatype.com/api/v1/publisher/upload?name=cabin-${GITHUB_REF_NAME}&publishingType=USER_MANAGED"
+
+      - name: Catalog APK
+        run: |
+          ./gradlew --console=plain :catalog:assembleDebug
+          cp catalog/build/outputs/apk/debug/catalog-debug.apk "cabin-catalog-${GITHUB_REF_NAME}.apk"
+
+      - name: Software bill of materials
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: cabin-${{ github.ref_name }}.cdx.json
+          upload-artifact: false
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > release-notes.md
+
+      - name: GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: release-notes.md
+          prerelease: ${{ startsWith(github.ref_name, 'v0.') }}
+          files: |
+            cabin-catalog-${{ github.ref_name }}.apk
+            cabin-${{ github.ref_name }}.cdx.json
+            NOTICE
+            CHANGELOG.md

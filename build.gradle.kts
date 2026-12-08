@@ -97,3 +97,91 @@ subprojects {
         }
     }
 }
+
+// ---------------------------------------------------------------- publishing
+// ADR 0010: dev.decoupled.cabin:cabin-* at one version (VERSION_NAME). Only
+// the library modules publish; samples never do. Release AAR, sources jar and
+// an empty javadoc jar (Maven Central requires one). Signing applies only when
+// SIGNING_KEY / SIGNING_PASSWORD are set (release workflow).
+//
+//   ./gradlew publishAllPublicationsToLocalBuildRepository   -> build/repo
+//
+// Uploading build/repo to Maven Central is a separate, manual release step
+// (docs/releasing.md).
+
+subprojects {
+    if (name !in libraryModules) return@subprojects
+    val module = this
+    apply(plugin = "maven-publish")
+
+    plugins.withId("com.android.library") {
+        extensions.configure<com.android.build.api.dsl.LibraryExtension> {
+            publishing {
+                singleVariant("release") { withSourcesJar() }
+            }
+        }
+    }
+
+    val javadocJar = tasks.register<Jar>("javadocJar") {
+        archiveClassifier.set("javadoc")
+        from(rootProject.file("README.md"))
+    }
+
+    // AGP adds the "release" component late; publish when it appears.
+    components.matching { it.name == "release" }.configureEach {
+        val component = this
+        extensions.configure<PublishingExtension> {
+            publications {
+                create<MavenPublication>("release") {
+                    from(component)
+                    artifact(javadocJar)
+                    groupId = providers.gradleProperty("GROUP").get()
+                    artifactId = module.name
+                    version = providers.gradleProperty("VERSION_NAME").get()
+                    pom {
+                        name.set(module.name)
+                        description.set(
+                            "Cabin: an AAOS design language and dual (Compose and Views) UI kit. " +
+                                "Module ${module.name}.",
+                        )
+                        url.set("https://github.com/decoupled-dev/cabin")
+                        licenses {
+                            license {
+                                name.set("The Apache License, Version 2.0")
+                                url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                                distribution.set("repo")
+                            }
+                        }
+                        developers {
+                            developer {
+                                id.set("cabin")
+                                name.set("The Cabin Authors")
+                                url.set("https://github.com/decoupled-dev/cabin")
+                            }
+                        }
+                        scm {
+                            url.set("https://github.com/decoupled-dev/cabin")
+                            connection.set("scm:git:https://github.com/decoupled-dev/cabin.git")
+                            developerConnection.set("scm:git:ssh://git@github.com/decoupled-dev/cabin.git")
+                        }
+                    }
+                }
+            }
+            repositories {
+                maven {
+                    name = "LocalBuild"
+                    url = uri(rootProject.layout.buildDirectory.dir("repo"))
+                }
+            }
+        }
+
+        val signingKey = providers.environmentVariable("SIGNING_KEY").orNull
+        if (signingKey != null) {
+            apply(plugin = "signing")
+            extensions.configure<SigningExtension> {
+                useInMemoryPgpKeys(signingKey, providers.environmentVariable("SIGNING_PASSWORD").orNull)
+                sign(extensions.getByType<PublishingExtension>().publications["release"])
+            }
+        }
+    }
+}
