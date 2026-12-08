@@ -18,7 +18,7 @@
 #
 #   tools/quality.sh fast     # Python gates only (seconds; pre-commit hook)
 #   tools/quality.sh static   # fast + detekt + Android Lint + public API check
-#   tools/quality.sh test     # unit tests (incl. screenshot render)
+#   tools/quality.sh test     # unit tests and the golden screenshot gate
 #   tools/quality.sh all      # everything above (default)
 #
 # Rules and rationale: docs/quality.md
@@ -58,6 +58,8 @@ static() {
 tests() {
   step "Unit tests"
   $GRADLE $(for m in $ALL_TEST_MODULES; do printf ':%s:test ' "$m"; done)
+  step "Golden screenshots"
+  $GRADLE :cabin-screens:verifyRoborazziDebug
 }
 
 case "$stage" in

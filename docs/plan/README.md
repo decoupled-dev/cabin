@@ -222,7 +222,8 @@ Phase 0 work items in order:
    2026-12-08: `tools/cabin_catalog.py` is the catalog source, its status is
    computed from the code, and the 36 kit names no longer get Compose
    scaffolds.)
-4. Golden screenshot gate on the existing three screens.
+4. Golden screenshot gate on the existing three screens. (Done 2026-12-08:
+   Roborazzi, 38 goldens, in `tools/quality.sh test`.)
 5. Views look parity and overlay generator.
 6. Rotary and focus foundation; pass over the existing kit.
 7. Maven publishing and a first tagged release with a changelog.

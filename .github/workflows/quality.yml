@@ -129,7 +129,7 @@ jobs:
         with:
           name: showcase-shots
           path: |
-            cabin-screens/build/showcase-shots/
+            cabin-screens/build/outputs/roborazzi/
             catalog/build/showcase-shots/
           if-no-files-found: ignore
       - name: Upload test reports

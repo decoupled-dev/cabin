@@ -61,7 +61,7 @@ unit tests and Views chrome verification. Compose bar parity is
 | --- | --- |
 | Compose System/Status bars + ClimateTile / MediaNowPlaying | **Experimental** — gate / Signal / tone / honest-media parity tests in `cabin-compose` (shipped); screenshot/golden later |
 | Kit scaffold families | One parameterized smoke per family: composition/bind, `testTag`, Block while Moving (`cabin-compose` / `cabin-views` / `cabin-gauges`); no goldens in this pass |
-| Screenshot / golden | Paparazzi (or equiv.) for Views; Compose parity screenshots |
+| Screenshot / golden | Reference screens gated by Roborazzi goldens today ([quality](quality.md#golden-screenshots)); per-component goldens, Views goldens and Compose/Views parity shots next |
 | Dual-stack parity | Shared fixtures for System/Status bar state |
 | Catalog | Thin sample tests in `catalog/` (fixtures + registry + packaging guard); visual QA later |
 | Kitchen sink | `samples/kitchen-sink` — component inspector + composed screens; packaging guard |

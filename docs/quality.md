@@ -34,11 +34,31 @@ run means a green CI run.
 | static | Kotlin style, complexity, formatting (ktlint rules) | detekt + `config/detekt/detekt.yml` | new finding |
 | static | Android Lint: accessibility, hardcoded text, API levels | `config/lint/lint.xml` | new error |
 | static | Public API unchanged unless the dump is updated | binary-compatibility-validator | API diff |
-| test | Unit, Robolectric and gating tests; screenshot render | Gradle | failure |
+| test | Unit, Robolectric and gating tests | Gradle | failure |
+| test | Golden screenshots: 3 reference screens × 6 looks × day/night, plus 2 parked states | Roborazzi (`:cabin-screens:verifyRoborazziDebug`) | pixel change above 0.1 percent |
 | PR | Conventional Commits; DCO sign-off when enforced | `tools/check_commits.py` | bad subject / no sign-off |
 | PR | No new high-severity or copyleft dependencies | dependency-review | violation |
 | weekly + PR | Security analysis (Kotlin/Java, Python) | CodeQL | alert |
 | local, optional | Soong modules compile with an AOSP tree's toolchain | `tools/aosp_compile_check.py` | compile error |
+
+## Golden screenshots
+
+`cabin-screens/src/test/screenshots/` holds 38 goldens rendered by
+`CabinScreenShotsTest` under Robolectric (1920 × 720 dp, mdpi). The test stage
+compares every capture against them; a difference above 0.1 percent of pixels
+fails, and `cabin-screens/build/outputs/roborazzi/` gets `_actual` and
+`_compare` images (CI uploads them as the `showcase-shots` artifact).
+
+When a visual change is intended, re-record and commit the new goldens with
+the change, so the review shows the before and after:
+
+```bash
+./gradlew :cabin-screens:recordRoborazziDebug
+```
+
+Record on Linux; CI renders on Linux, and font rasterizing differs by OS.
+Per-component goldens in six looks and four layouts are Phase 1 work (the
+plan's definition of done).
 
 ## Cabin rules
 

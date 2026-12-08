@@ -18,6 +18,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.roborazzi)
 }
 
 // Opt-in reference screens (ADR 0006). Apps only; never a SystemUI dependency.
@@ -64,4 +65,15 @@ dependencies {
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.roborazzi)
+}
+
+// Golden screenshots (docs/quality.md): record with
+// ./gradlew :cabin-screens:recordRoborazziDebug, gate with verifyRoborazziDebug.
+// Goldens live in src/test/screenshots; diffs land in build/outputs/roborazzi.
+
+// Goldens are test inputs: a changed or deleted golden must re-run the test
+// instead of reusing a cached result.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/test/screenshots").withPropertyName("roborazziGoldens").optional()
 }

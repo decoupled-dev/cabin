@@ -16,8 +16,6 @@
 
 package dev.decoupled.cabin.screens
 
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,23 +28,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.Density
+import com.github.takahirom.roborazzi.RoborazziOptions
+import com.github.takahirom.roborazzi.captureRoboImage
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.tokens.CabinColorScheme
 import dev.decoupled.cabin.tokens.CabinLook
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.io.File
 
 /**
- * Renders every reference screen in every look and scheme to PNG under
- * `build/showcase-shots/` for visual review. Asserts only that rendering
- * succeeds; it is a review aid, not a pixel-diff gate.
+ * Golden screenshots: every reference screen in every look and scheme, plus
+ * two parked states, compared against `src/test/screenshots/` by Roborazzi.
+ *
+ * - `./gradlew :cabin-screens:verifyRoborazziDebug` fails on a visual change
+ *   and writes compare images to `build/outputs/roborazzi/`.
+ * - `./gradlew :cabin-screens:recordRoborazziDebug` accepts the change.
+ *
+ * Goldens are recorded on Linux, as in CI. See docs/quality.md.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -56,7 +59,10 @@ class CabinScreenShotsTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val outDir = File("build/showcase-shots").apply { mkdirs() }
+    private val options = RoborazziOptions(
+        // Allow anti-aliasing noise, not a changed color or moved element.
+        compareOptions = RoborazziOptions.CompareOptions(changeThreshold = GoldenChangeThreshold),
+    )
 
     private enum class Screen { Home, Media, Climate }
 
@@ -94,15 +100,12 @@ class CabinScreenShotsTest {
         save("media-quiet-night-parked")
         screen = Screen.Home;
         save("home-quiet-night-parked")
-        assertTrue(outDir.listFiles().orEmpty().isNotEmpty())
     }
 
     private fun save(name: String) {
         compose.waitForIdle()
-        val view = compose.activity.window.decorView.rootView
-        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-        compose.runOnUiThread { view.draw(Canvas(bitmap)) }
-        File(outDir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        compose.activity.window.decorView.rootView
+            .captureRoboImage(filePath = "$GoldenDir/$name.png", roborazziOptions = options)
     }
 
     @Composable
@@ -141,3 +144,8 @@ class CabinScreenShotsTest {
         }
     }
 }
+
+private const val GoldenDir = "src/test/screenshots"
+
+/** Fraction of pixels allowed to differ (0.1 percent). */
+private const val GoldenChangeThreshold = 0.001f
