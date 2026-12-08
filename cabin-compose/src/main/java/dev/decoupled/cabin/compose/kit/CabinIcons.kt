@@ -99,7 +99,7 @@ object CabinIcons {
         )
     }
 
-    private fun line(name: String, path: String, width: Float = 2f): ImageVector =
+    internal fun line(name: String, path: String, width: Float = 2f): ImageVector =
         ImageVector.Builder(
             name = "Cabin.$name",
             defaultWidth = 24.dp,

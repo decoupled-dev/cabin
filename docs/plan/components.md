@@ -74,14 +74,14 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinIconButton` | C V | NavigateSimple | Kit | 1 | Icon sizes 44, 36 and 24 dp per Design for Driving. |
 | `CabinToggleButton` | C V | per use | Kit | 1 | State must be readable without color alone. |
 | `CabinSegmentedControl` | C V | per use | Kit (C) | 1 | Max five segments; replaces ButtonGroup. |
-| `CabinHoldToConfirmButton` | C V | VehicleAdjust | Scaffold | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. |
+| `CabinHoldToConfirmButton` | C V | VehicleAdjust | Kit | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending. |
 | `CabinChip` and `CabinChipGroup` | C | FilterOrSort or NavigateSimple | Scaffold | 1 | Assist, filter and suggestion variants. Matches Car App Library 1.9 chips. |
 | `CabinSwitch` | C V | per use | Scaffold | 1 | |
-| `CabinCheckbox` | C V | per use | Scaffold | 1 | car-ui-lib checkbox list item parity. |
-| `CabinRadio` and `CabinRadioGroup` | C V | per use | Scaffold | 1 | |
-| `CabinMultiPositionSelector` | C V | per use | Scaffold | 1 | Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle. |
-| `CabinActionSlot` | C V | per action | New | 1 | A user-pinned shortcut slot (dock, control center, steering-wheel key mapping). A small fixed number of slots, not a free canvas. |
-| `CabinMenu` | C V | NavigateSimple | Scaffold | 1 | Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. |
+| `CabinCheckbox` | C V | per use | Kit | 1 | car-ui-lib checkbox list item parity. |
+| `CabinRadio` and `CabinRadioGroup` | C V | per use | Kit | 1 | |
+| `CabinMultiPositionSelector` | C V | per use | Kit | 1 | Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle. |
+| `CabinActionSlot` | C V | per action | Kit | 1 | A user-pinned shortcut slot (dock, control center, steering-wheel key mapping). A small fixed number of slots, not a free canvas. |
+| `CabinMenu` | C V | NavigateSimple | Kit | 1 | Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Compose kit caps rows with a fixed maxItems; no drive-state limit yet. |
 
 ### Input
 
@@ -89,12 +89,12 @@ SystemUI and car-ui-lib migrations need them.
 | --- | --- | --- | --- | --- | --- |
 | `CabinSlider` | C V | per use | Scaffold | 1 | Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion. |
 | `CabinStepper` | C V | per use | Kit (C), Scaffold (V) | 1 | Press-and-hold repeat built in (absorbs PressHoldRepeater). |
-| `CabinTextField` | C V | OpenKeyboard | Scaffold | 1 | Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH. |
-| `CabinSearchField` | C V | OpenKeyboard | Scaffold | 1 | Voice first; keyboard only when parked. Absorbs Autocomplete. |
-| `CabinPinField` | C V | ParkedOnly | Scaffold | 2 | Keyguard and valet. |
-| `CabinNumericKeypad` | C V | ParkedOnly | Scaffold | 2 | |
-| `CabinDialPad` | C V | OpenKeyboard | Scaffold | 3 | Honors NO_DIALPAD. |
-| `CabinPicker` | C | ParkedOnly | Scaffold | 3 | One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. |
+| `CabinTextField` | C V | OpenKeyboard | Kit | 1 | Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH. Compose kit has maxLength; not yet wired to LIMIT_STRING_LENGTH. |
+| `CabinSearchField` | C V | OpenKeyboard | Kit | 1 | Voice first; keyboard only when parked. Absorbs Autocomplete. |
+| `CabinPinField` | C V | ParkedOnly | Kit | 2 | Keyguard and valet. |
+| `CabinNumericKeypad` | C V | ParkedOnly | Kit | 2 | |
+| `CabinDialPad` | C V | OpenKeyboard | Kit | 3 | Honors NO_DIALPAD. Compose kit does not read NO_DIALPAD yet. |
+| `CabinPicker` | C | ParkedOnly | Kit | 3 | One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. Compose kit is the stepped list picker plus CabinTimePicker; no wheel, no date. |
 | `CabinDateTimePicker` | C | ParkedOnly | Scaffold | 4 | Charging and preconditioning schedules. |
 
 ### Surfaces and layout

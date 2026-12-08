@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The Cabin Authors
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<resources>
+    <!-- Selection -->
+    <string name="cabin_kit_checked">Checked</string>
+    <string name="cabin_kit_not_checked">Not checked</string>
+    <string name="cabin_kit_hold_to_confirm">Hold to confirm</string>
+    <string name="cabin_kit_slot_add">Add</string>
+    <string name="cabin_kit_slot_add_shortcut">Add shortcut</string>
+    <string name="cabin_kit_slot_edit">Edit %1$s</string>
+
+    <!-- Text entry -->
+    <string name="cabin_kit_input_when_parked">Typing available when parked</string>
+    <string name="cabin_kit_input_voice">Voice input</string>
+    <string name="cabin_kit_input_search">Search</string>
+    <string name="cabin_kit_input_clear">Clear</string>
+    <string name="cabin_kit_pin_progress">%1$d of %2$d entered</string>
+    <string name="cabin_kit_pin_error">Incorrect entry</string>
+
+    <!-- Keypads -->
+    <string name="cabin_kit_keypad_delete">Delete</string>
+    <string name="cabin_kit_keypad_done">Done</string>
+    <string name="cabin_kit_dial_star">Star</string>
+    <string name="cabin_kit_dial_pound">Pound</string>
+    <string name="cabin_kit_dial_letters_0" translatable="false">+</string>
+    <string name="cabin_kit_dial_letters_2" translatable="false">ABC</string>
+    <string name="cabin_kit_dial_letters_3" translatable="false">DEF</string>
+    <string name="cabin_kit_dial_letters_4" translatable="false">GHI</string>
+    <string name="cabin_kit_dial_letters_5" translatable="false">JKL</string>
+    <string name="cabin_kit_dial_letters_6" translatable="false">MNO</string>
+    <string name="cabin_kit_dial_letters_7" translatable="false">PQRS</string>
+    <string name="cabin_kit_dial_letters_8" translatable="false">TUV</string>
+    <string name="cabin_kit_dial_letters_9" translatable="false">WXYZ</string>
+
+    <!-- Pickers -->
+    <string name="cabin_kit_picker_previous">Previous</string>
+    <string name="cabin_kit_picker_next">Next</string>
+    <string name="cabin_kit_time_separator" translatable="false">:</string>
+    <string name="cabin_kit_time_hour_previous">Previous hour</string>
+    <string name="cabin_kit_time_hour_next">Next hour</string>
+    <string name="cabin_kit_time_minute_previous">Previous minute</string>
+    <string name="cabin_kit_time_minute_next">Next minute</string>
+    <string name="cabin_kit_time_am">AM</string>
+    <string name="cabin_kit_time_pm">PM</string>
+    <string name="cabin_kit_time_to_am">Switch to AM</string>
+    <string name="cabin_kit_time_to_pm">Switch to PM</string>
+</resources>

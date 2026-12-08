@@ -60,6 +60,35 @@ New `CabinIcons`: `ChevronUp`, `ChevronDown`, `ChevronForward`, `ArrowBack`,
 focus parking; `CabinAppBar` has no search mode; `CabinPagedList` has no
 alphabet jump.
 
+## Selection and entry
+
+Choice controls and text or number entry (`CabinSelectionKit.kt`,
+`CabinEntryKit.kt`). Same Experimental status; Views ports are planned.
+
+| Composable | Role | Interaction | Safety class |
+| --- | --- | --- | --- |
+| `CabinCheckbox` | Checkbox with optional label; the row is the target | Required `interaction` | Convenience |
+| `CabinRadio` / `CabinRadioGroup` | Single choice; group is a vertical list | Required `interaction` | Convenience |
+| `CabinMultiPositionSelector` | Off / low / medium / high style level row | Required `interaction` | Convenience |
+| `CabinHoldToConfirmButton` | Press and hold to fire; release early resets; one activation for accessibility services | Required `interaction` | Safety-relevant actions (unlock, reset) |
+| `CabinActionSlot` | Driver-assigned shortcut tile; empty slot shows an add outline; edit mode | Required `interaction` | Convenience |
+| `CabinMenu` | Short anchored menu of `CabinMenuItem`, at most `maxItems` rows, no scroll | Required `interaction` | Convenience |
+| `CabinTextField` | Single-line field; declare `OpenKeyboard`. When blocked: read-only, shows `restrictedHint`, offers voice if `onVoiceRequest` is set | Required `interaction` | Distraction-sensitive |
+| `CabinSearchField` | Text field with search icon, clear button and search key | Required `interaction` | Distraction-sensitive |
+| `CabinPinField` | PIN progress dots; never shows digits | None (display) | Informational |
+| `CabinNumericKeypad` | 1–9, optional done, 0, delete; telephone order in RTL | Required `interaction` | Distraction-sensitive |
+| `CabinDialPad` | 1–9, star, 0, pound with letter groups | Required `interaction` | Distraction-sensitive |
+| `CabinPicker` | Previous / current / next between up and down buttons; no drag | Required `interaction` | Convenience |
+| `CabinTimePicker` | Hour and minute pickers, 12 or 24 hour | Required `interaction` | Convenience |
+
+New `CabinIcons`: `Search`, `Backspace`, `Edit` (`Close` and the up/down
+chevrons come from the layout kit). Strings in `cabin_kit_input_strings.xml`.
+
+**Not yet:** `CabinTextField` takes `maxLength` but does not read
+`LIMIT_STRING_LENGTH`; `CabinDialPad` does not read `NO_DIALPAD`;
+`CabinMenu` caps rows with a fixed count, not by drive state;
+`CabinHoldToConfirmButton` has no haptic on commit; no date picker.
+
 ## Compliance
 
 - Every activating primitive asks `cabinGate(interaction)`; no driving policy
