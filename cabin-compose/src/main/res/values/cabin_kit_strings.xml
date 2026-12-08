@@ -57,10 +57,8 @@
     <string name="cabin_kit_energy_low">Low battery</string>
 
     <!-- Lists, notices, badges -->
-    <string name="cabin_kit_tone_info">Notice</string>
     <string name="cabin_kit_tone_warning">Warning</string>
     <string name="cabin_kit_tone_error">Fault</string>
-    <string name="cabin_kit_tone_charging">Charging</string>
     <string name="cabin_kit_tone_message">%1$s: %2$s</string>
     <string name="cabin_kit_badge_count">%1$d new</string>
     <string name="cabin_kit_badge_dot">New</string>

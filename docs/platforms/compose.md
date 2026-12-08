@@ -98,8 +98,11 @@ numbers. Missing compliance local is fail-closed.
 
 Settings and detail building blocks in `compose.kit`: `CabinSwitch`,
 `CabinSwitchRow`, `CabinListItem`, `CabinSectionHeader`, `CabinChip` /
-`CabinChipGroup`, `CabinSlider`, `CabinBanner` (`CabinNoticeTone`) and
-`CabinBadge`. Activating ones take a required `interaction`; when the
+`CabinChipGroup`, `CabinSlider` and `CabinBadge`; the layout, list and
+navigation kit (`CabinCard`, `CabinSheet`, `CabinPagedList`, `CabinAppBar`,
+`CabinTabs`, …); the selection and entry kit (`CabinCheckbox`, `CabinRadio`,
+`CabinTextField`, `CabinPicker`, …); and the feedback kit (`CabinBanner`,
+`CabinDialog`, `CabinToast`, `CabinStateMessage`, …) on one `CabinSeverity`. Activating ones take a required `interaction`; when the
 Restriction Engine holds them they dim in place and keep their values visible.
 Contract and examples: [kit-primitives](../components/kit-primitives.md).
 

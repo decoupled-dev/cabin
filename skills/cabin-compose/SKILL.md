@@ -54,7 +54,9 @@ CabinTheme(look = CabinLook.Quiet, colorScheme = scheme, vehicleState = state, f
   `CabinSeatHeatButton`, `CabinFanSelector`, `CabinStatusRow`, `CabinDock`;
   settings/detail primitives `CabinSwitch`, `CabinSwitchRow`, `CabinListItem`,
   `CabinSectionHeader`, `CabinChip`, `CabinChipGroup`, `CabinSlider`,
-  `CabinBanner` (`CabinNoticeTone`), `CabinBadge`
+  `CabinBadge`; layout/list/nav (`CabinCard`, `CabinSheet`, `CabinAppBar`, …),
+  selection/entry (`CabinCheckbox`, `CabinTextField`, `CabinPicker`, …) and
+  feedback (`CabinBanner`, `CabinDialog`, `CabinToast`, … on `CabinSeverity`)
   ([kit-primitives](../../docs/components/kit-primitives.md)).
 - **Every activating control takes a required `interaction: CabinInteraction`.**
   Pick the narrowest: `MediaTransport`, `MediaComplex`, `HvacQuick` (single-tap

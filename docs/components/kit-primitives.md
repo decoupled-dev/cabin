@@ -20,8 +20,9 @@ shipped. Behavior below is the parity contract a Views port must match.
 | `CabinSectionHeader` | Group heading with optional trailing action | None | Informational |
 | `CabinChip` / `CabinChipGroup` | Selectable chip; single-select row of chips | Required `interaction` | Convenience |
 | `CabinSlider` | Stepped slider with value readout | Required `interaction` | Convenience |
-| `CabinBanner` | Inline notice: Info / Warning / Error / Charging | Action only, optional | Informational; Error may be safety-relevant |
-| `CabinBadge` | Dot or count (capped at 99+) | None | Informational |
+| `CabinBadge` | Dot or count (capped at 99+); see the feedback kit for a custom cap | None | Informational |
+
+`CabinBanner` moved to the feedback kit below.
 
 New `CabinIcons`: `Info`, `Warning`, `Fault`, `ChevronRight`, `Check`,
 `Volume`, `Settings`. New `CabinKitMetrics`: `listItemMin`, `iconWell`,
@@ -89,6 +90,35 @@ chevrons come from the layout kit). Strings in `cabin_kit_input_strings.xml`.
 `CabinMenu` caps rows with a fixed count, not by drive state;
 `CabinHoldToConfirmButton` has no haptic on commit; no date picker.
 
+## Feedback
+
+Notices, dialogs, loading and status (`CabinFeedbackKit.kt`). Same
+Experimental status; Views ports are planned.
+
+`CabinSeverity` (Info, Success, Warning, Error) is the one meaning set for
+`CabinBanner`, `CabinToast`, `CabinStatusPill` and `CabinStateMessage`.
+Success, Warning and Error use the locked safety colors (Success is the
+charging role); the brand primary never carries severity.
+
+| Composable | Role | Interaction | Safety class |
+| --- | --- | --- | --- |
+| `CabinBanner` | Full-width inline notice: severity icon, optional title, message, one `CabinBannerAction`, optional dismiss; `icon` override | Action gated by its own interaction; dismiss `NavigateSimple` | Informational; Error may be safety-relevant |
+| `CabinDialog` | Modal panel over the scrim: title, text or short select list, at most two `CabinDialogAction`s | Per action; scrim tap does nothing | Convenience |
+| `CabinToast` / `CabinToastHost` | One-line message with one optional `CabinToastAction`; host places it and times it out | Per action | Informational |
+| `CabinStatusPill` | Read-only status label in the severity container | None | Informational |
+| `CabinStateMessage` | Empty, Error, Offline, SignedOut, PlanExpired, NoPermission explanation with one resolution action | Per action | Informational |
+| `CabinProgressRing` | Determinate or indeterminate circular progress | None | Informational |
+| `CabinSkeleton` / `CabinSkeletonLines` | Loading placeholders; one "Loading" announcement | None | Informational |
+| `CabinStepProgress` | Numbered steps for a short flow, "Step n of m" | None | Informational |
+| `CabinBadge` (`count`, `max`) | Count badge with a custom cap | None | Informational |
+
+New `CabinIcons`: `Success`, `Empty`, `Offline`, `SignedOut`, `PlanExpired`,
+`NoPermission`. Strings in `cabin_kit_feedback_strings.xml`. Motion respects
+the system animator scale; loops stop when motion is reduced.
+
+For a charging status use `CabinSeverity.Success` with
+`icon = CabinIcons.Bolt`.
+
 ## Compliance
 
 - Every activating primitive asks `cabinGate(interaction)`; no driving policy
@@ -99,8 +129,8 @@ chevrons come from the layout kit). Strings in `cabin_kit_input_strings.xml`.
   selected chip) stay visible.
 - `CabinListItem` with `onClick` swaps its chevron for a lock and announces
   "Available when parked" as its state, so the reason is visible and spoken.
-- `CabinBanner` shows its action only when `actionLabel`, `onAction` and
-  `actionInteraction` are all set; there is no ungated default.
+- `CabinBanner`, `CabinToast`, `CabinDialog` and `CabinStateMessage` actions
+  are typed (`label`, `onClick`, `interaction`), so there is no ungated action.
 - Pick the narrowest interaction: `HvacQuick` / `VehicleQuick` for single taps
   that must work while moving (defrost, lock); `VehicleAdjust`,
   `HvacAdjust` or `MediaComplex` for multi-step settings. Prefer
@@ -113,15 +143,15 @@ chevrons come from the layout kit). Strings in `cabin_kit_input_strings.xml`.
   least `listItemMin`.
 - `CabinSwitchRow` merges into one node with `Role.Switch` and an On/Off state
   description. Chips announce Selected / Not selected.
-- `CabinBanner` merges into "Tone: title. detail"; Warning is a polite live
-  region and Error an assertive one.
+- `CabinBanner` and `CabinToast` merge into "Severity: title. message"; they
+  are live regions, polite by default and assertive for Error.
 - `CabinBadge` describes itself ("3 new" / "New"); merge it into the parent.
 - `CabinSectionHeader` is marked as a heading.
 
 ## Tokens
 
-Colors come from `CabinTheme.look.colors` only. Banner Warning / Error /
-Charging use the locked safety roles (`warning`, `error`, `charging` and their
+Colors come from `CabinTheme.look.colors` only. Success, Warning and Error
+severities use the locked safety roles (`warning`, `error`, `charging` and their
 containers), which are the same in every look and never brand-remapped.
 Shapes come from `look.shapes`; type from `look.type`; strings from
 `cabin_kit_strings.xml`.
@@ -130,11 +160,13 @@ Shapes come from `look.shapes`; type from `look.type`; strings from
 
 ```kotlin
 CabinBanner(
-    title = stringResource(R.string.tire_pressure_low),
-    tone = CabinNoticeTone.Warning,
-    actionLabel = stringResource(R.string.details),
-    onAction = onDetails,
-    actionInteraction = CabinInteraction.VehicleAdjust,
+    message = stringResource(R.string.tire_pressure_low),
+    severity = CabinSeverity.Warning,
+    action = CabinBannerAction(
+        label = stringResource(R.string.details),
+        onClick = onDetails,
+        interaction = CabinInteraction.VehicleAdjust,
+    ),
 )
 CabinSectionHeader(stringResource(R.string.vehicle))
 CabinSwitchRow(
@@ -165,7 +197,6 @@ CabinSlider(
 ## Tests
 
 `cabin-compose/src/test/.../CabinKitControlsTest.kt` covers Parked vs Moving
-gating, the fail-closed default, chip selection, the banner action rule, and
-badge capping. `src/test/.../compose/kit/` holds one test class per kit file
+gating, the fail-closed default, chip selection and badge capping. `src/test/.../compose/kit/` holds one test class per kit file
 (`CabinLayoutKitTest`, `CabinListKitTest`, `CabinNavKitTest`, …) covering
 gating, semantics and limits.

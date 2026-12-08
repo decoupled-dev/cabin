@@ -33,10 +33,8 @@ import androidx.compose.ui.test.performClick
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.kit.CabinBadge
-import dev.decoupled.cabin.compose.kit.CabinBanner
 import dev.decoupled.cabin.compose.kit.CabinChipGroup
 import dev.decoupled.cabin.compose.kit.CabinListItem
-import dev.decoupled.cabin.compose.kit.CabinNoticeTone
 import dev.decoupled.cabin.compose.kit.CabinSlider
 import dev.decoupled.cabin.compose.kit.CabinSwitchRow
 import dev.decoupled.cabin.compose.theme.CabinTheme
@@ -177,22 +175,6 @@ class CabinKitControlsTest {
         }
         composeRule.onNodeWithContentDescription("Charge limit").assertIsNotEnabled()
         composeRule.onNodeWithText("80%").assertExists()
-    }
-
-    @Test
-    fun banner_announcesToneAndHidesUngatedAction() {
-        composeRule.setContent {
-            CabinTheme(vehicleState = VehicleUiState.parked()) {
-                CabinBanner(
-                    title = "Tire pressure low",
-                    tone = CabinNoticeTone.Warning,
-                    actionLabel = "Details",
-                    onAction = {},
-                )
-            }
-        }
-        composeRule.onNodeWithContentDescription("Warning: Tire pressure low").assertExists()
-        composeRule.onNodeWithText("Details").assertDoesNotExist()
     }
 
     @Test
