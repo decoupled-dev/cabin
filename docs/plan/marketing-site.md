@@ -90,7 +90,7 @@ overlap in practice.
 
 | Item | Notes |
 | --- | --- |
-| Domain | `cabin.decoupled.dev` |
+| Domain | `cabindesign.dev` (bought 2026-12-08, registered through Vercel); `www` redirects to it |
 | Social preview images | Generated from real screen renders, one per route |
 | Performance | Core Web Vitals in the green on a mid-range laptop; looks' typefaces loaded only for their screens |
 | Accessibility | Keyboard reachable, reduced motion respected, contrast checked in day and night |

@@ -2,7 +2,7 @@
 
 **Audience:** humans and agents editing `apps/www`.
 **Status:** authoritative for visual and copy craft on this surface.
-**Live:** [cabin-www.vercel.app](https://cabin-www.vercel.app) (also planned as cabin.decoupled.dev).
+**Live:** [cabindesign.dev](https://cabindesign.dev) (also [cabin-www.vercel.app](https://cabin-www.vercel.app)).
 
 v2 (2026-12) replaced the v1 "instrument chrome" site (forest green, Syne,
 six routes, toggle-heavy demo panels). The lesson from v1: the site described

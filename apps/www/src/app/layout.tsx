@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   description:
     "Cabin is an open-source design language and UI kit for Android Automotive OS. Carmakers theme it with tokens instead of redesigning it, and driving restrictions are built into every control.",
-  metadataBase: new URL("https://cabin.decoupled.dev"),
+  metadataBase: new URL("https://cabindesign.dev"),
   openGraph: {
     title: "Cabin: the design language for Android Automotive",
     description:
