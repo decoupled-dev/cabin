@@ -68,6 +68,7 @@ import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compose.theme.CabinLookTheme
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.tokens.CabinEdgeStyle
+import kotlin.math.abs
 
 // ---------------------------------------------------------------- gating
 
@@ -195,6 +196,7 @@ fun CabinButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier
+            .cabinFocusIndication(shape)
             .sizeIn(minWidth = CabinKitMetrics.touchMin, minHeight = CabinKitMetrics.touchMin)
             .then(
                 if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier,
@@ -316,6 +318,7 @@ fun CabinToggleButton(
         onCheckedChange = onCheckedChange,
         enabled = enabled,
         modifier = modifier
+            .cabinFocusIndication(shape)
             .sizeIn(minWidth = CabinKitMetrics.touchMin, minHeight = CabinKitMetrics.touchMin)
             .then(
                 if (stateDescription != null) Modifier.semantics { this.stateDescription = stateDescription } else Modifier,
@@ -370,6 +373,7 @@ fun <T> CabinSegmentedControl(
                     modifier = Modifier
                         .weight(1f)
                         .height(CabinKitMetrics.controlInset)
+                        .cabinFocusIndication(look.shapes.control)
                         .semantics {
                             role = Role.RadioButton
                             this.selected = isSelected
@@ -391,6 +395,10 @@ fun <T> CabinSegmentedControl(
 /**
  * − value + stepper (temperature). The value slot is fixed-width so the
  * buttons don't move as the number changes.
+ *
+ * With either button focused, a rotary turn steps the value: one
+ * [onIncrement] per clockwise detent, one [onDecrement] per
+ * counterclockwise detent, gated by [interaction] like the buttons.
  */
 @Composable
 fun CabinStepper(
@@ -406,8 +414,13 @@ fun CabinStepper(
     container: Color = CabinTheme.look.colors.surface,
 ) {
     val look = CabinTheme.look
+    val enabled = cabinGate(interaction) == GateDisposition.Allow
     Surface(
-        modifier = modifier.height(CabinKitMetrics.barControl),
+        modifier = modifier
+            .height(CabinKitMetrics.barControl)
+            .cabinRotaryAdjust(enabled) { steps ->
+                repeat(abs(steps)) { if (steps > 0) onIncrement() else onDecrement() }
+            },
         shape = look.shapes.control,
         color = container,
         border = look.edgeBorder(),

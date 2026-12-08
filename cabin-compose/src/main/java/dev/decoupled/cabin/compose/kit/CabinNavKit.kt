@@ -216,6 +216,7 @@ fun CabinTabs(
                 modifier = Modifier
                     .heightIn(min = CabinKitMetrics.touchMin)
                     .widthIn(min = CabinKitMetrics.controlLarge)
+                    .cabinFocusIndication(look.shapes.control)
                     .semantics { role = Role.Tab },
                 shape = look.shapes.control,
                 color = colors.container,
@@ -341,6 +342,7 @@ fun CabinNavigationRail(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(CabinLayoutMetrics.railItem)
+                        .cabinFocusIndication(look.shapes.medium)
                         .semantics { role = Role.Tab },
                     shape = look.shapes.medium,
                     color = colors.container,

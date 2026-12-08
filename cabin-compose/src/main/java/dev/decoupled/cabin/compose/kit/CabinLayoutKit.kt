@@ -31,7 +31,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,19 +51,30 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -79,6 +89,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compose.R
@@ -203,7 +214,9 @@ fun CabinCard(
             selected = selected,
             onClick = onClick,
             enabled = enabled,
-            modifier = modifier.semantics { role = Role.Button },
+            modifier = modifier
+                .cabinFocusIndication(look.shapes.large)
+                .semantics { role = Role.Button },
             shape = look.shapes.large,
             color = colors.container,
             contentColor = colors.content,
@@ -411,6 +424,7 @@ fun CabinExpandableSection(
             enabled = enabled,
             modifier = Modifier
                 .fillMaxWidth()
+                .cabinFocusIndication(look.shapes.medium)
                 .semantics {
                     role = Role.Button
                     stateDescription = state
@@ -454,32 +468,68 @@ fun CabinExpandableSection(
 
 // ---------------------------------------------------------------- focus
 
+/** The [CabinFocusArea] the current composable sits in, or null. */
+private val LocalCabinFocusArea = compositionLocalOf<CabinFocusAreaHandle?> { null }
+
 /**
- * Groups focusable children for rotary and D-pad input and draws the theme's
- * focus ring around the group while any child has focus.
+ * Groups focusable children for rotary and D-pad input, the Compose
+ * counterpart of car-ui-lib's `FocusArea`, and draws the theme's focus ring
+ * around the group while any child has focus.
  *
- * Planned: rotary nudge between areas and focus parking. Today this only
- * groups and highlights.
+ * - **Restore:** when focus comes back into the area (a nudge, or
+ *   [initialFocus]), it returns to the child that last had focus. With no
+ *   remembered child it goes to [defaultFocus], or else the first focusable
+ *   child.
+ * - **Nudge:** `KEYCODE_SYSTEM_NAVIGATION_UP/DOWN/LEFT/RIGHT`, and Shift +
+ *   D-pad as a keyboard stand-in, move focus to the nearest other
+ *   [CabinFocusArea] in that direction (on the same Compose host). Plain
+ *   D-pad keys keep their one-step moves. With no area that way the key is
+ *   left unhandled.
+ *
+ * Under AAOS RotaryService the service consumes the controller's nudges and
+ * sees a Compose host as one implicit focus area; see
+ * `docs/platforms/rotary.md` for what reaches this composable and what
+ * doesn't. Cabin has no focus parking view.
  *
  * @param shape outline of the ring; match the container it wraps
+ * @param defaultFocus child to focus when the area gains focus with nothing
+ *   remembered; attach it to that child with `Modifier.focusRequester`
+ * @param initialFocus move focus into this area when it first appears
+ *   (no effect in touch mode, where kit controls don't take focus)
  */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun CabinFocusArea(
     modifier: Modifier = Modifier,
     shape: Shape = CabinTheme.look.shapes.large,
+    defaultFocus: FocusRequester? = null,
+    initialFocus: Boolean = false,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    var focused by remember { mutableStateOf(false) }
-    val ring = if (focused) {
-        Modifier.border(CabinLayoutMetrics.focusRing, LocalCabinColors.current.focusRing, shape)
-    } else {
-        Modifier
+    val registry = rememberCabinFocusAreaRegistry()
+    val parent = LocalCabinFocusArea.current
+    val handle = remember(registry, parent) { CabinFocusAreaHandle(parent) }
+    DisposableEffect(registry, handle) {
+        registry.add(handle)
+        onDispose { registry.remove(handle) }
+    }
+    if (initialFocus) {
+        LaunchedEffect(handle) {
+            // After the first frame, once the area and its children are laid out.
+            withFrameNanos { }
+            handle.requester.requestFocus()
+        }
     }
     Box(
         modifier = modifier
-            .onFocusChanged { focused = it.hasFocus }
-            .focusGroup()
-            .then(ring),
-        content = content,
-    )
+            .onGloballyPositioned { handle.bounds = Rect(it.positionInRoot(), it.size.toSize()) }
+            .onPreviewKeyEvent { registry.onNudgeKey(handle, it) }
+            .onFocusChanged { handle.hasFocus = it.hasFocus }
+            .cabinFocusGroupIndication(shape)
+            .focusRequester(handle.requester)
+            .focusRestorer { defaultFocus ?: FocusRequester.Default }
+            .focusGroup(),
+    ) {
+        CompositionLocalProvider(LocalCabinFocusArea provides handle) { content() }
+    }
 }

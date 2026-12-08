@@ -160,7 +160,8 @@ private fun EntryField(
         Surface(
             modifier = Modifier
                 .weight(1f)
-                .height(CabinKitMetrics.touchMin),
+                .height(CabinKitMetrics.touchMin)
+                .cabinFocusIndication(look.shapes.control),
             shape = look.shapes.control,
             color = c.surfaceHigh,
             contentColor = c.onSurface,
@@ -456,6 +457,9 @@ private fun IconKey(
  * column between an up and a down button. One tap moves one item, which
  * stays usable on a rough road.
  *
+ * Focused (either arrow), a rotary turn moves one item per detent,
+ * clockwise to the next item, under the same gate as the arrows.
+ *
  * @param onSelect called with the index to move to
  * @param wrap continue from the last item to the first, as for hours
  */
@@ -471,11 +475,19 @@ fun CabinPicker(
     wrap: Boolean = false,
 ) {
     val look = CabinTheme.look
-    val alpha = if (cabinGate(interaction) == GateDisposition.Allow) 1f else DisabledAlpha
+    val allowed = cabinGate(interaction) == GateDisposition.Allow
+    val alpha = if (allowed) 1f else DisabledAlpha
     val previous = pickerNeighbor(items.size, selectedIndex - 1, wrap)
     val next = pickerNeighbor(items.size, selectedIndex + 1, wrap)
     Column(
-        modifier = modifier.width(CabinInputMetrics.pickerWidth),
+        modifier = modifier
+            .width(CabinInputMetrics.pickerWidth)
+            .cabinRotaryAdjust(allowed) { detents ->
+                if (items.isEmpty()) return@cabinRotaryAdjust
+                val moved = selectedIndex + detents
+                val target = if (wrap) Math.floorMod(moved, items.size) else moved.coerceIn(0, items.lastIndex)
+                if (target != selectedIndex) onSelect(target)
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         PickerArrow(CabinIcons.ChevronUp, previousDescription, previous, onSelect, interaction)
@@ -529,6 +541,7 @@ private fun PickerArrow(
         enabled = enabled,
         modifier = Modifier
             .size(CabinKitMetrics.touchMin)
+            .cabinFocusIndication(look.shapes.control)
             .semantics { this.contentDescription = contentDescription },
         shape = look.shapes.control,
         color = Color.Transparent,

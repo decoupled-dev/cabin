@@ -55,6 +55,7 @@ import dev.decoupled.cabin.compose.kit.CabinMediaTransport
 import dev.decoupled.cabin.compose.kit.CabinPanel
 import dev.decoupled.cabin.compose.kit.CabinRestrictedHint
 import dev.decoupled.cabin.compose.kit.CabinTrackInfo
+import dev.decoupled.cabin.compose.kit.cabinFocusIndication
 import dev.decoupled.cabin.compose.kit.cabinGate
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.foundation.media.CabinMediaNowPlayingAction
@@ -195,7 +196,7 @@ private fun QueueRow(item: CabinQueueItem, enabled: Boolean, onSelect: (CabinQue
         // cabin-rules: allow CR005 — gated by the caller (UpNextPanel checks MediaComplex).
         Surface(
             onClick = { onSelect(item) },
-            modifier = rowModifier,
+            modifier = rowModifier.cabinFocusIndication(look.shapes.medium),
             shape = look.shapes.medium,
             color = look.colors.surfaceHigh,
         ) { Box(contentAlignment = Alignment.CenterStart) { content() } }

@@ -49,6 +49,7 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compose.R
 import dev.decoupled.cabin.compose.theme.CabinTheme
+import kotlin.math.roundToInt
 
 // ---------------------------------------------------------------- chips
 
@@ -120,6 +121,9 @@ fun <T> CabinChipGroup(
  * `HvacAdjust` so the Restriction Engine can hold it while moving; the
  * current value stays visible either way.
  *
+ * Focused, a rotary turn moves the value one step per detent (clockwise
+ * up), or 1/20 of the range when [steps] is 0, under the same gate as touch.
+ *
  * @param valueText formatted value shown at the end of the track, or null
  * @param contentDescription spoken name ("Volume")
  */
@@ -168,6 +172,14 @@ fun CabinSlider(
             modifier = Modifier
                 .weight(1f)
                 .height(CabinKitMetrics.touchMin)
+                .cabinFocusIndication(look.shapes.control)
+                .cabinRotaryAdjust(enabled) { detents ->
+                    val next = cabinSliderStep(value, detents, valueRange, steps)
+                    if (next != value) {
+                        onValueChange(next)
+                        onValueChangeFinished?.invoke()
+                    }
+                }
                 .semantics {
                     this.contentDescription = contentDescription
                     if (valueText != null) stateDescription = valueText
@@ -204,3 +216,24 @@ fun CabinSlider(
         }
     }
 }
+
+/** [value] moved by [detents] slider steps, clamped to [valueRange]. */
+internal fun cabinSliderStep(
+    value: Float,
+    detents: Int,
+    valueRange: ClosedFloatingPointRange<Float>,
+    steps: Int,
+): Float {
+    val span = valueRange.endInclusive - valueRange.start
+    if (span <= 0f) return value
+    if (steps <= 0) {
+        return (value + detents * span * RotaryContinuousFraction).coerceIn(valueRange.start, valueRange.endInclusive)
+    }
+    // Snap to a tick so repeated turns don't drift between ticks.
+    val tick = span / (steps + 1)
+    val index = (((value - valueRange.start) / tick).roundToInt() + detents).coerceIn(0, steps + 1)
+    return (valueRange.start + index * tick).coerceIn(valueRange.start, valueRange.endInclusive)
+}
+
+/** Share of a continuous slider's range one rotary detent moves. */
+private const val RotaryContinuousFraction: Float = 0.05f

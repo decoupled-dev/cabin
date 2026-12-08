@@ -72,6 +72,7 @@ fun CabinSwitch(
     val enabled = cabinGate(interaction) == GateDisposition.Allow
     Box(
         modifier = modifier
+            .cabinFocusIndication(CabinTheme.look.shapes.control)
             .sizeIn(minWidth = CabinKitMetrics.touchMin, minHeight = CabinKitMetrics.touchMin)
             .then(
                 if (contentDescription != null) {
@@ -153,6 +154,7 @@ fun CabinListItem(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier
+            .cabinFocusIndication(look.shapes.medium)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 if (!enabled) stateDescription = locked
@@ -192,10 +194,12 @@ fun CabinSwitchRow(
         checked = checked,
         onCheckedChange = onCheckedChange,
         enabled = enabled,
-        modifier = modifier.semantics(mergeDescendants = true) {
-            role = Role.Switch
-            stateDescription = state
-        },
+        modifier = modifier
+            .cabinFocusIndication(look.shapes.medium)
+            .semantics(mergeDescendants = true) {
+                role = Role.Switch
+                stateDescription = state
+            },
         shape = look.shapes.medium,
         color = Color.Transparent,
         contentColor = look.colors.onSurface,

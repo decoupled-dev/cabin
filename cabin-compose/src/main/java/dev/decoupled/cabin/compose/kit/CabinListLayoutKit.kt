@@ -158,10 +158,12 @@ fun CabinListItem(
                 checked = trailing.checked,
                 onCheckedChange = trailing.onCheckedChange,
                 enabled = enabled,
-                modifier = modifier.semantics {
-                    role = Role.Switch
-                    stateDescription = state
-                },
+                modifier = modifier
+                    .cabinFocusIndication(shape)
+                    .semantics {
+                        role = Role.Switch
+                        stateDescription = state
+                    },
                 shape = shape,
                 color = colors.container,
                 contentColor = colors.content,
@@ -172,7 +174,9 @@ fun CabinListItem(
             checked = trailing.checked,
             onCheckedChange = trailing.onCheckedChange,
             enabled = enabled,
-            modifier = modifier.semantics { role = Role.Checkbox },
+            modifier = modifier
+                .cabinFocusIndication(shape)
+                .semantics { role = Role.Checkbox },
             shape = shape,
             color = colors.container,
             contentColor = colors.content,
@@ -182,7 +186,9 @@ fun CabinListItem(
             selected = trailing.selected,
             onClick = onClick,
             enabled = enabled,
-            modifier = modifier.semantics { role = Role.RadioButton },
+            modifier = modifier
+                .cabinFocusIndication(shape)
+                .semantics { role = Role.RadioButton },
             shape = shape,
             color = colors.container,
             contentColor = colors.content,
@@ -191,7 +197,7 @@ fun CabinListItem(
         onClick != null -> Surface(
             onClick = onClick,
             enabled = enabled,
-            modifier = modifier.semantics {
+            modifier = modifier.cabinFocusIndication(shape).semantics {
                 role = Role.Button
                 if (selected) this.selected = true
                 if (!enabled) stateDescription = locked
@@ -466,6 +472,7 @@ private fun PageButton(
         enabled = enabled,
         modifier = Modifier
             .size(CabinKitMetrics.control)
+            .cabinFocusIndication(look.shapes.control)
             .semantics {
                 role = Role.Button
                 contentDescription = description
@@ -565,6 +572,7 @@ fun CabinGridCell(
         enabled = enabled,
         modifier = modifier
             .fillMaxWidth()
+            .cabinFocusIndication(look.shapes.medium)
             .semantics { role = Role.Button },
         shape = look.shapes.medium,
         color = look.colors.surfaceHigh,

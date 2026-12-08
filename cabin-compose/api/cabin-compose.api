@@ -489,6 +489,10 @@ public final class dev/decoupled/cabin/compose/kit/CabinFeedbackKitKt {
 	public static final fun icon (Ldev/decoupled/cabin/compose/kit/CabinStateKind;)Landroidx/compose/ui/graphics/vector/ImageVector;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinFocusKitKt {
+	public static final fun cabinFocusIndication (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;)Landroidx/compose/ui/Modifier;
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinHomeKitKt {
 	public static final fun CabinEnergyCard (Ldev/decoupled/cabin/foundation/ev/CabinEnergyState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinEtaChip (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -606,7 +610,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinLayoutKitKt {
 	public static final fun CabinCard (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;ZLandroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinDivider-rAjV9yQ (Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinExpandableSection (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinFocusArea (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinFocusArea (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/focus/FocusRequester;ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinKeyValueRow-ww6aTOc (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinScrim (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSheet-tOXsyB8 (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compose/kit/CabinSheetSide;FFLandroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V

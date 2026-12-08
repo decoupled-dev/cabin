@@ -167,6 +167,7 @@ fun CabinCheckbox(
         onCheckedChange = onCheckedChange,
         enabled = enabled,
         modifier = modifier
+            .cabinFocusIndication(look.shapes.control)
             .sizeIn(minWidth = CabinKitMetrics.touchMin, minHeight = CabinKitMetrics.touchMin)
             .semantics {
                 role = Role.Checkbox
@@ -212,6 +213,7 @@ fun CabinRadio(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier
+            .cabinFocusIndication(look.shapes.control)
             .sizeIn(minWidth = CabinKitMetrics.touchMin, minHeight = CabinKitMetrics.touchMin)
             .semantics {
                 role = Role.RadioButton
@@ -332,6 +334,9 @@ private fun checkboxShape(): Shape {
  * Positions run from 0 to [max]; 0 is off. Each position is a full touch
  * target, so prefer it over a slider for anything adjusted while driving.
  *
+ * Focused, a rotary turn moves one position per detent (clockwise up),
+ * under the same gate as touch.
+ *
  * @param levelLabel text for a position, e.g. "Off", "1", "2", "3"
  */
 @Composable
@@ -346,7 +351,12 @@ fun CabinMultiPositionSelector(
     val look = CabinTheme.look
     val enabled = cabinGate(interaction) == GateDisposition.Allow
     Surface(
-        modifier = modifier.height(CabinInputMetrics.selectorTrack),
+        modifier = modifier
+            .height(CabinInputMetrics.selectorTrack)
+            .cabinRotaryAdjust(enabled) { detents ->
+                val target = (level + detents).coerceIn(0, max)
+                if (target != level) onLevelChange(target)
+            },
         shape = look.shapes.control,
         color = look.colors.surfaceHigh,
         border = look.edgeBorder(),
@@ -369,6 +379,7 @@ fun CabinMultiPositionSelector(
                         .weight(1f)
                         .widthIn(min = CabinKitMetrics.touchMin)
                         .height(CabinKitMetrics.touchMin)
+                        .cabinFocusIndication(look.shapes.control)
                         .semantics {
                             role = Role.RadioButton
                             selected = isSelected
@@ -508,6 +519,7 @@ fun CabinActionSlot(
         enabled = enabled,
         modifier = modifier
             .size(CabinInputMetrics.actionSlot)
+            .cabinFocusIndication(shape)
             .semantics {
                 role = Role.Button
                 contentDescription = description
@@ -613,7 +625,8 @@ fun CabinMenu(
                 enabled = enabled,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(CabinKitMetrics.touchMin),
+                    .height(CabinKitMetrics.touchMin)
+                    .cabinFocusIndication(look.shapes.medium),
                 shape = look.shapes.medium,
                 color = Color.Transparent,
                 contentColor = look.colors.onSurface,

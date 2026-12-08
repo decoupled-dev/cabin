@@ -158,6 +158,7 @@ fun CabinDock(
                     modifier = Modifier
                         .height(CabinKitMetrics.touchMin + CabinKitMetrics.gapXs)
                         .widthIn(min = CabinKitMetrics.controlLarge)
+                        .cabinFocusIndication(look.shapes.control)
                         .semantics {
                             role = Role.Tab
                             this.selected = selected
