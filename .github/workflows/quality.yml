@@ -90,12 +90,21 @@ jobs:
           mkdir -p sarif
           find . -path ./sarif -prune -o \( -name 'detekt.sarif' -o -name 'lint-results-debug.sarif' \) -print \
             | while read -r f; do cp "$f" "sarif/$(echo "$f" | tr '/' '_' | sed 's/^\._//')"; done
+          # Code scanning accepts one run per category: give every file its own
+          # (cabin-static/<module>-<tool>/) via runAutomationDetails.
+          python3 - <<'PY'
+          import json, pathlib
+          for f in sorted(pathlib.Path("sarif").glob("*.sarif")):
+              doc = json.loads(f.read_text())
+              for i, run in enumerate(doc.get("runs", [])):
+                  run["automationDetails"] = {"id": f"cabin-static/{f.stem}-{i}/"}
+              f.write_text(json.dumps(doc))
+          PY
       - name: Upload SARIF to code scanning
         if: always() && hashFiles('sarif/*.sarif') != ''
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: sarif
-          category: cabin-static
       - name: Upload reports
         if: failure()
         uses: actions/upload-artifact@v4
