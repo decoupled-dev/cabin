@@ -80,7 +80,7 @@ _RAW = """
 `CabinBackButton`|Surfaces and layout|C V|NavigateSimple|1|||||Includes the hardware back handler. Compose kit lacks the hardware back handler (needs activity-compose).
 `CabinPager` and `CabinPageIndicator`|Surfaces and layout|C|NavigateSimple|3|||||Absorbs Carousel.
 `CabinNavigationRail`|Surfaces and layout|C|NavigateSimple|3|||||In-app navigation. Absorbs BottomBar.
-`CabinFocusArea`|Surfaces and layout|C V|Glance|1|||||Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit groups and draws the ring only; nudge and parking pending.
+`CabinFocusArea`|Surfaces and layout|C V|Glance|1|||||Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit: ring, restore of the last focused child, defaultFocus, initialFocus and in-app nudge (system navigation keys, Shift + D-pad); not yet a RotaryService focus area, no parking. See docs/platforms/rotary.md.
 `CabinDialog`|Feedback and status|C V|NavigateSimple|1|||||Alert, confirm and list-select. AlertDialogBuilder parity. Two actions at most while moving.
 `CabinToast`|Feedback and status|C V|Glance|1||CabinToastHost|||Merges Snackbar. One line, one optional action.
 `CabinBanner`|Feedback and status|C V|Glance|1|||||Merges InlineMessage and Callout. Severity uses the locked safety tier. Compose kit: one CabinBanner on CabinSeverity (Info, Success, Warning, Error); CabinSeverity is shared by toast, pill and state message.

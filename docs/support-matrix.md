@@ -12,7 +12,7 @@ without an ADR. Release-time rules are in
 | `compileSdk` | See `gradle/libs.versions.toml` | Tracks the current stable SDK |
 | AAOS releases | Compile-verified against one AOSP 17 tree ([aosp-upstream](adoption/aosp-upstream.md)) | Each minor supports the two most recent AAOS golden releases and states what it was tested on (planned) |
 | Scalable UI panel hosting | Not implemented | AAOS 16 and later ([ADR 0009](adr/0009-scalable-ui-panel-hosting.md)) |
-| Rotary in Compose | Not implemented in the kit | Android 14 and later; limited on 12 and 13 (planned, Phase 0) |
+| Rotary and focus | Foundation: token focus ring, `CabinFocusArea` restore and in-app nudge, rotary adjust on slider, stepper, picker and multi-position selector (Compose); focus ring and `nextFocus*` order (Views). No direct-manipulation request or RotaryService-visible focus areas yet ([rotary](platforms/rotary.md)) | Android 14 and later; limited on 12 and 13 (planned) |
 
 ## Toolchains
 

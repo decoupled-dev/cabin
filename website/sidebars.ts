@@ -59,6 +59,7 @@ const sidebars: SidebarsConfig = {
         'platforms/compose',
         'components/kit-primitives',
         'platforms/views',
+        'platforms/rotary',
         'platforms/soong',
       ],
     },

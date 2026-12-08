@@ -42,7 +42,7 @@ ports are planned.
 | `CabinScrim` | Dim layer behind a sheet; tap to dismiss | `NavigateSimple` (fixed) | Convenience |
 | `CabinSheet` | Panel sliding in from the end or bottom edge over a scrim | Dismiss via scrim | Convenience |
 | `CabinExpandableSection` | Header row that shows or hides content | Required `interaction` | Convenience |
-| `CabinFocusArea` | Groups focusable children and draws the focus ring | None | Informational |
+| `CabinFocusArea` | Groups focusable children, draws the focus ring, restores the last focused child, nudges to the adjacent area ([rotary](../platforms/rotary.md)) | None | Informational |
 | `CabinListItem` (typed trailing) | Row with `CabinListItemTrailing`: None, Chevron, Text, Switch, Checkbox, Radio, Action; `selected` style | Required when the row activates | Convenience |
 | `CabinListHeader` | Heading row inside a list | None | Informational |
 | `CabinPagedList` | Lazy list with page up/down buttons and an optional content limit | `NavigateSimple` (fixed) | Convenience |
@@ -57,8 +57,9 @@ New `CabinIcons`: `ChevronUp`, `ChevronDown`, `ChevronForward`, `ArrowBack`,
 `Close`. Strings in `cabin_kit_layout_strings.xml`.
 
 **Not yet:** `CabinBackButton` does not handle the system back action (needs
-`androidx.activity:activity-compose`); `CabinFocusArea` has no rotary nudge or
-focus parking; `CabinAppBar` has no search mode; `CabinPagedList` has no
+`androidx.activity:activity-compose`); `CabinFocusArea` is not a RotaryService
+focus area and Cabin has no focus parking view
+([rotary](../platforms/rotary.md)); `CabinAppBar` has no search mode; `CabinPagedList` has no
 alphabet jump.
 
 ## Selection and entry

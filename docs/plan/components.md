@@ -124,7 +124,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinBackButton` | C V | NavigateSimple | Kit (C), New (V) | 1 | Includes the hardware back handler. Compose kit lacks the hardware back handler (needs activity-compose). |
 | `CabinPager` and `CabinPageIndicator` | C | NavigateSimple | Kit | 3 | Absorbs Carousel. |
 | `CabinNavigationRail` | C | NavigateSimple | Kit | 3 | In-app navigation. Absorbs BottomBar. |
-| `CabinFocusArea` | C V | Glance | Kit (C), Scaffold (V) | 1 | Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit groups and draws the ring only; nudge and parking pending. |
+| `CabinFocusArea` | C V | Glance | Kit (C), Scaffold (V) | 1 | Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit: ring, restore of the last focused child, defaultFocus, initialFocus and in-app nudge (system navigation keys, Shift + D-pad); not yet a RotaryService focus area, no parking. See docs/platforms/rotary.md. |
 
 ### Feedback and status
 

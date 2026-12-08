@@ -84,6 +84,7 @@ and dual UI component library (Jetpack Compose + legacy Views).
 | --- | --- |
 | [Compose](platforms/compose.md) | Compose guidelines and Views parity contracts |
 | [Views](platforms/views.md) | View/XML for SystemUI and build-tree apps |
+| [Rotary and focus](platforms/rotary.md) | Focus ring, focus areas, nudge and rotary adjust; limits under RotaryService |
 | [Soong](platforms/soong.md) | Platform Soong engineering notes (`Android.bp`) |
 
 ### Adoption
