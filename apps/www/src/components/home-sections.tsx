@@ -18,61 +18,10 @@ export function Stage({ children, className = "" }: { children: ReactNode; class
 /* ------------------------------------------------------------------ */
 
 export function HeroBento() {
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const look = LOOKS[i];
-
-  useEffect(() => {
-    if (paused) return;
-    const id = window.setTimeout(() => setI((n) => (n + 1) % LOOKS.length), 6000);
-    return () => window.clearTimeout(id);
-  }, [i, paused]);
-
-  const go = (n: number) => {
-    setPaused(true);
-    setI((n + LOOKS.length) % LOOKS.length);
-  };
-
   return (
     <section className="p-2">
       <div className="grid gap-2 xl:grid-cols-12">
-        <Stage className="xl:col-span-12">
-          <div onPointerDown={() => setPaused(true)}>
-            <Hmi look={look.id} className="!rounded-none" />
-          </div>
-          <div className="flex h-14 items-center gap-4 px-5">
-            <p className="min-w-0 flex-1 truncate text-caption text-ink-3" aria-live="polite">
-              <span className="font-semibold text-ink">{look.name}</span>
-              <span className="mx-2">·</span>
-              {look.fits}
-            </p>
-            <div className="hidden items-center gap-2 sm:flex" role="tablist" aria-label="Looks">
-              {LOOKS.map((l, n) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={n === i}
-                  aria-label={l.name}
-                  onClick={() => go(n)}
-                  className="grid h-6 place-items-center"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-500 ease-cabin ${
-                      n === i ? "w-7 bg-ink" : "w-1.5 bg-ink-3"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-1 justify-end gap-2">
-              <RoundButton label="Previous look" onClick={() => go(i - 1)} flip />
-              <RoundButton label="Next look" onClick={() => go(i + 1)} />
-            </div>
-          </div>
-        </Stage>
-
-        <div className="flex flex-col justify-start px-4 pb-6 pt-14 sm:px-6 xl:col-span-5 xl:pt-8">
+        <div className="flex flex-col justify-start px-4 pb-6 pt-14 sm:px-6 xl:col-span-5 xl:pt-20">
           <h1 className="max-w-[15ch] text-[clamp(2.75rem,4.4vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.04em]">The design language for Android Automotive</h1>
           <p className="mt-6 max-w-[40ch] text-lead text-ink-2">
             Open source. Six looks over one set of tokens, driving rules built into every control, Compose and
@@ -98,12 +47,70 @@ export function HeroBento() {
             </div>
           </DetailTile>
           <DetailTile look="warm" caption="Energy, charging">
-            <div style={{ zoom: 0.58, width: 560 }}>
+            <div className="w-full" style={{ zoom: 0.58 }}>
               <EnergyCard charging />
             </div>
           </DetailTile>
         </div>
       </div>
+    </section>
+  );
+}
+
+/** Live Home screen with the look switcher; the closing section of the home page. */
+export function HomeShowcase() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const look = LOOKS[i];
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setTimeout(() => setI((n) => (n + 1) % LOOKS.length), 6000);
+    return () => window.clearTimeout(id);
+  }, [i, paused]);
+
+  const go = (n: number) => {
+    setPaused(true);
+    setI((n + LOOKS.length) % LOOKS.length);
+  };
+
+  return (
+    <section className="mt-36 p-2" aria-label="Home screen in each look">
+      <Stage>
+        <div onPointerDown={() => setPaused(true)}>
+          <Hmi look={look.id} className="!rounded-none" />
+        </div>
+        <div className="flex h-14 items-center gap-4 px-5">
+          <p className="min-w-0 flex-1 truncate text-caption text-ink-3" aria-live="polite">
+            <span className="font-semibold text-ink">{look.name}</span>
+            <span className="mx-2">·</span>
+            {look.fits}
+          </p>
+          <div className="hidden items-center gap-2 sm:flex" role="tablist" aria-label="Looks">
+            {LOOKS.map((l, n) => (
+              <button
+                key={l.id}
+                type="button"
+                role="tab"
+                aria-selected={n === i}
+                aria-label={l.name}
+                onClick={() => go(n)}
+                className="grid h-6 place-items-center"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-500 ease-cabin ${
+                    n === i ? "w-7 bg-ink" : "w-1.5 bg-ink-3"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-1 justify-end gap-2">
+            <RoundButton label="Previous look" onClick={() => go(i - 1)} flip />
+            <RoundButton label="Next look" onClick={() => go(i + 1)} />
+          </div>
+        </div>
+      </Stage>
     </section>
   );
 }
@@ -126,7 +133,7 @@ function DetailTile({ look, caption, children }: { look: LookId; caption: string
     <figure className="flex flex-col">
       <HmiSurface
         look={look}
-        className="flex h-[240px] items-center justify-center overflow-hidden !rounded-xl xl:h-[300px]"
+        className="flex h-[240px] items-center justify-center overflow-hidden !rounded-xl px-5 xl:h-[300px]"
       >
         {children}
       </HmiSurface>
@@ -155,12 +162,13 @@ function MonoTemp() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Configurator: looks as paint and trim, on an inverted band          */
+/* Configurator: looks as paint and trim, on a surface band           */
 /* ------------------------------------------------------------------ */
 
 export function Configurator() {
   const { scheme } = useScheme();
-  const band = scheme === "night" ? "day" : "night";
+  // The band follows the site scheme: dark in night, light in day.
+  const band = scheme;
   const [id, setId] = useState<LookId>("warm");
   const look = lookById(id);
   const probe = useRef<HTMLSpanElement>(null);
@@ -175,16 +183,16 @@ export function Configurator() {
     });
   }, [id, band]);
 
-  const ink = "var(--cabin-look-on-surface)";
-  const muted = "var(--cabin-look-on-surface-muted)";
+  // Site roles, so the band matches the page chrome in either scheme.
+  const ink = "var(--site-ink)";
+  const muted = "var(--site-ink-3)";
+  const paper = "var(--site-bg)";
 
   return (
     <section
       id="looks"
-      data-cabin-look="quiet"
-      data-cabin-scheme={band}
-      className="mx-2 mt-32 overflow-hidden rounded-xl pb-24 pt-16"
-      style={{ background: "var(--cabin-look-background)", color: ink }}
+      className="mx-2 mt-32 overflow-hidden rounded-xl bg-surface pb-24 pt-16"
+      style={{ color: ink }}
     >
       <span ref={probe} data-cabin-look={id} data-cabin-scheme={band} hidden />
       <div className="flex flex-col gap-3 px-6 sm:px-10 md:flex-row md:items-baseline md:justify-between">
@@ -195,14 +203,7 @@ export function Configurator() {
         </p>
       </div>
 
-      <div
-        aria-hidden
-        className="pointer-events-none mt-6 select-none whitespace-nowrap text-center text-[21vw] font-semibold leading-[0.8] tracking-[-0.06em] lg:text-[17vw]"
-        style={{ color: `color-mix(in oklab, ${ink} 7%, transparent)` }}
-      >
-        {look.name}
-      </div>
-      <div className="relative mx-auto -mt-[9vw] w-[86%] max-w-[1400px] lg:-mt-[7.5vw]">
+      <div className="relative mx-auto mt-12 w-[86%] max-w-[1400px]">
         <Hmi look={id} scheme={band} screen="media" />
       </div>
 
@@ -240,7 +241,7 @@ export function Configurator() {
         <Link
           href={`/looks?look=${id}`}
           className="inline-flex h-12 items-center rounded-full px-7 text-[0.9375rem] font-semibold"
-          style={{ background: ink, color: "var(--cabin-look-background)" }}
+          style={{ background: ink, color: paper }}
         >
           See {look.name} up close
         </Link>

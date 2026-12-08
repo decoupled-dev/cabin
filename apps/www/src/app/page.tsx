@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Configurator, HeroBento, LockedSafety, SafetyGear } from "@/components/home-sections";
+import { Configurator, HeroBento, HomeShowcase, LockedSafety, SafetyGear } from "@/components/home-sections";
 import { GITHUB_URL } from "@/lib/site";
 
 const SPECS: [string, string][] = [
@@ -103,6 +103,8 @@ android_app {
           </div>
         </div>
       </section>
+
+      <HomeShowcase />
     </>
   );
 }

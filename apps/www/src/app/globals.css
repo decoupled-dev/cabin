@@ -23,10 +23,11 @@
   --site-ink: var(--cabin-look-on-surface);
   --site-ink-2: var(--cabin-look-on-surface-variant);
   --site-ink-3: var(--cabin-look-on-surface-muted);
-  --site-accent: var(--cabin-look-primary);
-  --site-on-accent: var(--cabin-look-on-primary);
-  --site-accent-container: var(--cabin-look-primary-container);
-  --site-on-accent-container: var(--cabin-look-on-primary-container);
+  /* Neutral accent: ink on the page, not Quiet's champagne primary. */
+  --site-accent: var(--cabin-look-on-surface);
+  --site-on-accent: var(--site-bg);
+  --site-accent-container: color-mix(in oklab, var(--cabin-look-on-surface) 10%, var(--site-bg));
+  --site-on-accent-container: var(--cabin-look-on-surface);
   --site-header: color-mix(in oklab, var(--cabin-look-background) 86%, transparent);
   --site-stage: color-mix(in oklab, var(--cabin-look-background) 70%, var(--cabin-look-surface));
   --site-shadow: 0 1px 0 color-mix(in oklab, var(--cabin-look-on-surface) 6%, transparent),
@@ -35,10 +36,26 @@
 
 [data-scheme="night"] {
   color-scheme: dark;
+  /* Neutral white ink and accent, not Quiet's cream on-surface. */
+  --site-ink: color-mix(in oklab, black 3%, white);
+  --site-accent: var(--site-ink);
+  --site-on-accent-container: var(--site-ink);
 }
 
+/*
+  Day site chrome is neutral white rather than Quiet's warm paper. Only the
+  --site-* roles change; the Quiet look itself (and every HMI render) keeps
+  its own values.
+*/
 [data-scheme="day"] {
   color-scheme: light;
+  --site-bg: white;
+  --site-surface: color-mix(in oklab, black 4%, white);
+  --site-surface-high: color-mix(in oklab, black 7%, white);
+  --site-line: color-mix(in oklab, black 10%, transparent);
+  --site-line-strong: color-mix(in oklab, black 18%, white);
+  --site-header: color-mix(in oklab, white 86%, transparent);
+  --site-stage: color-mix(in oklab, black 3%, white);
   --site-shadow: 0 1px 0 color-mix(in oklab, white 70%, transparent),
     0 40px 80px -36px color-mix(in oklab, var(--cabin-look-on-surface) 30%, transparent);
 }

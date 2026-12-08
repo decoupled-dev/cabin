@@ -18,12 +18,12 @@ export function SiteRail() {
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-line bg-bg px-8 py-8 lg:flex">
-        <Link href="/" className="text-[0.9375rem]" aria-label="Cabin overview">
+        <Link href="/" className="text-[1.25rem] leading-none" aria-label="Cabin overview">
           <Wordmark />
         </Link>
-        <p className="mt-2 text-[0.8125rem] text-ink-3">for Android Automotive</p>
+        <p className="mt-2.5 text-[0.8125rem] leading-snug text-ink-3">for Android Automotive</p>
 
-        <nav aria-label="Primary" className="mt-14 flex flex-col gap-1">
+        <nav aria-label="Primary" className="mt-12 flex flex-col gap-1">
           {NAV.map((item) => {
             const active = isActive(item.href);
             return (
@@ -103,7 +103,7 @@ function MobileBar({ isActive }: { isActive: (href: string) => boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-[var(--site-header)] backdrop-blur-md lg:hidden">
       <div className="flex h-14 items-center px-5">
-        <Link href="/" className="text-[0.875rem]" aria-label="Cabin overview">
+        <Link href="/" className="text-[1.0625rem] leading-none" aria-label="Cabin overview">
           <Wordmark />
         </Link>
         <button
