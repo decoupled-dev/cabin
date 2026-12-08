@@ -180,7 +180,7 @@ system chrome and gauges, each with the same definition of done.
 | Reference image | An AAOS emulator image definition (AVD) with the Cabin reference SystemUI, launcher and screens preinstalled; redistribution terms checked first |
 | Brand overlay demo | Install one overlay, the whole image changes brand; second sample brand included |
 | Figma kit | Library whose variables export to the same token JSON |
-| One-command sample | `./gradlew :catalog:installDebug` plus a prebuilt APK on each release |
+| One-command sample | `./gradlew :catalog:installDebug` plus a prebuilt APK on each release. Merge `catalog` and `samples/kitchen-sink` into one app with one launcher entry (Showcase, kit, component browser and inspector, Views chrome); today they are two APKs with three launcher icons and duplicated generated registries |
 | Maven | Publish `dev.decoupled.cabin:cabin-*` |
 | Migration | Table from car-ui-lib classes to Cabin equivalents, with a worked example |
 | Agent support | Machine-readable component manifest with props and gates, `llms-full.txt`, updated skills, optional MCP server |
@@ -198,6 +198,28 @@ system chrome and gauges, each with the same definition of done.
 ### G. Marketing site
 
 The [marketing site plan](marketing-site.md).
+
+### H. Screens track (rich screens, not only components)
+
+Added 2026-12-08 after the first run on a Pixel Tablet with AAOS 17 and a
+look at the stock AAOS 17 launcher and Tesla's screen. Production car UIs are
+built from screen-level pieces (a map backdrop with floating cards, a
+tappable vehicle view, gauges and charts), and Cabin has those only as
+frozen scaffolds in Phases 3 to 5. This track brings them forward so an OEM
+can build that kind of screen from the library. Scheduled later; not started.
+
+| Step | Plan |
+| --- | --- |
+| 1. Adaptive screens | Reference screens fit any window, not only 1920 x 720 dp. On the tablet (window about 1675 x 851 dp) the Home screen truncated titles, dropped tile and dock labels and pushed the passenger climate zone off screen. Verify on the device at each size class |
+| 2. Map-first layout | `CabinMapContainer`: the map as full-screen backdrop with floating, dockable Cabin cards and safe insets for bars, like the stock AAOS 17 launcher. The OEM supplies the map |
+| 3. Vehicle view | `CabinVehicleModelSlot` for OEM 2D or 3D art plus `CabinVehicleHotspots` (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine. Cabin ships a neutral original silhouette, never a real car model |
+| 4. Data visualization | Arc, radial and linear gauges, `CabinSparkline`, energy-flow diagram and consumption chart; tokens only, safety colors locked |
+| 5. Reference screens | A map-first Home and a full-screen Vehicle screen (vehicle view, hotspots, drive mode, charging, tire pressure). Original designs inspired by common patterns, not copies of any carmaker's look |
+
+Other findings from the same device run, to fix with step 1: the Views
+system bar's Home icon draws as a black square; the Views status bar shows
+placeholder values; secondary text in the catalog and kitchen sink is too
+faint in both schemes.
 
 ## 5. Phases
 

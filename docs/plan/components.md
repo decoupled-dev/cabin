@@ -199,7 +199,7 @@ Cabin does not render maps. It provides the chrome around a map surface.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinMapContainer` | C | Glance | Scaffold | 3 | Slot with safe insets for bars and cards. |
+| `CabinMapContainer` | C | Glance | Scaffold | 3 | Slot with safe insets for bars and cards; map as backdrop with floating, dockable cards (screens track). |
 | `CabinNextTurnCard` | C | Glance | Kit | done | |
 | `CabinEtaChip` | C | Glance | Kit | done | |
 | `CabinLaneGuidance` | C | Glance | Scaffold | 3 | |
@@ -271,7 +271,8 @@ state plus warning.
 | `CabinWarningList` | C | Glance | Scaffold | 4 | Includes service reminders. |
 | `CabinTripComputerCard` | C | Glance | Scaffold | 4 | |
 | `CabinValetModeFlow` | C | ParkedOnly | Scaffold | 5 | |
-| `CabinVehicleModelSlot` | C | Glance | Scaffold | 4 | Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine. |
+| `CabinVehicleModelSlot` | C | Glance | Scaffold | 4 | Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine and no real car model; a neutral silhouette only. |
+| `CabinVehicleHotspots` | C | per action | New | 4 | Tap points over the vehicle view (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine (screens track). |
 
 ### Energy and charging
 
@@ -289,6 +290,7 @@ showpieces in the J.D. Power China data.
 | `CabinChargingStationCard` | C | NavigateSimple | Scaffold | 4 | With connector chips. |
 | `CabinEnergyFlowDiagram` | C | Glance | Scaffold | 4 | |
 | `CabinConsumptionChart` | C | Glance | Scaffold | 4 | |
+| `CabinSparkline` | C | Glance | New | 4 | Token-only trend line for cards (energy, range, trip) (screens track). |
 | `CabinTripChargePlanner` | C | OpenComplexApp | Scaffold | 4 | |
 | `CabinFuelLevel` | C V | Glance | Scaffold | 4 | Combustion and hybrid parity, including the hybrid range breakdown. |
 

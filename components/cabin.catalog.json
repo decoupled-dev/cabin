@@ -2152,6 +2152,22 @@
       "partial": null
     },
     {
+      "label": "CabinVehicleHotspots",
+      "symbols": [
+        "CabinVehicleHotspots"
+      ],
+      "parts": [],
+      "section": "Vehicle controls",
+      "stacks": [
+        "C"
+      ],
+      "gate": "per action",
+      "phase": "4",
+      "compose": "New",
+      "views": null,
+      "partial": null
+    },
+    {
       "label": "CabinEnergyCard",
       "symbols": [
         "CabinEnergyCard"
@@ -2293,6 +2309,22 @@
       "gate": "Glance",
       "phase": "4",
       "compose": "Scaffold",
+      "views": null,
+      "partial": null
+    },
+    {
+      "label": "CabinSparkline",
+      "symbols": [
+        "CabinSparkline"
+      ],
+      "parts": [],
+      "section": "Energy and charging",
+      "stacks": [
+        "C"
+      ],
+      "gate": "Glance",
+      "phase": "4",
+      "compose": "New",
       "views": null,
       "partial": null
     },

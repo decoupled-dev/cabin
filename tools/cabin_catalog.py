@@ -121,7 +121,7 @@ _RAW = """
 `CabinAudioSettingsPanel`|Media|C|VehicleAdjust|4|||y||Fade, balance, equalizer; per-user persistence.
 `CabinMediaErrorState`|Media|C|NavigateSimple|3|||||Sign-in or error with a resolution action (CDD 3.14).
 `CabinVideoPlayerChrome`|Media|C|ParkedOnly|5|||y||Honors NO_VIDEO.
-`CabinMapContainer`|Navigation chrome|C|Glance|3|||y||Slot with safe insets for bars and cards.
+`CabinMapContainer`|Navigation chrome|C|Glance|3|||y||Slot with safe insets for bars and cards; map as backdrop with floating, dockable cards (screens track).
 `CabinNextTurnCard`|Navigation chrome|C|Glance|done|||||
 `CabinEtaChip`|Navigation chrome|C|Glance|done|||||
 `CabinLaneGuidance`|Navigation chrome|C|Glance|3|||y||
@@ -169,7 +169,8 @@ _RAW = """
 `CabinWarningList`|Vehicle controls|C|Glance|4|||y||Includes service reminders.
 `CabinTripComputerCard`|Vehicle controls|C|Glance|4|||y||
 `CabinValetModeFlow`|Vehicle controls|C|ParkedOnly|5|||y||
-`CabinVehicleModelSlot`|Vehicle controls|C|Glance|4|||y||Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine.
+`CabinVehicleModelSlot`|Vehicle controls|C|Glance|4|||y||Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine and no real car model; a neutral silhouette only.
+`CabinVehicleHotspots`|Vehicle controls|C|per action|4|||||Tap points over the vehicle view (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine (screens track).
 `CabinEnergyCard`|Energy and charging|C|Glance|done|||||
 `CabinRangeDisplay`|Energy and charging|C V|Glance|4|||y||Percent and distance together, both as Signals.
 `CabinChargeSessionCard`|Energy and charging|C|Glance|4|||y||Rate, time remaining, limit.
@@ -179,6 +180,7 @@ _RAW = """
 `CabinChargingStationCard`|Energy and charging|C|NavigateSimple|4|||y||With connector chips.
 `CabinEnergyFlowDiagram`|Energy and charging|C|Glance|4|||y||
 `CabinConsumptionChart`|Energy and charging|C|Glance|4|||y||
+`CabinSparkline`|Energy and charging|C|Glance|4|||||Token-only trend line for cards (energy, range, trip) (screens track).
 `CabinTripChargePlanner`|Energy and charging|C|OpenComplexApp|4|||y||
 `CabinFuelLevel`|Energy and charging|C V|Glance|4|||y||Combustion and hybrid parity, including the hybrid range breakdown.
 `CabinAdasStatusChip`|Driver assistance and cameras|C V|Glance|4|||y||One state vocabulary: off, enabled, active, driver override, error, unavailable.
