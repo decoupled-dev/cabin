@@ -210,7 +210,7 @@ can build that kind of screen from the library. Scheduled later; not started.
 
 | Step | Plan |
 | --- | --- |
-| 1. Adaptive screens | Reference screens fit any window, not only 1920 x 720 dp. On the tablet (window about 1675 x 851 dp) the Home screen truncated titles, dropped tile and dock labels and pushed the passenger climate zone off screen. Verify on the device at each size class |
+| 1. Fluid layout | Reference screens fit any window, not only 1920 x 720 dp, by scaling and not only by breakpoints: a window scale with token floors for touch and type, plus size classes for structure ([ADR 0011](../adr/0011-fluid-layout-window-scale.md), proposed; steps 1a to 1e there). Breakpoints in each screen (`f1eddd7`) fix the tablet for now. Verify on the device at each size class |
 | 2. Map-first layout | `CabinMapContainer`: the map as full-screen backdrop with floating, dockable Cabin cards and safe insets for bars, like the stock AAOS 17 launcher. The OEM supplies the map |
 | 3. Vehicle view | `CabinVehicleModelSlot` for OEM 2D or 3D art plus `CabinVehicleHotspots` (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine. Cabin ships a neutral original silhouette, never a real car model |
 | 4. Data visualization | Arc, radial and linear gauges, `CabinSparkline`, energy-flow diagram and consumption chart; tokens only, safety colors locked |
