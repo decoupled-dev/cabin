@@ -1,114 +1,57 @@
 # Roadmap
 
-Phased delivery for Cabin. Phase 1 (this PR) is documentation only — including
-the [product stance](product/stance.md), [pillars](product/pillars.md),
-[feature plan](product/features.md), and the
-[pre-implementation pack](pre-implementation.md) with a **frozen v0.1 MVP**.
+Where Cabin has been and where it goes next. The detailed forward plan lives in
+the [implementation plan](plan/README.md) (accepted 2026-12-07) with its
+[component plan](plan/components.md) and
+[marketing site plan](plan/marketing-site.md).
 
-## Sequencing
+## Done so far
 
-Delivery follows product layers, not toolkit novelty:
+| Track | What landed | Status |
+| --- | --- | --- |
+| **Docs and contracts** | Product stance, pillars, compliance suite, token schema, specs, ADRs 0001 to 0010, agent skills | Done |
+| **MVP v0.1** ([mvp.md](mvp.md)) | `cabin-tokens`, Restriction Engine, Theme Kit, Views System Bar and Status Bar, Soong modules | Alpha. Open item: Maven publishing |
+| **Compose kit foundation** ([ADR 0005](adr/0005-compose-first-kit-foundation.md)) | `cabin-foundation`, `cabin-compose` theme and bars, `cabin-gauges`, 331 generated scaffolds | Experimental. Scaffolds are frozen placeholders |
+| **v0.2 slice** ([ADR 0006](adr/0006-material3-looks-and-tiers.md)) | Material 3 theme, six looks (Quiet default), about 30 hand-written kit primitives and cards, Home, Media and Climate reference screens in `cabin-screens`, `CarUxRestrictions` adapter | Experimental |
+| **Quality** ([quality.md](quality.md)) | Cabin rules, detekt, Android Lint, public API check, AOSP compile check | In CI (compile check is local) |
+| **Samples and sites** | `catalog/`, `samples/kitchen-sink`, Docusaurus docs shell, marketing site | Samples; site redesign in progress |
 
-```text
-Docs (+ pre-implementation gate)
-  → MVP v0.1: Tokens + Restriction Engine + Theme Kit + System/Status bars (Views-first)
-  → Media + HVAC
-  → EV + Vehicle Controls
-  → Catalog
-  → Website
-```
+## Next
 
-**Do not** start media/HVAC/EV/Compose domain screens until
-[MVP success criteria](mvp.md) are met. Compose Kit grows with surfaces after
-MVP; Views-first platform chrome remains the SystemUI path
-([ADR 0002](adr/0002-views-first-platform.md)).
+Phases from the [implementation plan](plan/README.md#5-phases), accepted in
+[ADR 0007](adr/0007-catalog-and-domain-scope.md) to
+[ADR 0010](adr/0010-release-and-support-policy.md). Phase 0 is in progress.
 
-## Phase overview
+| Phase | Release | Focus |
+| --- | --- | --- |
+| **0** | v0.2.x | Docs match code, inventory schema, looks on Views, golden screenshots, Maven publishing, OEM token overlay generator, rotary foundation |
+| **1** | v0.3 | Core kit: all primitives, car-ui-lib parity set, migration table |
+| **2** | v0.4 | System chrome on Scalable UI panels, climate bar, mini player, reference image and brand overlay demo |
+| **3** | v0.5 | Media, climate, navigation chrome, communications, launcher, settings |
+| **4** | v0.6 | Vehicle controls, energy and charging, driver assistance, cameras, compliance checklist |
+| **5** | v0.7 | Cluster and gauges, passenger display, assistant surface, performance numbers |
+| **6** | v1.0 | API freeze, long-term-support line, full Soong build and upstream package |
 
-| Phase | Focus | Feature layer | Outcome |
-| --- | --- | --- | --- |
-| **1 — Docs + pre-implementation** | Vision, product, compliance, tokens stub, MVP freeze, specs, ADRs, agents | Plan | Implementable contracts |
-| **2 — MVP v0.1** | `cabin-tokens`, Restriction Engine, Theme Kit, System + Status bars (Views), dual Gradle/Soong | Layer 0–1 (frozen) | Shippable thin chrome |
-| **3 — Media + HVAC** | Domain screens on dual stack as needed | Layer 2 (first) | First core domains |
-| **4 — EV + Vehicle Controls** | Energy + body controls | Layer 2 (second) | Energy + vehicle domains |
-| **5 — Catalog** | Interactive catalog (thin chrome sample early under `catalog/`) | Layer 4 | Browseable reference |
-| **6 — Website** | Public docs site | Layer 4 | Public showcase |
-
-> **Early start:** a thin Docusaurus shell under
-> [`website/`](https://github.com/decoupled-dev/cabin/tree/main/website) may
-> ship before the full Phase 6/7 catalog. Interactive demos remain later.
-> Night-scheme expansion and Theme Kit precede Views System/Status bars on the
-> MVP track. Bars are now Alpha in `cabin-views`; packaging notes remain.
-
-## Phase 1 — Documentation + pre-implementation (current)
-
-- [x] Root README, LICENSE, `.gitignore`
-- [x] Product stance, pillars, feature plan
-- [x] Compliance suite + restriction state matrix
-- [x] Token JSON stub + schema doc
-- [x] MVP freeze + pre-implementation gate
-- [x] System/Status Bar implementable specs
-- [x] API contracts, support matrix, testing, ADRs
-- [x] Build-tree / Soong + agent affordances
-
-**Exit criteria:** An implementer or agent can build MVP without inventing
-module layout, gating matrix, or bar contracts — after clearing
-[pre-implementation.md](pre-implementation.md).
-
-## Phase 2 — MVP v0.1 (in progress)
-
-See [mvp.md](mvp.md) success criteria. Summary:
-
-- [x] Tokens from `tokens/cabin.tokens.json`
-- [x] Restriction Engine per [restriction-states.md](compliance/restriction-states.md)
-- [x] Theme Kit (Views) per [theme-kit](adoption/theme-kit.md)
-- [x] Views System Bar + Status Bar per specs
-- [ ] Thin Soong + Maven packaging notes / publish
-
-### Post-MVP (Experimental, not MVP-gated)
-
-- [x] Compose Theme + System/Status bar parity (`cabin-compose`) — Experimental;
-  Views remain the SystemUI path
-- [x] Compose-first kit scaffold + `cabin-foundation` + `cabin-gauges` (ADR 0005);
-  generated stubs, not production craft
-
-## Phase 3 — Media + HVAC
-
-Unblocked only after MVP done. Dual-stack as required; compliance hooks
-mandatory.
-
-## Phase 4 — EV + Vehicle Controls
-
-Same gating as Phase 3.
-
-## Phase 5 — Catalog
-
-Interactive catalog after real Layer 1–2 surfaces exist.
-
-## Phase 6 — Website
-
-Implement [site plan](website/site-plan.md).
-
-## Stability labels (future)
+## Stability labels
 
 | Label | Meaning |
 | --- | --- |
 | **Experimental** | API may change without notice |
 | **Alpha / Beta** | Tracking toward stable; migration notes provided |
-| **Stable** | SemVer; parity + compliance tests green; pillars satisfied |
+| **Stable** | SemVer; parity and compliance tests green; pillars satisfied |
 
-## Non-goals for early phases
+## Non-goals
 
 - Vanity animation, phone-first patterns, kitchen-sink packs, OEM forks as
   default ([features](product/features.md))
-- Full OEM launcher as the primary product
-- Domain screens before MVP
-- Shipping website before tokens, restriction engine, and real surfaces
+- A full OEM launcher product, a 3D engine, a map renderer or a voice assistant
+- Safety-rendered telltales, or any claim to replace Car framework APIs or
+  car-ui-lib
+- An umbrella module that pulls in every `cabin-*` library
 
 ## Related
 
-- [Pre-implementation](pre-implementation.md) · [MVP](mvp.md)
-- [Product features](product/features.md)
-- [ADRs](adr/README.md)
-- [Vision](vision.md)
-- [Architecture](architecture.md)
+- [Implementation plan](plan/README.md) · [Component plan](plan/components.md)
+- [MVP v0.1](mvp.md) · [Pre-implementation](pre-implementation.md)
+- [Product features](product/features.md) · [ADRs](adr/README.md)
+- [Vision](vision.md) · [Architecture](architecture.md)

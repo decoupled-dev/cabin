@@ -16,7 +16,10 @@ and dual UI component library (Jetpack Compose + legacy Views).
 | [Vision](vision.md) | Positioning, uniqueness vs Material, OEM/Tier-1/dev adoption |
 | [Principles](principles.md) | Clean Code, SOLID, safety-critical UI, android/skills alignment |
 | [Architecture](architecture.md) | Multi-module plan, dependency rules, theming, anti-bloat |
-| [Roadmap](roadmap.md) | Phased delivery aligned to the product feature layers |
+| [Roadmap](roadmap.md) | What has landed and the proposed phases |
+| [Implementation plan](plan/README.md) | Accepted plan to 1.0: research basis, workstreams, phases, decisions |
+| [Component plan](plan/components.md) | Target catalog: every component, stack, gate, status and phase |
+| [Marketing site plan](plan/marketing-site.md) | What `apps/www` must show and when |
 | [Contributing](contributing.md) | Contribution guide |
 
 ### Pre-implementation (before library code)

@@ -1,7 +1,7 @@
 # Architecture Decision Records
 
 ADRs capture **frozen** decisions that implementers and agents must not
-quietly reverse. New ADRs get the next number (`0007-…`).
+quietly reverse. New ADRs get the next number (`0011-…`).
 
 ## Index
 
@@ -13,6 +13,10 @@ quietly reverse. New ADRs get the next number (`0007-…`).
 | [0004](0004-compliance-separate-module.md) | Compliance as a separate module | Accepted |
 | [0005](0005-compose-first-kit-foundation.md) | Compose-first app kit; Views for build-tree; shared foundation | Accepted (scaffolds frozen by 0006) |
 | [0006](0006-material3-looks-and-tiers.md) | Material 3 base, look presets, three tiers, AOSP-upstream bar | Accepted |
+| [0007](0007-catalog-and-domain-scope.md) | Target catalog and domain scope to 1.0 | Accepted |
+| [0008](0008-cabin-car-adapter-module.md) | `cabin-car` adapter module for Car API bindings | Accepted |
+| [0009](0009-scalable-ui-panel-hosting.md) | System chrome as elements hosted in Scalable UI panels | Accepted |
+| [0010](0010-release-and-support-policy.md) | Release and support policy | Accepted |
 
 ## Format
 

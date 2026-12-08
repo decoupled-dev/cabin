@@ -4,7 +4,11 @@ Layered product plan for Cabin. Layers build upward: later layers may not
 invent foundations the earlier layers do not provide. Aligns with
 [pillars](pillars.md) and the [roadmap](../roadmap.md).
 
-> Module names and APIs below are **planned** unless noted.
+> Module names and APIs below are **planned** unless noted. This page predates
+> the six looks and the three tiers ([ADR 0006](../adr/0006-material3-looks-and-tiers.md))
+> and the full catalog ([ADR 0007](../adr/0007-catalog-and-domain-scope.md)).
+> For current scope and order, use the [implementation plan](../plan/README.md)
+> and the [component plan](../plan/components.md).
 
 ## Layer 0 — Foundations
 

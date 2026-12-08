@@ -22,6 +22,7 @@ relevant one before working in its area. Edit the originals in `skills/`.
 | `cabin-tokens` | Alpha | Generated from `tokens/cabin.tokens.json`; no UI framework deps |
 | `cabin-compliance` | Alpha | Restriction Engine + `Signal`; no UI framework deps |
 | `cabin-foundation` | Experimental | Size classes, shared State/Action; no UI framework deps |
+| `cabin-car` | Planned (ADR 0008) | Car API adapters to `Signal` and kit state; no UI framework deps |
 | `cabin-views` | Alpha | Theme Kit, System/Status bars; SystemUI-safe |
 | `cabin-compose` | Experimental | Material 3 theme + six looks + `compose.kit` primitives/cards; must not depend on `cabin-views` (and vice versa) |
 | `cabin-screens` | Experimental | Opt-in reference screens (Home/Media/Climate); apps only, never SystemUI |

@@ -1,44 +1,42 @@
-# Support matrix (planned)
+# Support matrix
 
-Targets Cabin commits to for **v0.1 MVP**. Exact numbers finalize at first
-library release; do not invent higher floors without an ADR.
+What Cabin builds against today and what it commits to. Do not raise a floor
+without an ADR. Release-time rules are in
+[ADR 0010](adr/0010-release-and-support-policy.md).
 
-## Android / AAOS
+## Android and AAOS
 
-| Item | Planned v0.1 |
+| Item | Today | Commitment |
+| --- | --- | --- |
+| `minSdk` | **29** (Android 10) | Unchanged before 1.0 |
+| `compileSdk` | See `gradle/libs.versions.toml` | Tracks the current stable SDK |
+| AAOS releases | Compile-verified against one AOSP 17 tree ([aosp-upstream](adoption/aosp-upstream.md)) | Each minor supports the two most recent AAOS golden releases and states what it was tested on (planned) |
+| Scalable UI panel hosting | Not implemented | AAOS 16 and later ([ADR 0009](adr/0009-scalable-ui-panel-hosting.md)) |
+| Rotary in Compose | Not implemented in the kit | Android 14 and later; limited on 12 and 13 (planned, Phase 0) |
+
+## Toolchains
+
+| Item | Gradle build | AOSP build |
+| --- | --- | --- |
+| Kotlin | 2.0.21 | The tree's `external/kotlinc` (2.2 in AOSP 17) |
+| Android Gradle Plugin | 8.5.2 | n/a |
+| Compose | BOM 2024.10.01 | The tree's AndroidX prebuilts (Material 3 1.5.0-alpha16 in AOSP 17) |
+
+The two builds use different Kotlin and Compose versions. Code must compile on
+both; `tools/aosp_compile_check.py` checks the AOSP side locally. Closing that
+gap in CI is a Phase 0 item.
+
+## Build-tree targets
+
+| Target | Status |
 | --- | --- |
-| Min Android API | **29** (Android 10) baseline for library `minSdk` — confirm against target AAOS programs at implementation |
-| AAOS | Automotive images based on API 29+ that SystemUI partners care about |
-| `compileSdk` / platform `sdk_version` | Match host tree; document per release ([soong](platforms/soong.md)) |
-
-## Compose (planned; post-MVP for chrome)
-
-| Item | Planned |
-| --- | --- |
-| Compose BOM | Pin a current stable BOM at `cabin-compose` introduction (TBD at that phase) |
-| MVP requirement | **Not required** to ship System/Status bars |
-
-## Build-tree targets (v0.1)
-
-| Target | In v0.1? |
-| --- | --- |
-| SystemUI (status + system bars via `CabinViews`) | **Yes** |
-| CarLauncher (thin Views chrome experiments) | Optional / partner |
-| Platform media **screens** | **No** |
-| Full HVAC / EV / vehicle-controls **screens** | **No** |
-| Catalog / website apps on image | **No** |
-
-## Tooling
-
-| Item | Planned |
-| --- | --- |
-| Gradle | Version catalog pinned at implementation |
-| Kotlin | Current stable aligned with Android Gradle Plugin of record |
-| Soong | Host Android branch as documented in release notes |
+| SystemUI status and system bars through `CabinViews` | Alpha |
+| Full system chrome on Scalable UI panels | Planned, Phase 2 |
+| Reference launcher sample | Planned, Phase 3 |
+| Compose kit and screens in platform apps (`CabinCompose`, `CabinScreens`) | Experimental; never a SystemUI dependency |
+| Catalog and website apps on an image | Never part of the `cabin-*` publish graph |
 
 ## Related
 
-- [MVP](mvp.md)
-- [API contracts](api-contracts.md)
-- [Build-tree](adoption/build-tree.md)
-- [Testing](testing.md)
+- [Implementation plan](plan/README.md) · [API contracts](api-contracts.md)
+- [Build-tree](adoption/build-tree.md) · [Testing](testing.md)

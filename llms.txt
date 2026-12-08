@@ -73,6 +73,12 @@ under [`samples/kitchen-sink`](samples/kitchen-sink/README.md) (not product deps
 
 - [llms-full style expansion](docs/README.md) — use the docs TOC for exhaustive coverage
 
+## Plan to 1.0 (ADRs 0007 to 0010)
+- [Implementation plan](docs/plan/README.md): research basis, workstreams, phases, decisions
+- [Component plan](docs/plan/components.md): target catalog, definition of done, what is cut
+- [Marketing site plan](docs/plan/marketing-site.md)
+- [ADR 0007](docs/adr/0007-catalog-and-domain-scope.md) catalog and scope · [ADR 0008](docs/adr/0008-cabin-car-adapter-module.md) cabin-car · [ADR 0009](docs/adr/0009-scalable-ui-panel-hosting.md) Scalable UI panels · [ADR 0010](docs/adr/0010-release-and-support-policy.md) releases
+
 ## v0.2 (ADR 0006)
 - [ADR 0006](docs/adr/0006-material3-looks-and-tiers.md): Material 3 base, six look presets (Quiet default), locked safety tier, three tiers
 - [AOSP upstream path](docs/adoption/aosp-upstream.md): external/cabin drop-in checklist

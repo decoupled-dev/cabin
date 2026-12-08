@@ -1,5 +1,10 @@
 # Pre-implementation gate
 
+> **Historical record (2026-12-07).** This checklist gated the v0.1 Views
+> chrome and was cleared when that work landed. It no longer blocks other
+> domains. Current scope and order: [implementation plan](plan/README.md) and
+> [ADR 0007](adr/0007-catalog-and-domain-scope.md).
+
 Before writing Android library source, satisfy this checklist. The **v0.1 MVP
 is frozen** — see [mvp.md](mvp.md). Do not expand scope while implementing MVP.
 

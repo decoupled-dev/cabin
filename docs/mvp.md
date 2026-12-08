@@ -1,10 +1,12 @@
 # MVP v0.1 (frozen)
 
-> **v0.2 track (opened 2026-11-06 by the maintainer):** a Compose vertical
-> slice on Material 3 with six look presets: Home (H1 Split), Media (M2 Art
-> hero), Climate (C4 Panel), plus a `CarUxRestrictions` adapter and the
-> opt-in `cabin-screens` module. See [ADR 0006](adr/0006-material3-looks-and-tiers.md).
-> v0.1 below stays the Views / SystemUI gate.
+> **Historical record.** This page is the original Views chrome scope. It no
+> longer gates other work: the v0.2 slice opened Compose on Material 3
+> ([ADR 0006](adr/0006-material3-looks-and-tiers.md)), and on 2026-12-07 the
+> maintainer opened the full catalog
+> ([ADR 0007](adr/0007-catalog-and-domain-scope.md)). Current scope and order:
+> [implementation plan](plan/README.md). One v0.1 criterion is still open:
+> Maven publishing (Phase 0).
 
 **Frozen scope** for the first implementable Cabin library drop. Anything not
 listed here is **explicitly later** — see [feature plan](product/features.md)
