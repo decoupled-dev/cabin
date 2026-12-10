@@ -844,10 +844,12 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field Recirculation I
 	public static final field Search I
 	public static final field SeatHeat I
+	public static final field SeatVent I
 	public static final field Settings I
 	public static final field Signal I
 	public static final field SignedOut I
 	public static final field Source I
+	public static final field SteeringHeat I
 	public static final field Straight I
 	public static final field Success I
 	public static final field Sun I
@@ -1364,16 +1366,42 @@ public final class dev/decoupled/cabin/views/kit/CabinSearchFieldView : dev/deco
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinSearchFieldView;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Ljava/lang/Integer;Lkotlin/jvm/functions/Function0;Ljava/lang/CharSequence;ILjava/lang/Object;)V
 }
 
-public final class dev/decoupled/cabin/views/kit/CabinSeatHeatButtonView : android/widget/LinearLayout {
+public final class dev/decoupled/cabin/views/kit/CabinSeatClimateControlView : android/widget/LinearLayout {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Ljava/lang/Boolean;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinSeatClimateControlView;Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Ljava/lang/Boolean;ILjava/lang/Object;)V
+	public final fun getHeat ()Ldev/decoupled/cabin/views/kit/CabinSeatHeatButtonView;
+	public final fun getSteeringHeat ()Ldev/decoupled/cabin/views/kit/CabinToggleButtonView;
+	public final fun getVent ()Ldev/decoupled/cabin/views/kit/CabinSeatVentButtonView;
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinSeatHeatButtonView : dev/decoupled/cabin/views/kit/CabinSeatLevelButtonView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public abstract class dev/decoupled/cabin/views/kit/CabinSeatLevelButtonView : android/widget/LinearLayout {
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;)V
 	public fun getAccessibilityClassName ()Ljava/lang/CharSequence;
 	public final fun isActive ()Z
+	protected fun onAttachedToWindow ()V
+	protected fun onDetachedFromWindow ()V
 	public fun performClick ()Z
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinSeatVentButtonView : dev/decoupled/cabin/views/kit/CabinSeatLevelButtonView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 }
 
 public class dev/decoupled/cabin/views/kit/CabinSectionHeaderView : android/widget/LinearLayout {

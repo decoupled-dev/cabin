@@ -102,8 +102,8 @@ _RAW = """
 `CabinFanSelector`|Climate|C|HvacAdjust|done||CabinFanButton|||
 `CabinClimateModeToggle`|Climate|C|HvacQuick|3|||||Add max A/C, eco and auto recirculation.
 `CabinDefrostControls`|Climate|C V|HvacQuick|2|||y||Front, rear, max and mirror heat. Always allowed.
-`CabinSeatClimateControl`|Climate|C V|HvacQuick|3|CabinSeatHeatButton|||heat only|Heat and ventilation levels; steering-wheel heat.
-`CabinAirflowSelector`|Climate|C|HvacAdjust|3|||y||Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming.
+`CabinSeatClimateControl`|Climate|C V|HvacQuick|3|CabinSeatHeatButton, CabinSeatVentButton||||Heat and ventilation levels; steering-wheel heat. Views: `CabinSeatClimateControlView`, `CabinSeatVentButtonView`.
+`CabinAirflowSelector`|Climate|C|HvacAdjust|3|||||Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming.
 `CabinClimatePanel`|Climate|C V|HvacAdjust|3|CabinClimateScreen|||screen|Full panel as an overlay over any app.
 `CabinAirQualityCard`|Climate|C|Glance|4|||y||
 `CabinPreconditionScheduler`|Climate|C|ParkedOnly|4|||y||

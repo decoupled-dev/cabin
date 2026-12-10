@@ -277,6 +277,11 @@ object CabinIcons {
     @DrawableRes
     val SeatHeat: Int = R.drawable.cabin_ic_seat_heat
 
+    /** `CabinIcons.SeatVent` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val SeatVent: Int = R.drawable.cabin_ic_seat_vent
+
     /** `CabinIcons.Settings` from the Compose kit. */
     @JvmField
     @DrawableRes
@@ -296,6 +301,11 @@ object CabinIcons {
     @JvmField
     @DrawableRes
     val Source: Int = R.drawable.cabin_ic_source
+
+    /** `CabinIcons.SteeringHeat` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val SteeringHeat: Int = R.drawable.cabin_ic_steering_heat
 
     /** `CabinIcons.Straight` from the Compose kit. */
     @JvmField

@@ -25,8 +25,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
+import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
 import dev.decoupled.cabin.foundation.kit.CabinDriverSide
 import dev.decoupled.cabin.foundation.kit.CabinLauncherApp
 import dev.decoupled.cabin.foundation.media.CabinMediaSource
@@ -263,5 +266,23 @@ class CabinSystemViewsTest {
         assertEquals(View.GONE, header.leadingSlot.visibility)
         header.leadingSlot.addView(View(themed))
         assertEquals(View.VISIBLE, header.leadingSlot.visibility)
+    }
+
+    @Test
+    fun seatClimate_hidesMissingControlsAndCyclesVent() {
+        val control = show(CabinSeatClimateControlView(themed), host(VehicleUiState.moving()))
+        val actions = mutableListOf<CabinClimateAction>()
+        val zone = CabinClimateZone("driver", "Driver", Signal.Value(21f, 0L), Signal.Value(1, 0L))
+        control.bind(zone, { actions += it })
+        assertEquals(View.GONE, control.vent.visibility)
+        assertEquals(View.GONE, control.steeringHeat.visibility)
+        control.bind(zone.copy(seatVentLevel = Signal.Value(0, 0L)), { actions += it }, steeringHeatOn = true)
+        assertEquals("Driver seat ventilation, off", control.vent.contentDescription.toString())
+        control.vent.performClick()
+        control.steeringHeat.performClick()
+        assertEquals(
+            listOf(CabinClimateAction.SeatVentCycle("driver"), CabinClimateAction.ToggleSteeringHeat),
+            actions,
+        )
     }
 }

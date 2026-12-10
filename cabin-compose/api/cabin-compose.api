@@ -557,9 +557,11 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getRearDefrost ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getRecirculation ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getSeatHeat ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getSeatVent ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getSettings ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getSignal ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getSource ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getSteeringHeat ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getStraight ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getSun ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getSync ()Landroidx/compose/ui/graphics/vector/ImageVector;
@@ -966,6 +968,12 @@ public final class dev/decoupled/cabin/compose/kit/CabinRailItem {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinSeatClimateKitKt {
+	public static final fun CabinAirflowSelector (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSeatClimateControl (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSeatVentButton--jt2gSs (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinSelectionKitKt {
 	public static final fun CabinActionSlot (Ldev/decoupled/cabin/compose/kit/CabinSlotAction;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinCheckbox (ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
@@ -1158,6 +1166,13 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinPro
 	public static field lambda-1 Lkotlin/jvm/functions/Function2;
 	public fun <init> ()V
 	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSeatClimateKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSeatClimateKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt {

@@ -109,21 +109,11 @@ object CabinScreenSamples {
      * write vehicle properties and observe the result instead.
      */
     fun reduce(state: CabinClimateState, action: CabinClimateAction): CabinClimateState = when (action) {
-        is CabinClimateAction.TemperatureStep -> state.copy(
-            zones = state.zones.map { zone ->
-                val targets = if (state.zonesSynced) state.zones.map { it.id } else listOf(action.zoneId)
-                if (zone.id !in targets) return@map zone
-                val current = (zone.temperatureC as? Signal.Value)?.value ?: return@map zone
-                val next = (current + action.steps * state.temperatureStepC)
-                    .coerceIn(state.temperatureMinC, state.temperatureMaxC)
-                zone.copy(temperatureC = Signal.Value(next, AT))
-            },
-        )
+        is CabinClimateAction.TemperatureStep -> stepTemperature(state, action)
         is CabinClimateAction.SeatHeatCycle -> state.copy(
             zones = state.zones.map { zone ->
                 if (zone.id != action.zoneId) return@map zone
-                val level = (zone.seatHeatLevel as? Signal.Value)?.value ?: 0
-                zone.copy(seatHeatLevel = Signal.Value((level + 1) % (zone.seatHeatMax + 1), AT))
+                zone.copy(seatHeatLevel = cycle(zone.seatHeatLevel, zone.seatHeatMax))
             },
         )
         is CabinClimateAction.SetFanLevel -> state.copy(fanAuto = false, fanLevel = Signal.Value(action.level, AT))
@@ -135,5 +125,28 @@ object CabinScreenSamples {
         CabinClimateAction.ToggleMaxDefrost -> state.copy(maxDefrostOn = state.maxDefrostOn?.not())
         CabinClimateAction.ToggleMirrorHeat -> state.copy(mirrorHeatOn = state.mirrorHeatOn?.not())
         CabinClimateAction.ToggleSync -> state.copy(zonesSynced = !state.zonesSynced)
+        is CabinClimateAction.SeatVentCycle -> state.copy(
+            zones = state.zones.map { zone ->
+                val vent = zone.seatVentLevel
+                if (zone.id != action.zoneId || vent == null) return@map zone
+                zone.copy(seatVentLevel = cycle(vent, zone.seatVentMax))
+            },
+        )
+        CabinClimateAction.ToggleSteeringHeat -> state.copy(steeringHeatOn = state.steeringHeatOn?.not())
+        is CabinClimateAction.SetAirflow -> state.copy(airflow = action.airflow)
     }
+
+    private fun stepTemperature(state: CabinClimateState, action: CabinClimateAction.TemperatureStep) = state.copy(
+        zones = state.zones.map { zone ->
+            val targets = if (state.zonesSynced) state.zones.map { it.id } else listOf(action.zoneId)
+            if (zone.id !in targets) return@map zone
+            val current = (zone.temperatureC as? Signal.Value)?.value ?: return@map zone
+            val next = (current + action.steps * state.temperatureStepC)
+                .coerceIn(state.temperatureMinC, state.temperatureMaxC)
+            zone.copy(temperatureC = Signal.Value(next, AT))
+        },
+    )
+
+    private fun cycle(level: Signal<Int>, max: Int): Signal<Int> =
+        Signal.Value((((level as? Signal.Value)?.value ?: 0) + 1) % (max + 1), AT)
 }

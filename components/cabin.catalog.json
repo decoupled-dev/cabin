@@ -1049,7 +1049,8 @@
       "label": "CabinSeatClimateControl",
       "symbols": [
         "CabinSeatClimateControl",
-        "CabinSeatHeatButton"
+        "CabinSeatHeatButton",
+        "CabinSeatVentButton"
       ],
       "parts": [],
       "section": "Climate",
@@ -1061,7 +1062,7 @@
       "phase": "3",
       "compose": "Kit",
       "views": "Kit",
-      "partial": "heat only"
+      "partial": null
     },
     {
       "label": "CabinAirflowSelector",
@@ -1075,7 +1076,7 @@
       ],
       "gate": "HvacAdjust",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

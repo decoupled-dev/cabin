@@ -11,6 +11,14 @@ Experimental APIs.
 
 ### Added
 
+- Climate: seat ventilation (`CabinClimateZone.seatVentLevel`,
+  `CabinSeatVentButton` / `CabinSeatVentButtonView`), heated steering
+  wheel (`CabinClimateState.steeringHeatOn`), `CabinSeatClimateControl` /
+  `CabinSeatClimateControlView`, and `CabinAirflowSelector` (presets from
+  `CabinAirflow`, `HvacAdjust`). New `CabinClimateAction` cases
+  `SeatVentCycle`, `ToggleSteeringHeat` and `SetAirflow`: hosts with an
+  exhaustive `when` over the actions must handle them.
+
 - `CabinDrivingZone` / `CabinDrivingZoneView` (speed, warning and
   assistance slots on the driver's physical side, `CabinDriverSide`),
   `CabinCalmMode` (time, media line, next turn) and `CabinEntityHeader` /

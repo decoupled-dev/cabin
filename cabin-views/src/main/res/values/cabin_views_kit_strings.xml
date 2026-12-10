@@ -139,4 +139,12 @@
     <string name="cabin_views_kit_suggestion_dismiss">Dismiss suggestion</string>
     <string name="cabin_views_kit_driving_speed">Speed %1$s %2$s</string>
     <string name="cabin_views_kit_calm_mode">Calm mode</string>
+    <string name="cabin_views_kit_climate_vent_level">%1$s seat ventilation, level %2$d of %3$d</string>
+    <string name="cabin_views_kit_climate_vent_off">%1$s seat ventilation, off</string>
+    <string name="cabin_views_kit_climate_steering_heat">Heated steering wheel</string>
+    <string name="cabin_views_kit_airflow_face">Face</string>
+    <string name="cabin_views_kit_airflow_face_floor">Face and feet</string>
+    <string name="cabin_views_kit_airflow_floor">Feet</string>
+    <string name="cabin_views_kit_airflow_floor_windshield">Feet and windshield</string>
+    <string name="cabin_views_kit_airflow_windshield">Windshield</string>
 </resources>

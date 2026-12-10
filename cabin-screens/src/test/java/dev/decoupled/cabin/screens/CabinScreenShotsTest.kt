@@ -85,20 +85,20 @@ class CabinScreenShotsTest {
             CabinColorScheme.entries.forEach { s ->
                 Screen.entries.forEach { sc ->
                     if (only != null && only != "${l.name}-${s.name}") return@forEach
-                    look = l;
-                    scheme = s;
+                    look = l
+                    scheme = s
                     screen = sc
                     save("${sc.name}-${l.name}-${s.name}".lowercase())
                 }
             }
         }
         // Parked state shows the full Up next list and the Browse button.
-        look = CabinLook.Quiet;
-        scheme = CabinColorScheme.Night;
+        look = CabinLook.Quiet
+        scheme = CabinColorScheme.Night
         vehicle = VehicleUiState.parked()
-        screen = Screen.Media;
+        screen = Screen.Media
         save("media-quiet-night-parked")
-        screen = Screen.Home;
+        screen = Screen.Home
         save("home-quiet-night-parked")
     }
 

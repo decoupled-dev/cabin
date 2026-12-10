@@ -165,8 +165,8 @@ out vent aiming and temperature buried in menus.
 | `CabinFanSelector` | C | HvacAdjust | Kit | done | |
 | `CabinClimateModeToggle` | C | HvacQuick | Kit | 3 | Add max A/C, eco and auto recirculation. |
 | `CabinDefrostControls` | C V | HvacQuick | Kit | 2 | Front, rear, max and mirror heat. Always allowed. |
-| `CabinSeatClimateControl` | C V | HvacQuick | Kit (heat only) | 3 | Heat and ventilation levels; steering-wheel heat. |
-| `CabinAirflowSelector` | C | HvacAdjust | Scaffold | 3 | Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming. |
+| `CabinSeatClimateControl` | C V | HvacQuick | Kit | 3 | Heat and ventilation levels; steering-wheel heat. Views: `CabinSeatClimateControlView`, `CabinSeatVentButtonView`. |
+| `CabinAirflowSelector` | C | HvacAdjust | Kit | 3 | Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming. |
 | `CabinClimatePanel` | C V | HvacAdjust | Kit (C, screen), New (V) | 3 | Full panel as an overlay over any app. |
 | `CabinAirQualityCard` | C | Glance | Scaffold | 4 | |
 | `CabinPreconditionScheduler` | C | ParkedOnly | Scaffold | 4 | |

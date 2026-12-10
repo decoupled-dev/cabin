@@ -10220,6 +10220,17 @@ public final class dev/decoupled/cabin/foundation/ev/CabinEnergyState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/hvac/CabinAirflow : java/lang/Enum {
+	public static final field Face Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+	public static final field FaceAndFloor Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+	public static final field Floor Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+	public static final field FloorAndWindshield Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+	public static final field Windshield Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+}
+
 public abstract interface class dev/decoupled/cabin/foundation/hvac/CabinClimateAction {
 }
 
@@ -10230,6 +10241,28 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateAction$SeatHe
 	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$SeatHeatCycle;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$SeatHeatCycle;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getZoneId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/hvac/CabinClimateAction$SeatVentCycle : dev/decoupled/cabin/foundation/hvac/CabinClimateAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$SeatVentCycle;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$SeatVentCycle;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$SeatVentCycle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getZoneId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/hvac/CabinClimateAction$SetAirflow : dev/decoupled/cabin/foundation/hvac/CabinClimateAction {
+	public fun <init> (Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+	public final fun copy (Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$SetAirflow;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$SetAirflow;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$SetAirflow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAirflow ()Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -10307,6 +10340,13 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateAction$Toggle
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/hvac/CabinClimateAction$ToggleSteeringHeat : dev/decoupled/cabin/foundation/hvac/CabinClimateAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$ToggleSteeringHeat;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/hvac/CabinClimateAction$ToggleSync : dev/decoupled/cabin/foundation/hvac/CabinClimateAction {
 	public static final field INSTANCE Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction$ToggleSync;
 	public fun equals (Ljava/lang/Object;)Z
@@ -10315,14 +10355,17 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateAction$Toggle
 }
 
 public final class dev/decoupled/cabin/foundation/hvac/CabinClimateState {
-	public fun <init> (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;)V
-	public synthetic fun <init> (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
 	public final fun component10 ()F
 	public final fun component11 ()F
 	public final fun component12 ()F
 	public final fun component13 ()Ljava/lang/Boolean;
 	public final fun component14 ()Ljava/lang/Boolean;
+	public final fun component15 ()Ljava/lang/Boolean;
+	public final fun component16 ()Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+	public final fun component17 ()Ljava/util/List;
 	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun component3 ()I
 	public final fun component4 ()Z
@@ -10331,10 +10374,12 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateState {
 	public final fun component7 ()Z
 	public final fun component8 ()Z
 	public final fun component9 ()Z
-	public final fun copy (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;
-	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;
+	public final fun copy (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAcOn ()Z
+	public final fun getAirflow ()Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
+	public final fun getAirflowOptions ()Ljava/util/List;
 	public final fun getFanAuto ()Z
 	public final fun getFanLevel ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun getFanMax ()I
@@ -10343,6 +10388,7 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateState {
 	public final fun getMirrorHeatOn ()Ljava/lang/Boolean;
 	public final fun getRearDefrostOn ()Z
 	public final fun getRecirculationOn ()Z
+	public final fun getSteeringHeatOn ()Ljava/lang/Boolean;
 	public final fun getTemperatureMaxC ()F
 	public final fun getTemperatureMinC ()F
 	public final fun getTemperatureStepC ()F
@@ -10427,20 +10473,24 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateTileState$Com
 }
 
 public final class dev/decoupled/cabin/foundation/hvac/CabinClimateZone {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;I)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ILdev/decoupled/cabin/compliance/Signal;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ILdev/decoupled/cabin/compliance/Signal;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun component4 ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun component5 ()I
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;I)Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;
-	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;
+	public final fun component6 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component7 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ILdev/decoupled/cabin/compliance/Signal;I)Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ILdev/decoupled/cabin/compliance/Signal;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getId ()Ljava/lang/String;
 	public final fun getLabel ()Ljava/lang/String;
 	public final fun getSeatHeatLevel ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun getSeatHeatMax ()I
+	public final fun getSeatVentLevel ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getSeatVentMax ()I
 	public final fun getTemperatureC ()Ldev/decoupled/cabin/compliance/Signal;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;

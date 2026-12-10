@@ -27,7 +27,16 @@ data class CabinClimateZone(
     /** Seat heat level, 0 = off. */
     val seatHeatLevel: Signal<Int>,
     val seatHeatMax: Int = 3,
+    /** Seat ventilation level, 0 = off; null when the seat has none. */
+    val seatVentLevel: Signal<Int>? = null,
+    val seatVentMax: Int = 3,
 )
+
+/**
+ * Preset airflow directions, as `HVAC_FAN_DIRECTION` combinations. Offer
+ * only the ones `HVAC_FAN_DIRECTION_AVAILABLE` lists: no free-drag aiming.
+ */
+enum class CabinAirflow { Face, FaceAndFloor, Floor, FloorAndWindshield, Windshield }
 
 /**
  * Climate state for the Home climate bar and the Climate panel (v0.2).
@@ -53,6 +62,12 @@ data class CabinClimateState(
     val maxDefrostOn: Boolean? = null,
     /** Heated side mirrors; null when the vehicle has none. */
     val mirrorHeatOn: Boolean? = null,
+    /** Heated steering wheel; null when the vehicle has none. */
+    val steeringHeatOn: Boolean? = null,
+    /** Current airflow; null when unknown or not adjustable. */
+    val airflow: CabinAirflow? = null,
+    /** Airflow presets the vehicle offers, in display order. */
+    val airflowOptions: List<CabinAirflow> = emptyList(),
 )
 
 /** Climate actions; the host applies them to vehicle properties. */
@@ -68,4 +83,7 @@ sealed interface CabinClimateAction {
     data object ToggleMaxDefrost : CabinClimateAction
     data object ToggleMirrorHeat : CabinClimateAction
     data object ToggleSync : CabinClimateAction
+    data class SeatVentCycle(val zoneId: String) : CabinClimateAction
+    data object ToggleSteeringHeat : CabinClimateAction
+    data class SetAirflow(val airflow: CabinAirflow) : CabinClimateAction
 }

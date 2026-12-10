@@ -192,7 +192,64 @@ class CabinSeatHeatButtonView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
+) : CabinSeatLevelButtonView(context, attrs, defStyleAttr) {
+    override val iconRes: Int get() = R.drawable.cabin_ic_seat_heat
+
+    override fun level(zone: CabinClimateZone): Signal<Int>? = zone.seatHeatLevel
+
+    override fun max(zone: CabinClimateZone): Int = zone.seatHeatMax
+
+    override fun describe(zone: CabinClimateZone, level: Int): String = if (level > 0) {
+        context.getString(R.string.cabin_views_kit_climate_seat_level, zone.label, level, zone.seatHeatMax)
+    } else {
+        context.getString(R.string.cabin_views_kit_climate_seat_off, zone.label)
+    }
+
+    override fun action(zone: CabinClimateZone): CabinClimateAction = CabinClimateAction.SeatHeatCycle(zone.id)
+}
+
+/**
+ * Seat ventilation button: icon over level dots; each tap reports
+ * [CabinClimateAction.SeatVentCycle]. Hidden when the seat has no
+ * ventilation. `HvacQuick`. The Views twin of the Compose
+ * `CabinSeatVentButton`.
+ */
+class CabinSeatVentButtonView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : CabinSeatLevelButtonView(context, attrs, defStyleAttr) {
+    override val iconRes: Int get() = R.drawable.cabin_ic_seat_vent
+
+    override fun level(zone: CabinClimateZone): Signal<Int>? = zone.seatVentLevel
+
+    override fun max(zone: CabinClimateZone): Int = zone.seatVentMax
+
+    override fun describe(zone: CabinClimateZone, level: Int): String = if (level > 0) {
+        context.getString(R.string.cabin_views_kit_climate_vent_level, zone.label, level, zone.seatVentMax)
+    } else {
+        context.getString(R.string.cabin_views_kit_climate_vent_off, zone.label)
+    }
+
+    override fun action(zone: CabinClimateZone): CabinClimateAction = CabinClimateAction.SeatVentCycle(zone.id)
+}
+
+/** Icon over level dots for a per-seat level; each tap cycles it. `HvacQuick`. */
+sealed class CabinSeatLevelButtonView(
+    context: Context,
+    attrs: AttributeSet?,
+    defStyleAttr: Int,
 ) : LinearLayout(context, attrs, defStyleAttr) {
+
+    internal abstract val iconRes: Int
+
+    internal abstract fun level(zone: CabinClimateZone): Signal<Int>?
+
+    internal abstract fun max(zone: CabinClimateZone): Int
+
+    internal abstract fun describe(zone: CabinClimateZone, level: Int): String
+
+    internal abstract fun action(zone: CabinClimateZone): CabinClimateAction
 
     private val gate = KitGate(this) { refresh() }
     private val icon = ImageView(context)
@@ -219,19 +276,17 @@ class CabinSeatHeatButtonView @JvmOverloads constructor(
     }
 
     fun bind(zone: CabinClimateZone, onAction: (CabinClimateAction) -> Unit) {
-        level = when (val signal = zone.seatHeatLevel) {
+        val signal = level(zone)
+        visibility = if (signal == null) GONE else VISIBLE
+        level = when (signal) {
             is Signal.Value -> signal.value
             is Signal.Stale -> signal.last
             else -> 0
         }
-        dots.max = zone.seatHeatMax
+        dots.max = max(zone)
         dots.level = level
-        contentDescription = if (level > 0) {
-            context.getString(R.string.cabin_views_kit_climate_seat_level, zone.label, level, zone.seatHeatMax)
-        } else {
-            context.getString(R.string.cabin_views_kit_climate_seat_off, zone.label)
-        }
-        setOnClickListener { if (isActive) onAction(CabinClimateAction.SeatHeatCycle(zone.id)) }
+        contentDescription = describe(zone, level)
+        setOnClickListener { if (isActive) onAction(action(zone)) }
         refresh()
     }
 
@@ -263,7 +318,7 @@ class CabinSeatHeatButtonView @JvmOverloads constructor(
         val active = isActive
         val content = if (active) colors.content else withAlpha(colors.content, CabinKitDimens.DISABLED_ALPHA)
         setActiveBackground(colors, p.shape.cornerControlPx)
-        icon.setImageDrawable(context.kitIcon(R.drawable.cabin_ic_seat_heat, content))
+        icon.setImageDrawable(context.kitIcon(iconRes, content))
         dots.color = content
         dots.invalidate()
         isSelected = level > 0
@@ -420,3 +475,46 @@ private val Defrost = R.drawable.cabin_ic_defrost
 private val FrontLabel = R.string.cabin_views_kit_climate_front_defrost
 private val RearLabel = R.string.cabin_views_kit_climate_rear_defrost
 private val MirrorLabel = R.string.cabin_views_kit_climate_mirror_heat
+
+/**
+ * Seat climate for one zone: heat, ventilation when the seat has it, and
+ * the heated steering wheel when `steeringHeatOn` is not null (pass it for
+ * the driver's zone only). Every control is one tap, `HvacQuick`. The Views
+ * twin of the Compose `CabinSeatClimateControl`.
+ */
+class CabinSeatClimateControlView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : LinearLayout(context, attrs, defStyleAttr) {
+
+    val heat = CabinSeatHeatButtonView(context)
+    val vent = CabinSeatVentButtonView(context)
+    val steeringHeat = CabinToggleButtonView(context)
+
+    init {
+        orientation = HORIZONTAL
+        val gap = px(CabinKitDimens.gapSm)
+        steeringHeat.interaction = CabinInteraction.HvacQuick
+        steeringHeat.setIcon(R.drawable.cabin_ic_steering_heat)
+        steeringHeat.contentDescription = context.getString(R.string.cabin_views_kit_climate_steering_heat)
+        val edge = px(CabinKitDimens.barControl)
+        steeringHeat.minimumWidth = edge
+        steeringHeat.minimumHeight = edge
+        listOf<View>(heat, vent, steeringHeat).forEachIndexed { index, view ->
+            val params = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+            if (index > 0) params.marginStart = gap
+            addView(view, params)
+        }
+        steeringHeat.visibility = GONE
+    }
+
+    @JvmOverloads
+    fun bind(zone: CabinClimateZone, onAction: (CabinClimateAction) -> Unit, steeringHeatOn: Boolean? = null) {
+        heat.bind(zone, onAction)
+        vent.bind(zone, onAction)
+        steeringHeat.visibility = if (steeringHeatOn == null) GONE else VISIBLE
+        steeringHeat.checked = steeringHeatOn == true
+        steeringHeat.setOnCheckedChangeListener { onAction(CabinClimateAction.ToggleSteeringHeat) }
+    }
+}

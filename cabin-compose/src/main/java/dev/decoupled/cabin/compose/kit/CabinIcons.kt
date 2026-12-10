@@ -43,6 +43,15 @@ object CabinIcons {
     val SeatHeat: ImageVector by lazy {
         line("SeatHeat", "M7 3c-2 2 2 4 0 6s2 4 0 6M12 3c-2 2 2 4 0 6s2 4 0 6M17 3c-2 2 2 4 0 6s2 4 0 6M4 21h16")
     }
+    val SeatVent: ImageVector by lazy {
+        line("SeatVent", "M6 4v14M10 4v14M14 4v14M18 4v14M4 21h16M4 8l2-2 2 2M16 8l2-2 2 2")
+    }
+    val SteeringHeat: ImageVector by lazy {
+        line(
+            "SteeringHeat",
+            "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3.5 11h6.5M14 11h6.5M12 14v7",
+        )
+    }
     val Lock: ImageVector by lazy { line("Lock", "M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3") }
     val Defrost: ImageVector by lazy {
         line("Defrost", "M3 18c3-9 15-9 18 0zM9 8c-1-1.5 1-2.5 0-4M12 8c-1-1.5 1-2.5 0-4M15 8c-1-1.5 1-2.5 0-4")
