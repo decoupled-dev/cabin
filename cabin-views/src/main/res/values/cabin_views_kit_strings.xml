@@ -216,4 +216,26 @@
     <string name="cabin_views_kit_wiper_rear_reverse">Rear wiper in reverse</string>
     <string name="cabin_views_kit_wiper_service">Service position</string>
     <string name="cabin_views_kit_wiper_service_summary">Raises the wipers to change blades</string>
+    <string name="cabin_views_kit_tire_title">Tire pressure</string>
+    <string name="cabin_views_kit_tire_fl">Front left</string>
+    <string name="cabin_views_kit_tire_fr">Front right</string>
+    <string name="cabin_views_kit_tire_rl">Rear left</string>
+    <string name="cabin_views_kit_tire_rr">Rear right</string>
+    <string name="cabin_views_kit_tire_low">Low</string>
+    <string name="cabin_views_kit_tire_value">%1$s: %2$s %3$s</string>
+    <string name="cabin_views_kit_unit_kpa">kPa</string>
+    <string name="cabin_views_kit_unit_psi">psi</string>
+    <string name="cabin_views_kit_unit_bar">bar</string>
+    <string name="cabin_views_kit_openings_title">Doors and windows</string>
+    <string name="cabin_views_kit_openings_all_closed">All closed</string>
+    <string name="cabin_views_kit_opening_open">%1$s open</string>
+    <string name="cabin_views_kit_warnings_title">Warnings</string>
+    <string name="cabin_views_kit_warnings_none">No warnings</string>
+    <string name="cabin_views_kit_warning_service">Service</string>
+    <string name="cabin_views_kit_trip_reset">Hold to reset trip</string>
+    <string name="cabin_views_kit_vehicle_view">Vehicle</string>
+    <string name="cabin_views_kit_ambient_title">Ambient light</string>
+    <string name="cabin_views_kit_ambient_brightness">Ambient brightness</string>
+    <string name="cabin_views_kit_ambient_follow_look">Match the display theme</string>
+    <string name="cabin_views_kit_ambient_color">%1$s light</string>
 </resources>

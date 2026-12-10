@@ -197,7 +197,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `steering-feel` | vehicle | scaffold | — | VehicleAdjust | compose |  |
 | `traction-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
 | `telltale-set` | vehicle | scaffold | — | Glance | compose |  |
-| `warning-list` | vehicle | scaffold | — | Glance | compose |  |
+| `warning-list` | vehicle | kit | — | Glance | compose |  |
 | `service-reminder` | vehicle | scaffold | — | Glance | compose |  |
 | `vehicle-open-map` | vehicle | scaffold | — | Glance | compose |  |
 | `tire-pressure` | vehicle | scaffold | — | Glance | compose |  |

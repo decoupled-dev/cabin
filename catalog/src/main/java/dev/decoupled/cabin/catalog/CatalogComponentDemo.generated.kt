@@ -249,7 +249,6 @@ import dev.decoupled.cabin.compose.vehicle.CabinTripComputer
 import dev.decoupled.cabin.compose.vehicle.CabinValetMode
 import dev.decoupled.cabin.compose.vehicle.CabinVehicleModelView
 import dev.decoupled.cabin.compose.vehicle.CabinVehicleOpenMap
-import dev.decoupled.cabin.compose.vehicle.CabinWarningList
 import dev.decoupled.cabin.compose.vehicle.CabinWiperControl
 import dev.decoupled.cabin.compose.voice.CabinAssistantSurface
 import dev.decoupled.cabin.compose.voice.CabinBargeInIndicator
@@ -507,7 +506,6 @@ import dev.decoupled.cabin.foundation.components.vehicle.CabinTripComputerState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinValetModeState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinVehicleModelViewState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinVehicleOpenMapState
-import dev.decoupled.cabin.foundation.components.vehicle.CabinWarningListState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinWiperControlState
 import dev.decoupled.cabin.foundation.components.voice.CabinAssistantSurfaceState
 import dev.decoupled.cabin.foundation.components.voice.CabinBargeInIndicatorState
@@ -676,7 +674,6 @@ fun CatalogComponentDemo(
         "steering-feel" -> CabinSteeringFeel(state = CabinSteeringFeelState(variant = variant.ifBlank { CabinSteeringFeelState().variant }, ui = ui), modifier = modifier)
         "traction-control" -> CabinTractionControl(state = CabinTractionControlState(variant = variant.ifBlank { CabinTractionControlState().variant }, ui = ui), modifier = modifier)
         "telltale-set" -> CabinTelltaleSet(state = CabinTelltaleSetState(variant = variant.ifBlank { CabinTelltaleSetState().variant }, ui = ui), modifier = modifier)
-        "warning-list" -> CabinWarningList(state = CabinWarningListState(variant = variant.ifBlank { CabinWarningListState().variant }, ui = ui), modifier = modifier)
         "service-reminder" -> CabinServiceReminder(state = CabinServiceReminderState(variant = variant.ifBlank { CabinServiceReminderState().variant }, ui = ui), modifier = modifier)
         "vehicle-open-map" -> CabinVehicleOpenMap(state = CabinVehicleOpenMapState(variant = variant.ifBlank { CabinVehicleOpenMapState().variant }, ui = ui), modifier = modifier)
         "tire-pressure" -> CabinTirePressure(state = CabinTirePressureState(variant = variant.ifBlank { CabinTirePressureState().variant }, ui = ui), modifier = modifier)

@@ -211,7 +211,7 @@ suspension-control|SuspensionControl|vehicle|Suspension / ride height|VehicleAdj
 steering-feel|SteeringFeel|vehicle|Steering feel|VehicleAdjust|compose||false|false|compose
 traction-control|TractionControl|vehicle|Traction control|VehicleAdjust|compose||false|false|compose
 telltale-set|TelltaleSet|vehicle|Telltale set|Glance|compose||false|false|compose
-warning-list|WarningList|vehicle|Warning list|Glance|compose||false|false|compose
+warning-list|WarningList|vehicle|Warning list|Glance|compose||false|kit|compose
 service-reminder|ServiceReminder|vehicle|Service reminder|Glance|compose||false|false|compose
 vehicle-open-map|VehicleOpenMap|vehicle|Vehicle-open map|Glance|compose||false|false|compose
 tire-pressure|TirePressure|vehicle|Tire pressure|Glance|compose||true|false|compose

@@ -2054,7 +2054,7 @@
       ],
       "gate": "VehicleAdjust",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2070,7 +2070,7 @@
       ],
       "gate": "Glance",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2086,7 +2086,7 @@
       ],
       "gate": "Glance",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2102,7 +2102,7 @@
       ],
       "gate": "Glance",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2118,7 +2118,7 @@
       ],
       "gate": "Glance",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2150,7 +2150,7 @@
       ],
       "gate": "Glance",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2166,7 +2166,7 @@
       ],
       "gate": "per action",
       "phase": "4",
-      "compose": "New",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

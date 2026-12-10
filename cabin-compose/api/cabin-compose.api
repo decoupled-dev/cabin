@@ -1125,6 +1125,16 @@ public final class dev/decoupled/cabin/compose/kit/CabinVehicleKitKt {
 	public static final fun CabinRegenSelector (Ldev/decoupled/cabin/foundation/vehicle/CabinRegenState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinVehicleStatusKitKt {
+	public static final fun CabinAmbientLightCard (Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinTirePressureCard (Ljava/util/List;Ldev/decoupled/cabin/foundation/vehicle/CabinPressureUnit;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinTripComputerCard (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinVehicleHotspots (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinVehicleModelSlot (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinVehicleStatusCard (Ljava/util/List;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinWarningList (Ljava/util/List;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinVoiceKitKt {
 	public static final fun CabinListeningIndicator (Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVoiceMicButton (Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -1252,6 +1262,15 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVeh
 	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
 	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleStatusKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleStatusKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public static field lambda-2 Lkotlin/jvm/functions/Function2;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinWidgetKitKt {
@@ -1728,7 +1747,6 @@ public final class dev/decoupled/cabin/compose/vehicle/CabinVehicleScaffold_gene
 	public static final fun CabinValetMode (Ldev/decoupled/cabin/foundation/components/vehicle/CabinValetModeState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVehicleModelView (Ldev/decoupled/cabin/foundation/components/vehicle/CabinVehicleModelViewState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVehicleOpenMap (Ldev/decoupled/cabin/foundation/components/vehicle/CabinVehicleOpenMapState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinWarningList (Ldev/decoupled/cabin/foundation/components/vehicle/CabinWarningListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinWiperControl (Ldev/decoupled/cabin/foundation/components/vehicle/CabinWiperControlState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 

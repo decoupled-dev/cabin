@@ -11582,6 +11582,88 @@ public final class dev/decoupled/cabin/foundation/user/CabinProfileSwitcherState
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/vehicle/CabinAmbientColor {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;I)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientColor;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientColor;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientColor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgb ()I
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction {
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$Select : dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$Select;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$Select;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$Select;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetBrightness : dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetBrightness;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetBrightness;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetBrightness;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPercent ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetFollowLook : dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetFollowLook;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetFollowLook;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetFollowLook;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOn ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetOn : dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetOn;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetOn;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightAction$SetOn;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOn ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinAmbientLightState {
+	public fun <init> (ZLjava/util/List;Ljava/lang/String;ILjava/lang/Boolean;)V
+	public synthetic fun <init> (ZLjava/util/List;Ljava/lang/String;ILjava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun copy (ZLjava/util/List;Ljava/lang/String;ILjava/lang/Boolean;)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightState;ZLjava/util/List;Ljava/lang/String;ILjava/lang/Boolean;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinAmbientLightState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBrightnessPercent ()I
+	public final fun getColors ()Ljava/util/List;
+	public final fun getFollowLook ()Ljava/lang/Boolean;
+	public final fun getOn ()Z
+	public final fun getSelectedId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/vehicle/CabinDriveMode {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -11604,6 +11686,28 @@ public final class dev/decoupled/cabin/foundation/vehicle/CabinDriveModeState {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getModes ()Ljava/util/List;
 	public final fun getSelectedId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinHotspot {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;FFLdev/decoupled/cabin/compliance/CabinInteraction;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;FFLdev/decoupled/cabin/compliance/CabinInteraction;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun component5 ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;FFLdev/decoupled/cabin/compliance/CabinInteraction;Z)Ldev/decoupled/cabin/foundation/vehicle/CabinHotspot;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinHotspot;Ljava/lang/String;Ljava/lang/String;FFLdev/decoupled/cabin/compliance/CabinInteraction;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinHotspot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActive ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getX ()F
+	public final fun getY ()F
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -11687,6 +11791,21 @@ public final class dev/decoupled/cabin/foundation/vehicle/CabinMirrorState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/vehicle/CabinOpening {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/foundation/vehicle/CabinOpening;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinOpening;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinOpening;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOpen ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface class dev/decoupled/cabin/foundation/vehicle/CabinPositionAction {
 	public abstract fun getAxisId ()Ljava/lang/String;
 }
@@ -11733,6 +11852,15 @@ public final class dev/decoupled/cabin/foundation/vehicle/CabinPositionAxis {
 	public final fun getPosition ()Ldev/decoupled/cabin/compliance/Signal;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinPressureUnit : java/lang/Enum {
+	public static final field Bar Ldev/decoupled/cabin/foundation/vehicle/CabinPressureUnit;
+	public static final field Kpa Ldev/decoupled/cabin/foundation/vehicle/CabinPressureUnit;
+	public static final field Psi Ldev/decoupled/cabin/foundation/vehicle/CabinPressureUnit;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/vehicle/CabinPressureUnit;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/vehicle/CabinPressureUnit;
 }
 
 public final class dev/decoupled/cabin/foundation/vehicle/CabinRegenState {
@@ -11784,6 +11912,69 @@ public final class dev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryState {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getActive ()Ljava/lang/Integer;
 	public final fun getSlots ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinTire {
+	public fun <init> (Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;Ldev/decoupled/cabin/compliance/Signal;Z)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;Ldev/decoupled/cabin/compliance/Signal;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;
+	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component3 ()Z
+	public final fun copy (Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;Ldev/decoupled/cabin/compliance/Signal;Z)Ldev/decoupled/cabin/foundation/vehicle/CabinTire;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinTire;Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;Ldev/decoupled/cabin/compliance/Signal;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinTire;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLow ()Z
+	public final fun getPosition ()Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;
+	public final fun getPressureKpa ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinTirePosition : java/lang/Enum {
+	public static final field FrontLeft Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;
+	public static final field FrontRight Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;
+	public static final field RearLeft Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;
+	public static final field RearRight Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/vehicle/CabinTirePosition;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinTripStat {
+	public fun <init> (Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun copy (Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/foundation/vehicle/CabinTripStat;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinTripStat;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinTripStat;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinVehicleStatusModelsKt {
+	public static final fun cabinFormatPressure (FLdev/decoupled/cabin/foundation/vehicle/CabinPressureUnit;)Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinVehicleWarning {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/kit/CabinSeverity;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/kit/CabinSeverity;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ldev/decoupled/cabin/foundation/kit/CabinSeverity;
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/kit/CabinSeverity;Z)Ldev/decoupled/cabin/foundation/vehicle/CabinVehicleWarning;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinVehicleWarning;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/kit/CabinSeverity;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinVehicleWarning;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getService ()Z
+	public final fun getSeverity ()Ldev/decoupled/cabin/foundation/kit/CabinSeverity;
+	public final fun getTitle ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

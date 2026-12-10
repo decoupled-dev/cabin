@@ -11,6 +11,17 @@ Experimental APIs.
 
 ### Added
 
+- Vehicle status: `CabinTirePressureCard` (display unit, vehicle's low
+  flag), `CabinVehicleStatusCard` (open doors, windows, trunk; unknown is
+  never counted as closed), `CabinWarningList` (most severe first,
+  service reminders), `CabinTripComputerCard` (reset is hold-to-confirm
+  and `ParkedOnly`), `CabinVehicleModelSlot` (OEM view or a neutral
+  outline), `CabinVehicleHotspots` (each gated by its own interaction)
+  and `CabinAmbientLightCard`. Foundation `CabinPressureUnit` and
+  `cabinFormatPressure`, `CabinTire`, `CabinOpening`,
+  `CabinVehicleWarning`, `CabinTripStat`, `CabinHotspot` and the ambient
+  light state. Replaces the generated `CabinWarningList` scaffold.
+
 - Adjust controls: `CabinPositionControl` (press-and-hold jog for
   `_POS`/`_MOVE` pairs; every Start is paired with a Stop, including
   when the gate closes mid-press), `CabinWindowControl` (with rear window

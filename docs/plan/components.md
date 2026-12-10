@@ -265,14 +265,14 @@ state plus warning.
 | `CabinRegenSelector` | C | VehicleQuick | Kit | 4 | |
 | `CabinSeatAdjust` and `CabinSeatMemory` | C | VehicleAdjust | Kit | 4 | Recall is VehicleAdjust; saving a preset is ParkedOnly. |
 | `CabinSteeringAdjust` | C | ParkedOnly | Kit | 4 | Jog pad on `CabinPositionControl`. |
-| `CabinAmbientLightCard` | C | VehicleAdjust | Scaffold | 4 | Can follow the active look. Vendor property; ships with an adapter interface. |
-| `CabinTirePressureCard` | C | Glance | Scaffold | 4 | Unit from the display-units property. |
-| `CabinVehicleStatusCard` | C | Glance | Scaffold | 4 | Doors, windows, trunk open map. |
-| `CabinWarningList` | C | Glance | Scaffold | 4 | Includes service reminders. |
-| `CabinTripComputerCard` | C | Glance | Scaffold | 4 | |
+| `CabinAmbientLightCard` | C | VehicleAdjust | Kit | 4 | Can follow the active look. Vendor property; ships with an adapter interface. |
+| `CabinTirePressureCard` | C | Glance | Kit | 4 | Unit from the display-units property. |
+| `CabinVehicleStatusCard` | C | Glance | Kit | 4 | Doors, windows, trunk open map. |
+| `CabinWarningList` | C | Glance | Kit | 4 | Includes service reminders. |
+| `CabinTripComputerCard` | C | Glance | Kit | 4 | |
 | `CabinValetModeFlow` | C | ParkedOnly | Scaffold | 5 | |
-| `CabinVehicleModelSlot` | C | Glance | Scaffold | 4 | Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine and no real car model; a neutral silhouette only. |
-| `CabinVehicleHotspots` | C | per action | New | 4 | Tap points over the vehicle view (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine (screens track). |
+| `CabinVehicleModelSlot` | C | Glance | Kit | 4 | Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine and no real car model; a neutral silhouette only. |
+| `CabinVehicleHotspots` | C | per action | Kit | 4 | Tap points over the vehicle view (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine (screens track). |
 
 ### Energy and charging
 

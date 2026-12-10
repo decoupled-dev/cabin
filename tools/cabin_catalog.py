@@ -163,13 +163,13 @@ _RAW = """
 `CabinRegenSelector`|Vehicle controls|C|VehicleQuick|4|||||
 `CabinSeatAdjust` and `CabinSeatMemory`|Vehicle controls|C|VehicleAdjust|4|||||Recall is VehicleAdjust; saving a preset is ParkedOnly.
 `CabinSteeringAdjust`|Vehicle controls|C|ParkedOnly|4|||||Jog pad on `CabinPositionControl`.
-`CabinAmbientLightCard`|Vehicle controls|C|VehicleAdjust|4|||y||Can follow the active look. Vendor property; ships with an adapter interface.
-`CabinTirePressureCard`|Vehicle controls|C|Glance|4|||y||Unit from the display-units property.
-`CabinVehicleStatusCard`|Vehicle controls|C|Glance|4|||y||Doors, windows, trunk open map.
-`CabinWarningList`|Vehicle controls|C|Glance|4|||y||Includes service reminders.
-`CabinTripComputerCard`|Vehicle controls|C|Glance|4|||y||
+`CabinAmbientLightCard`|Vehicle controls|C|VehicleAdjust|4|||||Can follow the active look. Vendor property; ships with an adapter interface.
+`CabinTirePressureCard`|Vehicle controls|C|Glance|4|||||Unit from the display-units property.
+`CabinVehicleStatusCard`|Vehicle controls|C|Glance|4|||||Doors, windows, trunk open map.
+`CabinWarningList`|Vehicle controls|C|Glance|4|||||Includes service reminders.
+`CabinTripComputerCard`|Vehicle controls|C|Glance|4|||||
 `CabinValetModeFlow`|Vehicle controls|C|ParkedOnly|5|||y||
-`CabinVehicleModelSlot`|Vehicle controls|C|Glance|4|||y||Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine and no real car model; a neutral silhouette only.
+`CabinVehicleModelSlot`|Vehicle controls|C|Glance|4|||||Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine and no real car model; a neutral silhouette only.
 `CabinVehicleHotspots`|Vehicle controls|C|per action|4|||||Tap points over the vehicle view (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine (screens track).
 `CabinEnergyCard`|Energy and charging|C|Glance|done|||||
 `CabinRangeDisplay`|Energy and charging|C V|Glance|4|||y||Percent and distance together, both as Signals.

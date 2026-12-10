@@ -210,29 +210,6 @@ fun CabinTelltaleSet(
 }
 
 /**
- * Experimental scaffold: Warning list.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinWarningList(
-    state: CabinWarningListState = CabinWarningListState(),
-    onAction: (CabinWarningListAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Warning list" },
-        family = "vehicle",
-        testTag = "cabin_warning_list",
-        interaction = CabinWarningListInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinWarningListAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Service reminder.
  * Restriction-aware; token-driven host. Not a production visual.
  */
