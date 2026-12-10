@@ -96,9 +96,9 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinStepper` | C V | per use | Kit | 1 | Press-and-hold repeat built in (absorbs PressHoldRepeater). |
 | `CabinTextField` | C V | OpenKeyboard | Kit | 1 | Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH through the Restriction Engine (`maxStringLength`) on both kits. |
 | `CabinSearchField` | C V | OpenKeyboard | Kit | 1 | Voice first; keyboard only when parked. Absorbs Autocomplete. |
-| `CabinPinField` | C V | ParkedOnly | Kit (C), New (V) | 2 | Keyguard and valet. |
-| `CabinNumericKeypad` | C V | ParkedOnly | Kit (C), New (V) | 2 | |
-| `CabinDialPad` | C V | OpenKeyboard | Kit (C), New (V) | 3 | Honors NO_DIALPAD. Compose kit does not read NO_DIALPAD yet. |
+| `CabinPinField` | C V | ParkedOnly | Kit | 2 | Keyguard and valet. |
+| `CabinNumericKeypad` | C V | ParkedOnly | Kit | 2 | |
+| `CabinDialPad` | C V | OpenKeyboard | Kit | 3 | Honors NO_DIALPAD. Compose kit does not read NO_DIALPAD yet. |
 | `CabinPicker` | C | ParkedOnly | Kit | 3 | One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. Compose kit is the stepped list picker plus CabinTimePicker; no wheel, no date. |
 | `CabinDateTimePicker` | C | ParkedOnly | Scaffold | 4 | Charging and preconditioning schedules. |
 
@@ -112,7 +112,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinDivider` | C V | Glance | Kit | 1 | |
 | `CabinSectionHeader` | C V | Glance | Kit | 1 | Design for Driving subheader. |
 | `CabinScrim` | C V | Glance | Kit | 1 | |
-| `CabinSheet` | C V | NavigateSimple | Kit (C), New (V) | 2 | Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer. |
+| `CabinSheet` | C V | NavigateSimple | Kit | 2 | Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer. |
 | `CabinExpandableSection` | C | NavigateSimple | Kit | 3 | Merges Accordion and ExpandableContainer. |
 | `CabinAdaptiveScaffold` | C | Glance | Kit | 1 | Single pane, list-detail, supporting pane, split. Add breakpoints at 690, 840, 1280 and 1920 dp wide to match the AOSP OEM token overlays. |
 | `CabinPagedList` | C V | NavigateSimple | Kit | 1 | Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Both kits have page buttons, position indicator and content limit; the limit also follows LIMIT_CONTENT through the Restriction Engine (`maxContentItems`). Alphabet jump: `cabinAlphaBuckets` in foundation, `CabinAlphaJump` / `CabinAlphaJumpView` letter grids, `CabinPagedListView.jumpTo`. The Views kit pages a platform ListView, so it adds no RecyclerView dependency. |
@@ -161,7 +161,7 @@ out vent aiming and temperature buried in menus.
 | --- | --- | --- | --- | --- | --- |
 | `CabinClimateBar` | C V | HvacQuick | Scaffold | 2 | Persistent strip: driver and passenger temperature at the corners, seat heat, defrost. Positions never move. Hostable as a Scalable UI decor panel. |
 | `CabinClimateTile` | C V | HvacPeek | Spec | done | |
-| `CabinZoneTemperature` | C V | HvacQuick | Kit (C), New (V) | 2 | Plus and minus targets at least 76 dp (Polestar 3 was faulted for small ones). |
+| `CabinZoneTemperature` | C V | HvacQuick | Kit | 2 | Plus and minus targets at least 76 dp (Polestar 3 was faulted for small ones). |
 | `CabinFanSelector` | C | HvacAdjust | Kit | done | |
 | `CabinClimateModeToggle` | C | HvacQuick | Kit | 3 | Add max A/C, eco and auto recirculation. |
 | `CabinDefrostControls` | C V | HvacQuick | Scaffold | 2 | Front, rear, max and mirror heat. Always allowed. |
@@ -321,7 +321,7 @@ criticized; moving learned controls in an update is resented.
 | --- | --- | --- | --- | --- | --- |
 | `CabinHomeScaffold` | C | Glance | Kit (H1 Split) | 3 | Pinned driving zone plus card area. Slots are stable across updates. |
 | `CabinDrivingZone` | C V | Glance | New | 3 | Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive. Apps never cover it. |
-| `CabinDock` | C V | NavigateSimple | Kit (C), New (V) | 2 | Pinned plus recents; editable when parked. |
+| `CabinDock` | C V | NavigateSimple | Kit | 2 | Pinned plus recents; editable when parked. |
 | `CabinAppGrid` and `CabinAppIcon` | C V | NavigateSimple | Scaffold | 3 | Apps blocked by terms of service or restrictions show greyed. |
 | `CabinWidgetHost` | C | NavigateSimple | Scaffold | 3 | Hosts app widgets as cards. |
 | `CabinWidgetEditMode` | C | ParkedOnly | Scaffold | 3 | Includes the picker. |

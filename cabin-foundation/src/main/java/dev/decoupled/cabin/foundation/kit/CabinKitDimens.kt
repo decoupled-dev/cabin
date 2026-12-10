@@ -140,6 +140,27 @@ object CabinKitDimens {
     /** Most tabs in one row, so each stays glanceable. */
     const val TABS_MAX: Int = 5
 
+    /** Controls in a bar (dock, climate bar). */
+    val barControl: Float = control + gapSm
+
+    /** Dock: icon, gap to the selected label, and the selected item's side padding. */
+    const val DOCK_ICON: Float = 30f
+    const val DOCK_LABEL_GAP: Float = 10f
+    const val DOCK_SELECTED_PADDING: Float = 28f
+
+    /** Sheet size for the end and bottom variants. */
+    const val SHEET_WIDTH: Float = 560f
+    const val SHEET_HEIGHT: Float = 400f
+
+    /** PIN cells and the dot in an entered cell. */
+    const val PIN_CELL_WIDTH: Float = 56f
+    const val PIN_CELL_HEIGHT: Float = 64f
+    const val PIN_DOT: Float = 16f
+
+    /** Keypad and dial pad keys. */
+    val keyWidth: Float = touchMin + gapXl
+    val keyHeight: Float = control
+
     /** Letters per row in an alphabet-jump grid. */
     const val ALPHA_JUMP_COLUMNS: Int = 7
 

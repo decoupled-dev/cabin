@@ -9785,6 +9785,9 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field DIALOG_MAX_ACTIONS I
 	public static final field DIALOG_MAX_WIDTH F
 	public static final field DISABLED_ALPHA F
+	public static final field DOCK_ICON F
+	public static final field DOCK_LABEL_GAP F
+	public static final field DOCK_SELECTED_PADDING F
 	public static final field EDIT_BADGE F
 	public static final field EDIT_BADGE_ICON F
 	public static final field HAIRLINE F
@@ -9795,8 +9798,13 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field MENU_MAX_ITEMS I
 	public static final field MENU_MIN_WIDTH F
 	public static final field OUTLINE_STROKE F
+	public static final field PIN_CELL_HEIGHT F
+	public static final field PIN_CELL_WIDTH F
+	public static final field PIN_DOT F
 	public static final field PROGRESS_THIN F
 	public static final field SELECTION_MARK_STROKE F
+	public static final field SHEET_HEIGHT F
+	public static final field SHEET_WIDTH F
 	public static final field STATE_ICON F
 	public static final field STATE_MAX_WIDTH F
 	public static final field STATUS_PILL F
@@ -9808,6 +9816,7 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public final fun getActiveIndicator ()F
 	public final fun getAppBar ()F
 	public final fun getAppBarProgress ()F
+	public final fun getBarControl ()F
 	public final fun getControl ()F
 	public final fun getControlInset ()F
 	public final fun getControlLarge ()F
@@ -9819,6 +9828,8 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public final fun getIconMd ()F
 	public final fun getIconSm ()F
 	public final fun getIconWell ()F
+	public final fun getKeyHeight ()F
+	public final fun getKeyWidth ()F
 	public final fun getListItemMin ()F
 	public final fun getSelectionMark ()F
 	public final fun getSelectionMarkCorner ()F

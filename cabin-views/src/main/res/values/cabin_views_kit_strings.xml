@@ -43,4 +43,24 @@
     <string name="cabin_views_kit_slot_add">Add</string>
     <string name="cabin_views_kit_slot_add_shortcut">Add shortcut</string>
     <string name="cabin_views_kit_slot_edit">Edit %1$s</string>
+    <string name="cabin_views_kit_pin_progress">%1$d of %2$d entered</string>
+    <string name="cabin_views_kit_pin_error">Incorrect entry</string>
+    <string name="cabin_views_kit_keypad_delete">Delete</string>
+    <string name="cabin_views_kit_keypad_done">Done</string>
+    <string name="cabin_views_kit_dial_star">Star</string>
+    <string name="cabin_views_kit_dial_pound">Pound</string>
+    <string name="cabin_views_kit_dial_letters_0" translatable="false">+</string>
+    <string name="cabin_views_kit_dial_letters_2" translatable="false">ABC</string>
+    <string name="cabin_views_kit_dial_letters_3" translatable="false">DEF</string>
+    <string name="cabin_views_kit_dial_letters_4" translatable="false">GHI</string>
+    <string name="cabin_views_kit_dial_letters_5" translatable="false">JKL</string>
+    <string name="cabin_views_kit_dial_letters_6" translatable="false">MNO</string>
+    <string name="cabin_views_kit_dial_letters_7" translatable="false">PQRS</string>
+    <string name="cabin_views_kit_dial_letters_8" translatable="false">TUV</string>
+    <string name="cabin_views_kit_dial_letters_9" translatable="false">WXYZ</string>
+    <string name="cabin_views_kit_value_unavailable_a11y">Unavailable</string>
+    <string name="cabin_views_kit_value_stale_a11y">%1$s, not updated</string>
+    <string name="cabin_views_kit_climate_temp_down">%1$s temperature down</string>
+    <string name="cabin_views_kit_climate_temp_up">%1$s temperature up</string>
+    <string name="cabin_views_kit_climate_temp_value">%1$s temperature %2$s</string>
 </resources>

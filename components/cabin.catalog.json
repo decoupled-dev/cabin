@@ -291,7 +291,7 @@
       "gate": "ParkedOnly",
       "phase": "2",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -308,7 +308,7 @@
       "gate": "ParkedOnly",
       "phase": "2",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -325,7 +325,7 @@
       "gate": "OpenKeyboard",
       "phase": "3",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -477,7 +477,7 @@
       "gate": "NavigateSimple",
       "phase": "2",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -991,7 +991,7 @@
       "gate": "HvacQuick",
       "phase": "2",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -2527,7 +2527,7 @@
       "gate": "NavigateSimple",
       "phase": "2",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {

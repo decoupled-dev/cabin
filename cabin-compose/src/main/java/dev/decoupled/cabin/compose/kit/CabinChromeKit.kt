@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compose.theme.CabinTheme
+import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 
 /** Connectivity indicator for [CabinStatusRow]. */
 @Immutable
@@ -171,14 +172,15 @@ fun CabinDock(
                     color = colors.container,
                     contentColor = if (enabled) colors.content else colors.content.copy(alpha = DisabledAlpha),
                 ) {
+                    val side = if (selected && !compact) DockSelectedPadding else 0.dp
                     Row(
                         Modifier
                             .activeIndicator(colors.indicator)
-                            .padding(PaddingValues(horizontal = if (selected && !compact) 28.dp else 0.dp)),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+                            .padding(PaddingValues(horizontal = side)),
+                        horizontalArrangement = Arrangement.spacedBy(DockLabelGap, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(item.icon, contentDescription = null, modifier = Modifier.size(30.dp))
+                        Icon(item.icon, contentDescription = null, modifier = Modifier.size(DockIcon))
                         if (selected && !compact) CabinLabel(item.label)
                     }
                 }
@@ -186,3 +188,7 @@ fun CabinDock(
         }
     }
 }
+
+private val DockIcon = CabinKitDimens.DOCK_ICON.dp
+private val DockLabelGap = CabinKitDimens.DOCK_LABEL_GAP.dp
+private val DockSelectedPadding = CabinKitDimens.DOCK_SELECTED_PADDING.dp

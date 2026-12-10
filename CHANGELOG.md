@@ -11,6 +11,13 @@ Experimental APIs.
 
 ### Added
 
+- Views twins for kit pieces Compose already had: `CabinPinFieldView`,
+  `CabinNumericKeypadView`, `CabinDialPadView` (keys keep telephone order
+  in right-to-left layouts), `CabinZoneTemperatureView`, `CabinDockView` and
+  `CabinSheetView` (end and bottom). Their sizes moved into `CabinKitDimens`
+  (pin cells, keys, bar control, dock, sheet) and are parity-tested; the
+  Compose dock no longer hardcodes its icon and padding.
+
 - Alphabet jump on both stacks: `cabinAlphaBuckets(labels)` in
   `cabin-foundation`, the `CabinAlphaJump` / `CabinAlphaJumpView` letter
   grids (gated, `NavigateSimple` by default) and `CabinPagedListView.jumpTo`.
