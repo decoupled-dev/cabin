@@ -47,6 +47,55 @@ Theme Kit (Alpha) lives in `cabin-views` — see
 
 System/Status bar widgets: `CabinSystemBarView`, `CabinStatusBarView` (Alpha).
 Domain: `CabinClimateTileView`, `CabinMediaNowPlayingView` (Alpha).
+
+## Views kit (Experimental)
+
+`dev.decoupled.cabin.views.kit` holds the hand-written Tier 1 primitives, the
+Views twins of `compose.kit`. Each one takes the same sizes from
+`CabinKitDimens` (cabin-foundation), the same strings, and the same
+Restriction Engine contract. Planning status per component:
+[component plan](../plan/components.md).
+
+| View | Compose twin | car-ui-lib counterpart |
+| --- | --- | --- |
+| `CabinButtonView`, `CabinIconButtonView` | `CabinButton`, `CabinIconButton` | — |
+| `CabinBackButtonView` | `CabinBackButton` | toolbar navigation icon |
+| `CabinListItemView` | `CabinListItem` | `CarUiContentListItem` |
+| `CabinPagedListView` | `CabinPagedList` | `CarUiRecyclerView` paging |
+| `CabinAppBarView` | `CabinAppBar` | `ToolbarController` |
+| `CabinDialogView`, `CabinDialog.show` | `CabinDialog` | `AlertDialogBuilder` |
+| `CabinRestrictedHintView` | `CabinRestrictedHint` | — |
+| `CabinProgressBarView` | `CabinProgressBar` | toolbar progress bar |
+
+**Theme.** Kit views read the `cabin_*` attributes, so their context needs
+`Theme.Cabin` or a look overlay; they throw without one.
+
+**Gating.** Give each activating view a `CabinInteraction`. A view uses the
+host passed to its `setCompliance`, or else the nearest one installed on an
+ancestor:
+
+```kotlin
+CabinComplianceHost.install(screenRoot, host)   // once per screen or window
+host.updateState(vehicleUiState)                 // from your adapter
+```
+
+With no host anywhere the view fails closed: it dims and ignores taps,
+including accessibility clicks. Product availability (`setEnabled(false)`)
+combines with the gate; it never overrides a block.
+
+**System back.** `CabinBackButtonView.handleSystemBack = true` (or the same
+property on `CabinAppBarView`) registers with the platform
+`OnBackInvokedDispatcher` on Android 13 and later, only while the button is
+shown and allowed. On older releases, route back to the listener yourself.
+
+**Paged list.** `CabinPagedListView` pages a platform `ListView` fed by a
+`ListAdapter`, so `CabinViews` takes no RecyclerView dependency. Derive
+`contentLimit` from `LIMIT_CONTENT` in your restrictions adapter; the view
+never reads drive state.
+
+**Not yet on Views:** the look's active style (underline, outline), edge style
+and label font. Selected rows use the primary container, and labels use the
+platform font at token sizes.
 ## Implementation guidelines
 
 | Topic | Cabin rule |

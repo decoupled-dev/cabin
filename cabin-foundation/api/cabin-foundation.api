@@ -9757,6 +9757,36 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateZone {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
+	public static final field APP_BAR_MAX_ACTIONS I
+	public static final field DIALOG_ACTION_MIN_WIDTH F
+	public static final field DIALOG_MAX_ACTIONS I
+	public static final field DIALOG_MAX_WIDTH F
+	public static final field DISABLED_ALPHA F
+	public static final field HAIRLINE F
+	public static final field ICON_LG F
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/kit/CabinKitDimens;
+	public static final field PROGRESS_THIN F
+	public static final field SELECTION_MARK_STROKE F
+	public static final field TRACK_INSET F
+	public final fun getAppBar ()F
+	public final fun getAppBarProgress ()F
+	public final fun getControl ()F
+	public final fun getGapLg ()F
+	public final fun getGapMd ()F
+	public final fun getGapSm ()F
+	public final fun getGapXl ()F
+	public final fun getGapXs ()F
+	public final fun getIconMd ()F
+	public final fun getIconSm ()F
+	public final fun getIconWell ()F
+	public final fun getListItemMin ()F
+	public final fun getSelectionMark ()F
+	public final fun getSelectionMarkCorner ()F
+	public final fun getSelectionMarkDot ()F
+	public final fun getTouchMin ()F
+}
+
 public final class dev/decoupled/cabin/foundation/maps/CabinManeuver : java/lang/Enum {
 	public static final field Arrive Ldev/decoupled/cabin/foundation/maps/CabinManeuver;
 	public static final field Straight Ldev/decoupled/cabin/foundation/maps/CabinManeuver;

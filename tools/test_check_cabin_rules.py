@@ -57,6 +57,17 @@ class CabinRulesTest(unittest.TestCase):
         self.assertIn("CR003", self.ids(f"{KIT}/A.kt", "val c = Color(0xFF112233)\n"))
         self.assertNotIn("CR003", self.ids(f"{KIT}/B.kt", "val c = Color.Transparent\n"))
 
+    def test_views_kit_color_and_text(self) -> None:
+        kit = "cabin-views/src/main/java/dev/decoupled/cabin/views/kit"
+        self.assertIn("CR003", self.ids(f"{kit}/A.kt", 'paint.color = Color.parseColor("#112233")\n'))
+        self.assertIn("CR003", self.ids(f"{kit}/B.kt", "paint.color = 0xFF112233.toInt()\n"))
+        self.assertIn("CR003", self.ids(f"{kit}/C.kt", "paint.color = Color.WHITE\n"))
+        self.assertNotIn("CR003", self.ids(f"{kit}/D.kt", "background = ColorDrawable(Color.TRANSPARENT)\n"))
+        self.assertIn("CR004", self.ids(f"{kit}/E.kt", 'label.text = "Available when parked"\n'))
+        self.assertIn("CR004", self.ids(f"{kit}/F.kt", 'title.setText("Settings")\n'))
+        self.assertNotIn("CR004", self.ids(f"{kit}/G.kt", "label.text = context.getString(R.string.x)\n"))
+        self.assertIn("CR007", self.ids(f"{kit}/H.kt", "if (speedKph > 0) hide()\n"))
+
     def test_cr004_hardcoded_text(self) -> None:
         self.assertIn("CR004", self.ids("cabin-screens/src/main/java/A.kt", 'Text("Browse when parked")\n'))
         self.assertIn("CR004", self.ids("cabin-screens/src/main/java/B.kt", 'Modifier.semantics { contentDescription = "Play music" }\n'))

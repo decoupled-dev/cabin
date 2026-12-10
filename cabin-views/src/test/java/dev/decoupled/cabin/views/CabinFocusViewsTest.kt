@@ -26,10 +26,10 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.CabinScaffold
-import dev.decoupled.cabin.foundation.components.action.CabinButtonState
+import dev.decoupled.cabin.foundation.components.action.CabinPressHoldRepeaterState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateTileState
 import dev.decoupled.cabin.foundation.media.CabinMediaNowPlayingState
-import dev.decoupled.cabin.views.action.CabinButtonView
+import dev.decoupled.cabin.views.action.CabinPressHoldRepeaterView
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
@@ -182,11 +182,11 @@ class CabinFocusViewsTest {
     @Test
     @OptIn(CabinScaffold::class)
     fun scaffold_activateShowsRingWhenFocused() {
-        val view = CabinButtonView(themed)
+        val view = CabinPressHoldRepeaterView(themed)
         view.setCompliance(CabinComplianceHost(initialState = VehicleUiState.parked()))
-        view.bind(CabinButtonState(label = "Go"))
+        view.bind(CabinPressHoldRepeaterState(label = "Go"))
         show(view)
-        val activate = view.findViewWithTag<View>("cabin_button_activate")
+        val activate = view.findViewWithTag<View>("cabin_press_hold_repeater_activate")
         assertFalse(ringShown(activate))
         assertTrue(activate.requestFocus())
         assertTrue(ringShown(activate))

@@ -1,0 +1,83 @@
+/*
+ * Copyright (C) 2026 The Cabin Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.decoupled.cabin.foundation.kit
+
+import dev.decoupled.cabin.tokens.CabinTokens
+
+/**
+ * Kit dimensions in dp, shared by the Compose kit (`CabinKitMetrics`) and the
+ * Views kit (`dev.decoupled.cabin.views.kit`), so both stacks size the same
+ * component the same way. Derived from tokens where a token exists; the rest
+ * are kit constants. Plain floats: no UI framework dependency.
+ */
+object CabinKitDimens {
+    /** Minimum touch target (token). */
+    val touchMin: Float = CabinTokens.Size.Touch.minimum.dp
+
+    val gapXs: Float = CabinTokens.Space.xs.dp
+    val gapSm: Float = CabinTokens.Space.sm.dp
+    val gapMd: Float = CabinTokens.Space.md.dp
+    val gapLg: Float = CabinTokens.Space.lg.dp
+    val gapXl: Float = CabinTokens.Space.xl.dp
+
+    /** Standard control height: touch minimum plus a small margin. */
+    val control: Float = touchMin + gapSm
+
+    /** Track inset inside segmented controls; also the paged-list position track. */
+    const val TRACK_INSET: Float = 6f
+
+    /** Panel edge for Line and Glass looks; list dividers. */
+    const val HAIRLINE: Float = 1f
+
+    val iconSm: Float = CabinTokens.Size.Icon.status.dp
+    val iconMd: Float = CabinTokens.Size.Icon.systemBar.dp
+    const val ICON_LG: Float = 34f
+
+    /** Progress bar thickness. */
+    const val PROGRESS_THIN: Float = 10f
+
+    /** Minimum height of a list row: touch minimum plus breathing room. */
+    val listItemMin: Float = touchMin + gapMd
+
+    /** Leading icon well in a list row. */
+    val iconWell: Float = touchMin - gapLg
+
+    /** App bar height. */
+    val appBar: Float = touchMin + gapMd + gapXs
+
+    /** Progress line along the bottom of the app bar. */
+    val appBarProgress: Float = gapXs
+
+    /** Checkbox and radio marks in list rows. */
+    val selectionMark: Float = gapXl
+    val selectionMarkDot: Float = gapMd
+    const val SELECTION_MARK_STROKE: Float = 2f
+    val selectionMarkCorner: Float = gapSm
+
+    /** Dialog panel maximum width and action minimum width. */
+    const val DIALOG_MAX_WIDTH: Float = 720f
+    const val DIALOG_ACTION_MIN_WIDTH: Float = 160f
+
+    /** Most icon actions an app bar shows. */
+    const val APP_BAR_MAX_ACTIONS: Int = 3
+
+    /** Most actions a dialog shows. */
+    const val DIALOG_MAX_ACTIONS: Int = 2
+
+    /** Content alpha for controls the Restriction Engine substitutes or blocks. */
+    const val DISABLED_ALPHA: Float = 0.38f
+}

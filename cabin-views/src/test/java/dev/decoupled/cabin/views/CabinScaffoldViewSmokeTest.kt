@@ -20,9 +20,9 @@ import android.os.Build
 import android.view.View
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.CabinScaffold
-import dev.decoupled.cabin.foundation.components.action.CabinButtonAction
-import dev.decoupled.cabin.foundation.components.action.CabinButtonState
-import dev.decoupled.cabin.views.action.CabinButtonView
+import dev.decoupled.cabin.foundation.components.action.CabinPressHoldRepeaterAction
+import dev.decoupled.cabin.foundation.components.action.CabinPressHoldRepeaterState
+import dev.decoupled.cabin.views.action.CabinPressHoldRepeaterView
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
@@ -39,26 +39,26 @@ import org.robolectric.annotation.Config
 @Config(sdk = [Build.VERSION_CODES.UPSIDE_DOWN_CAKE])
 class CabinScaffoldViewSmokeTest {
 
-    private fun themedButton(): Pair<CabinButtonView, CabinComplianceHost> {
+    private fun themedScaffold(): Pair<CabinPressHoldRepeaterView, CabinComplianceHost> {
         val context = CabinThemeResolver.wrap(
             RuntimeEnvironment.getApplication(),
             CabinThemes.ThemeCabin,
         )
         val host = CabinComplianceHost(initialState = VehicleUiState.parked())
-        val view = CabinButtonView(context)
+        val view = CabinPressHoldRepeaterView(context)
         view.setCompliance(host)
-        view.bind(CabinButtonState(label = "Go"))
+        view.bind(CabinPressHoldRepeaterState(label = "Go"))
         return view to host
     }
 
     @Test
     fun parked_activateFires() {
-        val (view, _) = themedButton()
-        val actions = mutableListOf<CabinButtonAction>()
+        val (view, _) = themedScaffold()
+        val actions = mutableListOf<CabinPressHoldRepeaterAction>()
         view.setOnAction { actions += it }
-        val activate = view.findViewWithTag<View>("cabin_button_activate")
+        val activate = view.findViewWithTag<View>("cabin_press_hold_repeater_activate")
         activate.performClick()
-        assertEquals(listOf(CabinButtonAction.Activate), actions)
+        assertEquals(listOf(CabinPressHoldRepeaterAction.Activate), actions)
     }
 
     @Test

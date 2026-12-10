@@ -41,8 +41,8 @@ Columns, separated by "|":
 from __future__ import annotations
 
 _RAW = """
-`CabinButton`|Actions and selection|C V|NavigateSimple|1|||y||Filled, tonal, outline and text styles. Resolve the name clash with the frozen scaffold in `compose.action`.
-`CabinIconButton`|Actions and selection|C V|NavigateSimple|1|||||Icon sizes 44, 36 and 24 dp per Design for Driving.
+`CabinButton`|Actions and selection|C V|NavigateSimple|1|||y||Filled, tonal, outline and text styles. Both kits have filled, tonal and plain; outline pending. Views: `CabinButtonView`.
+`CabinIconButton`|Actions and selection|C V|NavigateSimple|1|||||Icon sizes 44, 36 and 24 dp per Design for Driving. Views: `CabinIconButtonView` with settable button and icon size.
 `CabinToggleButton`|Actions and selection|C V|per use|1|||||State must be readable without color alone.
 `CabinSegmentedControl`|Actions and selection|C V|per use|1|||||Max five segments; replaces ButtonGroup.
 `CabinHoldToConfirmButton`|Actions and selection|C V|VehicleAdjust|1|||||Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending.
@@ -71,17 +71,17 @@ _RAW = """
 `CabinSheet`|Surfaces and layout|C V|NavigateSimple|2|||||Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer.
 `CabinExpandableSection`|Surfaces and layout|C|NavigateSimple|3|||||Merges Accordion and ExpandableContainer.
 `CabinAdaptiveScaffold`|Surfaces and layout|C|Glance|1||CabinSizeClassSwitcher|||Single pane, list-detail, supporting pane, split. Add breakpoints at 690, 840, 1280 and 1920 dp wide to match the AOSP OEM token overlays.
-`CabinPagedList`|Surfaces and layout|C V|NavigateSimple|1|||||Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Compose kit has page buttons and content limit; alphabet jump pending.
-`CabinListItem`|Surfaces and layout|C V|NavigateSimple|1||CabinListHeader|||Content, header, checkbox, radio, switch and two-action variants.
+`CabinPagedList`|Surfaces and layout|C V|NavigateSimple|1|||||Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Both kits have page buttons, position indicator and content limit; alphabet jump pending. The Views kit pages a platform ListView, so it adds no RecyclerView dependency.
+`CabinListItem`|Surfaces and layout|C V|NavigateSimple|1||CabinListHeader|||Content, header, checkbox, radio, switch and two-action variants. Views kit draws selected rows on the primary container; the look's active style (underline, outline) is Compose only so far.
 `CabinGrid`|Surfaces and layout|C V|NavigateSimple|1||CabinGridCell|||Adaptive columns; app and media grids.
 `CabinKeyValueRow`|Surfaces and layout|C V|Glance|1|||||Merges InfoRow and DescriptionList.
-`CabinAppBar`|Surfaces and layout|C V|NavigateSimple|1|||||Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Compose kit has nav modes, title, actions, tabs, progress; search mode pending.
+`CabinAppBar`|Surfaces and layout|C V|NavigateSimple|1|||||Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Both kits have nav modes, title, actions, tabs and progress; search mode pending.
 `CabinTabs`|Surfaces and layout|C V|NavigateSimple|1|||||
-`CabinBackButton`|Surfaces and layout|C V|NavigateSimple|1|||||Includes the hardware back handler. Compose kit lacks the hardware back handler (needs activity-compose).
+`CabinBackButton`|Surfaces and layout|C V|NavigateSimple|1|||||Includes the hardware back handler. Views kit handles system back through the platform OnBackInvokedDispatcher (Android 13+), gated; Compose kit lacks it (needs activity-compose).
 `CabinPager` and `CabinPageIndicator`|Surfaces and layout|C|NavigateSimple|3|||||Absorbs Carousel.
 `CabinNavigationRail`|Surfaces and layout|C|NavigateSimple|3|||||In-app navigation. Absorbs BottomBar.
 `CabinFocusArea`|Surfaces and layout|C V|Glance|1|||||Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit: ring, restore of the last focused child, defaultFocus, initialFocus and in-app nudge (system navigation keys, Shift + D-pad); not yet a RotaryService focus area, no parking. See docs/platforms/rotary.md.
-`CabinDialog`|Feedback and status|C V|NavigateSimple|1|||||Alert, confirm and list-select. AlertDialogBuilder parity. Two actions at most while moving.
+`CabinDialog`|Feedback and status|C V|NavigateSimple|1|||||Alert, confirm and list-select. AlertDialogBuilder parity. Two actions at most while moving. Views: `CabinDialogView` panel and `CabinDialog.show`.
 `CabinToast`|Feedback and status|C V|Glance|1||CabinToastHost|||Merges Snackbar. One line, one optional action.
 `CabinBanner`|Feedback and status|C V|Glance|1|||||Merges InlineMessage and Callout. Severity uses the locked safety tier. Compose kit: one CabinBanner on CabinSeverity (Info, Success, Warning, Error); CabinSeverity is shared by toast, pill and state message.
 `CabinProgressBar`|Feedback and status|C V|Glance|1|||||

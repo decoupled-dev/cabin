@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -412,7 +413,7 @@ def catalog_demo(
     return "\n".join(lines)
 
 
-def coverage_md(items: list[dict]) -> str:
+def coverage_md(items: list[dict], views_kit: set[str] = frozenset()) -> str:
     lines = [
         "<!-- " + HEADER + " -->",
         "",
@@ -421,7 +422,8 @@ def coverage_md(items: list[dict]) -> str:
         "Experimental scaffold status. Existing System/Status bars, ClimateTile,",
         "and MediaNowPlaying remain Alpha / handwritten. Rows marked `kit` have a",
         "hand-written `compose.kit` composable and no Compose scaffold (their",
-        "foundation models and Views scaffolds stay). Everything else is a",
+        "foundation models stay). A Views column of `kit` means a hand-written",
+        "`views.kit` class replaced the Views scaffold. Everything else is a",
         "callable stub: renders, exposes Activate, honors Restriction Engine.",
         "Planning status lives in [the component plan](../plan/components.md).",
         "",
@@ -433,6 +435,8 @@ def coverage_md(items: list[dict]) -> str:
         views = "scaffold" if "views" in item["stacks"] else "—"
         if item["handwritten"] and "views" in item["stacks"]:
             views = "Alpha"
+        elif "views" in item["stacks"] and item["typeName"] in views_kit:
+            views = "kit"
         if item["module"] == "gauges":
             compose = "gauges-scaffold"
         notes = "variants: " + ", ".join(item["variants"]) if item["variants"] else ""
@@ -444,10 +448,27 @@ def coverage_md(items: list[dict]) -> str:
     return "\n".join(lines)
 
 
+_VIEW_CLASS_RE = re.compile(r"^(?:public\s+)?(?:open\s+)?class\s+Cabin([A-Z][A-Za-z0-9]*)View\b", re.M)
+
+
+def handwritten_views() -> set[str]:
+    """Type names with a hand-written Cabin<Name>View in cabin-views.
+
+    A hand-written Views kit class owns its name, so no Views scaffold is
+    generated for it (the Views counterpart of the inventory's "kit" flag).
+    """
+    names: set[str] = set()
+    for path in sorted(VIEWS_DIR.rglob("*.kt")):
+        if not path.name.endswith(".generated.kt"):
+            names.update(_VIEW_CLASS_RE.findall(path.read_text(encoding="utf-8")))
+    return names
+
+
 def collect_outputs(items: list[dict]) -> dict[Path, str]:
+    views_kit = handwritten_views()
     outputs: dict[Path, str] = {
         YAML_OUT: dump_yaml(items),
-        COVERAGE_OUT: coverage_md(items),
+        COVERAGE_OUT: coverage_md(items, views_kit),
         CATALOG_DIR / "CatalogRegistry.generated.kt": catalog_registry(items),
         CATALOG_DIR / "CatalogComponentDemo.generated.kt": catalog_demo(items),
     }
@@ -473,7 +494,9 @@ def collect_outputs(items: list[dict]) -> dict[Path, str]:
                 outputs[COMPOSE_DIR / fname / f"Cabin{fname.capitalize()}Scaffold.generated.kt"] = (
                     compose_scaffolds(family, compose_items)
                 )
-        views_items = [i for i in family_items if "views" in i["stacks"]]
+        views_items = [
+            i for i in family_items if "views" in i["stacks"] and i["typeName"] not in views_kit
+        ]
         if views_items:
             outputs[VIEWS_DIR / fname / f"Cabin{fname.capitalize()}Views.generated.kt"] = (
                 views_scaffolds(family, views_items)
@@ -502,6 +525,10 @@ def check_drift() -> int:
             continue
         if path.read_text(encoding="utf-8") != expected:
             drifted.append(f"stale {rel}")
+    # A family whose every Views scaffold was replaced leaves its old file behind.
+    for path in sorted(VIEWS_DIR.rglob("*.generated.kt")):
+        if path not in outputs:
+            drifted.append(f"orphan {path.relative_to(ROOT).as_posix()} (delete it)")
     if drifted:
         print("error: component codegen drift detected:", file=sys.stderr)
         for item in drifted:

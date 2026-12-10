@@ -9,6 +9,46 @@ Experimental APIs.
 
 ## [Unreleased]
 
+### Added
+
+- **Views kit** (`dev.decoupled.cabin.views.kit`, Experimental): the first
+  Tier 1 primitives on Views, matching their Compose twins in size, gating
+  and meaning. `CabinButtonView` and `CabinIconButtonView` (filled, tonal,
+  plain), `CabinBackButtonView` (also handles system back through
+  `OnBackInvokedDispatcher` on Android 13+), `CabinListItemView` (chevron,
+  text, switch, checkbox, radio and action trailing), `CabinPagedListView`
+  (page buttons, position indicator, content limit; pages a platform
+  `ListView`), `CabinAppBarView` (back or close, title, tabs slot, up to three
+  actions, progress), `CabinDialogView` with `CabinDialog.show`,
+  `CabinRestrictedHintView` and `CabinProgressBarView`. This is the
+  car-ui-lib parity set for toolbar, list and dialog; preferences follow.
+- `CabinComplianceHost.install(root, host)` and `nearest(view)`: kit views
+  use the nearest installed host when they have none of their own, and fail
+  closed (blocked) when there is none.
+- `CabinKitDimens` in `cabin-foundation`: kit sizes in dp shared by both
+  stacks; a Compose test pins `CabinKitMetrics` to it.
+
+### Changed
+
+- **Breaking (Experimental scaffolds):** the generated Views scaffolds
+  `views.action.CabinButtonView`, `views.collection.CabinListItemView`,
+  `views.collection.CabinPagedListView` and `views.feedback.CabinDialogView`
+  are removed; the hand-written `views.kit` classes replace them. The
+  component generator now skips a Views scaffold whenever a hand-written
+  `Cabin<Name>View` exists, and `--check` reports orphaned scaffold files.
+- The Cabin rules (`tools/check_cabin_rules.py`) now cover the Views kit:
+  no color literals, no hardcoded user-visible strings, no drive-state reads.
+
+### Fixed
+
+- Generated Views look resources are renamed from `cabin_look_*.generated.xml`
+  to `cabin_look_*_generated.xml`. aapt2 in the AOSP toolchain rejects dots
+  in resource file names, so `CabinViews` resources did not compile under
+  Soong.
+- Views kit buttons and list rows refuse `performClick()` while the
+  Restriction Engine blocks them; a disabled view would otherwise still run
+  its listener from accessibility click actions.
+
 ## [0.2.0] - unreleased
 
 First version prepared for Maven Central (`dev.decoupled.cabin:cabin-*`).

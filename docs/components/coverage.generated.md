@@ -5,7 +5,8 @@
 Experimental scaffold status. Existing System/Status bars, ClimateTile,
 and MediaNowPlaying remain Alpha / handwritten. Rows marked `kit` have a
 hand-written `compose.kit` composable and no Compose scaffold (their
-foundation models and Views scaffolds stay). Everything else is a
+foundation models stay). A Views column of `kit` means a hand-written
+`views.kit` class replaced the Views scaffold. Everything else is a
 callable stub: renders, exposes Activate, honors Restriction Engine.
 Planning status lives in [the component plan](../plan/components.md).
 
@@ -15,7 +16,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `status-bar` | systemui | handwritten | Alpha | Glance | compose |  |
 | `climate-tile` | hvac | handwritten | Alpha | HvacAdjust | compose |  |
 | `media-now-playing` | media | handwritten | Alpha | MediaTransport | compose |  |
-| `button` | action | kit | scaffold | NavigateSimple | compose | variants: filled, tonal, outlined, text, icon |
+| `button` | action | kit | kit | NavigateSimple | compose | variants: filled, tonal, outlined, text, icon |
 | `fab` | action | scaffold | — | NavigateSimple | compose | variants: standard, extended |
 | `button-group` | action | scaffold | — | NavigateSimple | compose |  |
 | `toggle-button` | action | kit | — | NavigateSimple | compose |  |
@@ -70,8 +71,8 @@ Planning status lives in [the component plan](../plan/components.md).
 | `bottom-sheet` | surface | scaffold | — | OpenComplexApp | compose |  |
 | `side-sheet` | surface | scaffold | — | OpenComplexApp | compose |  |
 | `modal-drawer` | surface | scaffold | — | OpenComplexApp | compose |  |
-| `list-item` | collection | kit | scaffold | NavigateSimple | compose | variants: one-line, two-line, three-line |
-| `paged-list` | collection | kit | scaffold | NavigateSimple | compose |  |
+| `list-item` | collection | kit | kit | NavigateSimple | compose | variants: one-line, two-line, three-line |
+| `paged-list` | collection | kit | kit | NavigateSimple | compose |  |
 | `sectioned-list` | collection | scaffold | — | NavigateSimple | compose |  |
 | `grouped-list` | collection | scaffold | — | NavigateSimple | compose |  |
 | `jump-list` | collection | scaffold | — | FilterOrSort | compose |  |
@@ -117,7 +118,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `transcription-field` | input | scaffold | — | OpenKeyboard | compose |  |
 | `rating-input` | input | scaffold | — | NavigateSimple | compose |  |
 | `gesture-pad` | input | scaffold | — | NavigateSimple | compose |  |
-| `dialog` | feedback | kit | scaffold | OpenComplexApp | compose | variants: alert, confirmation, list, input |
+| `dialog` | feedback | kit | kit | OpenComplexApp | compose | variants: alert, confirmation, list, input |
 | `snackbar` | feedback | scaffold | — | Glance | compose |  |
 | `toast` | feedback | kit | — | Glance | compose |  |
 | `inline-message` | feedback | scaffold | — | Glance | compose |  |

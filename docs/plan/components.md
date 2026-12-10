@@ -75,8 +75,8 @@ SystemUI and car-ui-lib migrations need them.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinButton` | C V | NavigateSimple | Kit (C), Scaffold (V) | 1 | Filled, tonal, outline and text styles. Resolve the name clash with the frozen scaffold in `compose.action`. |
-| `CabinIconButton` | C V | NavigateSimple | Kit (C), New (V) | 1 | Icon sizes 44, 36 and 24 dp per Design for Driving. |
+| `CabinButton` | C V | NavigateSimple | Kit | 1 | Filled, tonal, outline and text styles. Both kits have filled, tonal and plain; outline pending. Views: `CabinButtonView`. |
+| `CabinIconButton` | C V | NavigateSimple | Kit | 1 | Icon sizes 44, 36 and 24 dp per Design for Driving. Views: `CabinIconButtonView` with settable button and icon size. |
 | `CabinToggleButton` | C V | per use | Kit (C), New (V) | 1 | State must be readable without color alone. |
 | `CabinSegmentedControl` | C V | per use | Kit (C), New (V) | 1 | Max five segments; replaces ButtonGroup. |
 | `CabinHoldToConfirmButton` | C V | VehicleAdjust | Kit (C), New (V) | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending. |
@@ -115,13 +115,13 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinSheet` | C V | NavigateSimple | Kit (C), New (V) | 2 | Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer. |
 | `CabinExpandableSection` | C | NavigateSimple | Kit | 3 | Merges Accordion and ExpandableContainer. |
 | `CabinAdaptiveScaffold` | C | Glance | Kit | 1 | Single pane, list-detail, supporting pane, split. Add breakpoints at 690, 840, 1280 and 1920 dp wide to match the AOSP OEM token overlays. |
-| `CabinPagedList` | C V | NavigateSimple | Kit (C), Scaffold (V) | 1 | Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Compose kit has page buttons and content limit; alphabet jump pending. |
-| `CabinListItem` | C V | NavigateSimple | Kit (C), Scaffold (V) | 1 | Content, header, checkbox, radio, switch and two-action variants. |
+| `CabinPagedList` | C V | NavigateSimple | Kit | 1 | Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Both kits have page buttons, position indicator and content limit; alphabet jump pending. The Views kit pages a platform ListView, so it adds no RecyclerView dependency. |
+| `CabinListItem` | C V | NavigateSimple | Kit | 1 | Content, header, checkbox, radio, switch and two-action variants. Views kit draws selected rows on the primary container; the look's active style (underline, outline) is Compose only so far. |
 | `CabinGrid` | C V | NavigateSimple | Kit (C), New (V) | 1 | Adaptive columns; app and media grids. |
 | `CabinKeyValueRow` | C V | Glance | Kit (C), New (V) | 1 | Merges InfoRow and DescriptionList. |
-| `CabinAppBar` | C V | NavigateSimple | Kit (C), New (V) | 1 | Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Compose kit has nav modes, title, actions, tabs, progress; search mode pending. |
+| `CabinAppBar` | C V | NavigateSimple | Kit | 1 | Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Both kits have nav modes, title, actions, tabs and progress; search mode pending. |
 | `CabinTabs` | C V | NavigateSimple | Kit (C), New (V) | 1 | |
-| `CabinBackButton` | C V | NavigateSimple | Kit (C), New (V) | 1 | Includes the hardware back handler. Compose kit lacks the hardware back handler (needs activity-compose). |
+| `CabinBackButton` | C V | NavigateSimple | Kit | 1 | Includes the hardware back handler. Views kit handles system back through the platform OnBackInvokedDispatcher (Android 13+), gated; Compose kit lacks it (needs activity-compose). |
 | `CabinPager` and `CabinPageIndicator` | C | NavigateSimple | Kit | 3 | Absorbs Carousel. |
 | `CabinNavigationRail` | C | NavigateSimple | Kit | 3 | In-app navigation. Absorbs BottomBar. |
 | `CabinFocusArea` | C V | Glance | Kit (C), Scaffold (V) | 1 | Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit: ring, restore of the last focused child, defaultFocus, initialFocus and in-app nudge (system navigation keys, Shift + D-pad); not yet a RotaryService focus area, no parking. See docs/platforms/rotary.md. |
@@ -130,14 +130,14 @@ SystemUI and car-ui-lib migrations need them.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinDialog` | C V | NavigateSimple | Kit (C), Scaffold (V) | 1 | Alert, confirm and list-select. AlertDialogBuilder parity. Two actions at most while moving. |
+| `CabinDialog` | C V | NavigateSimple | Kit | 1 | Alert, confirm and list-select. AlertDialogBuilder parity. Two actions at most while moving. Views: `CabinDialogView` panel and `CabinDialog.show`. |
 | `CabinToast` | C V | Glance | Kit (C), New (V) | 1 | Merges Snackbar. One line, one optional action. |
 | `CabinBanner` | C V | Glance | Kit (C), New (V) | 1 | Merges InlineMessage and Callout. Severity uses the locked safety tier. Compose kit: one CabinBanner on CabinSeverity (Info, Success, Warning, Error); CabinSeverity is shared by toast, pill and state message. |
-| `CabinProgressBar` | C V | Glance | Kit (C), New (V) | 1 | |
+| `CabinProgressBar` | C V | Glance | Kit | 1 | |
 | `CabinProgressRing` | C | Glance | Kit | 1 | |
 | `CabinSkeleton` | C | Glance | Kit | 1 | Loading placeholder; absorbs LoadingCollection. |
 | `CabinStateMessage` | C V | Glance | Kit (C), New (V) | 1 | Empty, error, offline, signed-out, expired-plan and no-permission variants with one resolution action. Service failures are among the most reported problems on AAOS cars. |
-| `CabinRestrictedHint` | C V | Glance | Kit (C), New (V) | 1 | The single way to say "not while driving". |
+| `CabinRestrictedHint` | C V | Glance | Kit | 1 | The single way to say "not while driving". |
 | `CabinBadge` | C V | Glance | Kit (C), New (V) | 1 | Merges Tag. |
 | `CabinStatusPill` | C V | Glance | Kit (C), New (V) | 1 | |
 | `CabinStepProgress` | C | Glance | Kit | 3 | Setup and pairing flows. |

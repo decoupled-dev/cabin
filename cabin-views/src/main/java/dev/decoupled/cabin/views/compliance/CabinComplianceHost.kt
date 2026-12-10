@@ -16,17 +16,23 @@
 
 package dev.decoupled.cabin.views.compliance
 
+import android.view.View
 import dev.decoupled.cabin.compliance.CabinCompliance
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.CabinRestrictionEngine
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.views.R
 
 /**
  * Views host that holds Restriction Engine policy + current [VehicleUiState].
  *
  * Widgets declare [CabinInteraction]s and query this host — they must not
  * embed driving/UX if/else trees (ADR 0004).
+ *
+ * Kit views (`dev.decoupled.cabin.views.kit`) take a host through their own
+ * `setCompliance`, or else use the nearest one [install]ed on an ancestor.
+ * With no host at all they fail closed: every interaction is blocked.
  */
 class CabinComplianceHost(
     policy: CabinCompliance = CabinRestrictionEngine.Default,
@@ -71,5 +77,28 @@ class CabinComplianceHost(
     private fun notifyChanged() {
         // Copy to avoid ConcurrentModification if a listener detaches.
         listeners.toList().forEach { it.invoke() }
+    }
+
+    companion object {
+        /**
+         * Makes [host] the compliance host for [root] and every kit view
+         * below it that has no host of its own. Pass null to remove it.
+         * Kit views look the host up when they attach to a window.
+         */
+        @JvmStatic
+        fun install(root: View, host: CabinComplianceHost?) {
+            root.setTag(R.id.cabin_compliance_host, host)
+        }
+
+        /** The host [install]ed on [view] or its nearest ancestor, or null. */
+        @JvmStatic
+        fun nearest(view: View): CabinComplianceHost? {
+            var current: View? = view
+            while (current != null) {
+                (current.getTag(R.id.cabin_compliance_host) as? CabinComplianceHost)?.let { return it }
+                current = current.parent as? View
+            }
+            return null
+        }
     }
 }

@@ -41,7 +41,8 @@ BASELINE = ROOT / "config" / "cabin-rules" / "baseline.txt"
 
 UI_FREE = ("cabin-tokens", "cabin-compliance", "cabin-foundation")
 COMPOSE_MODULES = ("cabin-compose", "cabin-screens", "cabin-gauges")
-KIT_DIRS = ("cabin-compose/src/main/java/dev/decoupled/cabin/compose/kit", "cabin-screens/src/main")
+VIEWS_KIT_DIR = "cabin-views/src/main/java/dev/decoupled/cabin/views/kit"
+KIT_DIRS = ("cabin-compose/src/main/java/dev/decoupled/cabin/compose/kit", "cabin-screens/src/main", VIEWS_KIT_DIR)
 
 
 @dataclass(frozen=True)
@@ -162,10 +163,19 @@ def check_file(path: Path) -> list[Finding]:
         if in_kit(rel):
             if re.search(r"\bColor\(\s*0x|\bColor\(\s*red\s*=|\bColor\.(Red|Green|Blue|Yellow|Cyan|Magenta|Gray|LightGray|DarkGray)\b", line):
                 add("CR003", i)
+            # Views: parsed, built or named platform colors (TRANSPARENT is fine).
+            if re.search(r"\bColor\.(parseColor|rgb|argb|valueOf)\(\s*[\"0-9]|\bColor\.(RED|GREEN|BLUE|YELLOW|CYAN|MAGENTA|GRAY|LTGRAY|DKGRAY|BLACK|WHITE)\b|\b0x[fF]{2}[0-9a-fA-F]{6}\b", line):
+                add("CR003", i)
             if re.search(r"\.(clickable|toggleable|selectable)\(", line):
                 add("CR006", i)
             if re.search(r"\b(speedKph|parkMode|isDriving)\b", line):
                 add("CR007", i)
+        if rel.startswith(VIEWS_KIT_DIR):
+            m = re.search(r'\b(?:text|contentDescription|title|label|description)\s*=\s*"((?:[^"\\]|\\.)*)"|\.setText\(\s*"((?:[^"\\]|\\.)*)"', line)
+            if m:
+                literal = m.group(1) if m.group(1) is not None else m.group(2)
+                if re.search(r"[A-Za-z]{2,}", re.sub(r"\$\{[^}]*\}|\$[A-Za-z_][A-Za-z0-9_.]*", "", literal)):
+                    add("CR004", i)
         if module in COMPOSE_MODULES:
             for m in re.finditer(r'\b(?:Text|CabinLabel)\(\s*(?:text\s*=\s*)?"((?:[^"\\]|\\.)*)"|contentDescription\s*=\s*"((?:[^"\\]|\\.)*)"', line):
                 literal = m.group(1) if m.group(1) is not None else m.group(2)

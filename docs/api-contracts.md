@@ -47,7 +47,10 @@ See [build-tree](adoption/build-tree.md).
 Views Theme Kit types: `dev.decoupled.cabin.views.theme.CabinThemes`,
 `…CabinThemeResolver`. Views chrome: `…CabinSystemBarView`,
 `…CabinStatusBarView` (Alpha). Domain: `…CabinClimateTileView`,
-`…CabinMediaNowPlayingView` (Alpha).
+`…CabinMediaNowPlayingView` (Alpha). Views kit (Experimental):
+`dev.decoupled.cabin.views.kit` (`CabinButtonView`, `CabinListItemView`,
+`CabinPagedListView`, `CabinAppBarView`, `CabinDialogView`, …); see
+[views](platforms/views.md#views-kit-experimental).
 
 Compose Theme + bars (Experimental): `dev.decoupled.cabin.compose.theme.CabinTheme`,
 `…CabinSystemBar`, `…CabinStatusBar`. Domain (Experimental): `…CabinClimateTile`,

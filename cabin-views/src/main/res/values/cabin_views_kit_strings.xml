@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The Cabin Authors
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<!-- Views kit (dev.decoupled.cabin.views.kit). Same wording as the Compose kit strings. -->
+<resources>
+    <string name="cabin_views_kit_when_parked">Available when parked</string>
+    <string name="cabin_views_kit_state_on">On</string>
+    <string name="cabin_views_kit_state_off">Off</string>
+    <string name="cabin_views_kit_list_page_up">Page up</string>
+    <string name="cabin_views_kit_list_page_down">Page down</string>
+    <string name="cabin_views_kit_list_more_when_parked">More when parked</string>
+    <string name="cabin_views_kit_bar_back">Back</string>
+    <string name="cabin_views_kit_bar_close">Close</string>
+</resources>

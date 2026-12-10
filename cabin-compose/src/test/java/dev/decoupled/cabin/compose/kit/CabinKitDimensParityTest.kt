@@ -1,0 +1,61 @@
+/*
+ * Copyright (C) 2026 The Cabin Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.decoupled.cabin.compose.kit
+
+import androidx.compose.ui.unit.Dp
+import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/**
+ * The Views kit sizes components from [CabinKitDimens]; the Compose kit from
+ * [CabinKitMetrics]. They must agree so both stacks render the same component
+ * at the same size.
+ */
+class CabinKitDimensParityTest {
+
+    private fun same(expected: Float, actual: Dp, name: String) = assertEquals(name, expected, actual.value, 0.001f)
+
+    @Test
+    fun composeMetricsMatchSharedDimens() {
+        same(CabinKitDimens.touchMin, CabinKitMetrics.touchMin, "touchMin")
+        same(CabinKitDimens.control, CabinKitMetrics.control, "control")
+        same(CabinKitDimens.gapXs, CabinKitMetrics.gapXs, "gapXs")
+        same(CabinKitDimens.gapSm, CabinKitMetrics.gapSm, "gapSm")
+        same(CabinKitDimens.gapMd, CabinKitMetrics.gapMd, "gapMd")
+        same(CabinKitDimens.gapLg, CabinKitMetrics.gapLg, "gapLg")
+        same(CabinKitDimens.gapXl, CabinKitMetrics.gapXl, "gapXl")
+        same(CabinKitDimens.TRACK_INSET, CabinKitMetrics.trackInset, "trackInset")
+        same(CabinKitDimens.HAIRLINE, CabinKitMetrics.hairline, "hairline")
+        same(CabinKitDimens.iconSm, CabinKitMetrics.iconSm, "iconSm")
+        same(CabinKitDimens.iconMd, CabinKitMetrics.iconMd, "iconMd")
+        same(CabinKitDimens.ICON_LG, CabinKitMetrics.iconLg, "iconLg")
+        same(CabinKitDimens.PROGRESS_THIN, CabinKitMetrics.progressThin, "progressThin")
+        same(CabinKitDimens.listItemMin, CabinKitMetrics.listItemMin, "listItemMin")
+        same(CabinKitDimens.iconWell, CabinKitMetrics.iconWell, "iconWell")
+        same(CabinKitDimens.appBar, CabinLayoutMetrics.appBar, "appBar")
+        same(CabinKitDimens.appBarProgress, CabinLayoutMetrics.appBarProgress, "appBarProgress")
+        same(CabinKitDimens.selectionMark, CabinLayoutMetrics.selectionMark, "selectionMark")
+        same(CabinKitDimens.selectionMarkDot, CabinLayoutMetrics.selectionMarkDot, "selectionMarkDot")
+        same(CabinKitDimens.SELECTION_MARK_STROKE, CabinLayoutMetrics.selectionMarkStroke, "selectionMarkStroke")
+        same(CabinKitDimens.selectionMarkCorner, CabinLayoutMetrics.selectionMarkCorner, "selectionMarkCorner")
+        same(CabinKitDimens.DIALOG_MAX_WIDTH, CabinFeedbackMetrics.dialogMaxWidth, "dialogMaxWidth")
+        same(CabinKitDimens.DIALOG_ACTION_MIN_WIDTH, CabinFeedbackMetrics.dialogActionMinWidth, "dialogActionMinWidth")
+        assertEquals(CabinKitDimens.APP_BAR_MAX_ACTIONS, CabinAppBarMaxActions)
+        assertEquals(CabinKitDimens.DISABLED_ALPHA, DisabledAlpha, 0f)
+    }
+}
