@@ -86,7 +86,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinRadio` and `CabinRadioGroup` | C V | per use | Kit | 1 | |
 | `CabinMultiPositionSelector` | C V | per use | Kit | 1 | Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle. |
 | `CabinActionSlot` | C V | per action | Kit | 1 | A user-pinned shortcut slot (dock, control center, steering-wheel key mapping). A small fixed number of slots, not a free canvas. |
-| `CabinMenu` | C V | NavigateSimple | Kit | 1 | Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Compose kit caps rows with a fixed maxItems; no drive-state limit yet. |
+| `CabinMenu` | C V | NavigateSimple | Kit | 1 | Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Both kits cap rows with maxItems, lowered by the Restriction Engine under LIMIT_CONTENT, and cut labels under LIMIT_STRING_LENGTH. |
 
 ### Input
 

@@ -178,6 +178,25 @@ class CabinEntryActionViewsTest {
         assertEquals(2, chosen)
     }
 
+    @Test
+    fun menu_followsLimitContentAndLimitStringLength() {
+        val anchor = show(Button(themed))
+        val items = (0 until 5).map { i -> CabinMenuView.Item("Destination $i", {}) }
+        val host = parked()
+        val popup = CabinMenuView.show(anchor, items, CabinInteraction.NavigateSimple, host = host)
+        idle()
+        val menu = popup.contentView as CabinMenuView
+        assertEquals(5, menu.rows.count { it.visibility == View.VISIBLE })
+        val limiting = VehicleUiState.restricted().copy(
+            uxRestrictions = setOf(UxRestriction.LimitContent, UxRestriction.LimitStringLength),
+            maxContentItems = 2,
+            maxStringLength = 5,
+        )
+        host.updateState(limiting)
+        assertEquals(2, menu.rows.count { it.visibility == View.VISIBLE })
+        assertEquals("Dest\u2026", menu.rows[0].text.toString())
+    }
+
     // ------------------------------------------------------------ hold to confirm
 
     @Test

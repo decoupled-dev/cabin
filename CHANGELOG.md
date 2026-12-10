@@ -23,8 +23,8 @@ Experimental APIs.
   `LimitContent` and `NoDialpad`, and `CabinCompliance` gains
   `maxStringLength(state)` and `maxContentItems(state)`, which default to the
   AAOS values (120 and 21) when the platform gives none. On both stacks,
-  text and search fields cap input, list rows cut their text with an
-  ellipsis, and paged lists cap their items. See
+  text and search fields cap input, list and menu rows cut their text with
+  an ellipsis, and paged lists and menus cap their items. See
   `docs/compliance/restriction-states.md`.
 
 - Views `CabinIcons`: the whole Compose icon set as vector drawables

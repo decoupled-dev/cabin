@@ -52,7 +52,7 @@ _RAW = """
 `CabinRadio` and `CabinRadioGroup`|Actions and selection|C V|per use|1|||||
 `CabinMultiPositionSelector`|Actions and selection|C V|per use|1|||||Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle.
 `CabinActionSlot`|Actions and selection|C V|per action|1|||||A user-pinned shortcut slot (dock, control center, steering-wheel key mapping). A small fixed number of slots, not a free canvas.
-`CabinMenu`|Actions and selection|C V|NavigateSimple|1|||||Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Compose kit caps rows with a fixed maxItems; no drive-state limit yet.
+`CabinMenu`|Actions and selection|C V|NavigateSimple|1|||||Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Both kits cap rows with maxItems, lowered by the Restriction Engine under LIMIT_CONTENT, and cut labels under LIMIT_STRING_LENGTH.
 `CabinSlider`|Input|C V|per use|1|||||Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion.
 `CabinStepper`|Input|C V|per use|1|||y||Press-and-hold repeat built in (absorbs PressHoldRepeater).
 `CabinTextField`|Input|C V|OpenKeyboard|1|||||Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH through the Restriction Engine (`maxStringLength`) on both kits.

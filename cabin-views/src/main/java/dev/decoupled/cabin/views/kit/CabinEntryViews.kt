@@ -39,6 +39,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.foundation.kit.cabinLimitText
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
@@ -343,7 +344,8 @@ class CabinMenuView @JvmOverloads constructor(
 
     /**
      * @param interaction what choosing an item does, for the Restriction Engine
-     * @param maxItems rows shown; the rest are dropped
+     * @param maxItems rows shown; the rest are dropped. The Restriction
+     *   Engine's item limit under `LIMIT_CONTENT` lowers it further.
      */
     @JvmOverloads
     fun bind(items: List<Item>, interaction: CabinInteraction, maxItems: Int = CabinKitDimens.MENU_MAX_ITEMS) {
@@ -393,7 +395,11 @@ class CabinMenuView @JvmOverloads constructor(
         val content = if (active) p.colors.onSurface else withAlpha(p.colors.onSurface, CabinKitDimens.DISABLED_ALPHA)
         val corner = p.shape.cornerMediumPx
         val iconPx = px(CabinKitDimens.iconMd)
+        val shown = gate.maxContentItems() ?: Int.MAX_VALUE
+        val textLimit = gate.maxStringLength()
         rows.forEachIndexed { index, row ->
+            row.visibility = if (index < shown) VISIBLE else GONE
+            items.getOrNull(index)?.let { row.text = cabinLimitText(it.label, textLimit) }
             row.setTextColor(content)
             row.background = pressable(roundRect(Color.TRANSPARENT, corner), p.colors.onSurface, corner)
             CabinFocus.installRing(row, corner)

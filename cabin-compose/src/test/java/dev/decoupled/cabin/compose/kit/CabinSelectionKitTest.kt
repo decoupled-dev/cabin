@@ -39,6 +39,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import org.junit.Assert.assertEquals
@@ -323,6 +324,26 @@ class CabinSelectionKitTest {
         composeRule.onNodeWithText("Item 6").assertDoesNotExist()
         composeRule.onNodeWithText("Item 2").performClick()
         assertEquals(listOf("Item 2"), chosen)
+    }
+
+    @Test
+    fun menu_followsLimitContent() {
+        val limiting = VehicleUiState.restricted().copy(
+            uxRestrictions = setOf(UxRestriction.LimitContent),
+            maxContentItems = 2,
+        )
+        composeRule.setContent {
+            CabinTheme(vehicleState = limiting) {
+                CabinMenu(
+                    expanded = true,
+                    onDismissRequest = {},
+                    items = (1..4).map { n -> CabinMenuItem("Item $n", {}) },
+                    interaction = CabinInteraction.NavigateSimple,
+                )
+            }
+        }
+        composeRule.onNodeWithText("Item 2").assertExists()
+        composeRule.onNodeWithText("Item 3").assertDoesNotExist()
     }
 
     @Test

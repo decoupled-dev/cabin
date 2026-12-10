@@ -102,6 +102,8 @@ What the kits do with the limits:
   ellipsis (car-ui-lib `complyString` parity).
 - Paged lists show at most the smaller of their own `contentLimit` and the
   engine's item limit, then a "More when parked" row.
+- Menus show at most the smaller of their `maxItems` and the engine's item
+  limit, and cut row labels to the string limit.
 
 `UX_RESTRICTIONS_NO_DIALPAD` maps to `UxRestriction.NoDialpad` for the dial
 pad (catalog phase 3).

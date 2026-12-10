@@ -87,6 +87,7 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compose.R
 import dev.decoupled.cabin.compose.theme.CabinTheme
+import dev.decoupled.cabin.foundation.kit.cabinLimitText
 
 /**
  * Dimensions for the selection and entry kits, built on [CabinKitMetrics].
@@ -599,7 +600,8 @@ data class CabinMenuItem(
 
 /**
  * Short menu anchored to the control that opened it; place it in the same
- * `Box` as that control. Shows at most [maxItems] rows and does not scroll:
+ * `Box` as that control. Shows at most [maxItems] rows, fewer when the
+ * Restriction Engine limits content (`LIMIT_CONTENT`), and does not scroll:
  * a longer list is a page, not a menu. The host closes it by setting
  * [expanded] to false, usually from the item's `onClick`.
  *
@@ -625,7 +627,10 @@ fun CabinMenu(
         tonalElevation = 0.dp,
         border = look.edgeBorder(),
     ) {
-        items.take(maxItems).forEach { item ->
+        val compliance = CabinTheme.compliance
+        val shown = listOfNotNull(maxItems, compliance.maxContentItems()).min()
+        val textLimit = compliance.maxStringLength()
+        items.take(shown).forEach { item ->
             Surface(
                 onClick = item.onClick,
                 enabled = enabled,
@@ -647,7 +652,12 @@ fun CabinMenu(
                     if (item.icon != null) {
                         Icon(item.icon, contentDescription = null, modifier = Modifier.size(CabinKitMetrics.iconMd))
                     }
-                    Text(item.label, style = look.type.body, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        cabinLimitText(item.label, textLimit).toString(),
+                        style = look.type.body,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
