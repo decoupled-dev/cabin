@@ -59,7 +59,7 @@ _RAW = """
 `CabinSearchField`|Input|C V|OpenKeyboard|1|||||Voice first; keyboard only when parked. Absorbs Autocomplete.
 `CabinPinField`|Input|C V|ParkedOnly|2|||||Keyguard and valet.
 `CabinNumericKeypad`|Input|C V|ParkedOnly|2|||||
-`CabinDialPad`|Input|C V|OpenKeyboard|3|||||Honors NO_DIALPAD. Compose kit does not read NO_DIALPAD yet.
+`CabinDialPad`|Input|C V|OpenKeyboard|3|||||Honors NO_DIALPAD through `CabinCompliance.allowsDialpad`: Compose shows a restricted hint, Views turns the keys off.
 `CabinPicker`|Input|C|ParkedOnly|3||CabinTimePicker|||One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. Compose kit is the stepped list picker plus CabinTimePicker; no wheel, no date.
 `CabinDateTimePicker`|Input|C|ParkedOnly|4|||y||Charging and preconditioning schedules.
 `CabinBackdrop`|Surfaces and layout|C|Glance|done|||||
@@ -134,16 +134,16 @@ _RAW = """
 `CabinWaypointList`|Navigation chrome|C|MediaComplex|4|||y||
 `CabinChargingStopCard`|Navigation chrome|C|Glance|4|||y||Charging stops inside a route.
 `CabinNavWidget`|Navigation chrome|C|NavigateSimple|3|||||Home card.
-`CabinDialer`|Communications|C|OpenComplexApp|3|||y||Recents, contacts and dial pad tabs.
+`CabinDialer`|Communications|C|OpenComplexApp|3|||||Recents, contacts and dial pad tabs. Calling from a list is NavigateSimple; the keypad is OpenKeyboard and honors NO_DIALPAD.
 `CabinIncomingCallAlert`|Communications|C V|NavigateSimple|2|||||Heads-up form; answer and decline only.
-`CabinInCallCard`|Communications|C|NavigateSimple|3|||y||Mute, keypad, end; call timer chip.
+`CabinInCallCard`|Communications|C|NavigateSimple|3|||||Mute, keypad, end; call timer chip.
 `CabinMinimizedCall`|Communications|C V|NavigateSimple|2|||||Minimized dialer controls per 26Q4.
-`CabinContactList` and `CabinContactRow`|Communications|C|NavigateSimple|3|||y||
+`CabinContactList` and `CabinContactRow`|Communications|C|NavigateSimple|3|||||LIMIT_CONTENT caps the rows.
 `CabinMessageAlert`|Communications|C V|NavigateSimple|2|||||Read aloud and reply by voice; honors NO_TEXT_MESSAGE.
-`CabinConversationList`|Communications|C|ParkedOnly|3|||y||Message text only when parked.
-`CabinCannedReplyChips`|Communications|C|NavigateSimple|3|||y||
-`CabinBluetoothPairingFlow`|Communications|C|ParkedOnly|3|||y||Honors NO_SETUP.
-`CabinDeviceList`|Communications|C|NavigateSimple|3|||y||
+`CabinConversationList`|Communications|C|ParkedOnly|3|||||Message text only when parked; read aloud and reply by voice stay available while driving, opening a thread is ParkedOnly.
+`CabinCannedReplyChips`|Communications|C|NavigateSimple|3|||||
+`CabinBluetoothPairingFlow`|Communications|C|ParkedOnly|3|||||Honors NO_SETUP.
+`CabinDeviceList`|Communications|C|NavigateSimple|3|||||
 `CabinProjectionCard`|Communications|C V|NavigateSimple|3|||y||Phone projection as a card with native climate and status staying visible. Projection connectivity is the largest quality complaint in the surveys.
 `CabinAssistantSurface`|Voice and assistant|C V|Glance|5|||y||Listening, thinking, speaking and result states. Never covers the dock, climate bar or driving zone.
 `CabinVoiceMicButton`|Voice and assistant|C V|NavigateSimple|2|||||

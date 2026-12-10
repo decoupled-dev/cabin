@@ -177,6 +177,8 @@ class CabinDialPadView @JvmOverloads constructor(
     defStyleAttr: Int = 0,
 ) : KeyGridView(context, attrs, defStyleAttr) {
 
+    private val padGate = KitGate(this) { applyDialpad() }
+
     /** @param onKey called with '0'–'9', '*' or '#' */
     fun bind(onKey: (Char) -> Unit, interaction: CabinInteraction) {
         clearKeys()
@@ -204,6 +206,27 @@ class CabinDialPadView @JvmOverloads constructor(
                 },
             )
         }
+        applyDialpad()
+    }
+
+    override fun onCompliance(host: CabinComplianceHost?) = padGate.setExplicit(host)
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        padGate.onAttached()
+    }
+
+    override fun onDetachedFromWindow() {
+        padGate.onDetached()
+        super.onDetachedFromWindow()
+    }
+
+    /** `NO_DIALPAD` turns every key off, on top of each key's own gate. */
+    private fun applyDialpad() {
+        @Suppress("SENSELESS_COMPARISON")
+        if (padGate == null) return
+        val allowed = padGate.allowsDialpad()
+        keys.forEach { it.isEnabled = allowed }
     }
 }
 
@@ -233,7 +256,11 @@ sealed class KeyGridView(
                 is CabinIconButtonView -> key.setCompliance(host)
             }
         }
+        onCompliance(host)
     }
+
+    /** Called after [setCompliance] passes [host] to the keys. */
+    internal open fun onCompliance(host: CabinComplianceHost?) = Unit
 
     /** The keys, row by row, without fillers. */
     @get:VisibleForTesting

@@ -78,4 +78,13 @@ class UxLimitsTest {
         )
         assertTrue(UxRestriction.NoTextMessage in mapped.uxRestrictions)
     }
+
+    @Test
+    fun allowsDialpad_followsNoDialpadOnly() {
+        val engine = CabinRestrictionEngine()
+        assertTrue(engine.allowsDialpad(VehicleUiState.parked()))
+        assertTrue(engine.allowsDialpad(VehicleUiState.moving()))
+        val restricted = VehicleUiState.parked().copy(uxRestrictions = setOf(UxRestriction.NoDialpad))
+        assertFalse(engine.allowsDialpad(restricted))
+    }
 }

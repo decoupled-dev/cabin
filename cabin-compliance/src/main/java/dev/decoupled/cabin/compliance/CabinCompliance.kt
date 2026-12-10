@@ -63,6 +63,13 @@ interface CabinCompliance {
             disposition(CabinInteraction.ParkedOnly, state) == GateDisposition.Allow
 
     /**
+     * Whether a dial pad for entering a number may show now: false while
+     * [UxRestriction.NoDialpad] is active. The dial pad's own interaction
+     * gate still applies on top.
+     */
+    fun allowsDialpad(state: VehicleUiState): Boolean = UxRestriction.NoDialpad !in state.uxRestrictions
+
+    /**
      * Most items a list may show now, or null for no limit. Non-null while
      * [UxRestriction.LimitContent] is active.
      */

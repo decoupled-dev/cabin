@@ -224,6 +224,9 @@ internal class KitGate(private val view: View, private val onChange: () -> Unit)
     /** Whether message text may show now; false with no host (fails closed). */
     fun allowsMessageText(): Boolean = host?.allowsMessageText() ?: false
 
+    /** Whether a dial pad may show now; false with no host (fails closed). */
+    fun allowsDialpad(): Boolean = host?.allowsDialpad() ?: false
+
     /** Touch minimum in px: the token, raised by the host's minimum while moving. */
     fun touchMinPx(): Int {
         val hostDp = host?.touchTargetMinDp()?.toFloat() ?: 0f

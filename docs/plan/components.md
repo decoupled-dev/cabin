@@ -98,7 +98,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinSearchField` | C V | OpenKeyboard | Kit | 1 | Voice first; keyboard only when parked. Absorbs Autocomplete. |
 | `CabinPinField` | C V | ParkedOnly | Kit | 2 | Keyguard and valet. |
 | `CabinNumericKeypad` | C V | ParkedOnly | Kit | 2 | |
-| `CabinDialPad` | C V | OpenKeyboard | Kit | 3 | Honors NO_DIALPAD. Compose kit does not read NO_DIALPAD yet. |
+| `CabinDialPad` | C V | OpenKeyboard | Kit | 3 | Honors NO_DIALPAD through `CabinCompliance.allowsDialpad`: Compose shows a restricted hint, Views turns the keys off. |
 | `CabinPicker` | C | ParkedOnly | Kit | 3 | One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. Compose kit is the stepped list picker plus CabinTimePicker; no wheel, no date. |
 | `CabinDateTimePicker` | C | ParkedOnly | Scaffold | 4 | Charging and preconditioning schedules. |
 
@@ -217,16 +217,16 @@ Cabin does not render maps. It provides the chrome around a map surface.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinDialer` | C | OpenComplexApp | Scaffold | 3 | Recents, contacts and dial pad tabs. |
+| `CabinDialer` | C | OpenComplexApp | Kit | 3 | Recents, contacts and dial pad tabs. Calling from a list is NavigateSimple; the keypad is OpenKeyboard and honors NO_DIALPAD. |
 | `CabinIncomingCallAlert` | C V | NavigateSimple | Kit | 2 | Heads-up form; answer and decline only. |
-| `CabinInCallCard` | C | NavigateSimple | Scaffold | 3 | Mute, keypad, end; call timer chip. |
+| `CabinInCallCard` | C | NavigateSimple | Kit | 3 | Mute, keypad, end; call timer chip. |
 | `CabinMinimizedCall` | C V | NavigateSimple | Kit | 2 | Minimized dialer controls per 26Q4. |
-| `CabinContactList` and `CabinContactRow` | C | NavigateSimple | Scaffold | 3 | |
+| `CabinContactList` and `CabinContactRow` | C | NavigateSimple | Kit | 3 | LIMIT_CONTENT caps the rows. |
 | `CabinMessageAlert` | C V | NavigateSimple | Kit | 2 | Read aloud and reply by voice; honors NO_TEXT_MESSAGE. |
-| `CabinConversationList` | C | ParkedOnly | Scaffold | 3 | Message text only when parked. |
-| `CabinCannedReplyChips` | C | NavigateSimple | Scaffold | 3 | |
-| `CabinBluetoothPairingFlow` | C | ParkedOnly | Scaffold | 3 | Honors NO_SETUP. |
-| `CabinDeviceList` | C | NavigateSimple | Scaffold | 3 | |
+| `CabinConversationList` | C | ParkedOnly | Kit | 3 | Message text only when parked; read aloud and reply by voice stay available while driving, opening a thread is ParkedOnly. |
+| `CabinCannedReplyChips` | C | NavigateSimple | Kit | 3 | |
+| `CabinBluetoothPairingFlow` | C | ParkedOnly | Kit | 3 | Honors NO_SETUP. |
+| `CabinDeviceList` | C | NavigateSimple | Kit | 3 | |
 | `CabinProjectionCard` | C V | NavigateSimple | Scaffold | 3 | Phone projection as a card with native climate and status staying visible. Projection connectivity is the largest quality complaint in the surveys. |
 
 ### Voice and assistant

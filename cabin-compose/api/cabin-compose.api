@@ -181,12 +181,7 @@ public final class dev/decoupled/cabin/compose/collection/CabinCollectionScaffol
 public final class dev/decoupled/cabin/compose/comms/CabinCommsScaffold_generatedKt {
 	public static final fun CabinBluetoothPairing (Ldev/decoupled/cabin/foundation/components/comms/CabinBluetoothPairingState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinCallControls (Ldev/decoupled/cabin/foundation/components/comms/CabinCallControlsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinCannedReplyChips (Ldev/decoupled/cabin/foundation/components/comms/CabinCannedReplyChipsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinContactCard (Ldev/decoupled/cabin/foundation/components/comms/CabinContactCardState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinContactList (Ldev/decoupled/cabin/foundation/components/comms/CabinContactListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinConversationList (Ldev/decoupled/cabin/foundation/components/comms/CabinConversationListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinDeviceList (Ldev/decoupled/cabin/foundation/components/comms/CabinDeviceListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinDialer (Ldev/decoupled/cabin/foundation/components/comms/CabinDialerState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinInCallScreen (Ldev/decoupled/cabin/foundation/components/comms/CabinInCallScreenState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinIncomingCallHud (Ldev/decoupled/cabin/foundation/components/comms/CabinIncomingCallHudState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinMessageBubble (Ldev/decoupled/cabin/foundation/components/comms/CabinMessageBubbleState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -202,6 +197,7 @@ public final class dev/decoupled/cabin/compose/compliance/CabinComplianceState {
 	public fun <init> (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;)V
 	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun allows (Ldev/decoupled/cabin/compliance/CabinInteraction;)Z
+	public final fun allowsDialpad ()Z
 	public final fun allowsMessageText ()Z
 	public final fun component1 ()Ldev/decoupled/cabin/compliance/CabinCompliance;
 	public final fun component2 ()Ldev/decoupled/cabin/compliance/VehicleUiState;
@@ -831,6 +827,17 @@ public final class dev/decoupled/cabin/compose/kit/CabinNotificationKitKt {
 	public static final fun CabinHeadsUpNotification (Ldev/decoupled/cabin/foundation/notification/CabinNotification;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinNotificationCard (Ldev/decoupled/cabin/foundation/notification/CabinNotification;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ILandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinNotificationCenter (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinPhoneKitKt {
+	public static final fun CabinBluetoothPairingFlow (Ldev/decoupled/cabin/foundation/comms/CabinPairingStep;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinCannedReplyChips (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinContactList (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinContactRow (Ldev/decoupled/cabin/foundation/comms/CabinContact;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinConversationList (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinDeviceList (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinDialer (Ldev/decoupled/cabin/foundation/comms/CabinDialerState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinInCallCard (Ldev/decoupled/cabin/foundation/comms/CabinCallState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinPreferenceKitKt {

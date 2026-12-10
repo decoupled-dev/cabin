@@ -359,6 +359,7 @@ fun CabinNumericKeypad(
 /**
  * Telephone dial pad: 1–9, star, 0 and pound, with the letter groups under
  * the digits. Keys keep the telephone order in right-to-left layouts.
+ * Under `NO_DIALPAD` the keys give way to a restricted hint.
  *
  * @param onKey called with '0'–'9', '*' or '#'
  */
@@ -383,6 +384,10 @@ fun CabinDialPad(
         '*' to stringResource(R.string.cabin_kit_dial_star),
         '#' to stringResource(R.string.cabin_kit_dial_pound),
     )
+    if (!CabinTheme.compliance.allowsDialpad()) {
+        CabinRestrictedHint(stringResource(R.string.cabin_kit_dialpad_restricted), modifier)
+        return
+    }
     KeyGrid(modifier) {
         DialRows.forEach { row ->
             KeyRow {

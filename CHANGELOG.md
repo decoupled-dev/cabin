@@ -11,6 +11,20 @@ Experimental APIs.
 
 ### Added
 
+- Communications (Compose): `CabinDialer` (Recents, Contacts and Keypad
+  tabs), `CabinInCallCard` (mute, keypad in place, end),
+  `CabinContactList` and `CabinContactRow`, `CabinConversationList`
+  (message text only when parked; read aloud and reply by voice while
+  driving), `CabinCannedReplyChips` (four at most), `CabinDeviceList`
+  ("Add device" ParkedOnly) and `CabinBluetoothPairingFlow` (ParkedOnly,
+  `NO_SETUP`). Foundation `comms` phone, message and Bluetooth models.
+  Replaces the generated `CabinDialer`, `CabinContactList`,
+  `CabinConversationList`, `CabinCannedReplyChips` and `CabinDeviceList`
+  scaffolds.
+- `CabinCompliance.allowsDialpad` for `NO_DIALPAD`: the Compose
+  `CabinDialPad` shows a restricted hint and `CabinDialPadView` turns its
+  keys off while it is active.
+
 - Navigation chrome (Compose): `CabinMapContainer` (OEM map backdrop and
   four corner slots inside the bars' insets), `CabinLaneGuidance`,
   `CabinSpeedLimitBadge` (ring or rectangle sign; over the limit is

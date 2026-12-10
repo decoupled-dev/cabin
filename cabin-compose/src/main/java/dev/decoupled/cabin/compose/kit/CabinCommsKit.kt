@@ -258,7 +258,7 @@ fun CabinMessageAlert(
 
 /** Caller name over the status line: call time, calling, on hold or incoming. */
 @Composable
-private fun CallerLines(state: CabinCallState, modifier: Modifier, live: Boolean) {
+internal fun CallerLines(state: CabinCallState, modifier: Modifier, live: Boolean) {
     val look = CabinTheme.look
     val caller = cabinSignalText(state.caller) { it }
     val elapsed = state.elapsedSeconds
@@ -319,7 +319,7 @@ private fun CallBadge(icon: ImageVector) {
 
 /** Answer, decline and end: a wide pill in semantic colors, `NavigateSimple`. */
 @Composable
-private fun CallButton(
+internal fun CallButton(
     icon: ImageVector,
     description: String,
     container: Color,

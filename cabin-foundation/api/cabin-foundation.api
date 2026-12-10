@@ -149,6 +149,22 @@ public final class dev/decoupled/cabin/foundation/CabinWindowSizeClass : java/la
 	public static fun values ()[Ldev/decoupled/cabin/foundation/CabinWindowSizeClass;
 }
 
+public final class dev/decoupled/cabin/foundation/comms/CabinBluetoothDevice {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Z)Ldev/decoupled/cabin/foundation/comms/CabinBluetoothDevice;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinBluetoothDevice;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinBluetoothDevice;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConnected ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface class dev/decoupled/cabin/foundation/comms/CabinCallAction {
 }
 
@@ -217,8 +233,203 @@ public final class dev/decoupled/cabin/foundation/comms/CabinCallStatus : java/l
 	public static fun values ()[Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;
 }
 
+public final class dev/decoupled/cabin/foundation/comms/CabinCannedReply {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinCannedReply;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinCannedReply;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinCannedReply;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/comms/CabinCommsModelsKt {
 	public static final fun cabinFormatCallTime (J)Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinContact {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinContact;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinContact;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinContact;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinConversation {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ldev/decoupled/cabin/foundation/comms/CabinConversation;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinConversation;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinConversation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPreview ()Ljava/lang/String;
+	public final fun getSender ()Ljava/lang/String;
+	public final fun getTimeText ()Ljava/lang/String;
+	public final fun getUnread ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/comms/CabinConversationAction {
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinConversationAction$Open : dev/decoupled/cabin/foundation/comms/CabinConversationAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinConversationAction$Open;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinConversationAction$Open;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinConversationAction$Open;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinConversationAction$ReadAloud : dev/decoupled/cabin/foundation/comms/CabinConversationAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinConversationAction$ReadAloud;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinConversationAction$ReadAloud;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinConversationAction$ReadAloud;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinConversationAction$ReplyByVoice : dev/decoupled/cabin/foundation/comms/CabinConversationAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinConversationAction$ReplyByVoice;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinConversationAction$ReplyByVoice;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinConversationAction$ReplyByVoice;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/comms/CabinDeviceAction {
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDeviceAction$AddDevice : dev/decoupled/cabin/foundation/comms/CabinDeviceAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinDeviceAction$AddDevice;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDeviceAction$Connect : dev/decoupled/cabin/foundation/comms/CabinDeviceAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinDeviceAction$Connect;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinDeviceAction$Connect;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinDeviceAction$Connect;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDeviceAction$Disconnect : dev/decoupled/cabin/foundation/comms/CabinDeviceAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinDeviceAction$Disconnect;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinDeviceAction$Disconnect;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinDeviceAction$Disconnect;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/comms/CabinDialerAction {
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDialerAction$Call : dev/decoupled/cabin/foundation/comms/CabinDialerAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$Call;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$Call;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$Call;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDialerAction$CallNumber : dev/decoupled/cabin/foundation/comms/CabinDialerAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$CallNumber;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDialerAction$Delete : dev/decoupled/cabin/foundation/comms/CabinDialerAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$Delete;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDialerAction$Key : dev/decoupled/cabin/foundation/comms/CabinDialerAction {
+	public fun <init> (C)V
+	public final fun component1 ()C
+	public final fun copy (C)Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$Key;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$Key;CILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$Key;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()C
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDialerAction$SelectTab : dev/decoupled/cabin/foundation/comms/CabinDialerAction {
+	public fun <init> (Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;
+	public final fun copy (Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;)Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$SelectTab;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$SelectTab;Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinDialerAction$SelectTab;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTab ()Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDialerState {
+	public fun <init> ()V
+	public fun <init> (Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinDialerState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinDialerState;Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinDialerState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContacts ()Ljava/util/List;
+	public final fun getNumber ()Ljava/lang/String;
+	public final fun getRecents ()Ljava/util/List;
+	public final fun getTab ()Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinDialerTab : java/lang/Enum {
+	public static final field Contacts Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;
+	public static final field Keypad Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;
+	public static final field Recents Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/comms/CabinDialerTab;
 }
 
 public abstract interface class dev/decoupled/cabin/foundation/comms/CabinMessageAlertAction {
@@ -263,6 +474,130 @@ public final class dev/decoupled/cabin/foundation/comms/CabinMessageAlertState {
 	public final fun getSource ()Ldev/decoupled/cabin/compliance/Signal;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/comms/CabinPairingAction {
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPairingAction$Cancel : dev/decoupled/cabin/foundation/comms/CabinPairingAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinPairingAction$Cancel;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPairingAction$Choose : dev/decoupled/cabin/foundation/comms/CabinPairingAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinPairingAction$Choose;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinPairingAction$Choose;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinPairingAction$Choose;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPairingAction$ConfirmCode : dev/decoupled/cabin/foundation/comms/CabinPairingAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinPairingAction$ConfirmCode;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPairingAction$Done : dev/decoupled/cabin/foundation/comms/CabinPairingAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinPairingAction$Done;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPairingAction$Retry : dev/decoupled/cabin/foundation/comms/CabinPairingAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinPairingAction$Retry;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/comms/CabinPairingStep {
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPairingStep$Confirm : dev/decoupled/cabin/foundation/comms/CabinPairingStep {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Confirm;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Confirm;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Confirm;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getDeviceName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPairingStep$Failed : dev/decoupled/cabin/foundation/comms/CabinPairingStep {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Failed;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Failed;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeviceName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPairingStep$Paired : dev/decoupled/cabin/foundation/comms/CabinPairingStep {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Paired;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Paired;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Paired;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeviceName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPairingStep$Searching : dev/decoupled/cabin/foundation/comms/CabinPairingStep {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Searching;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Searching;Ljava/util/List;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinPairingStep$Searching;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFound ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinPhoneModelsKt {
+	public static final field CabinMaxCannedReplies I
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinRecentCall {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinRecentCall;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinRecentCall;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinRecentCall;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKind ()Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getTimeText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind : java/lang/Enum {
+	public static final field Incoming Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;
+	public static final field Missed Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;
+	public static final field Outgoing Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/comms/CabinRecentCall$Kind;
 }
 
 public final class dev/decoupled/cabin/foundation/components/action/CabinActionModels_generatedKt {

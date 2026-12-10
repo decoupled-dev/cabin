@@ -1578,7 +1578,7 @@
       ],
       "gate": "OpenComplexApp",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -1611,7 +1611,7 @@
       ],
       "gate": "NavigateSimple",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -1645,7 +1645,7 @@
       ],
       "gate": "NavigateSimple",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -1678,7 +1678,7 @@
       ],
       "gate": "ParkedOnly",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -1694,7 +1694,7 @@
       ],
       "gate": "NavigateSimple",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -1710,7 +1710,7 @@
       ],
       "gate": "ParkedOnly",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -1726,7 +1726,7 @@
       ],
       "gate": "NavigateSimple",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

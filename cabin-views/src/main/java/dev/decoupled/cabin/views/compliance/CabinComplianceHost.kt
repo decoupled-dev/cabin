@@ -75,6 +75,9 @@ class CabinComplianceHost(
     /** Whether message text may show now (`NO_TEXT_MESSAGE`; parked only). */
     fun allowsMessageText(): Boolean = policy.allowsMessageText(state)
 
+    /** Whether a dial pad may show now (`NO_DIALPAD`). */
+    fun allowsDialpad(): Boolean = policy.allowsDialpad(state)
+
     fun addOnChangeListener(listener: () -> Unit) {
         listeners += listener
     }

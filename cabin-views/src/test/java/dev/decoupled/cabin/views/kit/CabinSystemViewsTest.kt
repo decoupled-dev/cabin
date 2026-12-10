@@ -25,6 +25,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.media.CabinMediaSource
 import dev.decoupled.cabin.foundation.user.CabinKeyguardAction
@@ -215,5 +216,18 @@ class CabinSystemViewsTest {
         switcher.pills[1].performClick()
         switcher.pills[0].performClick()
         assertEquals(listOf("radio"), picked)
+    }
+
+    @Test
+    fun dialPad_turnsKeysOffUnderNoDialpad() {
+        val host = host(VehicleUiState.parked().copy(uxRestrictions = setOf(UxRestriction.NoDialpad)))
+        val pad = show(CabinDialPadView(themed), host)
+        val keys = mutableListOf<Char>()
+        pad.bind({ keys += it }, CabinInteraction.NavigateSimple)
+        pad.keys[0].performClick()
+        assertTrue(keys.isEmpty())
+        host.updateState(VehicleUiState.parked())
+        pad.keys[0].performClick()
+        assertEquals(listOf('1'), keys)
     }
 }

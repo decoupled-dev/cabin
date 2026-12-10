@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.comms.*
 
 /**
- * Experimental scaffold: Dialer.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinDialer(
-    state: CabinDialerState = CabinDialerState(),
-    onAction: (CabinDialerAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Dialer" },
-        family = "comms",
-        testTag = "cabin_dialer",
-        interaction = CabinDialerInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinDialerAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: In-call screen.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -118,29 +95,6 @@ fun CabinCallControls(
 }
 
 /**
- * Experimental scaffold: Contact list.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinContactList(
-    state: CabinContactListState = CabinContactListState(),
-    onAction: (CabinContactListAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Contact list" },
-        family = "comms",
-        testTag = "cabin_contact_list",
-        interaction = CabinContactListInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinContactListAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Contact card.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -159,29 +113,6 @@ fun CabinContactCard(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinContactCardAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Conversation list.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinConversationList(
-    state: CabinConversationListState = CabinConversationListState(),
-    onAction: (CabinConversationListAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Conversation list" },
-        family = "comms",
-        testTag = "cabin_conversation_list",
-        interaction = CabinConversationListInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinConversationListAction.Activate) },
         modifier = modifier,
     )
 }
@@ -233,29 +164,6 @@ fun CabinVoiceReply(
 }
 
 /**
- * Experimental scaffold: Canned reply chips.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinCannedReplyChips(
-    state: CabinCannedReplyChipsState = CabinCannedReplyChipsState(),
-    onAction: (CabinCannedReplyChipsAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Canned reply chips" },
-        family = "comms",
-        testTag = "cabin_canned_reply_chips",
-        interaction = CabinCannedReplyChipsInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinCannedReplyChipsAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Bluetooth pairing.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -274,29 +182,6 @@ fun CabinBluetoothPairing(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinBluetoothPairingAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Device list.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinDeviceList(
-    state: CabinDeviceListState = CabinDeviceListState(),
-    onAction: (CabinDeviceListAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Device list" },
-        family = "comms",
-        testTag = "cabin_device_list",
-        interaction = CabinDeviceListInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinDeviceListAction.Activate) },
         modifier = modifier,
     )
 }

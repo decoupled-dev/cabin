@@ -53,6 +53,9 @@ data class CabinComplianceState(
     /** Whether message text may show now (`NO_TEXT_MESSAGE`; parked only). */
     fun allowsMessageText(): Boolean = policy.allowsMessageText(vehicleState)
 
+    /** Whether a dial pad may show now (`NO_DIALPAD`). */
+    fun allowsDialpad(): Boolean = policy.allowsDialpad(vehicleState)
+
     companion object {
         /**
          * Sentinel used when [LocalCabinComplianceState] is absent.

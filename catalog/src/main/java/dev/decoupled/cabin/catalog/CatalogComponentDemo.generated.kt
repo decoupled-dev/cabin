@@ -59,12 +59,7 @@ import dev.decoupled.cabin.compose.collection.CabinSortControl
 import dev.decoupled.cabin.compose.collection.CabinTimelineList
 import dev.decoupled.cabin.compose.comms.CabinBluetoothPairing
 import dev.decoupled.cabin.compose.comms.CabinCallControls
-import dev.decoupled.cabin.compose.comms.CabinCannedReplyChips
 import dev.decoupled.cabin.compose.comms.CabinContactCard
-import dev.decoupled.cabin.compose.comms.CabinContactList
-import dev.decoupled.cabin.compose.comms.CabinConversationList
-import dev.decoupled.cabin.compose.comms.CabinDeviceList
-import dev.decoupled.cabin.compose.comms.CabinDialer
 import dev.decoupled.cabin.compose.comms.CabinInCallScreen
 import dev.decoupled.cabin.compose.comms.CabinIncomingCallHud
 import dev.decoupled.cabin.compose.comms.CabinMessageBubble
@@ -318,12 +313,7 @@ import dev.decoupled.cabin.foundation.components.collection.CabinSortControlStat
 import dev.decoupled.cabin.foundation.components.collection.CabinTimelineListState
 import dev.decoupled.cabin.foundation.components.comms.CabinBluetoothPairingState
 import dev.decoupled.cabin.foundation.components.comms.CabinCallControlsState
-import dev.decoupled.cabin.foundation.components.comms.CabinCannedReplyChipsState
 import dev.decoupled.cabin.foundation.components.comms.CabinContactCardState
-import dev.decoupled.cabin.foundation.components.comms.CabinContactListState
-import dev.decoupled.cabin.foundation.components.comms.CabinConversationListState
-import dev.decoupled.cabin.foundation.components.comms.CabinDeviceListState
-import dev.decoupled.cabin.foundation.components.comms.CabinDialerState
 import dev.decoupled.cabin.foundation.components.comms.CabinInCallScreenState
 import dev.decoupled.cabin.foundation.components.comms.CabinIncomingCallHudState
 import dev.decoupled.cabin.foundation.components.comms.CabinMessageBubbleState
@@ -767,18 +757,13 @@ fun CatalogComponentDemo(
         "traffic-indicator" -> CabinTrafficIndicator(state = CabinTrafficIndicatorState(variant = variant.ifBlank { CabinTrafficIndicatorState().variant }, ui = ui), modifier = modifier)
         "waypoint-list" -> CabinWaypointList(state = CabinWaypointListState(variant = variant.ifBlank { CabinWaypointListState().variant }, ui = ui), modifier = modifier)
         "parking-availability" -> CabinParkingAvailability(state = CabinParkingAvailabilityState(variant = variant.ifBlank { CabinParkingAvailabilityState().variant }, ui = ui), modifier = modifier)
-        "dialer" -> CabinDialer(state = CabinDialerState(variant = variant.ifBlank { CabinDialerState().variant }, ui = ui), modifier = modifier)
         "in-call-screen" -> CabinInCallScreen(state = CabinInCallScreenState(variant = variant.ifBlank { CabinInCallScreenState().variant }, ui = ui), modifier = modifier)
         "incoming-call-hud" -> CabinIncomingCallHud(state = CabinIncomingCallHudState(variant = variant.ifBlank { CabinIncomingCallHudState().variant }, ui = ui), modifier = modifier)
         "call-controls" -> CabinCallControls(state = CabinCallControlsState(variant = variant.ifBlank { CabinCallControlsState().variant }, ui = ui), modifier = modifier)
-        "contact-list" -> CabinContactList(state = CabinContactListState(variant = variant.ifBlank { CabinContactListState().variant }, ui = ui), modifier = modifier)
         "contact-card" -> CabinContactCard(state = CabinContactCardState(variant = variant.ifBlank { CabinContactCardState().variant }, ui = ui), modifier = modifier)
-        "conversation-list" -> CabinConversationList(state = CabinConversationListState(variant = variant.ifBlank { CabinConversationListState().variant }, ui = ui), modifier = modifier)
         "message-bubble" -> CabinMessageBubble(state = CabinMessageBubbleState(variant = variant.ifBlank { CabinMessageBubbleState().variant }, ui = ui), modifier = modifier)
         "voice-reply" -> CabinVoiceReply(state = CabinVoiceReplyState(variant = variant.ifBlank { CabinVoiceReplyState().variant }, ui = ui), modifier = modifier)
-        "canned-reply-chips" -> CabinCannedReplyChips(state = CabinCannedReplyChipsState(variant = variant.ifBlank { CabinCannedReplyChipsState().variant }, ui = ui), modifier = modifier)
         "bluetooth-pairing" -> CabinBluetoothPairing(state = CabinBluetoothPairingState(variant = variant.ifBlank { CabinBluetoothPairingState().variant }, ui = ui), modifier = modifier)
-        "device-list" -> CabinDeviceList(state = CabinDeviceListState(variant = variant.ifBlank { CabinDeviceListState().variant }, ui = ui), modifier = modifier)
         "projection-status" -> CabinProjectionStatus(state = CabinProjectionStatusState(variant = variant.ifBlank { CabinProjectionStatusState().variant }, ui = ui), modifier = modifier)
         "voicemail" -> CabinVoicemail(state = CabinVoicemailState(variant = variant.ifBlank { CabinVoicemailState().variant }, ui = ui), modifier = modifier)
         "assistant-surface" -> CabinAssistantSurface(state = CabinAssistantSurfaceState(variant = variant.ifBlank { CabinAssistantSurfaceState().variant }, ui = ui), modifier = modifier)

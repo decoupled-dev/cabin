@@ -260,18 +260,18 @@ waypoint-list|WaypointList|nav|Waypoint list|OpenComplexApp|compose||false|false
 trip-summary|TripSummary|nav|Trip summary|OpenComplexApp|compose||false|kit|compose
 parking-availability|ParkingAvailability|nav|Parking availability|Glance|compose||false|false|compose
 nav-widget|NavWidget|nav|Nav widget|Glance|compose||false|kit|compose
-dialer|Dialer|comms|Dialer|OpenKeyboard|compose||false|false|compose
+dialer|Dialer|comms|Dialer|OpenKeyboard|compose||false|kit|compose
 in-call-screen|InCallScreen|comms|In-call screen|NavigateSimple|compose||false|false|compose
 incoming-call-hud|IncomingCallHud|comms|Incoming-call HUD|Glance|compose||false|false|compose
 call-controls|CallControls|comms|Call controls|NavigateSimple|compose||false|false|compose
-contact-list|ContactList|comms|Contact list|OpenComplexApp|compose||false|false|compose
+contact-list|ContactList|comms|Contact list|OpenComplexApp|compose||false|kit|compose
 contact-card|ContactCard|comms|Contact card|Glance|compose||false|false|compose
-conversation-list|ConversationList|comms|Conversation list|OpenComplexApp|compose||false|false|compose
+conversation-list|ConversationList|comms|Conversation list|OpenComplexApp|compose||false|kit|compose
 message-bubble|MessageBubble|comms|Message bubble|Glance|compose||false|false|compose
 voice-reply|VoiceReply|comms|Voice reply|NavigateSimple|compose||false|false|compose
-canned-reply-chips|CannedReplyChips|comms|Canned reply chips|NavigateSimple|compose||false|false|compose
+canned-reply-chips|CannedReplyChips|comms|Canned reply chips|NavigateSimple|compose||false|kit|compose
 bluetooth-pairing|BluetoothPairing|comms|Bluetooth pairing|ParkedOnly|compose||false|false|compose
-device-list|DeviceList|comms|Device list|OpenComplexApp|compose||false|false|compose
+device-list|DeviceList|comms|Device list|OpenComplexApp|compose||false|kit|compose
 projection-status|ProjectionStatus|comms|Projection status|Glance|compose||false|false|compose
 voicemail|Voicemail|comms|Voicemail|ParkedOnly|compose||false|false|compose
 assistant-surface|AssistantSurface|voice|Assistant surface|NavigateSimple|compose||false|false|compose
