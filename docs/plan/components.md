@@ -107,24 +107,24 @@ SystemUI and car-ui-lib migrations need them.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinBackdrop` | C | Glance | Kit | done | |
-| `CabinPanel` | C V | Glance | Kit (C), New (V) | 1 | Edge style from the look (none, line, glass). Resolve scaffold name clash. |
-| `CabinCard` | C V | NavigateSimple | Kit (C), New (V) | 1 | Clickable container; absorbs Tile and SelectionCard. |
-| `CabinDivider` | C V | Glance | Kit (C), New (V) | 1 | |
-| `CabinSectionHeader` | C V | Glance | Kit (C), New (V) | 1 | Design for Driving subheader. |
-| `CabinScrim` | C V | Glance | Kit (C), New (V) | 1 | |
+| `CabinPanel` | C V | Glance | Kit | 1 | Edge style from the look (none, line, glass). Resolve scaffold name clash. |
+| `CabinCard` | C V | NavigateSimple | Kit | 1 | Clickable container; absorbs Tile and SelectionCard. |
+| `CabinDivider` | C V | Glance | Kit | 1 | |
+| `CabinSectionHeader` | C V | Glance | Kit | 1 | Design for Driving subheader. |
+| `CabinScrim` | C V | Glance | Kit | 1 | |
 | `CabinSheet` | C V | NavigateSimple | Kit (C), New (V) | 2 | Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer. |
 | `CabinExpandableSection` | C | NavigateSimple | Kit | 3 | Merges Accordion and ExpandableContainer. |
 | `CabinAdaptiveScaffold` | C | Glance | Kit | 1 | Single pane, list-detail, supporting pane, split. Add breakpoints at 690, 840, 1280 and 1920 dp wide to match the AOSP OEM token overlays. |
 | `CabinPagedList` | C V | NavigateSimple | Kit | 1 | Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Both kits have page buttons, position indicator and content limit; alphabet jump pending. The Views kit pages a platform ListView, so it adds no RecyclerView dependency. |
 | `CabinListItem` | C V | NavigateSimple | Kit | 1 | Content, header, checkbox, radio, switch and two-action variants. Views kit draws selected rows on the primary container; the look's active style (underline, outline) is Compose only so far. |
-| `CabinGrid` | C V | NavigateSimple | Kit (C), New (V) | 1 | Adaptive columns; app and media grids. |
-| `CabinKeyValueRow` | C V | Glance | Kit (C), New (V) | 1 | Merges InfoRow and DescriptionList. |
+| `CabinGrid` | C V | NavigateSimple | Kit | 1 | Adaptive columns; app and media grids. |
+| `CabinKeyValueRow` | C V | Glance | Kit | 1 | Merges InfoRow and DescriptionList. |
 | `CabinAppBar` | C V | NavigateSimple | Kit | 1 | Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Both kits have nav modes, title, actions, tabs and progress; search mode pending. |
-| `CabinTabs` | C V | NavigateSimple | Kit (C), New (V) | 1 | |
+| `CabinTabs` | C V | NavigateSimple | Kit | 1 | |
 | `CabinBackButton` | C V | NavigateSimple | Kit | 1 | Includes the hardware back handler. Views kit handles system back through the platform OnBackInvokedDispatcher (Android 13+), gated; Compose kit lacks it (needs activity-compose). |
 | `CabinPager` and `CabinPageIndicator` | C | NavigateSimple | Kit | 3 | Absorbs Carousel. |
 | `CabinNavigationRail` | C | NavigateSimple | Kit | 3 | In-app navigation. Absorbs BottomBar. |
-| `CabinFocusArea` | C V | Glance | Kit (C), Scaffold (V) | 1 | Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit: ring, restore of the last focused child, defaultFocus, initialFocus and in-app nudge (system navigation keys, Shift + D-pad); not yet a RotaryService focus area, no parking. See docs/platforms/rotary.md. |
+| `CabinFocusArea` | C V | Glance | Kit | 1 | Rotary focus area, nudge and focus parking. Wraps car-ui-lib FocusArea in Views; Compose uses the rotary support added in AAOS 25Q4. Compose kit: ring, restore of the last focused child, defaultFocus, initialFocus and in-app nudge (system navigation keys, Shift + D-pad); not yet a RotaryService focus area, no parking. See docs/platforms/rotary.md. |
 
 ### Feedback and status
 

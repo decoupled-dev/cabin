@@ -26,6 +26,13 @@ Experimental APIs.
 - Views selection kit: `CabinCheckboxView`, `CabinRadioView`,
   `CabinRadioGroupView`, `CabinToggleButtonView`, `CabinSegmentedControlView`,
   `CabinSliderView` and `CabinStepperView`; `CabinKitDimens.controlInset`.
+- Views layout kit: `CabinPanelView`, `CabinCardView`, `CabinDividerView`,
+  `CabinSectionHeaderView` (optional action; `CabinPreferenceCategoryView`
+  now extends it), `CabinKeyValueRowView`, `CabinScrimView`, `CabinGridView`
+  with `CabinGridCellView`, `CabinTabsView` and `CabinFocusAreaView`. The
+  Views focus area reports itself as `com.android.car.ui.FocusArea`, so
+  RotaryService treats it as a focus area. `CabinKitDimens` gains
+  `controlLarge` and `TABS_MAX`.
 - **`CabinPreference` family** on both stacks (Experimental), with
   car-ui-lib preference parity: basic, category, switch, primary switch,
   radio, list, multi-select, dropdown, edit text, seek bar, footer and
@@ -48,7 +55,8 @@ Experimental APIs.
   `views.action.CabinButtonView`, `views.collection.CabinListItemView`,
   `views.collection.CabinPagedListView`, `views.feedback.CabinDialogView`,
   `views.selection.CabinSwitchView`, `views.settings.CabinPreferenceView`,
-  `views.input.CabinSliderView` and `views.input.CabinStepperView` are removed, and so is the Compose scaffold `compose.settings.CabinPreference`;
+  `views.input.CabinSliderView`, `views.input.CabinStepperView` and
+  `views.navigation.CabinFocusAreaView` are removed, and so is the Compose scaffold `compose.settings.CabinPreference`;
   the hand-written kit classes replace them. The
   component generator now skips a Views scaffold whenever a hand-written
   `Cabin<Name>View` exists, and `--check` reports orphaned scaffold files.

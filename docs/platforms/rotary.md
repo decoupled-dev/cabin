@@ -51,6 +51,7 @@ areas is treated as one implicit focus area.
 | Focus ring | `CabinFocus.installRing(view)` sets a foreground that strokes `cabin_colorFocusRing` at the token ring width only in the focused state, and turns off the platform's default focus highlight. Applied to the system bar entries, deep-linked status bar items, climate tile buttons, media source and transport buttons, and the scaffold's activate control |
 | Focus order | `CabinFocus.linkRow`, `linkGrid` and `linkForward` set `nextFocus*` IDs. The climate tile links its − / + pairs as a grid, the media view links source then transport, the bars link their entries in slot order. Links are rebuilt when the layout direction changes |
 | Gating | Blocked controls are disabled; the framework skips them when following `nextFocus*` links |
+| `CabinFocusAreaView` | Reports the accessibility class name `com.android.car.ui.FocusArea`, so RotaryService treats it as a focus area, and handles `ACTION_FOCUS` by moving focus inside. Remembers the last focused child (else `defaultFocusId`, else the first focusable). Draws the ring around the area while a child has focus. Handles nudge keys that reach the app, like the Compose area |
 
 ## What reaches Cabin under RotaryService, and what doesn't
 
@@ -81,7 +82,7 @@ Be precise about this when adopting:
 
 | car-ui-lib | Cabin today |
 | --- | --- |
-| `FocusArea` (nudge target, focus memory, `app:defaultFocus`, highlight) | `CabinFocusArea` (Compose): focus memory, `defaultFocus`, ring, in-app nudge. Not recognized by RotaryService (see above). No Views `FocusArea` |
+| `FocusArea` (nudge target, focus memory, `app:defaultFocus`, highlight) | `CabinFocusArea` (Compose): focus memory, `defaultFocus`, ring, in-app nudge; not recognized by RotaryService (see above). `CabinFocusAreaView` (Views): the same, and recognized by RotaryService through its class name. Nudge shortcuts and boundary offsets are not implemented |
 | `FocusParkingView` (holds focus when nothing should look focused; restores on window focus; hides the IME) | None |
 | `DirectManipulationHelper` | None; rotary handlers exist, DM request planned |
 | `CarUiRecyclerView` rotary scrolling | `CabinPagedList` page buttons; no rotary container scroll |

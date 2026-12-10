@@ -37,6 +37,9 @@ object CabinKitDimens {
     /** Standard control height: touch minimum plus a small margin. */
     val control: Float = touchMin + gapSm
 
+    /** Primary transport controls; also the narrowest tab. */
+    val controlLarge: Float = control + gapMd - gapXs
+
     /** Control inside a segmented track or a pill group. */
     val controlInset: Float = control - gapSm * 2 + gapXs
 
@@ -83,6 +86,9 @@ object CabinKitDimens {
 
     /** Most rows a menu shows; a longer list is a page, not a menu. */
     const val MENU_MAX_ITEMS: Int = 5
+
+    /** Most tabs in one row, so each stays glanceable. */
+    const val TABS_MAX: Int = 5
 
     /** Content alpha for controls the Restriction Engine substitutes or blocks. */
     const val DISABLED_ALPHA: Float = 0.38f

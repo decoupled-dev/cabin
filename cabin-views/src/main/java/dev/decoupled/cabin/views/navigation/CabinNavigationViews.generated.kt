@@ -111,32 +111,3 @@ class CabinBackAffordanceView @JvmOverloads constructor(
         applyState(state.label, state.variant, state.ui)
     }
 }
-
-@dev.decoupled.cabin.foundation.CabinScaffold
-class CabinFocusAreaView @JvmOverloads constructor(
-    context: Context,
-    attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0,
-) : CabinScaffoldView(context, attrs, defStyleAttr) {
-    private var state: CabinFocusAreaState = CabinFocusAreaState()
-    private var actionListener: ((CabinFocusAreaAction) -> Unit)? = null
-
-    init {
-        bindHost("Focus area", "navigation", "cabin_focus_area", CabinFocusAreaInteraction)
-        setOnActivate { actionListener?.invoke(CabinFocusAreaAction.Activate) }
-    }
-
-    fun bind(state: CabinFocusAreaState) {
-        this.state = state
-        applyState(state.label, state.variant, state.ui)
-    }
-
-    fun setOnAction(listener: ((CabinFocusAreaAction) -> Unit)?) {
-        actionListener = listener
-    }
-
-    override fun onAttachedToWindow() {
-        super.onAttachedToWindow()
-        applyState(state.label, state.variant, state.ui)
-    }
-}

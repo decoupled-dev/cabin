@@ -35,6 +35,7 @@ class CabinKitDimensParityTest {
         same(CabinKitDimens.touchMin, CabinKitMetrics.touchMin, "touchMin")
         same(CabinKitDimens.control, CabinKitMetrics.control, "control")
         same(CabinKitDimens.controlInset, CabinKitMetrics.controlInset, "controlInset")
+        same(CabinKitDimens.controlLarge, CabinKitMetrics.controlLarge, "controlLarge")
         same(CabinKitDimens.gapXs, CabinKitMetrics.gapXs, "gapXs")
         same(CabinKitDimens.gapSm, CabinKitMetrics.gapSm, "gapSm")
         same(CabinKitDimens.gapMd, CabinKitMetrics.gapMd, "gapMd")
@@ -58,6 +59,7 @@ class CabinKitDimensParityTest {
         same(CabinKitDimens.DIALOG_ACTION_MIN_WIDTH, CabinFeedbackMetrics.dialogActionMinWidth, "dialogActionMinWidth")
         assertEquals(CabinKitDimens.APP_BAR_MAX_ACTIONS, CabinAppBarMaxActions)
         assertEquals(CabinKitDimens.MENU_MAX_ITEMS, CabinInputMetrics.MenuMaxItems)
+        assertEquals(CabinKitDimens.TABS_MAX, CabinTabsMax)
         assertEquals(CabinKitDimens.DISABLED_ALPHA, DisabledAlpha, 0f)
     }
 }

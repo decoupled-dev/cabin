@@ -121,25 +121,12 @@ class CabinPreferenceView @JvmOverloads constructor(
     }
 }
 
-/** Group heading above related preferences (`PreferenceCategory`); announced as a heading. */
+/** Group heading above related preferences (`PreferenceCategory`); a [CabinSectionHeaderView]. */
 class CabinPreferenceCategoryView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
-) : TextView(context, attrs, defStyleAttr) {
-    init {
-        val gapLg = px(CabinKitDimens.gapLg)
-        setPadding(gapLg, 0, gapLg, 0)
-        minHeight = px(CabinKitDimens.touchMin)
-        gravity = Gravity.CENTER_VERTICAL or Gravity.START
-        typeface = MediumTypeface
-        textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
-        setTextColor(KitPalette(context).look.onSurfaceVariant)
-        maxLines = 1
-        ellipsize = TextUtils.TruncateAt.END
-        isAccessibilityHeading = true
-    }
-}
+) : CabinSectionHeaderView(context, attrs, defStyleAttr)
 
 // ---------------------------------------------------------------- toggles
 

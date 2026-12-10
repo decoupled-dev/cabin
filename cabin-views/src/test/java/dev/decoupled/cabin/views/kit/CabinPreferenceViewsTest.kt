@@ -177,8 +177,9 @@ class CabinPreferenceViewsTest {
 
     @Test
     fun category_isHeading() {
-        val header = CabinPreferenceCategoryView(themed).apply { text = "Display" }
-        assertTrue(header.isAccessibilityHeading)
+        val header = CabinPreferenceCategoryView(themed).apply { title = "Display" }
+        assertTrue(header.titleView.isAccessibilityHeading)
+        assertEquals(View.GONE, header.actionButton.visibility)
     }
 
     // ------------------------------------------------------------ dialogs

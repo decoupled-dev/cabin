@@ -9769,11 +9769,13 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field MENU_MAX_ITEMS I
 	public static final field PROGRESS_THIN F
 	public static final field SELECTION_MARK_STROKE F
+	public static final field TABS_MAX I
 	public static final field TRACK_INSET F
 	public final fun getAppBar ()F
 	public final fun getAppBarProgress ()F
 	public final fun getControl ()F
 	public final fun getControlInset ()F
+	public final fun getControlLarge ()F
 	public final fun getGapLg ()F
 	public final fun getGapMd ()F
 	public final fun getGapSm ()F

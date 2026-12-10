@@ -70,6 +70,11 @@ Restriction Engine contract. Planning status per component:
 | `CabinCheckboxView`, `CabinRadioView`, `CabinRadioGroupView` | `CabinCheckbox`, `CabinRadio`, `CabinRadioGroup` | — |
 | `CabinToggleButtonView`, `CabinSegmentedControlView` | `CabinToggleButton`, `CabinSegmentedControl` | — |
 | `CabinSliderView`, `CabinStepperView` | `CabinSlider`, `CabinStepper` | seek bar preference |
+| `CabinPanelView`, `CabinCardView` | `CabinPanel`, `CabinCard` | — |
+| `CabinDividerView`, `CabinSectionHeaderView`, `CabinKeyValueRowView` | `CabinDivider`, `CabinSectionHeader`, `CabinKeyValueRow` | `CarUiHeaderListItem` |
+| `CabinScrimView`, `CabinGridView`, `CabinGridCellView` | `CabinScrim`, `CabinGrid`, `CabinGridCell` | — |
+| `CabinTabsView` | `CabinTabs` | toolbar `Tab` |
+| `CabinFocusAreaView` | `CabinFocusArea` | `FocusArea` ([rotary](rotary.md)) |
 | `CabinPreferenceView` and the other `Cabin*PreferenceView` classes | `CabinPreference` family | `CarUiPreference` family |
 
 Class-by-class mapping and a worked settings screen:

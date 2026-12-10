@@ -27,12 +27,12 @@ component is in the [component plan](../plan/components.md).
 | `NavButtonMode.BACK` / `CLOSE` | `CabinAppBarNav.Back` / `Close` | `CabinAppBarView.Nav.Back` / `Close` | Views can also take system back (`handleSystemBack`) |
 | `MenuItem` | `CabinAppBarAction` | `CabinAppBarView.Action` | Each action has its own interaction |
 | `ProgressBarController` | `CabinAppBar(progress = …)` | `CabinAppBarView.setProgress` | |
-| `Tab` | `CabinTabs` | `setTabs(view)` slot | No Views tabs widget yet |
+| `Tab` | `CabinTabs` | `CabinTabsView` in the `setTabs(view)` slot | At most five tabs |
 | `CarUiRecyclerView` | `CabinPagedList` | `CabinPagedListView` | Page buttons and position indicator; Views pages a platform `ListView` |
 | `CarUiContentListItem` | `CabinListItem` | `CabinListItemView` | Trailing: chevron, text, switch, checkbox, radio or action |
 | `CarUiContentListItem.Action.SWITCH` / `CHECK_BOX` / `RADIO_BUTTON` | `CabinListItemTrailing.Switch` / `Checkbox` / `Radio` | `CabinListItemView.Trailing.Switch` / `Checkbox` / `Radio` | Whole row toggles |
 | `CarUiContentListItem.Action.ICON` (supplemental icon) | `CabinListItemTrailing.Action` | `CabinListItemView.Trailing.Action` | |
-| `CarUiHeaderListItem` | `CabinListHeader` | `CabinPreferenceCategoryView` | |
+| `CarUiHeaderListItem` | `CabinListHeader` | `CabinSectionHeaderView` | |
 | `CarUiRadioButtonListItemAdapter` | `CabinListItem` rows with `Radio` | `CabinListItemView` rows with `Radio` | Selection state is hoisted |
 | `AlertDialogBuilder` | `CabinDialog` | `CabinDialog.show`, `CabinDialogView` | Two actions at most |
 | `CarUiShortcutsPopup` | `CabinMenu` | — | Views menu not yet |
@@ -51,7 +51,8 @@ component is in the [component plan](../plan/components.md).
 | `CarUiTwoActionPreference` | `CabinTwoActionPreference(secondary = null)` | `CabinTwoActionPreferenceView` | Plain variant |
 | `CarUiTwoActionIconPreference` / `SwitchPreference` / `TextPreference` | `CabinPreferenceSecondary.Icon` / `Switch` / `Text` | `Secondary.Icon` / `Switch` / `Text` | Second control has its own interaction |
 | Switch widget | `CabinSwitch` | `CabinSwitchView` | State hoisted on both stacks |
-| `FocusArea`, `FocusParkingView` | `CabinFocusArea` | — | On Views, keep car-ui-lib's rotary host for now |
+| `FocusArea` | `CabinFocusArea` | `CabinFocusAreaView` | Views area is recognized by RotaryService; no nudge shortcuts |
+| `FocusParkingView` | — | — | Keep car-ui-lib's for now |
 
 Not covered yet: toolbar search mode, alphabet jump in long lists, grid
 layout on `CarUiRecyclerView`, `CarUi.getInsets` and the IME wide-screen

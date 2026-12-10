@@ -346,4 +346,4 @@ Planning status lives in [the component plan](../plan/components.md).
 | `cluster-mode-switcher` | gauges | gauges-scaffold | — | NavigateSimple | gauges |  |
 | `hud-primitive` | gauges | gauges-scaffold | — | Glance | gauges |  |
 | `cluster-theme-set` | gauges | gauges-scaffold | — | Glance | gauges |  |
-| `focus-area` | navigation | kit | scaffold | NavigateSimple | compose |  |
+| `focus-area` | navigation | kit | kit | NavigateSimple | compose |  |
