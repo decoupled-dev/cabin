@@ -24,6 +24,8 @@ import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
+import dev.decoupled.cabin.foundation.controls.CabinHardKeyFeedbackState
+import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import org.junit.Assert.assertEquals
@@ -63,5 +65,26 @@ class CabinSystemControlsKitTest {
         }
         composeRule.onNodeWithText("Auto").performClick()
         assertEquals(listOf<CabinBrightnessAction>(CabinBrightnessAction.ToggleAuto), actions)
+    }
+
+    @Test
+    fun hardKey_showsLabelAndValue() {
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                CabinHardKeyFeedback(CabinHardKeyFeedbackState(CabinHardKeyKind.Temperature, "Driver", "21.5°", 0.5f))
+            }
+        }
+        composeRule.onNodeWithText("21.5°", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun inputLock_showsHoldToUnlock() {
+        var unlocked = 0
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) { CabinDisplayInputLock({ unlocked++ }) }
+        }
+        composeRule.onNodeWithText("Screen locked for cleaning").assertExists()
+        composeRule.onNodeWithText("Hold to unlock", useUnmergedTree = true).assertExists()
+        assertEquals(0, unlocked)
     }
 }

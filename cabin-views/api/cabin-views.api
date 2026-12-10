@@ -507,6 +507,16 @@ public final class dev/decoupled/cabin/views/kit/CabinDialogView$Action {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinDisplayInputLockView : android/widget/FrameLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Lkotlin/jvm/functions/Function0;)V
+	public fun onTouchEvent (Landroid/view/MotionEvent;)Z
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinDividerView : android/view/View {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -644,6 +654,14 @@ public final class dev/decoupled/cabin/views/kit/CabinGridView : android/widget/
 	public final fun bind (IILkotlin/jvm/functions/Function1;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinHardKeyFeedbackView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/controls/CabinHardKeyFeedbackState;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinHeadsUpNotificationView : dev/decoupled/cabin/views/kit/CabinNotificationCardView {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -750,6 +768,7 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field Success I
 	public static final field Sun I
 	public static final field Sync I
+	public static final field Thermometer I
 	public static final field TurnLeft I
 	public static final field TurnRight I
 	public static final field Volume I

@@ -63,3 +63,22 @@ sealed interface CabinBrightnessAction {
     data class SetLevel(val level: Int) : CabinBrightnessAction
     data object ToggleAuto : CabinBrightnessAction
 }
+
+/** Which physical control changed, for the feedback icon. */
+enum class CabinHardKeyKind { Volume, Temperature, Fan, DriveMode, Other }
+
+/**
+ * Brief confirmation after a physical control changes something, so the
+ * hardware and the screen never disagree. The host shows it on each change
+ * and hides it after a short delay; Cabin does not time it.
+ *
+ * @property label what changed ("Media volume", "Driver temperature")
+ * @property value the new value, formatted ("12", "21.5°", "Sport")
+ * @property fraction position in its range for a level bar, or null for none
+ */
+data class CabinHardKeyFeedbackState(
+    val kind: CabinHardKeyKind,
+    val label: String,
+    val value: String,
+    val fraction: Float? = null,
+)

@@ -95,4 +95,7 @@
     <string name="cabin_views_kit_volume_muted">Muted</string>
     <string name="cabin_views_kit_brightness">Brightness</string>
     <string name="cabin_views_kit_brightness_auto">Auto</string>
+    <string name="cabin_views_kit_input_lock_title">Screen locked for cleaning</string>
+    <string name="cabin_views_kit_input_lock_body">Touch is off so you can wipe the screen.</string>
+    <string name="cabin_views_kit_input_lock_unlock">Hold to unlock</string>
 </resources>

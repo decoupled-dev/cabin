@@ -16,25 +16,42 @@
 
 package dev.decoupled.cabin.compose.kit
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compose.R
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
+import dev.decoupled.cabin.foundation.controls.CabinHardKeyFeedbackState
+import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
+import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import kotlin.math.roundToInt
 
 /**
@@ -133,6 +150,110 @@ fun CabinBrightnessControl(
             ) { CabinLabel(stringResource(R.string.cabin_kit_brightness_auto)) }
         }
     }
+}
+
+/**
+ * Brief confirmation after a physical control changes something: icon,
+ * label, the new value and an optional level bar. Read-only (`Glance`) and
+ * announced politely. The host shows and hides it.
+ */
+@Composable
+fun CabinHardKeyFeedback(
+    state: CabinHardKeyFeedbackState,
+    modifier: Modifier = Modifier,
+) {
+    val look = CabinTheme.look
+    Surface(
+        modifier = modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        shape = look.shapes.large,
+        color = look.colors.surfaceHigh,
+        border = look.edgeBorder(),
+    ) {
+        Column(
+            Modifier
+                .width(CabinControlMetrics.hardKeyWidth)
+                .padding(CabinKitMetrics.gapLg),
+            verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm),
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(state.kind.icon(), contentDescription = null, modifier = Modifier.size(CabinKitMetrics.iconLg))
+                Text(
+                    state.label,
+                    style = look.type.body,
+                    color = look.colors.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(state.value, style = look.type.title.copy(fontFeatureSettings = "tnum"))
+            }
+            state.fraction?.let { CabinProgressBar(it.coerceIn(0f, 1f)) }
+        }
+    }
+}
+
+/**
+ * Screen-cleaning mode: fills its container, swallows every touch, and
+ * unlocks only on a full hold of its one button, so wiping the screen
+ * never unlocks it. The unlock is `NavigateSimple`.
+ */
+@Composable
+fun CabinDisplayInputLock(
+    onUnlock: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val look = CabinTheme.look
+    Box(
+        modifier
+            .fillMaxSize()
+            .background(look.colors.background)
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) awaitPointerEvent().changes.forEach { it.consume() }
+                }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapLg),
+        ) {
+            Icon(
+                CabinIcons.Lock,
+                contentDescription = null,
+                tint = look.colors.onSurfaceVariant,
+                modifier = Modifier.size(CabinKitMetrics.iconLg * 2),
+            )
+            Text(stringResource(R.string.cabin_kit_input_lock_title), style = look.type.title)
+            Text(
+                stringResource(R.string.cabin_kit_input_lock_body),
+                style = look.type.body,
+                color = look.colors.onSurfaceVariant,
+            )
+            CabinHoldToConfirmButton(
+                label = stringResource(R.string.cabin_kit_input_lock_unlock),
+                onConfirm = onUnlock,
+                interaction = CabinInteraction.NavigateSimple,
+            )
+        }
+    }
+}
+
+/** Sizes of the system control pieces. */
+object CabinControlMetrics {
+    /** Hard-key feedback width. */
+    val hardKeyWidth: Dp = CabinKitDimens.HARD_KEY_FEEDBACK_WIDTH.dp
+}
+
+private fun CabinHardKeyKind.icon(): ImageVector = when (this) {
+    CabinHardKeyKind.Volume -> CabinIcons.Volume
+    CabinHardKeyKind.Temperature -> CabinIcons.Thermometer
+    CabinHardKeyKind.Fan -> CabinIcons.Fan
+    CabinHardKeyKind.DriveMode -> CabinIcons.DriveMode
+    CabinHardKeyKind.Other -> CabinIcons.Info
 }
 
 private fun CabinVolumeGroupKind.icon(): ImageVector = when (this) {

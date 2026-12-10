@@ -17,13 +17,20 @@
 package dev.decoupled.cabin.views.kit
 
 import android.content.Context
+import android.text.TextUtils
 import android.util.AttributeSet
 import android.view.Gravity
+import android.view.MotionEvent
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
+import dev.decoupled.cabin.foundation.controls.CabinHardKeyFeedbackState
+import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
@@ -31,6 +38,7 @@ import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import kotlin.math.roundToInt
+import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Volume dialog: one row per volume group, each a mute button and a stepped
@@ -167,6 +175,146 @@ class CabinBrightnessControlView @JvmOverloads constructor(
 
     @get:VisibleForTesting
     internal val autoView: CabinToggleButtonView get() = auto
+}
+
+/**
+ * Brief confirmation after a physical control changes something: icon,
+ * label, the new value and an optional level bar. Read-only (`Glance`) and
+ * announced politely. The host shows and hides it. The Views twin of the
+ * Compose `CabinHardKeyFeedback`.
+ */
+class CabinHardKeyFeedbackView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : LinearLayout(context, attrs, defStyleAttr) {
+
+    private val icon = ImageView(context)
+    private val label = TextView(context)
+    private val value = TextView(context)
+    private val bar = CabinProgressBarView(context)
+
+    init {
+        orientation = VERTICAL
+        accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
+        importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
+        val p = KitPalette(context)
+        background = roundRect(p.look.surfaceContainerHigh, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        val pad = px(CabinKitDimens.gapLg)
+        setPadding(pad, pad, pad, pad)
+        val row = LinearLayout(context).apply {
+            orientation = HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val edge = px(CabinKitDimens.ICON_LG)
+        row.addView(icon, LayoutParams(edge, edge))
+        label.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        label.setTextColor(p.look.onSurfaceVariant)
+        label.maxLines = 1
+        label.ellipsize = TextUtils.TruncateAt.END
+        val gap = px(CabinKitDimens.gapMd)
+        row.addView(label, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = gap })
+        value.typeface = MediumTypeface
+        value.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        value.setTextColor(p.colors.onSurface)
+        value.fontFeatureSettings = "tnum"
+        val valueParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+        valueParams.marginStart = gap
+        row.addView(value, valueParams)
+        listOf(icon, label, value).forEach { it.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+        addView(row)
+        val barParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
+        barParams.topMargin = px(CabinKitDimens.gapSm)
+        addView(bar, barParams)
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val width = MeasureSpec.makeMeasureSpec(px(CabinKitDimens.HARD_KEY_FEEDBACK_WIDTH), MeasureSpec.EXACTLY)
+        super.onMeasure(width, heightMeasureSpec)
+    }
+
+    fun bind(state: CabinHardKeyFeedbackState) {
+        val p = KitPalette(context)
+        icon.setImageDrawable(context.kitIcon(state.kind.iconRes(), p.colors.onSurface))
+        label.text = state.label
+        value.text = state.value
+        val fraction = state.fraction
+        bar.visibility = if (fraction == null) GONE else VISIBLE
+        bar.fraction = fraction?.coerceIn(0f, 1f) ?: 0f
+        contentDescription = "${state.label}, ${state.value}"
+    }
+}
+
+/**
+ * Screen-cleaning mode: fills its container, swallows every touch, and
+ * unlocks only on a full hold of its one button, so wiping the screen
+ * never unlocks it. The unlock is `NavigateSimple`. The Views twin of the
+ * Compose `CabinDisplayInputLock`.
+ */
+class CabinDisplayInputLockView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : FrameLayout(context, attrs, defStyleAttr) {
+
+    private val unlock = CabinHoldToConfirmButtonView(context)
+
+    init {
+        val p = KitPalette(context)
+        setBackgroundColor(p.look.background)
+        isClickable = true
+        val column = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+        }
+        val edge = px(CabinKitDimens.ICON_LG * 2)
+        val lock = ImageView(context).apply {
+            setImageDrawable(context.kitIcon(R.drawable.cabin_ic_lock, p.look.onSurfaceVariant))
+            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        column.addView(lock, LinearLayout.LayoutParams(edge, edge))
+        val gap = px(CabinKitDimens.gapLg)
+        val title = TextView(context).apply {
+            text = context.getString(R.string.cabin_views_kit_input_lock_title)
+            typeface = MediumTypeface
+            textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+            setTextColor(p.colors.onSurface)
+        }
+        val body = TextView(context).apply {
+            text = context.getString(R.string.cabin_views_kit_input_lock_body)
+            textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+            setTextColor(p.look.onSurfaceVariant)
+        }
+        listOf(title, body, unlock).forEach {
+            val params = LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+            params.topMargin = gap
+            column.addView(it, params)
+        }
+        addView(column, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+    }
+
+    fun bind(onUnlock: () -> Unit) {
+        val label = context.getString(R.string.cabin_views_kit_input_lock_unlock)
+        unlock.bind(label, onUnlock, CabinInteraction.NavigateSimple)
+    }
+
+    /** Uses [host] for the unlock button instead of the nearest installed one. */
+    fun setCompliance(host: CabinComplianceHost?) = unlock.setCompliance(host)
+
+    /** Swallows every touch the unlock button does not take. */
+    @Suppress("ClickableViewAccessibility")
+    override fun onTouchEvent(event: MotionEvent): Boolean = true
+
+    @get:VisibleForTesting
+    internal val unlockButton: CabinHoldToConfirmButtonView get() = unlock
+}
+
+private fun CabinHardKeyKind.iconRes(): Int = when (this) {
+    CabinHardKeyKind.Volume -> R.drawable.cabin_ic_volume
+    CabinHardKeyKind.Temperature -> R.drawable.cabin_ic_thermometer
+    CabinHardKeyKind.Fan -> R.drawable.cabin_ic_fan
+    CabinHardKeyKind.DriveMode -> R.drawable.cabin_ic_drive_mode
+    CabinHardKeyKind.Other -> R.drawable.cabin_ic_info
 }
 
 private fun CabinVolumeGroupKind.iconRes(): Int = when (this) {

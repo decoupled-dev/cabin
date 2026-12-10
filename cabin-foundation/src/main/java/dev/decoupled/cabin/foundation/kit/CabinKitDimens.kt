@@ -144,6 +144,9 @@ object CabinKitDimens {
     const val LEVEL_DOT: Float = 10f
     val levelDotGap: Float = gapXs + 1f
 
+    /** Hard-key feedback width. */
+    const val HARD_KEY_FEEDBACK_WIDTH: Float = 360f
+
     /** Mini player height and its artwork edge. */
     const val MINI_PLAYER: Float = 96f
     const val MINI_PLAYER_ARTWORK: Float = 72f

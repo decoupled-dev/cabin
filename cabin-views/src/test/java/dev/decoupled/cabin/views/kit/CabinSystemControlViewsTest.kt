@@ -18,13 +18,18 @@ package dev.decoupled.cabin.views.kit
 
 import android.app.Activity
 import android.content.Context
+import android.os.Looper
+import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
+import dev.decoupled.cabin.foundation.controls.CabinHardKeyFeedbackState
+import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
@@ -33,12 +38,15 @@ import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.time.Duration
 
 /** Volume dialog and brightness control on Views. */
 @RunWith(RobolectricTestRunner::class)
@@ -109,5 +117,29 @@ class CabinSystemControlViewsTest {
         control.autoView.performClick()
         assertEquals(listOf(CabinBrightnessAction.SetLevel(4), CabinBrightnessAction.ToggleAuto), actions)
         assertFalse(control.autoView.checked)
+    }
+
+    @Test
+    fun hardKey_announcesLabelAndValue() {
+        val feedback = show(CabinHardKeyFeedbackView(themed))
+        feedback.bind(CabinHardKeyFeedbackState(CabinHardKeyKind.Volume, "Media volume", "12", fraction = 0.4f))
+        assertEquals("Media volume, 12", feedback.contentDescription.toString())
+        assertEquals(View.ACCESSIBILITY_LIVE_REGION_POLITE, feedback.accessibilityLiveRegion)
+    }
+
+    @Test
+    fun inputLock_swallowsWipesAndUnlocksOnHold() {
+        val lock = show(CabinDisplayInputLockView(themed), host(VehicleUiState.moving()))
+        var unlocked = 0
+        lock.bind { unlocked++ }
+        val now = SystemClock.uptimeMillis()
+        // A wipe anywhere else is swallowed and does nothing.
+        assertTrue(lock.dispatchTouchEvent(MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, 5f, 5f, 0)))
+        lock.dispatchTouchEvent(MotionEvent.obtain(now, now + 50, MotionEvent.ACTION_UP, 5f, 5f, 0))
+        assertEquals(0, unlocked)
+        val button = lock.unlockButton
+        button.dispatchTouchEvent(MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, 10f, 10f, 0))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(3_000))
+        assertEquals(1, unlocked)
     }
 }

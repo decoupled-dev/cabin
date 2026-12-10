@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- `CabinHardKeyFeedback` / `CabinHardKeyFeedbackView` (brief, read-only
+  confirmation of a physical control change, polite live region; the host
+  times it) and `CabinDisplayInputLock` / `CabinDisplayInputLockView`
+  (screen-cleaning mode that swallows touches and unlocks on a full hold).
+  New `Thermometer` icon and `HARD_KEY_FEEDBACK_WIDTH`.
+
 - `CabinVolumeDialog` / `CabinVolumeDialogView` (one row per volume group,
   mute and a stepped slider, `MediaTransport`) and `CabinBrightnessControl`
   / `CabinBrightnessControlView` (slider plus an optional adaptive toggle,

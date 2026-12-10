@@ -297,6 +297,11 @@ object CabinIcons {
     @DrawableRes
     val Sync: Int = R.drawable.cabin_ic_sync
 
+    /** `CabinIcons.Thermometer` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val Thermometer: Int = R.drawable.cabin_ic_thermometer
+
     /** `CabinIcons.TurnLeft` from the Compose kit. */
     @JvmField
     @DrawableRes
