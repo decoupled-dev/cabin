@@ -53,6 +53,16 @@ interface CabinCompliance {
         }
 
     /**
+     * Whether message text (a body or preview) may show now. False while
+     * [UxRestriction.NoTextMessage] is active, and whenever
+     * [CabinInteraction.ParkedOnly] is not allowed: message text is parked
+     * content, so this fails closed. Sender names and read-aloud stay.
+     */
+    fun allowsMessageText(state: VehicleUiState): Boolean =
+        UxRestriction.NoTextMessage !in state.uxRestrictions &&
+            disposition(CabinInteraction.ParkedOnly, state) == GateDisposition.Allow
+
+    /**
      * Most items a list may show now, or null for no limit. Non-null while
      * [UxRestriction.LimitContent] is active.
      */

@@ -50,6 +50,9 @@ data class CabinComplianceState(
     /** Most items a list may show now, or null for no limit. */
     fun maxContentItems(): Int? = policy.maxContentItems(vehicleState)
 
+    /** Whether message text may show now (`NO_TEXT_MESSAGE`; parked only). */
+    fun allowsMessageText(): Boolean = policy.allowsMessageText(vehicleState)
+
     companion object {
         /**
          * Sentinel used when [LocalCabinComplianceState] is absent.

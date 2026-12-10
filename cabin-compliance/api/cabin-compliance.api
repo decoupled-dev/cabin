@@ -1,5 +1,6 @@
 public abstract interface class dev/decoupled/cabin/compliance/CabinCompliance {
 	public abstract fun allows (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
+	public abstract fun allowsMessageText (Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
 	public abstract fun disposition (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compliance/GateDisposition;
 	public abstract fun maxContentItems (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
 	public abstract fun maxStringLength (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
@@ -8,6 +9,7 @@ public abstract interface class dev/decoupled/cabin/compliance/CabinCompliance {
 }
 
 public final class dev/decoupled/cabin/compliance/CabinCompliance$DefaultImpls {
+	public static fun allowsMessageText (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
 	public static fun maxContentItems (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
 	public static fun maxStringLength (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
 }
@@ -39,6 +41,7 @@ public final class dev/decoupled/cabin/compliance/CabinRestrictionEngine : dev/d
 	public fun <init> (Ldev/decoupled/cabin/compliance/CabinUiMode;)V
 	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/CabinUiMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun allows (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
+	public fun allowsMessageText (Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
 	public fun disposition (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compliance/GateDisposition;
 	public fun maxContentItems (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
 	public fun maxStringLength (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
@@ -125,6 +128,7 @@ public final class dev/decoupled/cabin/compliance/UxRestriction : java/lang/Enum
 	public static final field NoFiltering Ldev/decoupled/cabin/compliance/UxRestriction;
 	public static final field NoKeyboard Ldev/decoupled/cabin/compliance/UxRestriction;
 	public static final field NoSetup Ldev/decoupled/cabin/compliance/UxRestriction;
+	public static final field NoTextMessage Ldev/decoupled/cabin/compliance/UxRestriction;
 	public static final field NoVideo Ldev/decoupled/cabin/compliance/UxRestriction;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/compliance/UxRestriction;

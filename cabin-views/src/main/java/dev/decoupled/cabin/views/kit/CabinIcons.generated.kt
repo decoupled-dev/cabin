@@ -62,6 +62,11 @@ object CabinIcons {
     @DrawableRes
     val Bolt: Int = R.drawable.cabin_ic_bolt
 
+    /** `CabinIcons.CallEnd` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val CallEnd: Int = R.drawable.cabin_ic_call_end
+
     /** `CabinIcons.Car` from the Compose kit. */
     @JvmField
     @DrawableRes
@@ -147,10 +152,20 @@ object CabinIcons {
     @DrawableRes
     val Lock: Int = R.drawable.cabin_ic_lock
 
+    /** `CabinIcons.Message` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val Message: Int = R.drawable.cabin_ic_message
+
     /** `CabinIcons.Mic` from the Compose kit. */
     @JvmField
     @DrawableRes
     val Mic: Int = R.drawable.cabin_ic_mic
+
+    /** `CabinIcons.MicOff` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val MicOff: Int = R.drawable.cabin_ic_mic_off
 
     /** `CabinIcons.Minus` from the Compose kit. */
     @JvmField

@@ -135,11 +135,11 @@ _RAW = """
 `CabinChargingStopCard`|Navigation chrome|C|Glance|4|||y||Charging stops inside a route.
 `CabinNavWidget`|Navigation chrome|C|NavigateSimple|3|||y||Home card.
 `CabinDialer`|Communications|C|OpenComplexApp|3|||y||Recents, contacts and dial pad tabs.
-`CabinIncomingCallAlert`|Communications|C V|NavigateSimple|2|||y||Heads-up form; answer and decline only.
+`CabinIncomingCallAlert`|Communications|C V|NavigateSimple|2|||||Heads-up form; answer and decline only.
 `CabinInCallCard`|Communications|C|NavigateSimple|3|||y||Mute, keypad, end; call timer chip.
 `CabinMinimizedCall`|Communications|C V|NavigateSimple|2|||||Minimized dialer controls per 26Q4.
 `CabinContactList` and `CabinContactRow`|Communications|C|NavigateSimple|3|||y||
-`CabinMessageAlert`|Communications|C V|NavigateSimple|2|||y||Read aloud and reply by voice; honors NO_TEXT_MESSAGE.
+`CabinMessageAlert`|Communications|C V|NavigateSimple|2|||||Read aloud and reply by voice; honors NO_TEXT_MESSAGE.
 `CabinConversationList`|Communications|C|ParkedOnly|3|||y||Message text only when parked.
 `CabinCannedReplyChips`|Communications|C|NavigateSimple|3|||y||
 `CabinBluetoothPairingFlow`|Communications|C|ParkedOnly|3|||y||Honors NO_SETUP.

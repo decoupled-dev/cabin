@@ -11,6 +11,16 @@ Experimental APIs.
 
 ### Added
 
+- Call and message alerts on both stacks: `CabinIncomingCallAlert`,
+  `CabinMinimizedCall` (panel-hostable, call time, mute, end) and
+  `CabinMessageAlert` (read aloud and reply by voice, two actions at most),
+  with Views twins. New foundation models `CabinCallState`,
+  `CabinMessageAlertState` and `cabinFormatCallTime`, and the `MicOff`,
+  `CallEnd` and `Message` icons.
+- `UxRestriction.NoTextMessage`, mapped from `UX_RESTRICTIONS_NO_TEXT_MESSAGE`,
+  and `CabinCompliance.allowsMessageText(state)` (parked only, fails closed);
+  hosts on both stacks expose it.
+
 - `CabinMiniPlayer` / `CabinMiniPlayerView`: minimized media bar on
   `CabinMediaNowPlayingState` (artwork slot, title and artist, transport
   allowed in every drive state, open-source gated as `NavigateSimple`, thin

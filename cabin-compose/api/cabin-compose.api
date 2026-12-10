@@ -202,6 +202,7 @@ public final class dev/decoupled/cabin/compose/compliance/CabinComplianceState {
 	public fun <init> (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;)V
 	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun allows (Ldev/decoupled/cabin/compliance/CabinInteraction;)Z
+	public final fun allowsMessageText ()Z
 	public final fun component1 ()Ldev/decoupled/cabin/compliance/CabinCompliance;
 	public final fun component2 ()Ldev/decoupled/cabin/compliance/VehicleUiState;
 	public final fun copy (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compose/compliance/CabinComplianceState;
@@ -434,6 +435,12 @@ public final class dev/decoupled/cabin/compose/kit/CabinClimateModeItem {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinCommsKitKt {
+	public static final fun CabinIncomingCallAlert (Ldev/decoupled/cabin/foundation/comms/CabinCallState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinMessageAlert (Ldev/decoupled/cabin/foundation/comms/CabinMessageAlertState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinMinimizedCall (Ldev/decoupled/cabin/foundation/comms/CabinCallState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinDialogAction {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;)V
@@ -514,6 +521,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getArrive ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getBluetooth ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getBolt ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getCallEnd ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getCar ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getCheck ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getChevronRight ()Landroidx/compose/ui/graphics/vector/ImageVector;
@@ -525,7 +533,9 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getInfo ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getLights ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getLock ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getMessage ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getMic ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getMicOff ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getMinus ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getMirrorHeat ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getMusic ()Landroidx/compose/ui/graphics/vector/ImageVector;
@@ -969,6 +979,15 @@ public final class dev/decoupled/cabin/compose/kit/CabinToastAction {
 	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinCommsKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinCommsKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public static field lambda-2 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinLayoutKitKt {

@@ -149,6 +149,122 @@ public final class dev/decoupled/cabin/foundation/CabinWindowSizeClass : java/la
 	public static fun values ()[Ldev/decoupled/cabin/foundation/CabinWindowSizeClass;
 }
 
+public abstract interface class dev/decoupled/cabin/foundation/comms/CabinCallAction {
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinCallAction$Answer : dev/decoupled/cabin/foundation/comms/CabinCallAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinCallAction$Answer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinCallAction$Decline : dev/decoupled/cabin/foundation/comms/CabinCallAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinCallAction$Decline;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinCallAction$End : dev/decoupled/cabin/foundation/comms/CabinCallAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinCallAction$End;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinCallAction$Open : dev/decoupled/cabin/foundation/comms/CabinCallAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinCallAction$Open;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinCallAction$ToggleMute : dev/decoupled/cabin/foundation/comms/CabinCallAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinCallAction$ToggleMute;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinCallState {
+	public fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Z)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component2 ()Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component4 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component5 ()Z
+	public final fun copy (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Z)Ldev/decoupled/cabin/foundation/comms/CabinCallState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinCallState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinCallState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCaller ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getDetail ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getElapsedSeconds ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getMuted ()Z
+	public final fun getStatus ()Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinCallStatus : java/lang/Enum {
+	public static final field Active Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;
+	public static final field Dialing Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;
+	public static final field OnHold Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;
+	public static final field Ringing Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/comms/CabinCallStatus;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinCommsModelsKt {
+	public static final fun cabinFormatCallTime (J)Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/comms/CabinMessageAlertAction {
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinMessageAlertAction$Dismiss : dev/decoupled/cabin/foundation/comms/CabinMessageAlertAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinMessageAlertAction$Dismiss;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinMessageAlertAction$ReadAloud : dev/decoupled/cabin/foundation/comms/CabinMessageAlertAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinMessageAlertAction$ReadAloud;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinMessageAlertAction$ReplyByVoice : dev/decoupled/cabin/foundation/comms/CabinMessageAlertAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/comms/CabinMessageAlertAction$ReplyByVoice;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/comms/CabinMessageAlertState {
+	public fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ZZ)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun copy (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ZZ)Ldev/decoupled/cabin/foundation/comms/CabinMessageAlertState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/comms/CabinMessageAlertState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;ZZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/comms/CabinMessageAlertState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCanReadAloud ()Z
+	public final fun getCanReplyByVoice ()Z
+	public final fun getPreview ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getSender ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getSource ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/components/action/CabinActionModels_generatedKt {
 	public static final fun getCabinActionRowInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
 	public static final fun getCabinButtonGroupInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;

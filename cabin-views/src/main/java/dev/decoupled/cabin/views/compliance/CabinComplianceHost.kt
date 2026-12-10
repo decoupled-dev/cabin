@@ -72,6 +72,9 @@ class CabinComplianceHost(
     /** Most items a list may show now, or null for no limit. */
     fun maxContentItems(): Int? = policy.maxContentItems(state)
 
+    /** Whether message text may show now (`NO_TEXT_MESSAGE`; parked only). */
+    fun allowsMessageText(): Boolean = policy.allowsMessageText(state)
+
     fun addOnChangeListener(listener: () -> Unit) {
         listeners += listener
     }

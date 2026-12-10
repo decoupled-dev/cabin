@@ -18,6 +18,7 @@ package dev.decoupled.cabin.compliance
 
 import dev.decoupled.cabin.compliance.car.CarUxRestrictionsMapping
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -62,5 +63,19 @@ class UxLimitsTest {
         assertTrue(UxRestriction.NoDialpad in state.uxRestrictions)
         assertEquals(60, engine.maxStringLength(state))
         assertEquals(12, engine.maxContentItems(state))
+    }
+
+    @Test
+    fun messageText_parkedOnlyAndNeverUnderNoTextMessage() {
+        assertTrue(engine.allowsMessageText(VehicleUiState.parked()))
+        assertFalse(engine.allowsMessageText(VehicleUiState.moving()))
+        assertFalse(engine.allowsMessageText(VehicleUiState.unknown()))
+        val flagged = VehicleUiState.parked().copy(uxRestrictions = setOf(UxRestriction.NoTextMessage))
+        assertFalse(engine.allowsMessageText(flagged))
+        val mapped = CarUxRestrictionsMapping.toVehicleUiState(
+            requiresDistractionOptimization = false,
+            activeRestrictions = CarUxRestrictionsMapping.UX_RESTRICTIONS_NO_TEXT_MESSAGE,
+        )
+        assertTrue(UxRestriction.NoTextMessage in mapped.uxRestrictions)
     }
 }

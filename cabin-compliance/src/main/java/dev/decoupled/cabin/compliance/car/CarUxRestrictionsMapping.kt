@@ -74,6 +74,7 @@ object CarUxRestrictionsMapping {
             }
             if (activeRestrictions has UX_RESTRICTIONS_LIMIT_CONTENT) add(UxRestriction.LimitContent)
             if (activeRestrictions has UX_RESTRICTIONS_NO_DIALPAD) add(UxRestriction.NoDialpad)
+            if (activeRestrictions has UX_RESTRICTIONS_NO_TEXT_MESSAGE) add(UxRestriction.NoTextMessage)
         }
         return if (requiresDistractionOptimization) {
             VehicleUiState(

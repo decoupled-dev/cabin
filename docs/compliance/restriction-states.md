@@ -108,6 +108,17 @@ What the kits do with the limits:
 `UX_RESTRICTIONS_NO_DIALPAD` maps to `UxRestriction.NoDialpad` for the dial
 pad (catalog phase 3).
 
+## Message text (NO_TEXT_MESSAGE)
+
+`UX_RESTRICTIONS_NO_TEXT_MESSAGE` maps to `UxRestriction.NoTextMessage`.
+`CabinCompliance.allowsMessageText(state)` is false while the flag is set,
+and also whenever `ParkedOnly` is not allowed: message text is parked
+content, so the answer fails closed without the flag too. Widgets ask the
+host (`allowsMessageText()` on both stacks); with no host the answer is
+false. `CabinMessageAlert` / `CabinMessageAlertView` then show "New
+message" in place of the text and keep the sender, read aloud and reply
+by voice.
+
 ## Planned policy API sketch
 
 ```kotlin

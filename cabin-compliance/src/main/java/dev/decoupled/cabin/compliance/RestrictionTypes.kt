@@ -120,6 +120,9 @@ enum class UxRestriction {
     /** No dial pad for entering a number (`UX_RESTRICTIONS_NO_DIALPAD`). */
     NoDialpad,
 
+    /** No message text on screen (`UX_RESTRICTIONS_NO_TEXT_MESSAGE`); sender and read-aloud stay. */
+    NoTextMessage,
+
     /** Explicit distraction-optimization / UX restriction profile. */
     DistractionOptimized,
 }

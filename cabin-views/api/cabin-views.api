@@ -194,6 +194,7 @@ public final class dev/decoupled/cabin/views/compliance/CabinComplianceHost {
 	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun addOnChangeListener (Lkotlin/jvm/functions/Function0;)V
 	public final fun allows (Ldev/decoupled/cabin/compliance/CabinInteraction;)Z
+	public final fun allowsMessageText ()Z
 	public final fun attach (Ldev/decoupled/cabin/compliance/CabinCompliance;)V
 	public final fun disposition (Ldev/decoupled/cabin/compliance/CabinInteraction;)Ldev/decoupled/cabin/compliance/GateDisposition;
 	public final fun getPolicy ()Ldev/decoupled/cabin/compliance/CabinCompliance;
@@ -685,6 +686,7 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field Backspace I
 	public static final field Bluetooth I
 	public static final field Bolt I
+	public static final field CallEnd I
 	public static final field Car I
 	public static final field Check I
 	public static final field ChevronDown I
@@ -703,7 +705,9 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field Info I
 	public static final field Lights I
 	public static final field Lock I
+	public static final field Message I
 	public static final field Mic I
+	public static final field MicOff I
 	public static final field Minus I
 	public static final field MirrorHeat I
 	public static final field Music I
@@ -734,6 +738,15 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field TurnRight I
 	public static final field Volume I
 	public static final field Warning I
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinIncomingCallAlertView : dev/decoupled/cabin/views/kit/CabinPanelView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/comms/CabinCallState;Lkotlin/jvm/functions/Function1;)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinKeyValueRowView : android/widget/LinearLayout {
@@ -900,6 +913,15 @@ public final class dev/decoupled/cabin/views/kit/CabinMenuView$Item {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinMessageAlertView : dev/decoupled/cabin/views/kit/CabinPanelView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/comms/CabinMessageAlertState;Lkotlin/jvm/functions/Function1;)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinMiniPlayerView : android/widget/FrameLayout {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -907,6 +929,15 @@ public final class dev/decoupled/cabin/views/kit/CabinMiniPlayerView : android/w
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun bind (Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;Lkotlin/jvm/functions/Function1;)V
 	public final fun getArtworkSlot ()Landroid/widget/FrameLayout;
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinMinimizedCallView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/comms/CabinCallState;Lkotlin/jvm/functions/Function1;)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 

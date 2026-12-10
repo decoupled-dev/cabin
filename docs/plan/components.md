@@ -218,11 +218,11 @@ Cabin does not render maps. It provides the chrome around a map surface.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinDialer` | C | OpenComplexApp | Scaffold | 3 | Recents, contacts and dial pad tabs. |
-| `CabinIncomingCallAlert` | C V | NavigateSimple | Scaffold | 2 | Heads-up form; answer and decline only. |
+| `CabinIncomingCallAlert` | C V | NavigateSimple | Kit | 2 | Heads-up form; answer and decline only. |
 | `CabinInCallCard` | C | NavigateSimple | Scaffold | 3 | Mute, keypad, end; call timer chip. |
-| `CabinMinimizedCall` | C V | NavigateSimple | New | 2 | Minimized dialer controls per 26Q4. |
+| `CabinMinimizedCall` | C V | NavigateSimple | Kit | 2 | Minimized dialer controls per 26Q4. |
 | `CabinContactList` and `CabinContactRow` | C | NavigateSimple | Scaffold | 3 | |
-| `CabinMessageAlert` | C V | NavigateSimple | Scaffold | 2 | Read aloud and reply by voice; honors NO_TEXT_MESSAGE. |
+| `CabinMessageAlert` | C V | NavigateSimple | Kit | 2 | Read aloud and reply by voice; honors NO_TEXT_MESSAGE. |
 | `CabinConversationList` | C | ParkedOnly | Scaffold | 3 | Message text only when parked. |
 | `CabinCannedReplyChips` | C | NavigateSimple | Scaffold | 3 | |
 | `CabinBluetoothPairingFlow` | C | ParkedOnly | Scaffold | 3 | Honors NO_SETUP. |
