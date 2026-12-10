@@ -11,6 +11,11 @@ Experimental APIs.
 
 ### Added
 
+- Brand overlay demo: `tools/generate_cabin_overlays.py` now builds one
+  token base and RRO pair per file in `tokens/brands/`, and a second
+  fictional brand, Alderfinch Motors on the Precision look, joins
+  Northwind Motors. Brand ids must be unique.
+
 - `CabinKeyguardView` (Views, content only): PIN keypad or pattern grid,
   whose lock screen it is, and one message line for a wrong entry, the
   lockout countdown or "Available when parked". Entry is `ParkedOnly` by

@@ -434,8 +434,7 @@ def spec_outputs(spec: OverlaySpec, root: Path) -> dict[Path, str]:
     }
 
 
-def readme(looks: list[OverlaySpec], brand: OverlaySpec, brand_file: Path) -> str:
-    rel_brand = brand_file.relative_to(ROOT).as_posix()
+def readme(looks: list[OverlaySpec], brands: list[tuple[OverlaySpec, Path]]) -> str:
     lines = [
         "# Cabin OEM design token overlays",
         "",
@@ -468,10 +467,11 @@ def readme(looks: list[OverlaySpec], brand: OverlaySpec, brand_file: Path) -> st
             f"| {spec.title} | `oem-design-tokens/{spec.base_module}` | "
             f"`oem-design-tokens/{spec.rro_module}` | `{spec.package_prefix}.rro` |"
         )
-    lines.append(
-        f"| {brand.title} | `brand-sample/{brand.base_module}` | "
-        f"`brand-sample/{brand.rro_module}` | `{brand.package_prefix}.rro` |"
-    )
+    for brand, _ in brands:
+        lines.append(
+            f"| {brand.title} | `brand-sample/{brand.base_module}` | "
+            f"`brand-sample/{brand.rro_module}` | `{brand.package_prefix}.rro` |"
+        )
     lines += [
         "",
         "## Role mapping",
@@ -516,14 +516,20 @@ def readme(looks: list[OverlaySpec], brand: OverlaySpec, brand_file: Path) -> st
         "",
         "Glass uses translucent surface colors; they are passed through as ARGB.",
         "",
-        "## Brand sample",
+        "## Brand samples",
         "",
-        f"`brand-sample/` is generated from [`{rel_brand}`](../{rel_brand}): a fictional",
-        "brand that overrides look roles on top of one look. The generator refuses",
-        "any safety role (`warning`, `error`, `charging` and their containers) in a",
+        "`brand-sample/` is generated from the files in `tokens/brands/`: fictional",
+        "brands that override look roles on top of one look. Enable one brand's RRO",
+        "and every app reading the OEM design tokens changes brand; switch to the",
+        "other to see the same image in a second brand. The generator refuses any",
+        "safety role (`warning`, `error`, `charging` and their containers) in a",
         "brand file and re-checks 4.5:1 text contrast on the merged colors.",
         "",
     ]
+    for brand, path in brands:
+        rel = path.relative_to(ROOT).as_posix()
+        lines.append(f"- {brand.title}: [`{rel}`](../{rel})")
+    lines.append("")
     return "\n".join(lines)
 
 
@@ -538,19 +544,37 @@ def load_brand(path: Path = SAMPLE_BRAND) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def collect_outputs(doc: dict, brand: dict, brand_file: Path = SAMPLE_BRAND) -> dict[Path, str]:
+def load_brands() -> list[tuple[dict, Path]]:
+    """Every brand file in tokens/brands/, by file name."""
+    return [(load_brand(path), path) for path in sorted(BRANDS_DIR.glob("*.json"))]
+
+
+def collect_outputs(
+    doc: dict,
+    brand: dict | None = None,
+    brand_file: Path = SAMPLE_BRAND,
+    *,
+    brands: list[tuple[dict, Path]] | None = None,
+) -> dict[Path, str]:
+    """Outputs for every look plus [brands], or the one [brand] when given."""
+    if brands is None:
+        brands = [(brand if brand is not None else load_brand(brand_file), brand_file)]
     looks = look_specs(doc)
-    branded = brand_spec(doc, brand)
+    branded = [(brand_spec(doc, data), path) for data, path in brands]
+    ids = [spec.base_module for spec, _ in branded]
+    if len(set(ids)) != len(ids):
+        raise SystemExit(f"error: brand ids must be unique, found {ids}")
     outputs: dict[Path, str] = {}
     for spec in looks:
         outputs.update(spec_outputs(spec, LOOKS_OUT))
-    outputs.update(spec_outputs(branded, BRAND_OUT))
-    outputs[OUT / "README.md"] = readme(looks, branded, brand_file)
+    for spec, _ in branded:
+        outputs.update(spec_outputs(spec, BRAND_OUT))
+    outputs[OUT / "README.md"] = readme(looks, branded)
     return {path: license_headers.apply(path, text) for path, text in outputs.items()}
 
 
 def generate(*, write_files: bool = True) -> dict[Path, str]:
-    outputs = collect_outputs(load_doc(), load_brand())
+    outputs = collect_outputs(load_doc(), brands=load_brands())
     if write_files:
         for path, content in outputs.items():
             path.parent.mkdir(parents=True, exist_ok=True)

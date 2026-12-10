@@ -12,8 +12,21 @@ is built in the order below.
 
 ## Done so far
 
-Views twins of kit pieces Compose already had: PIN field, numeric keypad,
-dial pad, zone temperature, dock and sheet (2026-12-10).
+- Views twins of kit pieces Compose already had: PIN field, numeric keypad,
+  dial pad, zone temperature, dock and sheet (2026-12-10).
+- Step 1, all of it, on both stacks (2026-12-10).
+- Step 2 (2026-12-10). Decision: the Views-only platform surfaces are
+  content only. SystemUI owns their windows (type, insets, focus and
+  lifetime) and adds `CabinSystemDialogView`, `CabinSystemToastView`,
+  `CabinUserSwitcherView` and `CabinKeyguardView` to them, the same way
+  every step 1 surface is panel-hostable. The keyguard keeps no
+  credential: the host checks it.
+- Step 5, brand overlay demo: a second fictional brand, Alderfinch Motors
+  on Precision, next to Northwind Motors on Warm; the generator builds one
+  pair per brand file. The reference image is still open.
+
+Open: steps 3 and 4 (both wait for review) and the reference image, which
+needs an AAOS tree that builds an emulator image.
 
 ## Order of work
 

@@ -93,6 +93,19 @@ class GenerateCabinOverlaysTest(unittest.TestCase):
             self.assertIn('android:resourcesMap="@xml/overlays"', manifest)
         self.assertIn(gen.BRAND_OUT / "CabinBrandNorthwindRRO" / "Android.bp", self.outputs)
 
+    def test_every_brand_file_gets_a_pair(self) -> None:
+        outputs = gen.collect_outputs(self.doc, brands=gen.load_brands())
+        files = sorted(gen.BRANDS_DIR.glob("*.json"))
+        self.assertGreaterEqual(len(files), 2, "the brand overlay demo needs a second sample brand")
+        for data, _ in gen.load_brands():
+            prefix = f"CabinBrand{data['id'].capitalize()}"
+            self.assertIn(gen.BRAND_OUT / f"{prefix}RRO" / "Android.bp", outputs)
+            self.assertIn(data["name"], outputs[gen.OUT / "README.md"])
+
+    def test_duplicate_brand_ids_are_refused(self) -> None:
+        with self.assertRaises(SystemExit):
+            gen.collect_outputs(self.doc, brands=[(self.brand, gen.SAMPLE_BRAND), (self.brand, gen.SAMPLE_BRAND)])
+
     def test_safety_error_comes_from_safety_tier(self) -> None:
         safety = self.doc["cabin"]["safety"]
         for look in gen.cabin_looks.LOOK_ORDER:

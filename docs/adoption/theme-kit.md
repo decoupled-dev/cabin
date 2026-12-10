@@ -172,9 +172,11 @@ Sketch XML for an RRO color remap:
 To apply a Cabin look to apps that read the AAOS OEM design tokens
 (`com.android.oem.tokens`), use the generated token base + RRO pairs in
 [`overlays/oem-design-tokens/`](../../overlays/README.md), one per look, shaped
-like AOSP's `car_product/rro/oem-design-tokens` template. A sample brand on top
-of Warm lives in `overlays/brand-sample/`, generated from
-`tokens/brands/northwind-motors.json`; the generator refuses safety overrides.
+like AOSP's `car_product/rro/oem-design-tokens` template. Two fictional sample
+brands live in `overlays/brand-sample/`, one pair per file in `tokens/brands/`:
+Northwind Motors on Warm and Alderfinch Motors on Precision. Enable one brand's
+RRO and the image changes brand; switch to the other for the second brand. The
+generator refuses safety overrides.
 Regenerate with `python3 tools/generate_cabin_overlays.py`.
 
 ### Locked roles

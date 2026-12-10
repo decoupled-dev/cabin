@@ -29,6 +29,7 @@ compiles with `aapt2 compile` (`tools/test_generate_cabin_overlays.py`).
 | Cabin look: Glass | `oem-design-tokens/CabinLookGlassTokenBase` | `oem-design-tokens/CabinLookGlassRRO` | `dev.decoupled.cabin.look.glass.rro` |
 | Cabin look: Graphic | `oem-design-tokens/CabinLookGraphicTokenBase` | `oem-design-tokens/CabinLookGraphicRRO` | `dev.decoupled.cabin.look.graphic.rro` |
 | Cabin look: Mono | `oem-design-tokens/CabinLookMonoTokenBase` | `oem-design-tokens/CabinLookMonoRRO` | `dev.decoupled.cabin.look.mono.rro` |
+| Alderfinch Motors (on Cabin look precision) | `brand-sample/CabinBrandAlderfinchTokenBase` | `brand-sample/CabinBrandAlderfinchRRO` | `dev.decoupled.cabin.brand.alderfinch.rro` |
 | Northwind Motors (on Cabin look warm) | `brand-sample/CabinBrandNorthwindTokenBase` | `brand-sample/CabinBrandNorthwindRRO` | `dev.decoupled.cabin.brand.northwind.rro` |
 
 ## Role mapping
@@ -87,9 +88,14 @@ product's complete `OemStyle` (for example, start from the template's
 
 Glass uses translucent surface colors; they are passed through as ARGB.
 
-## Brand sample
+## Brand samples
 
-`brand-sample/` is generated from [`tokens/brands/northwind-motors.json`](../tokens/brands/northwind-motors.json): a fictional
-brand that overrides look roles on top of one look. The generator refuses
-any safety role (`warning`, `error`, `charging` and their containers) in a
+`brand-sample/` is generated from the files in `tokens/brands/`: fictional
+brands that override look roles on top of one look. Enable one brand's RRO
+and every app reading the OEM design tokens changes brand; switch to the
+other to see the same image in a second brand. The generator refuses any
+safety role (`warning`, `error`, `charging` and their containers) in a
 brand file and re-checks 4.5:1 text contrast on the merged colors.
+
+- Alderfinch Motors (on Cabin look precision): [`tokens/brands/alderfinch-motors.json`](../tokens/brands/alderfinch-motors.json)
+- Northwind Motors (on Cabin look warm): [`tokens/brands/northwind-motors.json`](../tokens/brands/northwind-motors.json)

@@ -1,0 +1,16 @@
+{
+  "comment": "Second fictional sample brand for tools/generate_cabin_overlays.py, on a different look from Northwind so the brand overlay demo shows two brands. Overrides look roles only; safety roles are refused.",
+  "name": "Alderfinch Motors",
+  "id": "alderfinch",
+  "look": "precision",
+  "override": {
+    "night": {
+      "primary": "#7FD6C2",
+      "onPrimary": "#00382F"
+    },
+    "day": {
+      "primary": "#0F6B5C",
+      "onPrimary": "#FFFFFF"
+    }
+  }
+}
