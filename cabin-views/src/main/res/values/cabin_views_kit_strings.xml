@@ -110,4 +110,8 @@
     <string name="cabin_views_kit_profile_add">Add profile</string>
     <string name="cabin_views_kit_profile_current">%1$s, current profile</string>
     <string name="cabin_views_kit_control_center_edit">Edit</string>
+    <string name="cabin_views_kit_blocking_title">Not available while driving</string>
+    <string name="cabin_views_kit_blocking_body_app">For your safety, %1$s is available when parked.</string>
+    <string name="cabin_views_kit_blocking_body">For your safety, this app is available when parked.</string>
+    <string name="cabin_views_kit_blocking_exit">Exit</string>
 </resources>

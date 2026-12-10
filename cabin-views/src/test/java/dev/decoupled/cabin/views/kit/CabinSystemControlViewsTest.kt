@@ -263,4 +263,17 @@ class CabinSystemControlViewsTest {
         center.editButton.performClick()
         assertEquals(1, edits)
     }
+
+    @Test
+    fun blockingScreen_namesTheAppAndKeepsControlsReachable() {
+        val screen = show(CabinBlockingScreenView(themed), host(VehicleUiState.moving()))
+        var exits = 0
+        screen.bind("Video") { exits++ }
+        assertEquals("For your safety, Video is available when parked.", screen.bodyText.toString())
+        screen.controlsSlot.addView(CabinMiniPlayerView(themed))
+        screen.exitButton.performClick()
+        assertEquals(1, exits)
+        screen.bind()
+        assertEquals(View.GONE, screen.exitButton.visibility)
+    }
 }

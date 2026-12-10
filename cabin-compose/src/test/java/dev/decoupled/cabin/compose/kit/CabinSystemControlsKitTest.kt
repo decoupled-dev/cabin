@@ -197,4 +197,15 @@ class CabinSystemControlsKitTest {
         composeRule.onNodeWithText("Wi-Fi").assertExists()
         assertEquals(0, edits)
     }
+
+    @Test
+    fun blockingScreen_showsNoticeAndControls() {
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                CabinBlockingScreen(appName = "Video", controls = { androidx.compose.material3.Text("Controls") })
+            }
+        }
+        composeRule.onNodeWithText("Not available while driving", useUnmergedTree = true).assertExists()
+        composeRule.onNodeWithText("Controls").assertExists()
+    }
 }

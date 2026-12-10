@@ -11,6 +11,11 @@ Experimental APIs.
 
 ### Added
 
+- `CabinBlockingScreen` / `CabinBlockingScreenView`: shown over an app that
+  is not distraction-optimized while driving; names the app, offers an
+  optional exit, and keeps a bottom slot for the mini player or minimized
+  call so media and call controls stay reachable.
+
 - `CabinControlCenter` / `CabinControlCenterView`: the pull-down panel,
   composed of the profile card, brightness and quick controls; every
   control keeps its own gate and the edit entry is `ParkedOnly`.

@@ -387,7 +387,7 @@ disabled).
 | `CabinUserSwitcher` | V | NavigateSimple | Scaffold | 2 | Full-screen grid and transition. |
 | `CabinSystemDialog` | V | NavigateSimple | New | 2 | |
 | `CabinSystemToast` | V | Glance | New | 2 | |
-| `CabinBlockingScreen` | V C | Glance | New | 2 | Shown over a non-optimized activity while driving; keeps media and call controls reachable. |
+| `CabinBlockingScreen` | V C | Glance | Kit | 2 | Shown over a non-optimized activity while driving; keeps media and call controls reachable. |
 | `CabinHardKeyFeedback` | V C | Glance | Kit | 2 | Brief on-screen confirmation when a physical control changes volume, temperature or drive mode, so hardware and screen never disagree. |
 | `CabinDisplayInputLock` | V C | NavigateSimple | Kit | 2 | Screen-cleaning mode. |
 | `CabinPowerMenu` | V | ParkedOnly | Scaffold | 5 | |

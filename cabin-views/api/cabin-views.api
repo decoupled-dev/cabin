@@ -357,6 +357,19 @@ public final class dev/decoupled/cabin/views/kit/CabinBannerView : android/widge
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinBlockingScreenView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind ()V
+	public final fun bind (Ljava/lang/CharSequence;)V
+	public final fun bind (Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinBlockingScreenView;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+	public final fun getControlsSlot ()Landroid/widget/FrameLayout;
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinBrightnessControlView : android/widget/LinearLayout {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V

@@ -388,6 +388,10 @@ public final class dev/decoupled/cabin/compose/kit/CabinBannerAction {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinBlockingKitKt {
+	public static final fun CabinBlockingScreen (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinButtonStyle : java/lang/Enum {
 	public static final field Filled Ldev/decoupled/cabin/compose/kit/CabinButtonStyle;
 	public static final field Outline Ldev/decoupled/cabin/compose/kit/CabinButtonStyle;
@@ -1035,6 +1039,13 @@ public final class dev/decoupled/cabin/compose/kit/CabinVoiceMetrics {
 	public final fun getBar-D9Ej5fM ()F
 	public final fun getIndicatorHeight-D9Ej5fM ()F
 	public final fun getIndicatorWidth-D9Ej5fM ()F
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinBlockingKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinBlockingKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinCommsKitKt {
