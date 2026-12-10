@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- `CabinNavSearch` (voice first, typed search held while moving, recents,
+  POI chips, empty state) and `CabinProjectionCard` /
+  `CabinProjectionCardView` (projected surface while connected; status and
+  Reconnect otherwise). Foundation `CabinProjectionState`,
+  `CabinProjectionStatus` and `CabinProjectionAction`.
+
 - Settings: `CabinSettingsScaffold` / `CabinSettingsScaffoldView` (menu
   and page side by side from 840 dp, one pane with back below) and
   `CabinSettingsSearch` (hits with their path, empty state, voice while

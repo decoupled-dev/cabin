@@ -28,6 +28,9 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.foundation.comms.CabinProjectionAction
+import dev.decoupled.cabin.foundation.comms.CabinProjectionState
+import dev.decoupled.cabin.foundation.comms.CabinProjectionStatus
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
 import dev.decoupled.cabin.foundation.kit.CabinDriverSide
@@ -309,5 +312,19 @@ class CabinSystemViewsTest {
             View.MeasureSpec.makeMeasureSpec((400 * density).toInt(), View.MeasureSpec.EXACTLY),
         )
         assertTrue(scaffold.isTwoPane)
+    }
+
+    @Test
+    fun projectionCard_showsSurfaceOrStatus() {
+        val card = show(CabinProjectionCardView(themed), host(VehicleUiState.moving()))
+        val actions = mutableListOf<CabinProjectionAction>()
+        card.bind(CabinProjectionState("Phone link", "Pixel", CabinProjectionStatus.Connected)) { actions += it }
+        assertEquals(View.VISIBLE, card.surfaceSlot.visibility)
+        assertEquals(View.GONE, card.reconnect.visibility)
+        card.cardView.performClick()
+        card.bind(CabinProjectionState("Phone link", "Pixel", CabinProjectionStatus.Disconnected)) { actions += it }
+        assertEquals(View.GONE, card.surfaceSlot.visibility)
+        card.reconnect.performClick()
+        assertEquals(listOf(CabinProjectionAction.Open, CabinProjectionAction.Reconnect), actions)
     }
 }

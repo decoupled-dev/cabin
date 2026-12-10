@@ -135,3 +135,27 @@ sealed interface CabinPairingAction {
     data object Cancel : CabinPairingAction
     data object Done : CabinPairingAction
 }
+
+/** Phone projection session state, as the projection host reports it. */
+enum class CabinProjectionStatus { Connected, Connecting, Disconnected, Failed }
+
+/**
+ * Phone projection card state.
+ *
+ * @param serviceName the projection service as the driver knows it
+ * @param deviceName the phone
+ */
+data class CabinProjectionState(
+    val serviceName: String,
+    val deviceName: String,
+    val status: CabinProjectionStatus,
+)
+
+/** What the driver did on the projection card. */
+sealed interface CabinProjectionAction {
+    /** Open projection full screen. */
+    data object Open : CabinProjectionAction
+
+    /** Try the connection again after a failure or a disconnect. */
+    data object Reconnect : CabinProjectionAction
+}

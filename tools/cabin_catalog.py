@@ -130,7 +130,7 @@ _RAW = """
 `CabinTripSummary`|Navigation chrome|C|Glance|3|||||ETA, distance, arrival charge.
 `CabinPlaceCard`|Navigation chrome|C|NavigateSimple|3|||||
 `CabinPoiChips`|Navigation chrome|C|FilterOrSort|3|||||
-`CabinNavSearch`|Navigation chrome|C|OpenKeyboard|3|||y||Voice is the default path; destination entry is the worst touch task in the studies.
+`CabinNavSearch`|Navigation chrome|C|OpenKeyboard|3|||||Voice is the default path (a leading "Say a destination" button that works while moving); destination entry is the worst touch task in the studies.
 `CabinWaypointList`|Navigation chrome|C|MediaComplex|4|||y||
 `CabinChargingStopCard`|Navigation chrome|C|Glance|4|||y||Charging stops inside a route.
 `CabinNavWidget`|Navigation chrome|C|NavigateSimple|3|||||Home card.
@@ -144,7 +144,7 @@ _RAW = """
 `CabinCannedReplyChips`|Communications|C|NavigateSimple|3|||||
 `CabinBluetoothPairingFlow`|Communications|C|ParkedOnly|3|||||Honors NO_SETUP.
 `CabinDeviceList`|Communications|C|NavigateSimple|3|||||
-`CabinProjectionCard`|Communications|C V|NavigateSimple|3|||y||Phone projection as a card with native climate and status staying visible. Projection connectivity is the largest quality complaint in the surveys.
+`CabinProjectionCard`|Communications|C V|NavigateSimple|3|||||Views: `CabinProjectionCardView`. Phone projection as a card with native climate and status staying visible. Projection connectivity is the largest quality complaint in the surveys.
 `CabinAssistantSurface`|Voice and assistant|C V|Glance|5|||y||Listening, thinking, speaking and result states. Never covers the dock, climate bar or driving zone.
 `CabinVoiceMicButton`|Voice and assistant|C V|NavigateSimple|2|||||
 `CabinListeningIndicator`|Voice and assistant|C V|Glance|2|||||

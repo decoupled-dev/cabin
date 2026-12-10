@@ -208,7 +208,7 @@ Cabin does not render maps. It provides the chrome around a map surface.
 | `CabinTripSummary` | C | Glance | Kit | 3 | ETA, distance, arrival charge. |
 | `CabinPlaceCard` | C | NavigateSimple | Kit | 3 | |
 | `CabinPoiChips` | C | FilterOrSort | Kit | 3 | |
-| `CabinNavSearch` | C | OpenKeyboard | Scaffold | 3 | Voice is the default path; destination entry is the worst touch task in the studies. |
+| `CabinNavSearch` | C | OpenKeyboard | Kit | 3 | Voice is the default path (a leading "Say a destination" button that works while moving); destination entry is the worst touch task in the studies. |
 | `CabinWaypointList` | C | MediaComplex | Scaffold | 4 | |
 | `CabinChargingStopCard` | C | Glance | Scaffold | 4 | Charging stops inside a route. |
 | `CabinNavWidget` | C | NavigateSimple | Kit | 3 | Home card. |
@@ -227,7 +227,7 @@ Cabin does not render maps. It provides the chrome around a map surface.
 | `CabinCannedReplyChips` | C | NavigateSimple | Kit | 3 | |
 | `CabinBluetoothPairingFlow` | C | ParkedOnly | Kit | 3 | Honors NO_SETUP. |
 | `CabinDeviceList` | C | NavigateSimple | Kit | 3 | |
-| `CabinProjectionCard` | C V | NavigateSimple | Scaffold | 3 | Phone projection as a card with native climate and status staying visible. Projection connectivity is the largest quality complaint in the surveys. |
+| `CabinProjectionCard` | C V | NavigateSimple | Kit | 3 | Views: `CabinProjectionCardView`. Phone projection as a card with native climate and status staying visible. Projection connectivity is the largest quality complaint in the surveys. |
 
 ### Voice and assistant
 

@@ -834,6 +834,10 @@ public final class dev/decoupled/cabin/compose/kit/CabinNavMetrics {
 	public final fun getSpeedLimitRing-D9Ej5fM ()F
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinNavSearchKitKt {
+	public static final fun CabinNavSearch (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinNoticeKitKt {
 	public static final fun CabinBadge-eaDK9VM (Landroidx/compose/ui/Modifier;Ljava/lang/Integer;JJLandroidx/compose/runtime/Composer;II)V
 }
@@ -952,6 +956,10 @@ public final class dev/decoupled/cabin/compose/kit/CabinProfileMetrics {
 	public final fun getAvatar-D9Ej5fM ()F
 	public final fun getAvatarLarge-D9Ej5fM ()F
 	public final fun getTile-D9Ej5fM ()F
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinProjectionKitKt {
+	public static final fun CabinProjectionCard (Ldev/decoupled/cabin/foundation/comms/CabinProjectionState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinRailItem {
@@ -1164,6 +1172,13 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNav
 	public final fun getLambda-3$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNavSearchKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNavSearchKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNotificationKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNotificationKitKt;
 	public static field lambda-1 Lkotlin/jvm/functions/Function3;
@@ -1178,6 +1193,13 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinPro
 	public static field lambda-1 Lkotlin/jvm/functions/Function2;
 	public fun <init> ()V
 	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinProjectionKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinProjectionKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSeatClimateKitKt {
