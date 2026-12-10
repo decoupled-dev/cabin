@@ -1116,6 +1116,12 @@ public final class dev/decoupled/cabin/compose/kit/CabinVoiceMetrics {
 	public final fun getIndicatorWidth-D9Ej5fM ()F
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinWidgetKitKt {
+	public static final fun CabinWidgetEditMode (Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinWidgetHost (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ILkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinWidgetPicker (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinZoneKitKt {
 	public static final fun CabinCalmMode (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ldev/decoupled/cabin/foundation/maps/CabinNextTurnState;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinDrivingZone (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/foundation/kit/CabinDriverSide;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
@@ -1218,6 +1224,13 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSys
 	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinWidgetKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinWidgetKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class dev/decoupled/cabin/compose/launcher/CabinLauncherScaffold_generatedKt {
 	public static final fun CabinHomeTemplate (Ldev/decoupled/cabin/foundation/components/launcher/CabinHomeTemplateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinLauncherScaffold (Ldev/decoupled/cabin/foundation/components/launcher/CabinLauncherScaffoldState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -1225,9 +1238,6 @@ public final class dev/decoupled/cabin/compose/launcher/CabinLauncherScaffold_ge
 	public static final fun CabinShortcutTile (Ldev/decoupled/cabin/foundation/components/launcher/CabinShortcutTileState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinWallpaperPicker (Ldev/decoupled/cabin/foundation/components/launcher/CabinWallpaperPickerState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinWelcomeScreen (Ldev/decoupled/cabin/foundation/components/launcher/CabinWelcomeScreenState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinWidgetEditMode (Ldev/decoupled/cabin/foundation/components/launcher/CabinWidgetEditModeState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinWidgetHost (Ldev/decoupled/cabin/foundation/components/launcher/CabinWidgetHostState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinWidgetPicker (Ldev/decoupled/cabin/foundation/components/launcher/CabinWidgetPickerState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/layout/CabinAdaptiveScaffoldKt {

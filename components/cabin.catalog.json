@@ -2561,14 +2561,15 @@
       ],
       "gate": "NavigateSimple",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
     {
       "label": "CabinWidgetEditMode",
       "symbols": [
-        "CabinWidgetEditMode"
+        "CabinWidgetEditMode",
+        "CabinWidgetPicker"
       ],
       "parts": [],
       "section": "Launcher",
@@ -2577,7 +2578,7 @@
       ],
       "gate": "ParkedOnly",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

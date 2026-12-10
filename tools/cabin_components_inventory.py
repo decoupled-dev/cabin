@@ -286,9 +286,9 @@ multi-zone-voice|MultiZoneVoice|voice|Multi-zone voice|Glance|compose||false|fal
 launcher-scaffold|LauncherScaffold|launcher|Launcher scaffold|OpenComplexApp|compose||false|false|compose
 app-icon|AppIcon|launcher|App icon|OpenComplexApp|compose||false|kit|compose
 recents-switcher|RecentsSwitcher|launcher|Recents / task switcher|OpenComplexApp|compose||false|kit|compose
-widget-host|WidgetHost|launcher|Widget host|NavigateSimple|compose||false|false|compose
-widget-picker|WidgetPicker|launcher|Widget picker|ParkedOnly|compose||false|false|compose
-widget-edit-mode|WidgetEditMode|launcher|Widget edit mode|ParkedOnly|compose||false|false|compose
+widget-host|WidgetHost|launcher|Widget host|NavigateSimple|compose||false|kit|compose
+widget-picker|WidgetPicker|launcher|Widget picker|ParkedOnly|compose||false|kit|compose
+widget-edit-mode|WidgetEditMode|launcher|Widget edit mode|ParkedOnly|compose||false|kit|compose
 suggestion-card|SuggestionCard|launcher|Suggestion card|Glance|compose||false|kit|compose
 shortcut-tile|ShortcutTile|launcher|Shortcut tile|NavigateSimple|compose||false|false|compose
 home-template|HomeTemplate|launcher|Home template|Glance|compose||false|false|compose

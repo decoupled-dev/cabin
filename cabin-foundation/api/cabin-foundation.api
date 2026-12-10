@@ -10761,6 +10761,67 @@ public final class dev/decoupled/cabin/foundation/kit/CabinTextLimitKt {
 	public static final fun cabinLimitText (Ljava/lang/CharSequence;Ljava/lang/Integer;)Ljava/lang/CharSequence;
 }
 
+public final class dev/decoupled/cabin/foundation/kit/CabinWidget {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;IZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;IZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;IZ)Ldev/decoupled/cabin/foundation/kit/CabinWidget;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinWidget;Ljava/lang/String;Ljava/lang/String;IZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinWidget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailable ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSpan ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/kit/CabinWidgetEditAction {
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Add : dev/decoupled/cabin/foundation/kit/CabinWidgetEditAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Add;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Add;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Add;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Done : dev/decoupled/cabin/foundation/kit/CabinWidgetEditAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Done;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$MoveEarlier : dev/decoupled/cabin/foundation/kit/CabinWidgetEditAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$MoveEarlier;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$MoveEarlier;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$MoveEarlier;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Remove : dev/decoupled/cabin/foundation/kit/CabinWidgetEditAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Remove;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Remove;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinWidgetEditAction$Remove;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/maps/CabinLane {
 	public fun <init> (Ljava/util/Set;Z)V
 	public synthetic fun <init> (Ljava/util/Set;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V

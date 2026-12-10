@@ -194,8 +194,8 @@ _RAW = """
 `CabinDrivingZone`|Launcher|C V|Glance|3|||||Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive (`CabinDriverSide`, physical, not text direction). Apps never cover it. Views: `CabinDrivingZoneView`.
 `CabinDock`|Launcher|C V|NavigateSimple|2|||||Pinned plus recents; editable when parked.
 `CabinAppGrid` and `CabinAppIcon`|Launcher|C V|NavigateSimple|3|||||Apps blocked by terms of service or restrictions show greyed and say why. An app that is not distraction-optimized opens as OpenComplexApp. Views: `CabinAppGridView`, `CabinAppIconView`.
-`CabinWidgetHost`|Launcher|C|NavigateSimple|3|||y||Hosts app widgets as cards.
-`CabinWidgetEditMode`|Launcher|C|ParkedOnly|3|||y||Includes the picker.
+`CabinWidgetHost`|Launcher|C|NavigateSimple|3|||||Hosts app widgets as cards on a column grid; unavailable widgets say so.
+`CabinWidgetEditMode`|Launcher|C|ParkedOnly|3|CabinWidgetPicker||||Includes the picker (`CabinWidgetPicker`). Held while moving with a hint.
 `CabinRecentsSwitcher`|Launcher|C|NavigateSimple|3|||||
 `CabinControlCenter`|Launcher|C V|NavigateSimple|2|||||Pull-down quick controls; editable when parked.
 `CabinCalmMode`|Launcher|C|Glance|3|||||Reduced screen: time, media line, next turn.

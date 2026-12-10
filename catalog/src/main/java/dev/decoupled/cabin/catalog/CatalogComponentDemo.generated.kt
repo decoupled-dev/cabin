@@ -135,9 +135,6 @@ import dev.decoupled.cabin.compose.launcher.CabinScreensaver
 import dev.decoupled.cabin.compose.launcher.CabinShortcutTile
 import dev.decoupled.cabin.compose.launcher.CabinWallpaperPicker
 import dev.decoupled.cabin.compose.launcher.CabinWelcomeScreen
-import dev.decoupled.cabin.compose.launcher.CabinWidgetEditMode
-import dev.decoupled.cabin.compose.launcher.CabinWidgetHost
-import dev.decoupled.cabin.compose.launcher.CabinWidgetPicker
 import dev.decoupled.cabin.compose.layout.CabinAdaptiveContainer
 import dev.decoupled.cabin.compose.layout.CabinCollapsibleSidePanel
 import dev.decoupled.cabin.compose.layout.CabinPaneDivider
@@ -403,9 +400,6 @@ import dev.decoupled.cabin.foundation.components.launcher.CabinScreensaverState
 import dev.decoupled.cabin.foundation.components.launcher.CabinShortcutTileState
 import dev.decoupled.cabin.foundation.components.launcher.CabinWallpaperPickerState
 import dev.decoupled.cabin.foundation.components.launcher.CabinWelcomeScreenState
-import dev.decoupled.cabin.foundation.components.launcher.CabinWidgetEditModeState
-import dev.decoupled.cabin.foundation.components.launcher.CabinWidgetHostState
-import dev.decoupled.cabin.foundation.components.launcher.CabinWidgetPickerState
 import dev.decoupled.cabin.foundation.components.layout.CabinAdaptiveContainerState
 import dev.decoupled.cabin.foundation.components.layout.CabinCollapsibleSidePanelState
 import dev.decoupled.cabin.foundation.components.layout.CabinPaneDividerState
@@ -764,9 +758,6 @@ fun CatalogComponentDemo(
         "barge-in-indicator" -> CabinBargeInIndicator(state = CabinBargeInIndicatorState(variant = variant.ifBlank { CabinBargeInIndicatorState().variant }, ui = ui), modifier = modifier)
         "multi-zone-voice" -> CabinMultiZoneVoice(state = CabinMultiZoneVoiceState(variant = variant.ifBlank { CabinMultiZoneVoiceState().variant }, ui = ui), modifier = modifier)
         "launcher-scaffold" -> CabinLauncherScaffold(state = CabinLauncherScaffoldState(variant = variant.ifBlank { CabinLauncherScaffoldState().variant }, ui = ui), modifier = modifier)
-        "widget-host" -> CabinWidgetHost(state = CabinWidgetHostState(variant = variant.ifBlank { CabinWidgetHostState().variant }, ui = ui), modifier = modifier)
-        "widget-picker" -> CabinWidgetPicker(state = CabinWidgetPickerState(variant = variant.ifBlank { CabinWidgetPickerState().variant }, ui = ui), modifier = modifier)
-        "widget-edit-mode" -> CabinWidgetEditMode(state = CabinWidgetEditModeState(variant = variant.ifBlank { CabinWidgetEditModeState().variant }, ui = ui), modifier = modifier)
         "shortcut-tile" -> CabinShortcutTile(state = CabinShortcutTileState(variant = variant.ifBlank { CabinShortcutTileState().variant }, ui = ui), modifier = modifier)
         "home-template" -> CabinHomeTemplate(state = CabinHomeTemplateState(variant = variant.ifBlank { CabinHomeTemplateState().variant }, ui = ui), modifier = modifier)
         "screensaver" -> CabinScreensaver(state = CabinScreensaverState(variant = variant.ifBlank { CabinScreensaverState().variant }, ui = ui), modifier = modifier)

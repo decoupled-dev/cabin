@@ -53,3 +53,29 @@ sealed interface CabinRecentTaskAction {
  * locale puts the driving zone on the right.
  */
 enum class CabinDriverSide { Left, Right }
+
+/**
+ * One home-screen widget slot.
+ *
+ * @param span columns the card takes in the widget host, at least 1
+ * @param available false when the providing app is disabled or not
+ *   distraction-optimized for the current state; the card says so
+ */
+data class CabinWidget(
+    val id: String,
+    val label: String,
+    val span: Int = 1,
+    val available: Boolean = true,
+) {
+    init {
+        require(span >= 1) { "span must be at least 1" }
+    }
+}
+
+/** What the driver did in widget edit mode. All are `ParkedOnly`. */
+sealed interface CabinWidgetEditAction {
+    data class Add(val id: String) : CabinWidgetEditAction
+    data class Remove(val id: String) : CabinWidgetEditAction
+    data class MoveEarlier(val id: String) : CabinWidgetEditAction
+    data object Done : CabinWidgetEditAction
+}

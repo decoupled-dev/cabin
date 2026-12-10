@@ -186,4 +186,12 @@
     <string name="cabin_kit_projection_failed">Couldn\'t connect to %1$s</string>
     <string name="cabin_kit_projection_reconnect">Reconnect</string>
     <string name="cabin_kit_projection_open">Open %1$s</string>
+    <string name="cabin_kit_widget_unavailable">Widget not available</string>
+    <string name="cabin_kit_widget_remove">Remove %1$s</string>
+    <string name="cabin_kit_widget_add">Add %1$s</string>
+    <string name="cabin_kit_widget_move_earlier">Move %1$s earlier</string>
+    <string name="cabin_kit_widget_edit_placed">On home</string>
+    <string name="cabin_kit_widget_edit_available">Add widgets</string>
+    <string name="cabin_kit_widget_edit_done">Done</string>
+    <string name="cabin_kit_widget_edit_parked">Edit widgets when parked</string>
 </resources>

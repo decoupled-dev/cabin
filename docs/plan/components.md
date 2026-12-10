@@ -323,8 +323,8 @@ criticized; moving learned controls in an update is resented.
 | `CabinDrivingZone` | C V | Glance | Kit | 3 | Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive (`CabinDriverSide`, physical, not text direction). Apps never cover it. Views: `CabinDrivingZoneView`. |
 | `CabinDock` | C V | NavigateSimple | Kit | 2 | Pinned plus recents; editable when parked. |
 | `CabinAppGrid` and `CabinAppIcon` | C V | NavigateSimple | Kit | 3 | Apps blocked by terms of service or restrictions show greyed and say why. An app that is not distraction-optimized opens as OpenComplexApp. Views: `CabinAppGridView`, `CabinAppIconView`. |
-| `CabinWidgetHost` | C | NavigateSimple | Scaffold | 3 | Hosts app widgets as cards. |
-| `CabinWidgetEditMode` | C | ParkedOnly | Scaffold | 3 | Includes the picker. |
+| `CabinWidgetHost` | C | NavigateSimple | Kit | 3 | Hosts app widgets as cards on a column grid; unavailable widgets say so. |
+| `CabinWidgetEditMode` | C | ParkedOnly | Kit | 3 | Includes the picker (`CabinWidgetPicker`). Held while moving with a hint. |
 | `CabinRecentsSwitcher` | C | NavigateSimple | Kit | 3 | |
 | `CabinControlCenter` | C V | NavigateSimple | Kit | 2 | Pull-down quick controls; editable when parked. |
 | `CabinCalmMode` | C | Glance | Kit | 3 | Reduced screen: time, media line, next turn. |

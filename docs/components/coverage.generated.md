@@ -272,9 +272,9 @@ Planning status lives in [the component plan](../plan/components.md).
 | `launcher-scaffold` | launcher | scaffold | — | OpenComplexApp | compose |  |
 | `app-icon` | launcher | kit | — | OpenComplexApp | compose |  |
 | `recents-switcher` | launcher | kit | — | OpenComplexApp | compose |  |
-| `widget-host` | launcher | scaffold | — | NavigateSimple | compose |  |
-| `widget-picker` | launcher | scaffold | — | ParkedOnly | compose |  |
-| `widget-edit-mode` | launcher | scaffold | — | ParkedOnly | compose |  |
+| `widget-host` | launcher | kit | — | NavigateSimple | compose |  |
+| `widget-picker` | launcher | kit | — | ParkedOnly | compose |  |
+| `widget-edit-mode` | launcher | kit | — | ParkedOnly | compose |  |
 | `suggestion-card` | launcher | kit | — | Glance | compose |  |
 | `shortcut-tile` | launcher | scaffold | — | NavigateSimple | compose |  |
 | `home-template` | launcher | scaffold | — | Glance | compose |  |

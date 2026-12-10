@@ -11,6 +11,13 @@ Experimental APIs.
 
 ### Added
 
+- Launcher widgets: `CabinWidgetHost` (cards on a column grid, spans,
+  unavailable notice), `CabinWidgetPicker` and `CabinWidgetEditMode`
+  (remove, move earlier, add, done; `ParkedOnly`, held with a hint while
+  moving). Foundation `CabinWidget` and `CabinWidgetEditAction`. Replaces
+  the generated `CabinWidgetHost`, `CabinWidgetPicker` and
+  `CabinWidgetEditMode` scaffolds.
+
 - `CabinNavSearch` (voice first, typed search held while moving, recents,
   POI chips, empty state) and `CabinProjectionCard` /
   `CabinProjectionCardView` (projected surface while connected; status and
