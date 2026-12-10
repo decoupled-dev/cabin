@@ -11,6 +11,14 @@ Experimental APIs.
 
 ### Added
 
+- Driver assistance: `CabinAdasStatusChip` / `CabinAdasStatusChipView`
+  with one state vocabulary (`CabinAdasState`), `CabinAutomationStateBar`
+  / `CabinAutomationStateBarView`, `CabinAdasSettingsList` (one shallow
+  list plus a one-action personal profile), `CabinDriverAttentionAlert` /
+  `CabinDriverAttentionAlertView` (stage from the host; haptics from
+  Haptic up; sound is the host's) and `CabinCruiseStatus`. New foundation
+  package `adas`. Replaces the generated `CabinAdasStatusChip` scaffold.
+
 - Energy: `CabinRangeDisplay` / `CabinRangeDisplayView` (percent and
   distance together), `CabinFuelLevel` / `CabinFuelLevelView` (with the
   hybrid electric range), `CabinChargeSessionCard`, `CabinChargeLimitControl`

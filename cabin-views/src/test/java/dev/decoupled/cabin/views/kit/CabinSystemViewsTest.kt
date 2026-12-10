@@ -28,6 +28,10 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.foundation.adas.CabinAdasFeature
+import dev.decoupled.cabin.foundation.adas.CabinAdasState
+import dev.decoupled.cabin.foundation.adas.CabinAttentionStage
+import dev.decoupled.cabin.foundation.adas.CabinAutomationState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionAction
 import dev.decoupled.cabin.foundation.comms.CabinProjectionState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionStatus
@@ -390,5 +394,25 @@ class CabinSystemViewsTest {
         assertEquals("Fuel low 10%", fuel.titleText.toString())
         assertEquals(0.1f, fuel.barFraction, 0.001f)
         assertEquals("Fuel low, Fuel 10%, range 80 km", fuel.contentDescription.toString())
+    }
+
+    @Test
+    fun automationBarAndAttention_followTheState() {
+        val bar = show(CabinAutomationStateBarView(themed))
+        bar.bind(
+            CabinAutomationState(
+                listOf(
+                    CabinAdasFeature("lka", "Lane keeping", CabinAdasState.Active),
+                    CabinAdasFeature("bsm", "Blind spot", CabinAdasState.Off),
+                ),
+            ),
+        )
+        assertEquals(listOf("Lane keeping: Active"), bar.chips.map { it.text.toString() })
+        val alert = show(CabinDriverAttentionAlertView(themed))
+        assertEquals(View.GONE, alert.visibility)
+        alert.bind(CabinAttentionStage.Haptic, "Eyes on the road")
+        assertEquals(View.VISIBLE, alert.visibility)
+        alert.bind(CabinAttentionStage.None, "")
+        assertEquals(View.GONE, alert.visibility)
     }
 }

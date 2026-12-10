@@ -149,6 +149,95 @@ public final class dev/decoupled/cabin/foundation/CabinWindowSizeClass : java/la
 	public static fun values ()[Ldev/decoupled/cabin/foundation/CabinWindowSizeClass;
 }
 
+public final class dev/decoupled/cabin/foundation/adas/CabinAdasFeature {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/adas/CabinAdasState;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/adas/CabinAdasState;)Ldev/decoupled/cabin/foundation/adas/CabinAdasFeature;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/adas/CabinAdasFeature;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/adas/CabinAdasState;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/adas/CabinAdasFeature;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getState ()Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/adas/CabinAdasSetting {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun component4 ()Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/adas/CabinAdasSetting;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/adas/CabinAdasSetting;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/adas/CabinAdasSetting;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Ljava/lang/Boolean;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getState ()Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public final fun getWarning ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/adas/CabinAdasState : java/lang/Enum {
+	public static final field Active Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public static final field DriverOverride Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public static final field Enabled Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public static final field Error Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public static final field Off Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public static final field Unavailable Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+}
+
+public final class dev/decoupled/cabin/foundation/adas/CabinAttentionStage : java/lang/Enum {
+	public static final field Audible Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
+	public static final field Haptic Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
+	public static final field None Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
+	public static final field Visual Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
+}
+
+public final class dev/decoupled/cabin/foundation/adas/CabinAutomationState {
+	public fun <init> (Ljava/util/List;Z)V
+	public synthetic fun <init> (Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/util/List;Z)Ldev/decoupled/cabin/foundation/adas/CabinAutomationState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/adas/CabinAutomationState;Ljava/util/List;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/adas/CabinAutomationState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFeatures ()Ljava/util/List;
+	public final fun getHandsOnRequired ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/adas/CabinCruiseState {
+	public fun <init> (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;I)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()I
+	public final fun copy (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;I)Ldev/decoupled/cabin/foundation/adas/CabinCruiseState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/adas/CabinCruiseState;Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/adas/CabinCruiseState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGap ()Ljava/lang/Integer;
+	public final fun getGapMax ()I
+	public final fun getSetSpeedText ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getState ()Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/comms/CabinBluetoothDevice {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V

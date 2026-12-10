@@ -141,29 +141,6 @@ fun CabinAutoParkFlow(
 }
 
 /**
- * Experimental scaffold: ADAS status chip.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinAdasStatusChip(
-    state: CabinAdasStatusChipState = CabinAdasStatusChipState(),
-    onAction: (CabinAdasStatusChipAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "ADAS status chip" },
-        family = "adas",
-        testTag = "cabin_adas_status_chip",
-        interaction = CabinAdasStatusChipInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinAdasStatusChipAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Driver-attention indicator.
  * Restriction-aware; token-driven host. Not a production visual.
  */

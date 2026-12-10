@@ -147,7 +147,6 @@ public final class dev/decoupled/cabin/compose/action/CabinActionScaffold_genera
 
 public final class dev/decoupled/cabin/compose/adas/CabinAdasScaffold_generatedKt {
 	public static final fun CabinAccControls (Ldev/decoupled/cabin/foundation/components/adas/CabinAccControlsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinAdasStatusChip (Ldev/decoupled/cabin/foundation/components/adas/CabinAdasStatusChipState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinAutoParkFlow (Ldev/decoupled/cabin/foundation/components/adas/CabinAutoParkFlowState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinBlindSpotAlert (Ldev/decoupled/cabin/foundation/components/adas/CabinBlindSpotAlertState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinCameraView (Ldev/decoupled/cabin/foundation/components/adas/CabinCameraViewState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -308,6 +307,14 @@ public final class dev/decoupled/cabin/compose/kit/CabinActiveColors {
 	public final fun getIndicator-0d7_KjU ()J
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinAdasKitKt {
+	public static final fun CabinAdasSettingsList (Ljava/util/List;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinAdasStatusChip (Ldev/decoupled/cabin/foundation/adas/CabinAdasFeature;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinAutomationStateBar (Ldev/decoupled/cabin/foundation/adas/CabinAutomationState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinCruiseStatus (Ldev/decoupled/cabin/foundation/adas/CabinCruiseState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinDriverAttentionAlert (Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinAppBarAction {
@@ -1173,6 +1180,13 @@ public final class dev/decoupled/cabin/compose/kit/CabinZoneMetrics {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/CabinZoneMetrics;
 	public final fun getDrivingZoneWidth-D9Ej5fM ()F
 	public final fun getEntityIcon-D9Ej5fM ()F
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinAdasKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinAdasKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinBlockingKitKt {

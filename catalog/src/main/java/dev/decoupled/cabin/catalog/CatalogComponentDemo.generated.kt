@@ -31,7 +31,6 @@ import dev.decoupled.cabin.compose.action.CabinSafetyActionButton
 import dev.decoupled.cabin.compose.action.CabinSegmentedButton
 import dev.decoupled.cabin.compose.action.CabinSplitButton
 import dev.decoupled.cabin.compose.adas.CabinAccControls
-import dev.decoupled.cabin.compose.adas.CabinAdasStatusChip
 import dev.decoupled.cabin.compose.adas.CabinAutoParkFlow
 import dev.decoupled.cabin.compose.adas.CabinBlindSpotAlert
 import dev.decoupled.cabin.compose.adas.CabinCameraView
@@ -265,7 +264,6 @@ import dev.decoupled.cabin.foundation.components.action.CabinSafetyActionButtonS
 import dev.decoupled.cabin.foundation.components.action.CabinSegmentedButtonState
 import dev.decoupled.cabin.foundation.components.action.CabinSplitButtonState
 import dev.decoupled.cabin.foundation.components.adas.CabinAccControlsState
-import dev.decoupled.cabin.foundation.components.adas.CabinAdasStatusChipState
 import dev.decoupled.cabin.foundation.components.adas.CabinAutoParkFlowState
 import dev.decoupled.cabin.foundation.components.adas.CabinBlindSpotAlertState
 import dev.decoupled.cabin.foundation.components.adas.CabinCameraViewState
@@ -760,7 +758,6 @@ fun CatalogComponentDemo(
         "hitch-view" -> CabinHitchView(state = CabinHitchViewState(variant = variant.ifBlank { CabinHitchViewState().variant }, ui = ui), modifier = modifier)
         "parking-sensor" -> CabinParkingSensor(state = CabinParkingSensorState(variant = variant.ifBlank { CabinParkingSensorState().variant }, ui = ui), modifier = modifier)
         "auto-park-flow" -> CabinAutoParkFlow(state = CabinAutoParkFlowState(variant = variant.ifBlank { CabinAutoParkFlowState().variant }, ui = ui), modifier = modifier)
-        "adas-status-chip" -> CabinAdasStatusChip(state = CabinAdasStatusChipState(variant = variant.ifBlank { CabinAdasStatusChipState().variant }, ui = ui), modifier = modifier)
         "driver-attention" -> CabinDriverAttention(state = CabinDriverAttentionState(variant = variant.ifBlank { CabinDriverAttentionState().variant }, ui = ui), modifier = modifier)
         "acc-controls" -> CabinAccControls(state = CabinAccControlsState(variant = variant.ifBlank { CabinAccControlsState().variant }, ui = ui), modifier = modifier)
         "blind-spot-alert" -> CabinBlindSpotAlert(state = CabinBlindSpotAlertState(variant = variant.ifBlank { CabinBlindSpotAlertState().variant }, ui = ui), modifier = modifier)

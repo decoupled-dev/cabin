@@ -183,11 +183,11 @@ _RAW = """
 `CabinSparkline`|Energy and charging|C|Glance|4|||||Token-only trend line for cards (energy, range, trip) (screens track).
 `CabinTripChargePlanner`|Energy and charging|C|OpenComplexApp|4|||y||
 `CabinFuelLevel`|Energy and charging|C V|Glance|4|||||Combustion and hybrid parity, including the hybrid range breakdown. Views: `CabinFuelLevelView`.
-`CabinAdasStatusChip`|Driver assistance and cameras|C V|Glance|4|||y||One state vocabulary: off, enabled, active, driver override, error, unavailable.
-`CabinAutomationStateBar`|Driver assistance and cameras|C V|Glance|4|||||Persistent, identical on every screen.
+`CabinAdasStatusChip`|Driver assistance and cameras|C V|Glance|4|||||One state vocabulary: off, enabled, active, driver override, error, unavailable (`CabinAdasState`). Views: `CabinAdasStatusChipView`.
+`CabinAutomationStateBar`|Driver assistance and cameras|C V|Glance|4|||||Persistent, identical on every screen. Views: `CabinAutomationStateBarView`.
 `CabinAdasSettingsList`|Driver assistance and cameras|C|VehicleAdjust|4|||||All assistance and alert settings in one shallow list that shows what is on and off, generated from the enabled, state and warning property triples, with a one-action personal profile.
-`CabinDriverAttentionAlert`|Driver assistance and cameras|C V|Glance|4|||y||Escalates visual, then haptic, then audible through the alert policy in `cabin-compliance`.
-`CabinCruiseStatus`|Driver assistance and cameras|C|Glance|4|||y||Set speed and following gap.
+`CabinDriverAttentionAlert`|Driver assistance and cameras|C V|Glance|4|||||Escalates visual, then haptic, then audible. The stage comes from the host for now (`CabinAttentionStage`); the alert policy in `cabin-compliance` is a contract change awaiting review. Views: `CabinDriverAttentionAlertView`.
+`CabinCruiseStatus`|Driver assistance and cameras|C|Glance|4|||||Set speed and following gap.
 `CabinCameraView`|Driver assistance and cameras|C V|Glance|4|||y||Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant.
 `CabinParkingSensorOverlay`|Driver assistance and cameras|C|Glance|4|||y||
 `CabinHomeScaffold`|Launcher|C|Glance|3|CabinHomeSplitScreen||||Pinned driving zone plus card area. Slots are stable across updates; positions follow the driver side, not text direction.

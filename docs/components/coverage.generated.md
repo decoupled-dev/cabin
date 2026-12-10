@@ -318,7 +318,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `hitch-view` | adas | scaffold | — | Glance | compose |  |
 | `parking-sensor` | adas | scaffold | — | Glance | compose |  |
 | `auto-park-flow` | adas | scaffold | — | VehicleAdjust | compose |  |
-| `adas-status-chip` | adas | scaffold | — | Glance | compose |  |
+| `adas-status-chip` | adas | kit | — | Glance | compose |  |
 | `driver-attention` | adas | scaffold | — | Glance | compose |  |
 | `acc-controls` | adas | scaffold | — | VehicleAdjust | compose |  |
 | `blind-spot-alert` | adas | scaffold | — | Glance | compose |  |

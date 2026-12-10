@@ -332,7 +332,7 @@ view-selector|ViewSelector|adas|Camera view selector|NavigateSimple|compose||fal
 hitch-view|HitchView|adas|Hitch / trailer view|Glance|compose||false|false|compose
 parking-sensor|ParkingSensor|adas|Parking sensor|Glance|compose||false|false|compose
 auto-park-flow|AutoParkFlow|adas|Auto-park flow|VehicleAdjust|compose||false|false|compose
-adas-status-chip|AdasStatusChip|adas|ADAS status chip|Glance|compose||false|false|compose
+adas-status-chip|AdasStatusChip|adas|ADAS status chip|Glance|compose||false|kit|compose
 driver-attention|DriverAttention|adas|Driver-attention indicator|Glance|compose||false|false|compose
 acc-controls|AccControls|adas|Adaptive-cruise controls|VehicleAdjust|compose||false|false|compose
 blind-spot-alert|BlindSpotAlert|adas|Blind-spot alert|Glance|compose||false|false|compose

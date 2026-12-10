@@ -241,6 +241,14 @@ public final class dev/decoupled/cabin/views/kit/CabinActionSlotView$Action {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinAdasStatusChipView : android/widget/TextView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/adas/CabinAdasFeature;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinAlphaJumpView : android/widget/FrameLayout {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -346,6 +354,14 @@ public final class dev/decoupled/cabin/views/kit/CabinAppIconView : android/widg
 	public final fun isActive ()Z
 	public fun performClick ()Z
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinAutomationStateBarView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/adas/CabinAutomationState;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinBackButtonView : dev/decoupled/cabin/views/kit/CabinIconButtonView {
@@ -643,6 +659,14 @@ public final class dev/decoupled/cabin/views/kit/CabinDriveModeSelectorView : an
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun bind (Ldev/decoupled/cabin/foundation/vehicle/CabinDriveModeState;Lkotlin/jvm/functions/Function1;)V
 	public final fun getSegments ()Ldev/decoupled/cabin/views/kit/CabinSegmentedControlView;
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinDriverAttentionAlertView : android/widget/FrameLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;Ljava/lang/CharSequence;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinDrivingZoneView : android/widget/LinearLayout {

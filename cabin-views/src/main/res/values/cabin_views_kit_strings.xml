@@ -266,4 +266,17 @@
     <string name="cabin_views_kit_energy_flow_charging">Charger charging the battery</string>
     <string name="cabin_views_kit_consumption_average">Average %1$s</string>
     <string name="cabin_views_kit_fuel_header">%1$s %2$s</string>
+    <string name="cabin_views_kit_adas_off">Off</string>
+    <string name="cabin_views_kit_adas_enabled">Ready</string>
+    <string name="cabin_views_kit_adas_active">Active</string>
+    <string name="cabin_views_kit_adas_override">Override</string>
+    <string name="cabin_views_kit_adas_error">Fault</string>
+    <string name="cabin_views_kit_adas_unavailable">Unavailable</string>
+    <string name="cabin_views_kit_adas_chip">%1$s: %2$s</string>
+    <string name="cabin_views_kit_automation_hands_on">Hands on the wheel</string>
+    <string name="cabin_views_kit_automation_none">No assistance active</string>
+    <string name="cabin_views_kit_adas_settings_profile">Apply my assistance settings</string>
+    <string name="cabin_views_kit_attention_title">Watch the road</string>
+    <string name="cabin_views_kit_cruise_title">Cruise</string>
+    <string name="cabin_views_kit_cruise_gap">Gap %1$d of %2$d</string>
 </resources>
