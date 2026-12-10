@@ -24,7 +24,7 @@
   come from the locked safety tier (cabin.safety.*), never from a look. Day/night
   flips via values / values-night — not by forking widgets (ADR 0003, ADR 0006).
 
-  Other looks: ThemeOverlay.Cabin.Look.* in cabin_look_themes.generated.xml.
+  Other looks: ThemeOverlay.Cabin.Look.* in cabin_look_themes_generated.xml.
   The look-role items below must match tools/cabin_looks.py views_look_items()
   for "default"; tools/test_generate_cabin_tokens.py checks this.
 

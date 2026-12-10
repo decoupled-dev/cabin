@@ -150,7 +150,7 @@ Codegen (`tools/cabin_looks.py`) fails when:
 
 Outputs: `CabinLooks.generated.kt` (framework-free, `cabin-tokens`),
 `tokens/generated/cabin.looks.css`, and the Views look resources in
-`cabin-views/src/main/res/values{,-night}/cabin_look_*.generated.xml`
+`cabin-views/src/main/res/values{,-night}/cabin_look_*_generated.xml`
 (`ThemeOverlay.Cabin.Look.*`, see [Theme Kit](../adoption/theme-kit.md#looks)).
 `tools/generate_cabin_overlays.py` turns the same looks into AAOS OEM design
 token RROs under [`overlays/`](../../overlays/README.md).

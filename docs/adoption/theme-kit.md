@@ -60,7 +60,7 @@ Kotlin: `CabinThemes` (`lookOverlay(look)`), `CabinThemeResolver.resolveColors(c
 ## Looks
 
 The six looks from `tokens/cabin.tokens.json` are generated into
-`cabin-views/src/main/res/values{,-night}/cabin_look_*.generated.xml` by
+`cabin-views/src/main/res/values{,-night}/cabin_look_*_generated.xml` by
 `tools/generate_cabin_tokens.py`; `--check` guards them. Each
 `ThemeOverlay.Cabin.Look.*` inherits `ThemeOverlay.Cabin` and rebinds the look
 roles and corner radii. It cannot change warning, error or charging.

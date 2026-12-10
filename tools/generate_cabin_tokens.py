@@ -80,10 +80,10 @@ LOOKS_CSS_OUT = ROOT / "tokens" / "generated" / "cabin.looks.css"
 LOOKS_CSS_WWW_OUT = CSS_WWW_OUT.with_name("cabin.looks.css")
 VIEWS_RES_VALUES = ROOT / "cabin-views" / "src" / "main" / "res" / "values"
 VIEWS_RES_NIGHT = ROOT / "cabin-views" / "src" / "main" / "res" / "values-night"
-VIEWS_LOOK_COLORS_DAY = VIEWS_RES_VALUES / "cabin_look_colors.generated.xml"
-VIEWS_LOOK_COLORS_NIGHT = VIEWS_RES_NIGHT / "cabin_look_colors.generated.xml"
-VIEWS_LOOK_DIMENS = VIEWS_RES_VALUES / "cabin_look_dimens.generated.xml"
-VIEWS_LOOK_THEMES = VIEWS_RES_VALUES / "cabin_look_themes.generated.xml"
+VIEWS_LOOK_COLORS_DAY = VIEWS_RES_VALUES / "cabin_look_colors_generated.xml"
+VIEWS_LOOK_COLORS_NIGHT = VIEWS_RES_NIGHT / "cabin_look_colors_generated.xml"
+VIEWS_LOOK_DIMENS = VIEWS_RES_VALUES / "cabin_look_dimens_generated.xml"
+VIEWS_LOOK_THEMES = VIEWS_RES_VALUES / "cabin_look_themes_generated.xml"
 
 REQUIRED_NIGHT_LOCKS = ("warning", "error", "charging")
 LOCK_SAFETY = "safety-adjacent"
