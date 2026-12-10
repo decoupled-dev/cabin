@@ -140,6 +140,10 @@ object CabinKitDimens {
     /** Most tabs in one row, so each stays glanceable. */
     const val TABS_MAX: Int = 5
 
+    /** Level dots under a seat heat icon, and the gap between them. */
+    const val LEVEL_DOT: Float = 10f
+    val levelDotGap: Float = gapXs + 1f
+
     /** Controls in a bar (dock, climate bar). */
     val barControl: Float = control + gapSm
 

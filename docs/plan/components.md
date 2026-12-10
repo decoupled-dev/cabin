@@ -159,13 +159,13 @@ out vent aiming and temperature buried in menus.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinClimateBar` | C V | HvacQuick | Scaffold | 2 | Persistent strip: driver and passenger temperature at the corners, seat heat, defrost. Positions never move. Hostable as a Scalable UI decor panel. |
+| `CabinClimateBar` | C V | HvacQuick | Kit | 2 | Persistent strip: driver and passenger temperature at the corners, seat heat, defrost. Positions never move. Hostable as a Scalable UI decor panel. |
 | `CabinClimateTile` | C V | HvacPeek | Spec | done | |
 | `CabinZoneTemperature` | C V | HvacQuick | Kit | 2 | Plus and minus targets at least 76 dp (Polestar 3 was faulted for small ones). |
 | `CabinFanSelector` | C | HvacAdjust | Kit | done | |
 | `CabinClimateModeToggle` | C | HvacQuick | Kit | 3 | Add max A/C, eco and auto recirculation. |
-| `CabinDefrostControls` | C V | HvacQuick | Scaffold | 2 | Front, rear, max and mirror heat. Always allowed. |
-| `CabinSeatClimateControl` | C V | HvacQuick | Kit (C, heat only), New (V) | 3 | Heat and ventilation levels; steering-wheel heat. |
+| `CabinDefrostControls` | C V | HvacQuick | Kit | 2 | Front, rear, max and mirror heat. Always allowed. |
+| `CabinSeatClimateControl` | C V | HvacQuick | Kit (heat only) | 3 | Heat and ventilation levels; steering-wheel heat. |
 | `CabinAirflowSelector` | C | HvacAdjust | Scaffold | 3 | Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming. |
 | `CabinClimatePanel` | C V | HvacAdjust | Kit (C, screen), New (V) | 3 | Full panel as an overlay over any app. |
 | `CabinAirQualityCard` | C | Glance | Scaffold | 4 | |

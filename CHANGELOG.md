@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- Climate bar and defrost controls on both stacks: `CabinClimateBar` /
+  `CabinClimateBarView` (zones by physical side in every layout direction,
+  positions never move, panel-hostable) and `CabinDefrostControls` /
+  `CabinDefrostControlsView`. `CabinClimateState` gains optional
+  `maxDefrostOn` and `mirrorHeatOn`, with `ToggleMaxDefrost` and
+  `ToggleMirrorHeat` actions (exhaustive `when` over `CabinClimateAction`
+  needs the two new branches). New `CabinSeatHeatButtonView` and the
+  `MirrorHeat` icon.
+
 - Views twins for kit pieces Compose already had: `CabinPinFieldView`,
   `CabinNumericKeypadView`, `CabinDialPadView` (keys keep telephone order
   in right-to-left layouts), `CabinZoneTemperatureView`, `CabinDockView` and

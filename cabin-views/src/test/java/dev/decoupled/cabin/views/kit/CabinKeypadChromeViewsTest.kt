@@ -26,6 +26,7 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
+import dev.decoupled.cabin.foundation.hvac.CabinClimateState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
@@ -153,6 +154,59 @@ class CabinKeypadChromeViewsTest {
         val self = listOfNotNull(contentDescription?.toString())
         if (this !is ViewGroup) return self
         return self + (0 until childCount).flatMap { getChildAt(it).contentDescriptionTree() }
+    }
+
+    private fun climate(zones: List<CabinClimateZone>, max: Boolean? = null) = CabinClimateState(
+        zones = zones,
+        fanLevel = Signal.Value(2, 0L),
+        fanAuto = false,
+        acOn = true,
+        recirculationOn = false,
+        frontDefrostOn = true,
+        rearDefrostOn = false,
+        zonesSynced = false,
+        maxDefrostOn = max,
+    )
+
+    private val driver = CabinClimateZone("driver", "Driver", Signal.Value(21f, 0L), Signal.Value(2, 0L))
+    private val passenger = CabinClimateZone("passenger", "Passenger", Signal.Value(22f, 0L), Signal.Value(0, 0L))
+
+    @Test
+    fun defrost_showsOptionalControlsOnlyWhenTheVehicleHasThem() {
+        val view = show(CabinDefrostControlsView(themed), host(VehicleUiState.moving()))
+        val actions = mutableListOf<CabinClimateAction>()
+        view.bind(climate(listOf(driver)), { actions += it })
+        assertEquals(2, view.toggles.size)
+        assertTrue(view.toggles[0].checked)
+        view.bind(climate(listOf(driver), max = false), { actions += it })
+        assertEquals(3, view.toggles.size)
+        view.toggles[2].performClick() // HvacQuick: allowed while moving
+        assertEquals(listOf<CabinClimateAction>(CabinClimateAction.ToggleMaxDefrost), actions)
+    }
+
+    @Test
+    fun climateBar_keepsZonesAtTheirPhysicalSidesInRtl() {
+        val bar = show(CabinClimateBarView(themed).apply { layoutDirection = View.LAYOUT_DIRECTION_RTL })
+        bar.bind(climate(listOf(driver, passenger)), {})
+        val root = bar.rootView
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, 1920, 720)
+        val left = IntArray(2).also { bar.leftZone.first.getLocationInWindow(it) }[0]
+        val right = IntArray(2).also { bar.rightZone.first.getLocationInWindow(it) }[0]
+        assertTrue("driver temperature stays on the left", left < right)
+        assertEquals("Driver seat heat, level 2 of 3", bar.leftZone.second.contentDescription.toString())
+        assertTrue(bar.leftZone.second.isSelected)
+        assertFalse(bar.rightZone.second.isSelected)
+    }
+
+    @Test
+    fun climateBar_missingZoneKeepsItsSpace() {
+        val bar = show(CabinClimateBarView(themed))
+        bar.bind(climate(listOf(driver)), {})
+        assertEquals(View.INVISIBLE, (bar.rightZone.first.parent as View).visibility)
     }
 
     @Test

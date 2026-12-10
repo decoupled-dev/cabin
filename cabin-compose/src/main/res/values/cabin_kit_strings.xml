@@ -45,6 +45,8 @@
     <string name="cabin_kit_climate_recirculation">Recirc</string>
     <string name="cabin_kit_climate_front_defrost">Front</string>
     <string name="cabin_kit_climate_rear_defrost">Rear</string>
+    <string name="cabin_kit_climate_max_defrost">Max</string>
+    <string name="cabin_kit_climate_mirror_heat">Mirrors</string>
     <string name="cabin_kit_climate_sync">Sync</string>
     <string name="cabin_kit_climate_modes">Modes</string>
     <string name="cabin_kit_climate_seats">Seats</string>

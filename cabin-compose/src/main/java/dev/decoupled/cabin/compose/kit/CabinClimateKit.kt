@@ -19,16 +19,22 @@ package dev.decoupled.cabin.compose.kit
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compose.R
@@ -226,6 +232,115 @@ fun cabinClimateModes(state: CabinClimateState): List<CabinClimateModeItem> = li
         CabinClimateAction.ToggleRearDefrost,
     ),
 )
+
+/**
+ * Persistent climate strip, hostable as a Scalable UI decor panel: the
+ * first zone's temperature and seat heat at the left edge, the second
+ * zone's at the right, and [center] between them (defrost by default).
+ * Zones sit by physical side, so the bar keeps left-to-right order in every
+ * layout direction; put the zones in [CabinClimateState.zones] left first.
+ * Positions never move: a missing zone leaves its corner empty. Takes its
+ * size from its container and draws no window decoration of its own.
+ */
+@Composable
+fun CabinClimateBar(
+    state: CabinClimateState,
+    onAction: (CabinClimateAction) -> Unit,
+    modifier: Modifier = Modifier,
+    format: (Float) -> String = ::formatCelsius,
+    center: @Composable () -> Unit = { CabinDefrostControls(state, onAction) },
+) {
+    val left = state.zones.getOrNull(0)
+    val right = state.zones.getOrNull(1)
+    val direction = LocalLayoutDirection.current
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            modifier
+                .fillMaxWidth()
+                .height(CabinKitMetrics.barControl + CabinKitMetrics.gapMd),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (left != null) {
+                        CabinZoneTemperature(left, onAction, format = format)
+                        CabinSeatHeatButton(left, onAction)
+                    }
+                }
+                center()
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (right != null) {
+                        CabinSeatHeatButton(right, onAction)
+                        CabinZoneTemperature(right, onAction, format = format)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Defrost and demist row: front, rear, and max defrost and mirror heat when
+ * the vehicle has them (non-null in [state]). Single taps, gated as
+ * `HvacQuick`, so always allowed. Positions never move between states.
+ */
+@Composable
+fun CabinDefrostControls(
+    state: CabinClimateState,
+    onAction: (CabinClimateAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val items = buildList {
+        add(
+            CabinClimateModeItem(
+                CabinIcons.Defrost,
+                stringResource(R.string.cabin_kit_climate_front_defrost),
+                state.frontDefrostOn,
+                CabinClimateAction.ToggleFrontDefrost,
+            ),
+        )
+        add(
+            CabinClimateModeItem(
+                CabinIcons.RearDefrost,
+                stringResource(R.string.cabin_kit_climate_rear_defrost),
+                state.rearDefrostOn,
+                CabinClimateAction.ToggleRearDefrost,
+            ),
+        )
+        state.maxDefrostOn?.let {
+            add(
+                CabinClimateModeItem(
+                    CabinIcons.Defrost,
+                    stringResource(R.string.cabin_kit_climate_max_defrost),
+                    it,
+                    CabinClimateAction.ToggleMaxDefrost,
+                ),
+            )
+        }
+        state.mirrorHeatOn?.let {
+            add(
+                CabinClimateModeItem(
+                    CabinIcons.MirrorHeat,
+                    stringResource(R.string.cabin_kit_climate_mirror_heat),
+                    it,
+                    CabinClimateAction.ToggleMirrorHeat,
+                ),
+            )
+        }
+    }
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm)) {
+        items.forEach { item ->
+            CabinClimateModeToggle(item.icon, item.label, item.on, { onAction(item.action) })
+        }
+    }
+}
 
 /** One climate mode: icon, label, state and the action that toggles it. */
 data class CabinClimateModeItem(

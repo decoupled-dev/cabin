@@ -425,8 +425,30 @@ public abstract class dev/decoupled/cabin/views/kit/CabinChoiceView : android/wi
 	public final fun setLabel (Ljava/lang/CharSequence;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinClimateBarView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinClimateBarView;Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun getDefrost ()Ldev/decoupled/cabin/views/kit/CabinDefrostControlsView;
+	public final fun setCenter (Landroid/view/View;)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinClimateViewsKt {
 	public static final fun cabinFormatCelsius (F)Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinDefrostControlsView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinDialPadView : dev/decoupled/cabin/views/kit/KeyGridView {
@@ -683,6 +705,7 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field Lock I
 	public static final field Mic I
 	public static final field Minus I
+	public static final field MirrorHeat I
 	public static final field Music I
 	public static final field Navigation I
 	public static final field Next I
@@ -1059,6 +1082,18 @@ public final class dev/decoupled/cabin/views/kit/CabinSearchFieldView : dev/deco
 	public final fun bind (Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Ljava/lang/Integer;Lkotlin/jvm/functions/Function0;)V
 	public final fun bind (Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Ljava/lang/Integer;Lkotlin/jvm/functions/Function0;Ljava/lang/CharSequence;)V
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinSearchFieldView;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Ljava/lang/Integer;Lkotlin/jvm/functions/Function0;Ljava/lang/CharSequence;ILjava/lang/Object;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinSeatHeatButtonView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;)V
+	public fun getAccessibilityClassName ()Ljava/lang/CharSequence;
+	public final fun isActive ()Z
+	public fun performClick ()Z
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
 public class dev/decoupled/cabin/views/kit/CabinSectionHeaderView : android/widget/LinearLayout {

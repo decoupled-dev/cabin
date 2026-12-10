@@ -132,6 +132,8 @@ object CabinScreenSamples {
         CabinClimateAction.ToggleRecirculation -> state.copy(recirculationOn = !state.recirculationOn)
         CabinClimateAction.ToggleFrontDefrost -> state.copy(frontDefrostOn = !state.frontDefrostOn)
         CabinClimateAction.ToggleRearDefrost -> state.copy(rearDefrostOn = !state.rearDefrostOn)
+        CabinClimateAction.ToggleMaxDefrost -> state.copy(maxDefrostOn = state.maxDefrostOn?.not())
+        CabinClimateAction.ToggleMirrorHeat -> state.copy(mirrorHeatOn = state.mirrorHeatOn?.not())
         CabinClimateAction.ToggleSync -> state.copy(zonesSynced = !state.zonesSynced)
     }
 }

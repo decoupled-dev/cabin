@@ -405,7 +405,9 @@ public final class dev/decoupled/cabin/compose/kit/CabinChromeKitKt {
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinClimateKitKt {
+	public static final fun CabinClimateBar (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinClimateModeToggle (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinDefrostControls (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinFanButton (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinFanSelector (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSeatHeatButton-FJfuzF0 (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;FLandroidx/compose/runtime/Composer;II)V
@@ -525,6 +527,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getLock ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getMic ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getMinus ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getMirrorHeat ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getMusic ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getNavigation ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getNext ()Landroidx/compose/ui/graphics/vector/ImageVector;

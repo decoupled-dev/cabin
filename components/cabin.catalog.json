@@ -956,8 +956,8 @@
       ],
       "gate": "HvacQuick",
       "phase": "2",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -1041,8 +1041,8 @@
       ],
       "gate": "HvacQuick",
       "phase": "2",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -1060,7 +1060,7 @@
       "gate": "HvacQuick",
       "phase": "3",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": "heat only"
     },
     {

@@ -76,6 +76,7 @@ class CabinKitDimensParityTest {
         same(CabinKitDimens.EDIT_BADGE_ICON, CabinInputMetrics.editBadgeIcon, "editBadgeIcon")
         same(CabinKitDimens.DASH_STROKE, CabinInputMetrics.dashStroke, "dashStroke")
         same(CabinKitDimens.barControl, CabinKitMetrics.barControl, "barControl")
+        same(CabinKitDimens.LEVEL_DOT, CabinKitMetrics.levelDot, "levelDot")
         same(CabinKitDimens.SHEET_WIDTH, CabinLayoutMetrics.sheetWidth, "sheetWidth")
         same(CabinKitDimens.SHEET_HEIGHT, CabinLayoutMetrics.sheetHeight, "sheetHeight")
         same(CabinKitDimens.PIN_CELL_WIDTH, CabinInputMetrics.pinCellWidth, "pinCellWidth")

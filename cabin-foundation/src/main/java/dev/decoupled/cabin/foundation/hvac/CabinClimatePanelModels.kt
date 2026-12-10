@@ -49,6 +49,10 @@ data class CabinClimateState(
     val temperatureStepC: Float = 0.5f,
     val temperatureMinC: Float = 16f,
     val temperatureMaxC: Float = 28f,
+    /** Max defrost (front at full fan and heat); null when the vehicle has none. */
+    val maxDefrostOn: Boolean? = null,
+    /** Heated side mirrors; null when the vehicle has none. */
+    val mirrorHeatOn: Boolean? = null,
 )
 
 /** Climate actions; the host applies them to vehicle properties. */
@@ -61,5 +65,7 @@ sealed interface CabinClimateAction {
     data object ToggleRecirculation : CabinClimateAction
     data object ToggleFrontDefrost : CabinClimateAction
     data object ToggleRearDefrost : CabinClimateAction
+    data object ToggleMaxDefrost : CabinClimateAction
+    data object ToggleMirrorHeat : CabinClimateAction
     data object ToggleSync : CabinClimateAction
 }

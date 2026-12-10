@@ -157,6 +157,11 @@ object CabinIcons {
     @DrawableRes
     val Minus: Int = R.drawable.cabin_ic_minus
 
+    /** `CabinIcons.MirrorHeat` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val MirrorHeat: Int = R.drawable.cabin_ic_mirror_heat
+
     /** `CabinIcons.Music` from the Compose kit. */
     @JvmField
     @DrawableRes
