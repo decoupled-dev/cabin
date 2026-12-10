@@ -191,7 +191,7 @@ _RAW = """
 `CabinCameraView`|Driver assistance and cameras|C V|Glance|4|||y||Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant.
 `CabinParkingSensorOverlay`|Driver assistance and cameras|C|Glance|4|||y||
 `CabinHomeScaffold`|Launcher|C|Glance|3|CabinHomeSplitScreen|||H1 Split|Pinned driving zone plus card area. Slots are stable across updates.
-`CabinDrivingZone`|Launcher|C V|Glance|3|||||Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive. Apps never cover it.
+`CabinDrivingZone`|Launcher|C V|Glance|3|||||Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive (`CabinDriverSide`, physical, not text direction). Apps never cover it. Views: `CabinDrivingZoneView`.
 `CabinDock`|Launcher|C V|NavigateSimple|2|||||Pinned plus recents; editable when parked.
 `CabinAppGrid` and `CabinAppIcon`|Launcher|C V|NavigateSimple|3|||||Apps blocked by terms of service or restrictions show greyed and say why. An app that is not distraction-optimized opens as OpenComplexApp. Views: `CabinAppGridView`, `CabinAppIconView`.
 `CabinWidgetHost`|Launcher|C|NavigateSimple|3|||y||Hosts app widgets as cards.
@@ -204,7 +204,7 @@ _RAW = """
 `CabinPreference` family|Settings|C V|StatusDeepLinkSettings|1||CabinPreferenceCategory,CabinSwitchPreference,CabinPrimarySwitchPreference,CabinRadioPreference,CabinListPreference,CabinMultiSelectListPreference,CabinDropDownPreference,CabinEditTextPreference,CabinSeekBarPreference,CabinFooterPreference,CabinTwoActionPreference|||Parity with the car-ui-lib set: basic, category, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text). Every row takes an interaction, so each is UX-restrictable: blocked rows dim and show a lock with "Available when parked" (no restricted toast). Views: `Cabin*PreferenceView` classes in `views.kit`; the Views seek bar is the platform SeekBar tinted from the look.
 `CabinSettingsScaffold`|Settings|C V|NavigateSimple|3|||y||Two-pane menu and detail.
 `CabinSettingsSearch`|Settings|C|OpenKeyboard|3|||y||
-`CabinEntityHeader`|Settings|C V|Glance|3|||||App, device or profile header.
+`CabinEntityHeader`|Settings|C V|Glance|3|||||App, device or profile header. Views: `CabinEntityHeaderView`.
 `CabinUnitsSettings`|Settings|C|StatusDeepLinkSettings|4|||||Bound to the seven display-unit properties.
 `CabinProfileSwitcher`|Users and setup|C V|NavigateSimple|2|||||Includes the guest entry required by the CDD; "Add profile" is ParkedOnly (NO_SETUP).
 `CabinProfileCard`|Users and setup|C V|Glance|2||CabinProfileAvatar|||

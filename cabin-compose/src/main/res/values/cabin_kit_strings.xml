@@ -164,4 +164,6 @@
     <string name="cabin_kit_app_unavailable">Not available</string>
     <string name="cabin_kit_recents_dismiss">Close %1$s</string>
     <string name="cabin_kit_suggestion_dismiss">Dismiss suggestion</string>
+    <string name="cabin_kit_driving_speed">Speed %1$s %2$s</string>
+    <string name="cabin_kit_calm_mode">Calm mode</string>
 </resources>

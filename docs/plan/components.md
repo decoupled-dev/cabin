@@ -320,14 +320,14 @@ criticized; moving learned controls in an update is resented.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinHomeScaffold` | C | Glance | Kit (H1 Split) | 3 | Pinned driving zone plus card area. Slots are stable across updates. |
-| `CabinDrivingZone` | C V | Glance | New | 3 | Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive. Apps never cover it. |
+| `CabinDrivingZone` | C V | Glance | Kit | 3 | Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive (`CabinDriverSide`, physical, not text direction). Apps never cover it. Views: `CabinDrivingZoneView`. |
 | `CabinDock` | C V | NavigateSimple | Kit | 2 | Pinned plus recents; editable when parked. |
 | `CabinAppGrid` and `CabinAppIcon` | C V | NavigateSimple | Kit | 3 | Apps blocked by terms of service or restrictions show greyed and say why. An app that is not distraction-optimized opens as OpenComplexApp. Views: `CabinAppGridView`, `CabinAppIconView`. |
 | `CabinWidgetHost` | C | NavigateSimple | Scaffold | 3 | Hosts app widgets as cards. |
 | `CabinWidgetEditMode` | C | ParkedOnly | Scaffold | 3 | Includes the picker. |
 | `CabinRecentsSwitcher` | C | NavigateSimple | Kit | 3 | |
 | `CabinControlCenter` | C V | NavigateSimple | Kit | 2 | Pull-down quick controls; editable when parked. |
-| `CabinCalmMode` | C | Glance | New | 3 | Reduced screen: time, media line, next turn. |
+| `CabinCalmMode` | C | Glance | Kit | 3 | Reduced screen: time, media line, next turn. |
 | `CabinSuggestionCard` | C | NavigateSimple | Kit | 3 | What to do and why, with an optional dismiss. |
 | `CabinWallpaperPicker` | C | ParkedOnly | Scaffold | 5 | |
 
@@ -338,7 +338,7 @@ criticized; moving learned controls in an update is resented.
 | `CabinPreference` family | C V | StatusDeepLinkSettings | Kit | 1 | Parity with the car-ui-lib set: basic, category, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text). Every row takes an interaction, so each is UX-restrictable: blocked rows dim and show a lock with "Available when parked" (no restricted toast). Views: `Cabin*PreferenceView` classes in `views.kit`; the Views seek bar is the platform SeekBar tinted from the look. |
 | `CabinSettingsScaffold` | C V | NavigateSimple | Scaffold | 3 | Two-pane menu and detail. |
 | `CabinSettingsSearch` | C | OpenKeyboard | Scaffold | 3 | |
-| `CabinEntityHeader` | C V | Glance | New | 3 | App, device or profile header. |
+| `CabinEntityHeader` | C V | Glance | Kit | 3 | App, device or profile header. Views: `CabinEntityHeaderView`. |
 | `CabinUnitsSettings` | C | StatusDeepLinkSettings | New | 4 | Bound to the seven display-unit properties. |
 
 ### Users and setup

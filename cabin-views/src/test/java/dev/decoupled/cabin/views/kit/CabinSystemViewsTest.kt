@@ -27,6 +27,7 @@ import android.widget.FrameLayout
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.foundation.kit.CabinDriverSide
 import dev.decoupled.cabin.foundation.kit.CabinLauncherApp
 import dev.decoupled.cabin.foundation.media.CabinMediaSource
 import dev.decoupled.cabin.foundation.user.CabinKeyguardAction
@@ -248,5 +249,19 @@ class CabinSystemViewsTest {
         host.updateState(VehicleUiState.parked())
         video.performClick()
         assertEquals(listOf("maps", "video"), opened)
+    }
+
+    @Test
+    fun drivingZone_staysOnTheDriverSideInRtl() {
+        val zone = show(CabinDrivingZoneView(themed))
+        zone.layoutDirection = View.LAYOUT_DIRECTION_RTL
+        zone.bind("52", "km/h", CabinDriverSide.Left)
+        assertEquals("Speed 52 km/h", zone.speedDescription.toString())
+        assertEquals(android.view.Gravity.LEFT, zone.gravity and android.view.Gravity.HORIZONTAL_GRAVITY_MASK)
+        val header = show(CabinEntityHeaderView(themed))
+        header.bind("Pixel", "Connected")
+        assertEquals(View.GONE, header.leadingSlot.visibility)
+        header.leadingSlot.addView(View(themed))
+        assertEquals(View.VISIBLE, header.leadingSlot.visibility)
     }
 }

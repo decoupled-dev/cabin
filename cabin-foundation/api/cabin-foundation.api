@@ -10463,6 +10463,14 @@ public final class dev/decoupled/cabin/foundation/kit/CabinAlphaJumpKt {
 	public static final fun cabinAlphaBuckets (Ljava/util/List;)Ljava/util/List;
 }
 
+public final class dev/decoupled/cabin/foundation/kit/CabinDriverSide : java/lang/Enum {
+	public static final field Left Ldev/decoupled/cabin/foundation/kit/CabinDriverSide;
+	public static final field Right Ldev/decoupled/cabin/foundation/kit/CabinDriverSide;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinDriverSide;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/kit/CabinDriverSide;
+}
+
 public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field ALPHA_JUMP_COLUMNS I
 	public static final field APP_BAR_MAX_ACTIONS I
@@ -10480,8 +10488,10 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field DOCK_ICON F
 	public static final field DOCK_LABEL_GAP F
 	public static final field DOCK_SELECTED_PADDING F
+	public static final field DRIVING_ZONE_WIDTH F
 	public static final field EDIT_BADGE F
 	public static final field EDIT_BADGE_ICON F
+	public static final field ENTITY_ICON F
 	public static final field HAIRLINE F
 	public static final field HARD_KEY_FEEDBACK_WIDTH F
 	public static final field HOLD_FILL_ALPHA F

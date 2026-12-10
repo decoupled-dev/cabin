@@ -46,3 +46,10 @@ sealed interface CabinRecentTaskAction {
     data class Open(val id: String) : CabinRecentTaskAction
     data class Dismiss(val id: String) : CabinRecentTaskAction
 }
+
+/**
+ * Which side of the car the driver sits on. Driver-side UI mirrors with
+ * it, not with the text direction: a right-hand-drive car in an English
+ * locale puts the driving zone on the right.
+ */
+enum class CabinDriverSide { Left, Right }

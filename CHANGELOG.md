@@ -11,6 +11,11 @@ Experimental APIs.
 
 ### Added
 
+- `CabinDrivingZone` / `CabinDrivingZoneView` (speed, warning and
+  assistance slots on the driver's physical side, `CabinDriverSide`),
+  `CabinCalmMode` (time, media line, next turn) and `CabinEntityHeader` /
+  `CabinEntityHeaderView` for app, device and profile pages.
+
 - Launcher: `CabinAppGrid` and `CabinAppIcon` with Views twins
   `CabinAppGridView` and `CabinAppIconView` (an app that is not
   distraction-optimized opens as `OpenComplexApp`, so the engine greys it

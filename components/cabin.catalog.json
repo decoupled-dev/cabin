@@ -2509,8 +2509,8 @@
       ],
       "gate": "Glance",
       "phase": "3",
-      "compose": "New",
-      "views": "New",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -2625,7 +2625,7 @@
       ],
       "gate": "Glance",
       "phase": "3",
-      "compose": "New",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2736,8 +2736,8 @@
       ],
       "gate": "Glance",
       "phase": "3",
-      "compose": "New",
-      "views": "New",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {

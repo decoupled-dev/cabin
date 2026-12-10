@@ -160,6 +160,12 @@ object CabinKitDimens {
     /** Recents switcher card width. */
     const val RECENT_TASK_WIDTH: Float = 280f
 
+    /** Driving zone width. */
+    const val DRIVING_ZONE_WIDTH: Float = 240f
+
+    /** Entity header leading icon or avatar edge. */
+    const val ENTITY_ICON: Float = 72f
+
     /** Listening indicator box and bar width. */
     const val LISTENING_WIDTH: Float = 96f
     const val LISTENING_HEIGHT: Float = 48f

@@ -611,6 +611,18 @@ public final class dev/decoupled/cabin/views/kit/CabinDockView$Item {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinDrivingZoneView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
+	public final fun bind (Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ldev/decoupled/cabin/foundation/kit/CabinDriverSide;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinDrivingZoneView;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ldev/decoupled/cabin/foundation/kit/CabinDriverSide;ILjava/lang/Object;)V
+	public final fun getAssistanceSlot ()Landroid/widget/FrameLayout;
+	public final fun getWarningSlot ()Landroid/widget/FrameLayout;
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinDropDownPreferenceView : dev/decoupled/cabin/views/kit/CabinPreferenceRowView {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -634,6 +646,18 @@ public final class dev/decoupled/cabin/views/kit/CabinEditTextPreferenceView : d
 	public final fun bind (Ljava/lang/CharSequence;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;ILjava/lang/CharSequence;Ljava/lang/CharSequence;)V
 	public final fun bind (Ljava/lang/CharSequence;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;ILjava/lang/CharSequence;Ljava/lang/CharSequence;I)V
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinEditTextPreferenceView;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;ILjava/lang/CharSequence;Ljava/lang/CharSequence;IILjava/lang/Object;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinEntityHeaderView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/lang/CharSequence;)V
+	public final fun bind (Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinEntityHeaderView;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ILjava/lang/Object;)V
+	public final fun getActionsSlot ()Landroid/widget/LinearLayout;
+	public final fun getLeadingSlot ()Landroid/widget/FrameLayout;
 }
 
 public abstract class dev/decoupled/cabin/views/kit/CabinEntryFieldView : android/widget/LinearLayout {
