@@ -11,6 +11,9 @@ Experimental APIs.
 
 ### Added
 
+- `CabinButtonStyle.Outline` on both stacks: no fill, a 2 dp edge in the
+  look's outline color (`CabinKitDimens.OUTLINE_STROKE`).
+
 - Views labels follow the look's casing and tracking, as Compose `CabinLabel`
   does: new theme attrs `cabin_labelAllCaps` and `cabin_labelTracking`, bound
   by every look, apply to buttons, hold-to-confirm, multi-position selectors,

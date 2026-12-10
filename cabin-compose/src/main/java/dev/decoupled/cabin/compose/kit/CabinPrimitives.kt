@@ -165,6 +165,9 @@ enum class CabinButtonStyle {
 
     /** No fill; actions inside a pill group or toolbar. */
     Plain,
+
+    /** No fill with a visible edge; a secondary action beside a filled one. */
+    Outline,
 }
 
 /**
@@ -190,7 +193,7 @@ fun CabinButton(
     val (container, contentColor) = when (style) {
         CabinButtonStyle.Filled -> look.colors.primary to look.colors.onPrimary
         CabinButtonStyle.Tonal -> look.colors.surfaceHigh to look.colors.onSurface
-        CabinButtonStyle.Plain -> Color.Transparent to look.colors.onSurface
+        CabinButtonStyle.Plain, CabinButtonStyle.Outline -> Color.Transparent to look.colors.onSurface
     }
     Surface(
         onClick = onClick,
@@ -204,7 +207,14 @@ fun CabinButton(
         shape = shape,
         color = container,
         contentColor = if (enabled) contentColor else contentColor.copy(alpha = DisabledAlpha),
-        border = if (style == CabinButtonStyle.Tonal) look.edgeBorder() else null,
+        border = when (style) {
+            CabinButtonStyle.Tonal -> look.edgeBorder()
+            CabinButtonStyle.Outline -> BorderStroke(
+                CabinKitMetrics.outlineStroke,
+                if (enabled) look.colors.outline else look.colors.outline.copy(alpha = DisabledAlpha),
+            )
+            else -> null
+        },
     ) {
         Row(
             modifier = Modifier.padding(contentPadding),

@@ -44,6 +44,7 @@ class CabinKitDimensParityTest {
         same(CabinKitDimens.gapXl, CabinKitMetrics.gapXl, "gapXl")
         same(CabinKitDimens.TRACK_INSET, CabinKitMetrics.trackInset, "trackInset")
         same(CabinKitDimens.HAIRLINE, CabinKitMetrics.hairline, "hairline")
+        same(CabinKitDimens.OUTLINE_STROKE, CabinKitMetrics.outlineStroke, "outlineStroke")
         same(CabinKitDimens.iconSm, CabinKitMetrics.iconSm, "iconSm")
         same(CabinKitDimens.iconMd, CabinKitMetrics.iconMd, "iconMd")
         same(CabinKitDimens.ICON_LG, CabinKitMetrics.iconLg, "iconLg")

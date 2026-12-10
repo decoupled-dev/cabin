@@ -58,6 +58,9 @@ object CabinKitDimens {
     /** Panel edge for Line and Glass looks; list dividers. */
     const val HAIRLINE: Float = 1f
 
+    /** Edge of an outline button: heavier than a hairline so it reads at a glance. */
+    const val OUTLINE_STROKE: Float = 2f
+
     val iconSm: Float = CabinTokens.Size.Icon.status.dp
     val iconMd: Float = CabinTokens.Size.Icon.systemBar.dp
     const val ICON_LG: Float = 34f

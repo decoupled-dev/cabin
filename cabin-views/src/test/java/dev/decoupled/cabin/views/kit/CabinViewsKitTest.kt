@@ -95,6 +95,21 @@ class CabinViewsKitTest {
     }
 
     @Test
+    fun button_outlineStyleIsTransparentAndGated() {
+        val button = show(
+            CabinButtonView(themed).apply {
+                interaction = CabinInteraction.NavigateSimple
+                style = CabinButtonStyle.Outline
+                text = "Later"
+            },
+            parked,
+        )
+        assertTrue(button.isEnabled)
+        assertEquals(KitPalette(themed).colors.onSurface, button.currentTextColor)
+        assertTrue(button.height >= button.px(CabinKitDimens.touchMin))
+    }
+
+    @Test
     fun button_usesHostInstalledOnAncestor() {
         val button = show(CabinButtonView(themed).apply { interaction = CabinInteraction.NavigateSimple }, parked)
         assertTrue(button.isEnabled)

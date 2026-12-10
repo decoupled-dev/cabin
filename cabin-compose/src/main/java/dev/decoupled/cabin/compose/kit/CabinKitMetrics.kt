@@ -60,6 +60,9 @@ object CabinKitMetrics {
     /** Panel edge for Line and Glass looks. */
     val hairline: Dp = 1.dp
 
+    /** Edge of an outline button. */
+    val outlineStroke: Dp = 2.dp
+
     val iconSm: Dp = CabinTokens.Size.Icon.status.asDp
     val iconMd: Dp = CabinTokens.Size.Icon.systemBar.asDp
     val iconLg: Dp = 34.dp

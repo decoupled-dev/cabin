@@ -391,6 +391,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinBannerAction {
 
 public final class dev/decoupled/cabin/compose/kit/CabinButtonStyle : java/lang/Enum {
 	public static final field Filled Ldev/decoupled/cabin/compose/kit/CabinButtonStyle;
+	public static final field Outline Ldev/decoupled/cabin/compose/kit/CabinButtonStyle;
 	public static final field Plain Ldev/decoupled/cabin/compose/kit/CabinButtonStyle;
 	public static final field Tonal Ldev/decoupled/cabin/compose/kit/CabinButtonStyle;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
@@ -599,6 +600,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinKitMetrics {
 	public final fun getIconWell-D9Ej5fM ()F
 	public final fun getLevelDot-D9Ej5fM ()F
 	public final fun getListItemMin-D9Ej5fM ()F
+	public final fun getOutlineStroke-D9Ej5fM ()F
 	public final fun getProgressThick-D9Ej5fM ()F
 	public final fun getProgressThin-D9Ej5fM ()F
 	public final fun getSliderTrack-D9Ej5fM ()F

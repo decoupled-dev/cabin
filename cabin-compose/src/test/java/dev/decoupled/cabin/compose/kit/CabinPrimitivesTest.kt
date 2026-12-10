@@ -79,6 +79,23 @@ class CabinPrimitivesTest {
     }
 
     @Test
+    fun button_outline_firesAndMeetsTouchMinimum() {
+        var clicks = 0
+        setThemed(VehicleUiState.parked()) {
+            CabinButton(
+                onClick = { clicks++ },
+                interaction = CabinInteraction.NavigateSimple,
+                style = CabinButtonStyle.Outline,
+            ) { Text("Later") }
+        }
+        composeRule.onNodeWithText("Later")
+            .assertIsEnabled()
+            .assertHeightIsAtLeast(CabinKitMetrics.touchMin)
+            .performClick()
+        assertEquals(1, clicks)
+    }
+
+    @Test
     fun button_moving_staysInPlaceButIgnoresTaps() {
         var clicks = 0
         setThemed(VehicleUiState.moving()) {

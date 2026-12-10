@@ -41,7 +41,7 @@ Columns, separated by "|":
 from __future__ import annotations
 
 _RAW = """
-`CabinButton`|Actions and selection|C V|NavigateSimple|1|||y||Filled, tonal, outline and text styles. Both kits have filled, tonal and plain; outline pending. Views: `CabinButtonView`.
+`CabinButton`|Actions and selection|C V|NavigateSimple|1|||y||Filled, tonal, outline and text styles. Both kits have filled, tonal, plain and outline (a 2 dp outline-color edge, `CabinKitDimens.OUTLINE_STROKE`). Views: `CabinButtonView`.
 `CabinIconButton`|Actions and selection|C V|NavigateSimple|1|||||Icon sizes 44, 36 and 24 dp per Design for Driving. Views: `CabinIconButtonView` with settable button and icon size.
 `CabinToggleButton`|Actions and selection|C V|per use|1|||||State must be readable without color alone.
 `CabinSegmentedControl`|Actions and selection|C V|per use|1|||||Max five segments; replaces ButtonGroup.

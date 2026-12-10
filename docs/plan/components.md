@@ -75,7 +75,7 @@ SystemUI and car-ui-lib migrations need them.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinButton` | C V | NavigateSimple | Kit | 1 | Filled, tonal, outline and text styles. Both kits have filled, tonal and plain; outline pending. Views: `CabinButtonView`. |
+| `CabinButton` | C V | NavigateSimple | Kit | 1 | Filled, tonal, outline and text styles. Both kits have filled, tonal, plain and outline (a 2 dp outline-color edge, `CabinKitDimens.OUTLINE_STROKE`). Views: `CabinButtonView`. |
 | `CabinIconButton` | C V | NavigateSimple | Kit | 1 | Icon sizes 44, 36 and 24 dp per Design for Driving. Views: `CabinIconButtonView` with settable button and icon size. |
 | `CabinToggleButton` | C V | per use | Kit | 1 | State must be readable without color alone. |
 | `CabinSegmentedControl` | C V | per use | Kit | 1 | Max five segments; replaces ButtonGroup. |

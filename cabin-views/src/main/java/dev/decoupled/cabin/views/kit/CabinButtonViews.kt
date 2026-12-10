@@ -21,6 +21,7 @@ import android.graphics.Color
 import android.os.Build
 import android.util.AttributeSet
 import android.view.Gravity
+import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
@@ -46,13 +47,33 @@ enum class CabinButtonStyle {
 
     /** No fill; actions inside a toolbar or a row. */
     Plain,
+
+    /** No fill with a visible edge; a secondary action beside a filled one. */
+    Outline,
 }
 
 /** Container and content color for [style]. */
 private fun KitPalette.buttonColors(style: CabinButtonStyle): Pair<Int, Int> = when (style) {
     CabinButtonStyle.Filled -> colors.primary to colors.onPrimary
     CabinButtonStyle.Tonal -> look.surfaceContainerHigh to colors.onSurface
-    CabinButtonStyle.Plain -> Color.TRANSPARENT to colors.onSurface
+    CabinButtonStyle.Plain, CabinButtonStyle.Outline -> Color.TRANSPARENT to colors.onSurface
+}
+
+/** Edge color and width in px for [style], or null for none. */
+private fun View.buttonEdge(
+    palette: KitPalette,
+    style: CabinButtonStyle,
+    enabled: Boolean,
+): Pair<Int, Int>? {
+    val outline = palette.colors.outline
+    return when (style) {
+        CabinButtonStyle.Tonal -> outline to px(CabinKitDimens.HAIRLINE)
+        CabinButtonStyle.Outline -> {
+            val color = if (enabled) outline else withAlpha(outline, CabinKitDimens.DISABLED_ALPHA)
+            color to px(CabinKitDimens.OUTLINE_STROKE)
+        }
+        else -> null
+    }
 }
 
 /**
@@ -141,8 +162,8 @@ class CabinButtonView @JvmOverloads constructor(
         val palette = KitPalette(context)
         val (container, content) = palette.buttonColors(style)
         val corner = palette.shape.cornerControlPx
-        val edge = if (style == CabinButtonStyle.Tonal) palette.colors.outline else null
-        background = pressable(roundRect(container, corner, edge, if (edge != null) px(CabinKitDimens.HAIRLINE) else 0), content, corner)
+        val edge = buttonEdge(palette, style, isActive)
+        background = pressable(roundRect(container, corner, edge?.first, edge?.second ?: 0), content, corner)
         val active = isActive
         super.setEnabled(active)
         setTextColor(if (active) content else withAlpha(content, CabinKitDimens.DISABLED_ALPHA))
@@ -255,8 +276,8 @@ open class CabinIconButtonView @JvmOverloads constructor(
         val palette = KitPalette(context)
         val (container, content) = palette.buttonColors(style)
         val corner = palette.shape.cornerControlPx
-        val edge = if (style == CabinButtonStyle.Tonal) palette.colors.outline else null
-        background = pressable(roundRect(container, corner, edge, if (edge != null) px(CabinKitDimens.HAIRLINE) else 0), content, corner)
+        val edge = buttonEdge(palette, style, isActive)
+        background = pressable(roundRect(container, corner, edge?.first, edge?.second ?: 0), content, corner)
         val active = isActive
         super.setEnabled(active)
         val tint = if (active) content else withAlpha(content, CabinKitDimens.DISABLED_ALPHA)

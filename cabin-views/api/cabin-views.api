@@ -344,6 +344,7 @@ public final class dev/decoupled/cabin/views/kit/CabinBannerView : android/widge
 
 public final class dev/decoupled/cabin/views/kit/CabinButtonStyle : java/lang/Enum {
 	public static final field Filled Ldev/decoupled/cabin/views/kit/CabinButtonStyle;
+	public static final field Outline Ldev/decoupled/cabin/views/kit/CabinButtonStyle;
 	public static final field Plain Ldev/decoupled/cabin/views/kit/CabinButtonStyle;
 	public static final field Tonal Ldev/decoupled/cabin/views/kit/CabinButtonStyle;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
