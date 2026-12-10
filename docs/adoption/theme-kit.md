@@ -46,6 +46,7 @@ The look column mirrors Compose's `CabinLookTheme.toCabinColors()`.
 | `cabin_colorWarningContainer` / `ErrorContainer` / `ChargingContainer` | `cabin.safety.*` | New; locked |
 | `cabin_colorSuccess` / `Climate` / `MediaAccent` / `Scrim` / `Critical` / `AdasActive` / `Privacy` | `cabin_color_semantic_*` | Looks don't define these |
 | `cabin_shapeCornerLarge` / `Medium` / `Control` | look `shape.*` (dp) | New; control >= 999dp means pill |
+| `cabin_activeStyle` | look `style.activeStyle` | Integer: 0 tonal, 1 underline, 2 solid, 3 invert. Read with `CabinThemeResolver.resolveActiveStyle`; unset means tonal |
 
 Styles:
 

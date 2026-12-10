@@ -18,7 +18,9 @@ package dev.decoupled.cabin.views.kit
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.Gravity
@@ -48,6 +50,7 @@ internal class SelectionMarkView(context: Context, val kind: MarkKind) : View(co
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
+    private val clip = Path()
     private val palette = PaletteCache(this)
     private var checkIcon: android.graphics.drawable.Drawable? = null
 
@@ -83,21 +86,41 @@ internal class SelectionMarkView(context: Context, val kind: MarkKind) : View(co
         val stroke = px(CabinKitDimens.SELECTION_MARK_STROKE).toFloat()
         val on = p.colors.primary
         val off = p.look.onSurfaceVariant
+        // Checkbox and radio follow the look's active style, like the Compose marks.
+        val state = p.active(checked, Color.TRANSPARENT, off)
+        // Tonal, Solid and Invert fills carry the state alone; rest and Underline keep the outline.
+        val outlined = !checked || state.indicator != null
         rect.set(stroke / 2, stroke / 2, width - stroke / 2, height - stroke / 2)
         when (kind) {
             MarkKind.Checkbox -> {
                 val corner = px(CabinKitDimens.selectionMarkCorner).toFloat()
                 if (checked) {
                     paint.style = Paint.Style.FILL
-                    paint.color = on
+                    paint.color = state.container
                     canvas.drawRoundRect(rect, corner, corner, paint)
-                    val check = checkIcon ?: context.kitIcon(R.drawable.cabin_ic_check, p.colors.onPrimary).also { checkIcon = it }
+                    state.indicator?.let { bar ->
+                        canvas.save()
+                        clip.reset()
+                        clip.addRoundRect(rect, corner, corner, Path.Direction.CW)
+                        canvas.clipPath(clip)
+                        paint.color = bar
+                        canvas.drawRect(
+                            rect.left,
+                            rect.bottom - px(CabinKitDimens.activeIndicator),
+                            rect.right,
+                            rect.bottom,
+                            paint,
+                        )
+                        canvas.restore()
+                    }
+                    val check = checkIcon ?: context.kitIcon(R.drawable.cabin_ic_check, state.content).also { checkIcon = it }
                     val icon = px(CabinKitDimens.iconSm)
                     val left = (width - icon) / 2
                     val top = (height - icon) / 2
                     check.setBounds(left, top, left + icon, top + icon)
                     check.draw(canvas)
-                } else {
+                }
+                if (outlined) {
                     paint.style = Paint.Style.STROKE
                     paint.strokeWidth = stroke
                     paint.color = off
@@ -105,13 +128,19 @@ internal class SelectionMarkView(context: Context, val kind: MarkKind) : View(co
                 }
             }
             MarkKind.Radio -> {
-                paint.style = Paint.Style.STROKE
-                paint.strokeWidth = stroke
-                paint.color = if (checked) on else off
-                canvas.drawOval(rect, paint)
                 if (checked) {
                     paint.style = Paint.Style.FILL
+                    paint.color = state.container
+                    canvas.drawOval(rect, paint)
+                    // No room for a bar in a circle: in Underline the dot takes the accent.
+                    paint.color = state.indicator ?: state.content
                     canvas.drawCircle(width / 2f, height / 2f, px(CabinKitDimens.selectionMarkDot) / 2f, paint)
+                }
+                if (outlined) {
+                    paint.style = Paint.Style.STROKE
+                    paint.strokeWidth = stroke
+                    paint.color = off
+                    canvas.drawOval(rect, paint)
                 }
             }
             MarkKind.Switch -> {

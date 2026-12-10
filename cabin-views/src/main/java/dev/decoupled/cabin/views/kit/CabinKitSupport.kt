@@ -20,10 +20,13 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorInt
@@ -32,6 +35,7 @@ import androidx.annotation.DrawableRes
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinActiveStyle
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinResolvedColors
 import dev.decoupled.cabin.views.theme.CabinResolvedLookColors
@@ -54,6 +58,54 @@ internal class KitPalette(context: Context) {
     val colors: CabinResolvedColors = CabinThemeResolver.resolveColors(context)
     val look: CabinResolvedLookColors = CabinThemeResolver.resolveLookColors(context)
     val shape: CabinResolvedShape = CabinThemeResolver.resolveShape(context)
+    val activeStyle: CabinActiveStyle = CabinThemeResolver.resolveActiveStyle(context)
+
+    /**
+     * Colors for a selected or on control in this look's active style, else
+     * the resting pair. Mirrors the Compose `cabinActiveColors`: Underline
+     * keeps a raised surface and adds a primary bar; the other styles fill
+     * with the primary container.
+     */
+    fun active(on: Boolean, @ColorInt restingContainer: Int, @ColorInt restingContent: Int): ActiveColors = when {
+        !on -> ActiveColors(restingContainer, restingContent, null)
+        activeStyle == CabinActiveStyle.Underline -> ActiveColors(
+            look.surfaceContainerHigh,
+            colors.onSurface,
+            colors.primary,
+        )
+        else -> ActiveColors(look.primaryContainer, look.onPrimaryContainer, null)
+    }
+}
+
+/** Container, content and optional bottom indicator bar for one control state. */
+internal data class ActiveColors(
+    @ColorInt val container: Int,
+    @ColorInt val content: Int,
+    @ColorInt val indicator: Int?,
+)
+
+/**
+ * Sets a rounded background in [colors]: the container, an optional
+ * hairline [edge], the indicator bar along the bottom (clipped to the
+ * corners), and a ripple in the content color when [pressable].
+ */
+internal fun View.setActiveBackground(
+    colors: ActiveColors,
+    cornerPx: Float,
+    @ColorInt edge: Int? = null,
+    pressable: Boolean = true,
+) {
+    val base = roundRect(colors.container, cornerPx, edge, if (edge != null) px(CabinKitDimens.HAIRLINE) else 0)
+    val content: Drawable = if (colors.indicator == null) {
+        base
+    } else {
+        LayerDrawable(arrayOf(base, ColorDrawable(colors.indicator))).apply {
+            setLayerGravity(1, Gravity.BOTTOM or Gravity.FILL_HORIZONTAL)
+            setLayerHeight(1, px(CabinKitDimens.activeIndicator))
+        }
+    }
+    background = if (pressable) pressable(content, colors.content, cornerPx) else content
+    clipToOutline = colors.indicator != null
 }
 
 /**

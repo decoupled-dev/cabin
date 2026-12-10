@@ -9778,6 +9778,7 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field TOAST_DURATION_MILLIS J
 	public static final field TOAST_MAX_WIDTH F
 	public static final field TRACK_INSET F
+	public final fun getActiveIndicator ()F
 	public final fun getAppBar ()F
 	public final fun getAppBarProgress ()F
 	public final fun getControl ()F

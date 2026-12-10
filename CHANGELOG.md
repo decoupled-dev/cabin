@@ -79,6 +79,18 @@ Experimental APIs.
 
 ### Fixed
 
+- Views selected and on states now follow the look's active style, as
+  Compose does: toggle button, segmented control, tabs, selected card and
+  list row, checkbox and radio marks fill with the primary container, and
+  the Underline look (Precision) draws a raised surface with a primary bar.
+  Before, Views filled them with solid primary in every look. New theme attr
+  `cabin_activeStyle`, bound by every look overlay, and
+  `CabinThemeResolver.resolveActiveStyle`.
+- `CabinHoldToConfirmButton` (Compose) no longer prints debug lines to
+  stdout, and now gives haptic feedback when the hold completes. New Cabin
+  rule CR009 bans `println`, `printStackTrace` and `System.out` in library
+  code.
+
 - Generated Views look resources are renamed from `cabin_look_*.generated.xml`
   to `cabin_look_*_generated.xml`. aapt2 in the AOSP toolchain rejects dots
   in resource file names, so `CabinViews` resources did not compile under

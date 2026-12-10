@@ -60,15 +60,13 @@ open class CabinPanelView @JvmOverloads constructor(
         orientation = VERTICAL
         val gapLg = px(CabinKitDimens.gapLg)
         setPadding(gapLg, gapLg, gapLg, gapLg)
-        paintPanel(selected = false, pressableOn = null)
+        paintPanel(selected = false, pressable = false)
     }
 
-    internal fun paintPanel(selected: Boolean, pressableOn: Int?) {
+    internal fun paintPanel(selected: Boolean, pressable: Boolean) {
         val p = KitPalette(context)
-        val fill = if (selected) p.look.primaryContainer else p.colors.surface
-        val corner = p.shape.cornerLargePx
-        val shape = roundRect(fill, corner, p.colors.outline, px(CabinKitDimens.HAIRLINE))
-        background = if (pressableOn != null) pressable(shape, pressableOn, corner) else shape
+        val colors = p.active(selected, p.colors.surface, p.colors.onSurface)
+        setActiveBackground(colors, p.shape.cornerLargePx, edge = p.colors.outline, pressable = pressable)
     }
 }
 
@@ -137,7 +135,7 @@ class CabinCardView @JvmOverloads constructor(
         if (gate == null) return
         val clickable = onClick != null
         val p = KitPalette(context)
-        paintPanel(chosen, if (clickable) p.colors.onSurface else null)
+        paintPanel(chosen, clickable)
         isClickable = clickable
         isFocusable = clickable
         if (clickable) CabinFocus.installRing(this, p.shape.cornerLargePx) else foreground = null
@@ -563,9 +561,9 @@ class CabinTabsView @JvmOverloads constructor(
         val active = isActive
         tabViews.forEachIndexed { index, tab ->
             val on = index == selectedIndex
-            val content = if (on) p.colors.onPrimary else p.look.onSurfaceVariant
-            val fill = if (on) p.colors.primary else Color.TRANSPARENT
-            tab.background = pressable(roundRect(fill, corner), content, corner)
+            val colors = p.active(on, Color.TRANSPARENT, p.look.onSurfaceVariant)
+            val content = colors.content
+            tab.setActiveBackground(colors, corner)
             tab.setTextColor(if (active) content else withAlpha(content, CabinKitDimens.DISABLED_ALPHA))
             tab.isSelected = on
             tab.isEnabled = active

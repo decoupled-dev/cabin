@@ -29,6 +29,7 @@ import android.widget.ToggleButton
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinLook
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
@@ -194,5 +195,21 @@ class CabinSelectionViewsTest {
             dev.decoupled.cabin.compliance.GateDisposition.Block
         override fun touchTargetMinDp(state: VehicleUiState) =
             dev.decoupled.cabin.compliance.CabinRestrictionEngine.Default.touchTargetMinDp(state)
+    }
+
+    @Test
+    fun activeStyle_followsTheLook() {
+        val tonal = KitPalette(CabinThemeResolver.wrap(activity, CabinLook.Quiet))
+        val on = tonal.active(true, 0, 0)
+        assertEquals(tonal.look.primaryContainer, on.container)
+        assertNull(on.indicator)
+        val underlineContext = CabinThemeResolver.wrap(activity, CabinLook.Precision)
+        val underline = KitPalette(underlineContext)
+        assertEquals(underline.colors.primary, underline.active(true, 0, 0).indicator)
+        assertEquals(underline.look.surfaceContainerHigh, underline.active(true, 0, 0).container)
+        val segmented = CabinSegmentedControlView(underlineContext)
+        segmented.bind(listOf("Off", "Low", "High"), 1, {}, CabinInteraction.HvacQuick)
+        assertTrue(segmented.segments[1].clipToOutline)
+        assertFalse(segmented.segments[0].clipToOutline)
     }
 }

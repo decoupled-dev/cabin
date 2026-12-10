@@ -287,10 +287,10 @@ class CabinListItemView @JvmOverloads constructor(
     }
 
     private fun refreshRow(p: KitPalette, alpha: Float) {
-        val content = if (selectedRow) p.look.onPrimaryContainer else p.colors.onSurface
+        val colors = p.active(selectedRow, Color.TRANSPARENT, p.colors.onSurface)
+        val content = colors.content
         val corner = p.shape.cornerMediumPx
-        val fill = if (selectedRow) p.look.primaryContainer else Color.TRANSPARENT
-        background = if (rowActivates) pressable(roundRect(fill, corner), content, corner) else roundRect(fill, corner)
+        setActiveBackground(colors, corner, pressable = rowActivates)
         isClickable = rowActivates
         isFocusable = rowActivates
         if (rowActivates) CabinFocus.installRing(this, corner) else foreground = null

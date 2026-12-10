@@ -314,6 +314,8 @@ def attrs_xml() -> str:
         lines.append(
             f'    <attr name="cabin_shapeCorner{suffix}" format="dimension|reference" />'
         )
+    lines.append("    <!-- Look active style: 0 tonal, 1 underline, 2 solid, 3 invert. -->")
+    lines.append('    <attr name="cabin_activeStyle" format="integer|reference" />')
     lines.append("</resources>")
     lines.append("")
     return "\n".join(lines)

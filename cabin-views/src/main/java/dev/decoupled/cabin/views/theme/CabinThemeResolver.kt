@@ -23,6 +23,7 @@ import android.view.ContextThemeWrapper
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
 import androidx.annotation.StyleRes
+import dev.decoupled.cabin.tokens.CabinActiveStyle
 import dev.decoupled.cabin.tokens.CabinColorScheme
 import dev.decoupled.cabin.tokens.CabinLook
 import dev.decoupled.cabin.tokens.CabinLookSpec
@@ -133,6 +134,30 @@ object CabinThemeResolver {
             controlIsPill = control / density >= CabinLookSpec.PILL_THRESHOLD_DP,
         )
     }
+
+    /**
+     * The look's active style (how selected and on states are drawn), from
+     * `cabin_activeStyle`. Tonal when the theme does not set it, as with an
+     * OEM theme written before the attr existed.
+     */
+    fun resolveActiveStyle(context: Context): CabinActiveStyle {
+        val typedValue = TypedValue()
+        val found = context.theme.resolveAttribute(CabinThemes.Attr.activeStyle, typedValue, true)
+        if (!found || typedValue.type !in TypedValue.TYPE_FIRST_INT..TypedValue.TYPE_LAST_INT) {
+            return CabinActiveStyle.Tonal
+        }
+        return when (typedValue.data) {
+            ActiveUnderline -> CabinActiveStyle.Underline
+            ActiveSolid -> CabinActiveStyle.Solid
+            ActiveInvert -> CabinActiveStyle.Invert
+            else -> CabinActiveStyle.Tonal
+        }
+    }
+
+    // cabin_activeStyle values, as tools/cabin_looks.py writes them.
+    private const val ActiveUnderline = 1
+    private const val ActiveSolid = 2
+    private const val ActiveInvert = 3
 
     /**
      * Wrap [base] with [themeResId] (typically [CabinThemes.ThemeCabin] or an overlay).

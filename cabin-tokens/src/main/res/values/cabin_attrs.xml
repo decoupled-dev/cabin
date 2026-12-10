@@ -51,4 +51,6 @@
     <attr name="cabin_shapeCornerLarge" format="dimension|reference" />
     <attr name="cabin_shapeCornerMedium" format="dimension|reference" />
     <attr name="cabin_shapeCornerControl" format="dimension|reference" />
+    <!-- Look active style: 0 tonal, 1 underline, 2 solid, 3 invert. -->
+    <attr name="cabin_activeStyle" format="integer|reference" />
 </resources>

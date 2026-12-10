@@ -37,6 +37,9 @@ object CabinKitDimens {
     /** Standard control height: touch minimum plus a small margin. */
     val control: Float = touchMin + gapSm
 
+    /** Bar under a selected control in the Underline active style. */
+    val activeIndicator: Float = gapXs
+
     /** Primary transport controls; also the narrowest tab. */
     val controlLarge: Float = control + gapMd - gapXs
 

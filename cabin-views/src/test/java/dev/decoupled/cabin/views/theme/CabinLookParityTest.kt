@@ -63,6 +63,7 @@ class CabinLookParityTest {
             CabinThemeResolver.resolveLookColors(theme),
         )
         assertEquals(CabinThemeResolver.resolveShape(look), CabinThemeResolver.resolveShape(theme))
+        assertEquals(CabinThemeResolver.resolveActiveStyle(look), CabinThemeResolver.resolveActiveStyle(theme))
     }
 
     @Test
@@ -141,6 +142,7 @@ class CabinLookParityTest {
         assertEquals("$look medium", spec.cornerMediumDp * density, shape.cornerMediumPx, EPSILON)
         assertEquals("$look control", spec.cornerControlDp * density, shape.cornerControlPx, EPSILON)
         assertEquals("$look pill", spec.controlIsPill, shape.controlIsPill)
+        assertEquals("$look active style", spec.activeStyle, CabinThemeResolver.resolveActiveStyle(context))
     }
 
     private companion object {

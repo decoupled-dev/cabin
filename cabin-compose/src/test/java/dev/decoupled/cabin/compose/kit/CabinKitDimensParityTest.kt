@@ -36,6 +36,7 @@ class CabinKitDimensParityTest {
         same(CabinKitDimens.control, CabinKitMetrics.control, "control")
         same(CabinKitDimens.controlInset, CabinKitMetrics.controlInset, "controlInset")
         same(CabinKitDimens.controlLarge, CabinKitMetrics.controlLarge, "controlLarge")
+        same(CabinKitDimens.activeIndicator, CabinKitMetrics.activeIndicator, "activeIndicator")
         same(CabinKitDimens.gapXs, CabinKitMetrics.gapXs, "gapXs")
         same(CabinKitDimens.gapSm, CabinKitMetrics.gapSm, "gapSm")
         same(CabinKitDimens.gapMd, CabinKitMetrics.gapMd, "gapMd")

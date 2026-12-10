@@ -73,6 +73,7 @@
         <item name="cabin_shapeCornerLarge">@dimen/cabin_look_default_corner_large</item>
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_default_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_default_corner_control</item>
+        <item name="cabin_activeStyle">@integer/cabin_look_default_active_style</item>
     </style>
 
     <!-- Default product theme: DayNight UiMode selects scheme resources. -->
@@ -120,6 +121,7 @@
         <item name="cabin_shapeCornerLarge">@dimen/cabin_look_default_corner_large</item>
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_default_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_default_corner_control</item>
+        <item name="cabin_activeStyle">@integer/cabin_look_default_active_style</item>
     </style>
 
     <!--

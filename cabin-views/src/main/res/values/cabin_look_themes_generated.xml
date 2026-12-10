@@ -51,6 +51,7 @@
         <item name="cabin_shapeCornerLarge">@dimen/cabin_look_quiet_corner_large</item>
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_quiet_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_quiet_corner_control</item>
+        <item name="cabin_activeStyle">@integer/cabin_look_quiet_active_style</item>
     </style>
 
     <!-- Precision -->
@@ -81,6 +82,7 @@
         <item name="cabin_shapeCornerLarge">@dimen/cabin_look_precision_corner_large</item>
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_precision_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_precision_corner_control</item>
+        <item name="cabin_activeStyle">@integer/cabin_look_precision_active_style</item>
     </style>
 
     <!-- Warm -->
@@ -111,6 +113,7 @@
         <item name="cabin_shapeCornerLarge">@dimen/cabin_look_warm_corner_large</item>
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_warm_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_warm_corner_control</item>
+        <item name="cabin_activeStyle">@integer/cabin_look_warm_active_style</item>
     </style>
 
     <!-- Glass -->
@@ -141,6 +144,7 @@
         <item name="cabin_shapeCornerLarge">@dimen/cabin_look_glass_corner_large</item>
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_glass_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_glass_corner_control</item>
+        <item name="cabin_activeStyle">@integer/cabin_look_glass_active_style</item>
     </style>
 
     <!-- Graphic -->
@@ -171,6 +175,7 @@
         <item name="cabin_shapeCornerLarge">@dimen/cabin_look_graphic_corner_large</item>
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_graphic_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_graphic_corner_control</item>
+        <item name="cabin_activeStyle">@integer/cabin_look_graphic_active_style</item>
     </style>
 
     <!-- Mono -->
@@ -201,5 +206,6 @@
         <item name="cabin_shapeCornerLarge">@dimen/cabin_look_mono_corner_large</item>
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_mono_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_mono_corner_control</item>
+        <item name="cabin_activeStyle">@integer/cabin_look_mono_active_style</item>
     </style>
 </resources>

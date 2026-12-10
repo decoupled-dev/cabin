@@ -438,6 +438,15 @@ VIEWS_SHAPE_ATTRS: tuple[tuple[str, str], ...] = (
     ("Control", "control"),
 )
 
+# cabin.look.<name>.style.activeStyle -> cabin_activeStyle integer. Same order
+# as the CabinActiveStyle enum in cabin-tokens; the Views resolver maps it back.
+VIEWS_ACTIVE_STYLE_VALUES: dict[str, int] = {"tonal": 0, "underline": 1, "solid": 2, "invert": 3}
+
+
+def look_integer_res(look: str, key: str) -> str:
+    return f"cabin_look_{look}_{key}"
+
+
 # New color attrs the looks introduce (the rest already exist in THEME_ATTRS).
 VIEWS_NEW_COLOR_ATTRS: tuple[str, ...] = (
     "Background",
@@ -535,7 +544,16 @@ def build_views_dimens(doc: dict) -> str:
         body.append(
             f'    <dimen name="{look_dimen_res("default", key)}">@dimen/{look_dimen_res(default, key)}</dimen>'
         )
-    return _xml_doc("Look corner radii.", body)
+    body.append("")
+    body.append("    <!-- Active (selected / on) style per look: 0 tonal, 1 underline, 2 solid, 3 invert. -->")
+    for name in LOOK_ORDER:
+        style = _val(looks[name]["style"]["activeStyle"])
+        body.append(f'    <integer name="{look_integer_res(name, "active_style")}">{VIEWS_ACTIVE_STYLE_VALUES[style]}</integer>')
+    body.append(
+        f'    <integer name="{look_integer_res("default", "active_style")}">'
+        f'@integer/{look_integer_res(default, "active_style")}</integer>'
+    )
+    return _xml_doc("Look corner radii and active style.", body)
 
 
 def views_look_items(look: str) -> list[tuple[str, str]]:
@@ -547,6 +565,7 @@ def views_look_items(look: str) -> list[tuple[str, str]]:
         items.append((f"cabin_color{suffix}", f"@color/{safety_color_res(role)}"))
     for suffix, key in VIEWS_SHAPE_ATTRS:
         items.append((f"cabin_shapeCorner{suffix}", f"@dimen/{look_dimen_res(look, key)}"))
+    items.append(("cabin_activeStyle", f"@integer/{look_integer_res(look, 'active_style')}"))
     return items
 
 

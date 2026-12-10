@@ -14,7 +14,7 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 -->
-<!-- GENERATED from tokens/cabin.tokens.json by tools/generate_cabin_tokens.py. Look corner radii. Do not edit. -->
+<!-- GENERATED from tokens/cabin.tokens.json by tools/generate_cabin_tokens.py. Look corner radii and active style. Do not edit. -->
 <resources>
     <!-- Corner radii per look; >= 999dp means fully rounded (pill). -->
     <dimen name="cabin_look_quiet_corner_large">28dp</dimen>
@@ -40,4 +40,13 @@
     <dimen name="cabin_look_default_corner_large">@dimen/cabin_look_quiet_corner_large</dimen>
     <dimen name="cabin_look_default_corner_medium">@dimen/cabin_look_quiet_corner_medium</dimen>
     <dimen name="cabin_look_default_corner_control">@dimen/cabin_look_quiet_corner_control</dimen>
+
+    <!-- Active (selected / on) style per look: 0 tonal, 1 underline, 2 solid, 3 invert. -->
+    <integer name="cabin_look_quiet_active_style">0</integer>
+    <integer name="cabin_look_precision_active_style">1</integer>
+    <integer name="cabin_look_warm_active_style">0</integer>
+    <integer name="cabin_look_glass_active_style">0</integer>
+    <integer name="cabin_look_graphic_active_style">2</integer>
+    <integer name="cabin_look_mono_active_style">3</integer>
+    <integer name="cabin_look_default_active_style">@integer/cabin_look_quiet_active_style</integer>
 </resources>
