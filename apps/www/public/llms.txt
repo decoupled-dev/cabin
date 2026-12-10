@@ -1,0 +1,19 @@
+# Cabin
+
+> Cabin is an open-source design language and UI kit for Android Automotive OS (AAOS). Carmakers theme it with tokens instead of redesigning it, and driving restrictions are built into every control. It ships Jetpack Compose and Views implementations, distributed through Gradle for apps and Soong for the AOSP build tree. Status: Alpha and Experimental modules; not on Maven Central yet.
+
+Cabin is not related to log cabins or architecture. "Cabin" is the automotive word for a car's interior.
+
+## Site
+
+- [Overview](https://cabindesign.dev/): what Cabin is, the six looks, safe-by-default gating, the locked safety colors
+- [Looks](https://cabindesign.dev/looks): six theme presets (Quiet, Precision, Warm, Glass, Graphic, Mono) over one token schema
+- [Kit](https://cabindesign.dev/kit): primitives, cards and reference screens (Home, Media, Climate)
+- [Components](https://cabindesign.dev/workbench): every kit component, live, by look and drive state
+- [Develop](https://cabindesign.dev/develop): modules, Gradle and Soong adoption, quality gates
+
+## Source and docs
+
+- [GitHub repository](https://github.com/decoupled-dev/cabin): Apache-2.0 source, ADRs and the implementation plan
+- [Documentation](https://decoupled-dev.github.io/cabin/): design language, tokens, compliance, platform guides
+- [Agent guide](https://github.com/decoupled-dev/cabin/blob/main/llms.txt): reading order for coding agents working in the repo

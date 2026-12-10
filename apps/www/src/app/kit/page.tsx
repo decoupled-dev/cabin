@@ -3,7 +3,8 @@ import { KitGallery } from "@/components/kit-gallery";
 import { PageHead } from "@/components/section";
 
 export const metadata: Metadata = {
-  title: "Kit",
+  title: "UI kit: primitives, cards and screens",
+  alternates: { canonical: "/kit" },
   description:
     "The Cabin UI kit in three tiers: primitives, cards and reference screens. Compose on Material 3, gated by the Restriction Engine, themed by the look presets.",
 };

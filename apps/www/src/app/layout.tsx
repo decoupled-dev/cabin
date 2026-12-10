@@ -13,6 +13,7 @@ import {
 import { SchemeProvider } from "@/components/scheme-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteRail } from "@/components/site-rail";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 /*
@@ -52,20 +53,41 @@ const fontVars = [hanken, manrope, plexMono, plex, jakarta, figtree, grotesk, in
   .map((f) => f.variable)
   .join(" ");
 
+const TITLE = "Cabin: an open-source design system for Android Automotive";
+const DESCRIPTION =
+  "Cabin is an open-source design language and UI kit for Android Automotive OS (AAOS). Carmakers theme it with tokens instead of redesigning it, and driving restrictions are built into every control. Jetpack Compose and Views.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Cabin: the design language for Android Automotive",
-    template: "%s · Cabin",
+    default: TITLE,
+    template: "%s · Cabin for Android Automotive",
   },
-  description:
-    "Cabin is an open-source design language and UI kit for Android Automotive OS. Carmakers theme it with tokens instead of redesigning it, and driving restrictions are built into every control.",
-  metadataBase: new URL("https://cabindesign.dev"),
+  description: DESCRIPTION,
+  applicationName: "Cabin",
+  keywords: [
+    "Cabin",
+    "Android Automotive",
+    "AAOS",
+    "automotive design system",
+    "car UI kit",
+    "in-vehicle infotainment",
+    "Jetpack Compose",
+    "design tokens",
+    "driver distraction",
+    "car-ui-lib",
+  ],
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Cabin: the design language for Android Automotive",
+    title: TITLE,
     description:
-      "Open-source design language and UI kit for AAOS. Six looks over one token schema, Compose and Views, compliance built in.",
+      "Open-source design language and UI kit for Android Automotive OS. Six looks over one token schema, Compose and Views, driving restrictions built in.",
+    url: SITE_URL,
+    siteName: "Cabin",
     type: "website",
+    locale: "en_US",
   },
+  twitter: { card: "summary", title: TITLE },
 };
 
 /* Applies the stored scheme before first paint, so night visitors don't see a day flash. */

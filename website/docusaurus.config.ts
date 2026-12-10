@@ -12,7 +12,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Cabin',
   tagline:
-    'Open-source AAOS design language and dual UI kit — Compose + Views, compliance-first.',
+    'Open-source design system for Android Automotive OS (AAOS): one design language, Jetpack Compose and Views UI kits, driving restrictions built in.',
   favicon: 'img/favicon.svg',
 
   url: 'https://decoupled-dev.github.io',
@@ -83,6 +83,13 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/social-card.svg',
+    metadata: [
+      {
+        name: 'keywords',
+        content:
+          'Cabin, Android Automotive, AAOS, automotive design system, car UI kit, Jetpack Compose, design tokens, driver distraction, SystemUI, Soong',
+      },
+    ],
     colorMode: {
       defaultMode: 'light',
       respectPrefersColorScheme: true,
@@ -134,6 +141,11 @@ const config: Config = {
           position: 'left',
         },
         {
+          href: 'https://cabindesign.dev',
+          label: 'Site',
+          position: 'right',
+        },
+        {
           href: 'https://github.com/decoupled-dev/cabin',
           label: 'GitHub',
           position: 'right',
@@ -166,6 +178,7 @@ const config: Config = {
           items: [
             {label: 'Roadmap', to: '/docs/roadmap'},
             {label: 'Site plan', to: '/docs/website/site-plan'},
+            {label: 'Site', href: 'https://cabindesign.dev'},
             {label: 'GitHub', href: 'https://github.com/decoupled-dev/cabin'},
             {
               label: 'Apache 2.0',

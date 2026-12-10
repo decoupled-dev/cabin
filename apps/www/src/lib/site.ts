@@ -1,3 +1,5 @@
+/** Canonical origin of the marketing site. */
+export const SITE_URL = "https://cabindesign.dev";
 export const DOCS_URL = "https://decoupled-dev.github.io/cabin/";
 export const GITHUB_URL = "https://github.com/decoupled-dev/cabin";
 /** Catalog sample with the Showcase (look × day/night × drive state). Sample only. */

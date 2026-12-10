@@ -4,7 +4,8 @@ import { PageHead, Section, SectionHead } from "@/components/section";
 import { CATALOG_URL, DOCS_URL, GITHUB_URL, SKILLS_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Develop",
+  title: "Develop with Gradle or Soong",
+  alternates: { canonical: "/develop" },
   description:
     "Adopt Cabin one module at a time: Gradle for apps, Soong for SystemUI and the build tree. Module status, dependencies and quality gates.",
 };

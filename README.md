@@ -6,6 +6,8 @@ It targets OEMs, Tier-1 suppliers, and app developers who need a
 Material Design 3–class platform purpose-built for the vehicle cabin —
 not a phone UI stretched onto a bigger screen.
 
+Site: [cabindesign.dev](https://cabindesign.dev) · Docs: [decoupled-dev.github.io/cabin](https://decoupled-dev.github.io/cabin/)
+
 > **Library Alpha (in progress):** `cabin-tokens` + `cabin-compliance` +
 > `cabin-views` (Theme Kit + System/Status bar Views chrome). Compose Theme +
 > System/Status bars are **Experimental** (`cabin-compose`). Packaging /

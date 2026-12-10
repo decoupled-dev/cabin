@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Configurator, HeroBento, HomeShowcase, LockedSafety, SafetyGear } from "@/components/home-sections";
-import { GITHUB_URL } from "@/lib/site";
+import { DOCS_URL, GITHUB_URL, SITE_URL } from "@/lib/site";
 
 const SPECS: [string, string][] = [
   ["Toolkits", "Jetpack Compose on Material 3 · Android Views"],
@@ -15,9 +15,41 @@ const SPECS: [string, string][] = [
   ["Status", "Tokens, compliance, Views: Alpha. Compose, screens: Experimental"],
 ];
 
+/* Structured data so search engines read "Cabin" as software for Android Automotive, not a building. */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Cabin",
+      alternateName: ["Cabin design system", "Cabin for Android Automotive"],
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${SITE_URL}/#software`,
+      name: "Cabin",
+      description:
+        "Open-source design language and UI kit for Android Automotive OS (AAOS), with Jetpack Compose and Views implementations and driving restrictions built in.",
+      url: SITE_URL,
+      codeRepository: GITHUB_URL,
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      programmingLanguage: "Kotlin",
+      runtimePlatform: "Android Automotive OS",
+      keywords: "Android Automotive, AAOS, design system, UI kit, Jetpack Compose, design tokens",
+      sameAs: [GITHUB_URL, DOCS_URL],
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <HeroBento />
       <Configurator />
       <SafetyGear />

@@ -4,7 +4,8 @@ import { PageHead, Section, SectionHead } from "@/components/section";
 import { DEFAULT_LOOK, isLookId } from "@/lib/looks";
 
 export const metadata: Metadata = {
-  title: "Looks",
+  title: "Looks: six theme presets for car screens",
+  alternates: { canonical: "/looks" },
   description:
     "Six Cabin look presets over one token schema: Quiet, Precision, Warm, Glass, Graphic and Mono. Safety colors are locked across all of them.",
 };
