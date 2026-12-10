@@ -206,8 +206,8 @@ _RAW = """
 `CabinSettingsSearch`|Settings|C|OpenKeyboard|3|||y||
 `CabinEntityHeader`|Settings|C V|Glance|3|||||App, device or profile header.
 `CabinUnitsSettings`|Settings|C|StatusDeepLinkSettings|4|||||Bound to the seven display-unit properties.
-`CabinProfileSwitcher`|Users and setup|C V|NavigateSimple|2|||y||Includes the guest entry required by the CDD.
-`CabinProfileCard`|Users and setup|C V|Glance|2|||y||
+`CabinProfileSwitcher`|Users and setup|C V|NavigateSimple|2|||||Includes the guest entry required by the CDD; "Add profile" is ParkedOnly (NO_SETUP).
+`CabinProfileCard`|Users and setup|C V|Glance|2||CabinProfileAvatar|||
 `CabinKeyguard`|Users and setup|V|ParkedOnly|2|||y||PIN and pattern, with the passenger-display variant.
 `CabinSetupScaffold`|Users and setup|C V|ParkedOnly|5|||y||Onboarding, terms, account linking, privacy notice.
 `CabinPassengerScaffold`|Passenger and rear displays|C V|Glance|5|||y||Chrome for a passenger display; own occupant zone.

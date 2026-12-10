@@ -144,6 +144,10 @@ object CabinKitDimens {
     const val LEVEL_DOT: Float = 10f
     val levelDotGap: Float = gapXs + 1f
 
+    /** Profile avatar edges: in a card, and in the switcher. */
+    const val AVATAR: Float = 56f
+    const val AVATAR_LARGE: Float = 96f
+
     /** Listening indicator box and bar width. */
     const val LISTENING_WIDTH: Float = 96f
     const val LISTENING_HEIGHT: Float = 48f

@@ -548,6 +548,8 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getNavigation ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getNext ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getPause ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getPerson ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getPersonAdd ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getPhone ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getPlay ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getPlus ()Landroidx/compose/ui/graphics/vector/ImageVector;
@@ -885,6 +887,20 @@ public final class dev/decoupled/cabin/compose/kit/CabinPrivacyKitKt {
 	public static final fun CabinPrivacyChip (ZZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinProfileKitKt {
+	public static final fun CabinProfileAvatar-6a0pyJM (Ldev/decoupled/cabin/foundation/user/CabinProfile;Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)V
+	public static final fun CabinProfileCard (Ldev/decoupled/cabin/foundation/user/CabinProfile;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinProfileSwitcher (Ldev/decoupled/cabin/foundation/user/CabinProfileSwitcherState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinProfileMetrics {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/CabinProfileMetrics;
+	public final fun getAvatar-D9Ej5fM ()F
+	public final fun getAvatarLarge-D9Ej5fM ()F
+	public final fun getTile-D9Ej5fM ()F
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinRailItem {
 	public static final field $stable I
 	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;)V
@@ -1052,6 +1068,13 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNot
 	public fun <init> ()V
 	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinProfileKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinProfileKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function2;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt {
@@ -1521,9 +1544,7 @@ public final class dev/decoupled/cabin/compose/user/CabinUserScaffold_generatedK
 	public static final fun CabinOnboardingWizard (Ldev/decoupled/cabin/foundation/components/user/CabinOnboardingWizardState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinPinPatternPassword (Ldev/decoupled/cabin/foundation/components/user/CabinPinPatternPasswordState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinPrivacyNotice (Ldev/decoupled/cabin/foundation/components/user/CabinPrivacyNoticeState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinProfileCard (Ldev/decoupled/cabin/foundation/components/user/CabinProfileCardState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinProfileCreate (Ldev/decoupled/cabin/foundation/components/user/CabinProfileCreateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinProfileSwitcher (Ldev/decoupled/cabin/foundation/components/user/CabinProfileSwitcherState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/vehicle/CabinVehicleScaffold_generatedKt {

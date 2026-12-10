@@ -2769,8 +2769,8 @@
       ],
       "gate": "NavigateSimple",
       "phase": "2",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -2778,7 +2778,9 @@
       "symbols": [
         "CabinProfileCard"
       ],
-      "parts": [],
+      "parts": [
+        "CabinProfileAvatar"
+      ],
       "section": "Users and setup",
       "stacks": [
         "C",
@@ -2786,8 +2788,8 @@
       ],
       "gate": "Glance",
       "phase": "2",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {

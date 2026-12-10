@@ -293,8 +293,8 @@ Planning status lives in [the component plan](../plan/components.md).
 | `immersive-indicator` | systemui | scaffold | — | Glance | compose |  |
 | `privacy-indicators` | systemui | scaffold | — | Glance | compose |  |
 | `ecall-ui` | systemui | scaffold | — | VehicleAdjust | compose |  |
-| `profile-switcher` | user | scaffold | — | ParkedOnly | compose |  |
-| `profile-card` | user | scaffold | — | Glance | compose |  |
+| `profile-switcher` | user | kit | — | ParkedOnly | compose |  |
+| `profile-card` | user | kit | — | Glance | compose |  |
 | `profile-create` | user | scaffold | — | ParkedOnly | compose |  |
 | `pin-pattern-password` | user | scaffold | — | ParkedOnly | compose |  |
 | `biometric-prompt` | user | scaffold | — | ParkedOnly | compose |  |

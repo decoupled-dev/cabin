@@ -217,6 +217,16 @@ object CabinIcons {
     @DrawableRes
     val Pause: Int = R.drawable.cabin_ic_pause
 
+    /** `CabinIcons.Person` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val Person: Int = R.drawable.cabin_ic_person
+
+    /** `CabinIcons.PersonAdd` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val PersonAdd: Int = R.drawable.cabin_ic_person_add
+
     /** `CabinIcons.Phone` from the Compose kit. */
     @JvmField
     @DrawableRes

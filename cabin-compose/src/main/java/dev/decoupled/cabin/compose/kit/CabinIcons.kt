@@ -97,6 +97,10 @@ object CabinIcons {
             "M3 7h4l2-3h6l2 3h4v13H3zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z",
         )
     }
+    val Person: ImageVector by lazy { line("Person", "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0") }
+    val PersonAdd: ImageVector by lazy {
+        line("PersonAdd", "M10 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM2 21a8 8 0 0 1 14.5-4.5M19 14v6M16 17h6")
+    }
     val Thermometer: ImageVector by lazy { line("Thermometer", "M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0zM12 9v7") }
     val MicOff: ImageVector by lazy { line("MicOff", "M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18") }
     val CallEnd: ImageVector by lazy {

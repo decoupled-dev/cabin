@@ -345,8 +345,8 @@ criticized; moving learned controls in an update is resented.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinProfileSwitcher` | C V | NavigateSimple | Scaffold | 2 | Includes the guest entry required by the CDD. |
-| `CabinProfileCard` | C V | Glance | Scaffold | 2 | |
+| `CabinProfileSwitcher` | C V | NavigateSimple | Kit | 2 | Includes the guest entry required by the CDD; "Add profile" is ParkedOnly (NO_SETUP). |
+| `CabinProfileCard` | C V | Glance | Kit | 2 | |
 | `CabinKeyguard` | V | ParkedOnly | Scaffold | 2 | PIN and pattern, with the passenger-display variant. |
 | `CabinSetupScaffold` | C V | ParkedOnly | Scaffold | 5 | Onboarding, terms, account linking, privacy notice. |
 

@@ -33,6 +33,9 @@ import dev.decoupled.cabin.foundation.controls.CabinQuickControlAction
 import dev.decoupled.cabin.foundation.controls.CabinQuickControlKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
+import dev.decoupled.cabin.foundation.user.CabinProfile
+import dev.decoupled.cabin.foundation.user.CabinProfileAction
+import dev.decoupled.cabin.foundation.user.CabinProfileSwitcherState
 import dev.decoupled.cabin.foundation.voice.CabinVoicePhase
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -146,5 +149,26 @@ class CabinSystemControlsKitTest {
         composeRule.onNodeWithText("Wi-Fi").performClick()
         composeRule.onNodeWithText("Set up a phone").performClick()
         assertEquals(listOf<CabinQuickControlAction>(CabinQuickControlAction.Toggle("wifi", true)), actions)
+    }
+
+    @Test
+    fun profileSwitcher_guestEntrySwitchesToExistingGuest() {
+        val actions = mutableListOf<CabinProfileAction>()
+        val state = CabinProfileSwitcherState(
+            profiles = listOf(CabinProfile("10", "Alex Chen"), CabinProfile("12", "Guest", isGuest = true)),
+            currentId = "10",
+            canAddProfile = true,
+        )
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                CabinProfileSwitcher(state, { actions += it })
+                CabinProfileCard(CabinProfile("10", "Alex Chen"), subtitle = "Driver")
+            }
+        }
+        composeRule.onNodeWithContentDescription("Alex Chen, current profile").assertExists()
+        composeRule.onNodeWithContentDescription("Guest").performClick()
+        composeRule.onNodeWithContentDescription("Add profile").assertIsNotEnabled().performClick()
+        composeRule.onNodeWithText("Driver").assertExists()
+        assertEquals(listOf<CabinProfileAction>(CabinProfileAction.Switch("12")), actions)
     }
 }

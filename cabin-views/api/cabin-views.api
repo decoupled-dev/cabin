@@ -752,6 +752,8 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field NoPermission I
 	public static final field Offline I
 	public static final field Pause I
+	public static final field Person I
+	public static final field PersonAdd I
 	public static final field Phone I
 	public static final field PlanExpired I
 	public static final field Play I
@@ -1128,6 +1130,35 @@ public final class dev/decoupled/cabin/views/kit/CabinPrivacyChipView : android/
 	public fun getAccessibilityClassName ()Ljava/lang/CharSequence;
 	public final fun isActive ()Z
 	public fun performClick ()Z
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinProfileAvatarView : android/widget/FrameLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/user/CabinProfile;)V
+	public final fun getSizeDp ()F
+	public final fun setSizeDp (F)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinProfileCardView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/user/CabinProfile;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/user/CabinProfile;Ljava/lang/CharSequence;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinProfileCardView;Ldev/decoupled/cabin/foundation/user/CabinProfile;Ljava/lang/CharSequence;ILjava/lang/Object;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinProfileSwitcherView : android/widget/HorizontalScrollView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/user/CabinProfileSwitcherState;Lkotlin/jvm/functions/Function1;)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 

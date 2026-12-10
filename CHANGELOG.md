@@ -11,6 +11,14 @@ Experimental APIs.
 
 ### Added
 
+- Profiles on both stacks: `CabinProfileAvatar`, `CabinProfileCard` and
+  `CabinProfileSwitcher` (current profile marked, the CDD guest entry
+  always present, "Add profile" gated `ParkedOnly`), with Views twins.
+  Foundation `CabinProfile`, `CabinProfileSwitcherState`,
+  `CabinProfileAction` and `cabinInitials`; `Person` and `PersonAdd`
+  icons. Replaces the generated `CabinProfileSwitcher` and
+  `CabinProfileCard` scaffolds; their generated foundation models stay.
+
 - `CabinQuickControls` / `CabinQuickControlsView`: quick control rows in
   the style of car-qc-lib (switch, action, stepped level), each gated by
   its own interaction. Foundation `CabinQuickControl`,

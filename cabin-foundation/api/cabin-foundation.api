@@ -10131,6 +10131,8 @@ public final class dev/decoupled/cabin/foundation/kit/CabinAlphaJumpKt {
 public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field ALPHA_JUMP_COLUMNS I
 	public static final field APP_BAR_MAX_ACTIONS I
+	public static final field AVATAR F
+	public static final field AVATAR_LARGE F
 	public static final field BADGE F
 	public static final field BADGE_DOT F
 	public static final field DASH_LENGTH F
@@ -10426,6 +10428,70 @@ public final class dev/decoupled/cabin/foundation/notification/CabinNotification
 
 public final class dev/decoupled/cabin/foundation/notification/CabinNotificationModelsKt {
 	public static final field CabinHeadsUpMaxButtons I
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinProfile {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Z)Ldev/decoupled/cabin/foundation/user/CabinProfile;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/user/CabinProfile;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/user/CabinProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isGuest ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/user/CabinProfileAction {
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinProfileAction$AddProfile : dev/decoupled/cabin/foundation/user/CabinProfileAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/user/CabinProfileAction$AddProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinProfileAction$StartGuest : dev/decoupled/cabin/foundation/user/CabinProfileAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/user/CabinProfileAction$StartGuest;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinProfileAction$Switch : dev/decoupled/cabin/foundation/user/CabinProfileAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/user/CabinProfileAction$Switch;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/user/CabinProfileAction$Switch;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/user/CabinProfileAction$Switch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinProfileModelsKt {
+	public static final fun cabinInitials (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinProfileSwitcherState {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/util/List;Ljava/lang/String;Z)Ldev/decoupled/cabin/foundation/user/CabinProfileSwitcherState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/user/CabinProfileSwitcherState;Ljava/util/List;Ljava/lang/String;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/user/CabinProfileSwitcherState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCanAddProfile ()Z
+	public final fun getCurrentId ()Ljava/lang/String;
+	public final fun getProfiles ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class dev/decoupled/cabin/foundation/voice/CabinVoiceModelsKt {

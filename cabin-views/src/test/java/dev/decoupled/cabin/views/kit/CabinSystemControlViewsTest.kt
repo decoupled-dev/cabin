@@ -37,6 +37,9 @@ import dev.decoupled.cabin.foundation.controls.CabinQuickControlKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
+import dev.decoupled.cabin.foundation.user.CabinProfile
+import dev.decoupled.cabin.foundation.user.CabinProfileAction
+import dev.decoupled.cabin.foundation.user.CabinProfileSwitcherState
 import dev.decoupled.cabin.foundation.voice.CabinVoicePhase
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
@@ -206,5 +209,36 @@ class CabinSystemControlViewsTest {
         controls.rows[0].performClick()
         controls.rows[1].performClick() // ParkedOnly: held while moving
         assertEquals(listOf<CabinQuickControlAction>(CabinQuickControlAction.Toggle("wifi", false)), actions)
+    }
+
+    private val people = CabinProfileSwitcherState(
+        profiles = listOf(CabinProfile("10", "Alex Chen"), CabinProfile("11", "Sam Lee")),
+        currentId = "10",
+        canAddProfile = true,
+    )
+
+    @Test
+    fun profileSwitcher_guestAlwaysPresentAndAddWaitsForParked() {
+        val switcher = show(CabinProfileSwitcherView(themed), host(VehicleUiState.moving()))
+        val actions = mutableListOf<CabinProfileAction>()
+        switcher.bind(people, { actions += it })
+        assertEquals(4, switcher.tiles.size)
+        assertEquals("Alex Chen, current profile", switcher.tiles[0].contentDescription.toString())
+        switcher.tiles[1].performClick()
+        switcher.tiles[2].performClick()
+        switcher.tiles[3].performClick() // ParkedOnly: held while moving
+        assertEquals(listOf(CabinProfileAction.Switch("11"), CabinProfileAction.StartGuest), actions)
+    }
+
+    @Test
+    fun profileCard_initialsAndGuest() {
+        val avatar = show(CabinProfileAvatarView(themed))
+        avatar.bind(CabinProfile("10", "Alex Chen"))
+        assertEquals("AC", avatar.initialsText.toString())
+        avatar.bind(CabinProfile("12", "Guest", isGuest = true))
+        assertEquals("", avatar.initialsText.toString())
+        val card = show(CabinProfileCardView(themed))
+        card.bind(CabinProfile("10", "Alex Chen"), "Driver")
+        assertEquals("Alex Chen, Driver", card.contentDescription.toString())
     }
 }

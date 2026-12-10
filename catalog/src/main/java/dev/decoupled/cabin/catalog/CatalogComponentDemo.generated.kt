@@ -251,9 +251,7 @@ import dev.decoupled.cabin.compose.user.CabinFactoryResetConfirm
 import dev.decoupled.cabin.compose.user.CabinOnboardingWizard
 import dev.decoupled.cabin.compose.user.CabinPinPatternPassword
 import dev.decoupled.cabin.compose.user.CabinPrivacyNotice
-import dev.decoupled.cabin.compose.user.CabinProfileCard
 import dev.decoupled.cabin.compose.user.CabinProfileCreate
-import dev.decoupled.cabin.compose.user.CabinProfileSwitcher
 import dev.decoupled.cabin.compose.vehicle.CabinBattery12v
 import dev.decoupled.cabin.compose.vehicle.CabinChargePortDoor
 import dev.decoupled.cabin.compose.vehicle.CabinConfirmSafetyAction
@@ -541,9 +539,7 @@ import dev.decoupled.cabin.foundation.components.user.CabinFactoryResetConfirmSt
 import dev.decoupled.cabin.foundation.components.user.CabinOnboardingWizardState
 import dev.decoupled.cabin.foundation.components.user.CabinPinPatternPasswordState
 import dev.decoupled.cabin.foundation.components.user.CabinPrivacyNoticeState
-import dev.decoupled.cabin.foundation.components.user.CabinProfileCardState
 import dev.decoupled.cabin.foundation.components.user.CabinProfileCreateState
-import dev.decoupled.cabin.foundation.components.user.CabinProfileSwitcherState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinBattery12vState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinChargePortDoorState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinConfirmSafetyActionState
@@ -846,8 +842,6 @@ fun CatalogComponentDemo(
         "immersive-indicator" -> CabinImmersiveIndicator(state = CabinImmersiveIndicatorState(variant = variant.ifBlank { CabinImmersiveIndicatorState().variant }, ui = ui), modifier = modifier)
         "privacy-indicators" -> CabinPrivacyIndicators(state = CabinPrivacyIndicatorsState(variant = variant.ifBlank { CabinPrivacyIndicatorsState().variant }, ui = ui), modifier = modifier)
         "ecall-ui" -> CabinEcallUi(state = CabinEcallUiState(variant = variant.ifBlank { CabinEcallUiState().variant }, ui = ui), modifier = modifier)
-        "profile-switcher" -> CabinProfileSwitcher(state = CabinProfileSwitcherState(variant = variant.ifBlank { CabinProfileSwitcherState().variant }, ui = ui), modifier = modifier)
-        "profile-card" -> CabinProfileCard(state = CabinProfileCardState(variant = variant.ifBlank { CabinProfileCardState().variant }, ui = ui), modifier = modifier)
         "profile-create" -> CabinProfileCreate(state = CabinProfileCreateState(variant = variant.ifBlank { CabinProfileCreateState().variant }, ui = ui), modifier = modifier)
         "pin-pattern-password" -> CabinPinPatternPassword(state = CabinPinPatternPasswordState(variant = variant.ifBlank { CabinPinPatternPasswordState().variant }, ui = ui), modifier = modifier)
         "biometric-prompt" -> CabinBiometricPrompt(state = CabinBiometricPromptState(variant = variant.ifBlank { CabinBiometricPromptState().variant }, ui = ui), modifier = modifier)

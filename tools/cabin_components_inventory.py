@@ -307,8 +307,8 @@ display-mode-switcher|DisplayModeSwitcher|systemui|Display-mode switcher|Navigat
 immersive-indicator|ImmersiveIndicator|systemui|Immersive-mode indicator|Glance|compose||false|false|compose
 privacy-indicators|PrivacyIndicators|systemui|Privacy indicators|Glance|compose||false|false|compose
 ecall-ui|EcallUi|systemui|Emergency / eCall|VehicleAdjust|compose||false|false|compose
-profile-switcher|ProfileSwitcher|user|Profile switcher|ParkedOnly|compose||false|false|compose
-profile-card|ProfileCard|user|Profile card|Glance|compose||false|false|compose
+profile-switcher|ProfileSwitcher|user|Profile switcher|ParkedOnly|compose||false|kit|compose
+profile-card|ProfileCard|user|Profile card|Glance|compose||false|kit|compose
 profile-create|ProfileCreate|user|Profile creation|ParkedOnly|compose||false|false|compose
 pin-pattern-password|PinPatternPassword|user|PIN / pattern / password|ParkedOnly|compose||false|false|compose
 biometric-prompt|BiometricPrompt|user|Biometric prompt|ParkedOnly|compose||false|false|compose

@@ -103,4 +103,7 @@
     <string name="cabin_kit_privacy_mic">Microphone in use</string>
     <string name="cabin_kit_privacy_camera">Camera in use</string>
     <string name="cabin_kit_privacy_both">Microphone and camera in use</string>
+    <string name="cabin_kit_profile_guest">Guest</string>
+    <string name="cabin_kit_profile_add">Add profile</string>
+    <string name="cabin_kit_profile_current">%1$s, current profile</string>
 </resources>
