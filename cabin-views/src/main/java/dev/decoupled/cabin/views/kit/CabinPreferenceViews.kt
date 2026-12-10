@@ -18,7 +18,6 @@ package dev.decoupled.cabin.views.kit
 
 import android.app.Dialog
 import android.content.Context
-import android.content.res.ColorStateList
 import android.os.Build
 import android.text.InputFilter
 import android.text.TextUtils
@@ -44,7 +43,6 @@ import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import kotlin.math.roundToInt
 import dev.decoupled.cabin.tokens.R as TokensR
 
 // The CabinPreference family for Views: settings rows with car-ui-lib
@@ -539,23 +537,16 @@ class CabinSeekBarPreferenceView @JvmOverloads constructor(
     defStyleAttr: Int = 0,
 ) : LinearLayout(context, attrs, defStyleAttr) {
 
-    private val gate = KitGate(this) { refresh() }
     private val titleView = TextView(context)
     private val summaryView = TextView(context)
-    private val iconView = ImageView(context)
-    private val valueView = TextView(context)
 
-    /** The platform slider; exposed for tests. */
+    /** The inline slider. */
     @get:VisibleForTesting
-    internal val seekBar = SeekBar(context)
+    internal val slider = CabinSliderView(context)
 
-    private var interaction: CabinInteraction? = null
-    private var range: ClosedFloatingPointRange<Float> = 0f..1f
-    private var onValueChange: ((Float) -> Unit)? = null
-    private var onValueChangeFinished: (() -> Unit)? = null
-
-    @DrawableRes
-    private var iconRes = 0
+    /** The platform slider inside [slider]; exposed for tests. */
+    @get:VisibleForTesting
+    internal val seekBar: SeekBar get() = slider.seekBar
 
     init {
         orientation = VERTICAL
@@ -563,43 +554,20 @@ class CabinSeekBarPreferenceView @JvmOverloads constructor(
         val gapSm = px(CabinKitDimens.gapSm)
         setPadding(gapLg, gapSm, gapLg, gapSm)
         minimumHeight = px(CabinKitDimens.listItemMin)
+        val p = KitPalette(context)
         titleView.typeface = MediumTypeface
         titleView.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        titleView.setTextColor(p.colors.onSurface)
         summaryView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
-        valueView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
-        valueView.gravity = Gravity.END or Gravity.CENTER_VERTICAL
+        summaryView.setTextColor(p.look.onSurfaceVariant)
         listOf(titleView, summaryView).forEach {
             it.maxLines = PreferenceMaxLines
             it.ellipsize = TextUtils.TruncateAt.END
+            it.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         addView(titleView)
         addView(summaryView)
-        val track = LinearLayout(context).apply {
-            orientation = HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            minimumHeight = px(CabinKitDimens.touchMin)
-        }
-        val iconMd = px(CabinKitDimens.iconMd)
-        track.addView(iconView, LayoutParams(iconMd, iconMd).apply { marginEnd = gapLg })
-        track.addView(seekBar, LayoutParams(0, px(CabinKitDimens.touchMin), 1f))
-        track.addView(
-            valueView,
-            LayoutParams(px(CabinKitDimens.touchMin), LayoutParams.WRAP_CONTENT).apply { marginStart = gapSm },
-        )
-        iconView.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        addView(track, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
-        seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
-                if (fromUser && gate.allows(interaction)) onValueChange?.invoke(valueAt(progress))
-            }
-
-            override fun onStartTrackingTouch(bar: SeekBar) = Unit
-
-            override fun onStopTrackingTouch(bar: SeekBar) {
-                onValueChangeFinished?.invoke()
-            }
-        })
-        refresh()
+        addView(slider, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
     }
 
     /**
@@ -619,63 +587,20 @@ class CabinSeekBarPreferenceView @JvmOverloads constructor(
         valueText: CharSequence? = null,
         onValueChangeFinished: (() -> Unit)? = null,
     ) {
-        require(steps >= 0) { "steps must not be negative" }
-        require(valueRange.endInclusive > valueRange.start) { "valueRange must not be empty" }
         titleView.text = title
         summaryView.text = summary
         summaryView.visibility = if (summary == null) GONE else VISIBLE
-        valueView.text = valueText
-        valueView.visibility = if (valueText == null) GONE else VISIBLE
-        iconRes = icon
-        this.interaction = interaction
-        this.range = valueRange
-        this.onValueChange = onValueChange
-        this.onValueChangeFinished = onValueChangeFinished
-        seekBar.max = if (steps > 0) steps + 1 else ContinuousTicks
-        val fraction = ((value - valueRange.start) / (valueRange.endInclusive - valueRange.start)).coerceIn(0f, 1f)
-        seekBar.progress = (fraction * seekBar.max).roundToInt()
-        seekBar.contentDescription = title
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) seekBar.stateDescription = valueText
-        refresh()
+        slider.bind(value, onValueChange, interaction, title, valueRange, steps, icon, valueText, onValueChangeFinished)
+        val alpha = if (slider.isActive) 1f else CabinKitDimens.DISABLED_ALPHA
+        titleView.alpha = alpha
+        summaryView.alpha = alpha
     }
 
     /** Uses [host] instead of the nearest installed one. */
-    fun setCompliance(host: CabinComplianceHost?) = gate.setExplicit(host)
+    fun setCompliance(host: CabinComplianceHost?) = slider.setCompliance(host)
 
     /** True when the slider can move now. */
-    val isActive: Boolean get() = gate.allows(interaction)
-
-    override fun onAttachedToWindow() {
-        super.onAttachedToWindow()
-        gate.onAttached()
-    }
-
-    override fun onDetachedFromWindow() {
-        gate.onDetached()
-        super.onDetachedFromWindow()
-    }
-
-    private fun valueAt(progress: Int): Float =
-        range.start + (range.endInclusive - range.start) * progress / seekBar.max
-
-    private fun refresh() {
-        @Suppress("SENSELESS_COMPARISON")
-        if (gate == null) return
-        val p = KitPalette(context)
-        val active = isActive
-        val alpha = if (active) 1f else CabinKitDimens.DISABLED_ALPHA
-        val accent = if (active) p.colors.primary else p.look.onSurfaceMuted
-        titleView.setTextColor(p.colors.onSurface)
-        summaryView.setTextColor(p.look.onSurfaceVariant)
-        valueView.setTextColor(p.colors.onSurface)
-        listOf(titleView, summaryView, valueView, iconView).forEach { it.alpha = alpha }
-        iconView.visibility = if (iconRes == 0) GONE else VISIBLE
-        if (iconRes != 0) iconView.setImageDrawable(context.kitIcon(iconRes, p.look.onSurfaceVariant))
-        seekBar.progressTintList = ColorStateList.valueOf(accent)
-        seekBar.thumbTintList = ColorStateList.valueOf(accent)
-        seekBar.progressBackgroundTintList = ColorStateList.valueOf(p.look.surfaceContainerHigh)
-        seekBar.isEnabled = active
-    }
+    val isActive: Boolean get() = slider.isActive
 }
 
 // ---------------------------------------------------------------- footer
@@ -926,6 +851,3 @@ private fun CabinPreferenceRowView.showPreferenceDialog(
 
 /** Title and summary line limit in preference rows. */
 private const val PreferenceMaxLines = 2
-
-/** Slider resolution when no steps are set. */
-private const val ContinuousTicks = 1000

@@ -100,9 +100,9 @@ Planning status lives in [the component plan](../plan/components.md).
 | `numeric-keypad` | input | kit | — | OpenKeyboard | compose |  |
 | `dial-pad` | input | kit | — | OpenKeyboard | compose |  |
 | `rotary-text-entry` | input | scaffold | — | OpenKeyboard | compose |  |
-| `slider` | input | kit | scaffold | NavigateSimple | compose |  |
+| `slider` | input | kit | kit | NavigateSimple | compose |  |
 | `range-slider` | input | scaffold | — | NavigateSimple | compose |  |
-| `stepper` | input | kit | scaffold | NavigateSimple | compose |  |
+| `stepper` | input | kit | kit | NavigateSimple | compose |  |
 | `number-picker` | input | scaffold | — | NavigateSimple | compose |  |
 | `dial-knob` | input | scaffold | — | NavigateSimple | compose |  |
 | `date-picker` | input | scaffold | — | OpenComplexApp | compose |  |

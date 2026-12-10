@@ -23,6 +23,9 @@ Experimental APIs.
   `CabinRestrictedHintView` and `CabinProgressBarView`. This is the
   car-ui-lib parity set for toolbar, list and dialog. `CabinSwitchView`
   joins it, with state hoisted like the Compose `CabinSwitch`.
+- Views selection kit: `CabinCheckboxView`, `CabinRadioView`,
+  `CabinRadioGroupView`, `CabinToggleButtonView`, `CabinSegmentedControlView`,
+  `CabinSliderView` and `CabinStepperView`; `CabinKitDimens.controlInset`.
 - **`CabinPreference` family** on both stacks (Experimental), with
   car-ui-lib preference parity: basic, category, switch, primary switch,
   radio, list, multi-select, dropdown, edit text, seek bar, footer and
@@ -44,8 +47,8 @@ Experimental APIs.
 - **Breaking (Experimental scaffolds):** the generated Views scaffolds
   `views.action.CabinButtonView`, `views.collection.CabinListItemView`,
   `views.collection.CabinPagedListView`, `views.feedback.CabinDialogView`,
-  `views.selection.CabinSwitchView` and `views.settings.CabinPreferenceView`
-  are removed, and so is the Compose scaffold `compose.settings.CabinPreference`;
+  `views.selection.CabinSwitchView`, `views.settings.CabinPreferenceView`,
+  `views.input.CabinSliderView` and `views.input.CabinStepperView` are removed, and so is the Compose scaffold `compose.settings.CabinPreference`;
   the hand-written kit classes replace them. The
   component generator now skips a Views scaffold whenever a hand-written
   `Cabin<Name>View` exists, and `--check` reports orphaned scaffold files.

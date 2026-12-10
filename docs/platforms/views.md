@@ -67,6 +67,9 @@ Restriction Engine contract. Planning status per component:
 | `CabinRestrictedHintView` | `CabinRestrictedHint` | — |
 | `CabinProgressBarView` | `CabinProgressBar` | toolbar progress bar |
 | `CabinSwitchView` | `CabinSwitch` | switch widget |
+| `CabinCheckboxView`, `CabinRadioView`, `CabinRadioGroupView` | `CabinCheckbox`, `CabinRadio`, `CabinRadioGroup` | — |
+| `CabinToggleButtonView`, `CabinSegmentedControlView` | `CabinToggleButton`, `CabinSegmentedControl` | — |
+| `CabinSliderView`, `CabinStepperView` | `CabinSlider`, `CabinStepper` | seek bar preference |
 | `CabinPreferenceView` and the other `Cabin*PreferenceView` classes | `CabinPreference` family | `CarUiPreference` family |
 
 Class-by-class mapping and a worked settings screen:
@@ -104,6 +107,12 @@ change. The list, multi-select and edit-text dialogs gate their rows and OK
 action with the preference's host, since a dialog window sits outside the
 screen's view tree. The seek bar preference is the platform `SeekBar`
 tinted from the look.
+
+**Selection controls.** Checkbox, radio, toggle, segmented control, slider
+and stepper hoist their state like the Compose kit: a tap reports the
+requested value and the caller sets it. The slider is the platform
+`SeekBar`, so arrow keys and rotary nudges step it; the Compose rotary
+adjust on focused controls has no Views twin yet.
 
 **Not yet on Views:** the look's active style (underline, outline), edge style
 and label font. Selected rows use the primary container, and labels use the

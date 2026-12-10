@@ -37,6 +37,9 @@ object CabinKitDimens {
     /** Standard control height: touch minimum plus a small margin. */
     val control: Float = touchMin + gapSm
 
+    /** Control inside a segmented track or a pill group. */
+    val controlInset: Float = control - gapSm * 2 + gapXs
+
     /** Track inset inside segmented controls; also the paged-list position track. */
     const val TRACK_INSET: Float = 6f
 

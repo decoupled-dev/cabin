@@ -77,13 +77,13 @@ SystemUI and car-ui-lib migrations need them.
 | --- | --- | --- | --- | --- | --- |
 | `CabinButton` | C V | NavigateSimple | Kit | 1 | Filled, tonal, outline and text styles. Both kits have filled, tonal and plain; outline pending. Views: `CabinButtonView`. |
 | `CabinIconButton` | C V | NavigateSimple | Kit | 1 | Icon sizes 44, 36 and 24 dp per Design for Driving. Views: `CabinIconButtonView` with settable button and icon size. |
-| `CabinToggleButton` | C V | per use | Kit (C), New (V) | 1 | State must be readable without color alone. |
-| `CabinSegmentedControl` | C V | per use | Kit (C), New (V) | 1 | Max five segments; replaces ButtonGroup. |
+| `CabinToggleButton` | C V | per use | Kit | 1 | State must be readable without color alone. |
+| `CabinSegmentedControl` | C V | per use | Kit | 1 | Max five segments; replaces ButtonGroup. |
 | `CabinHoldToConfirmButton` | C V | VehicleAdjust | Kit (C), New (V) | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending. |
 | `CabinChip` and `CabinChipGroup` | C | FilterOrSort or NavigateSimple | Kit | 1 | Assist, filter and suggestion variants. Matches Car App Library 1.9 chips. |
 | `CabinSwitch` | C V | per use | Kit | 1 | Views: `CabinSwitchView`, state hoisted like Compose. |
-| `CabinCheckbox` | C V | per use | Kit (C), New (V) | 1 | car-ui-lib checkbox list item parity. |
-| `CabinRadio` and `CabinRadioGroup` | C V | per use | Kit (C), New (V) | 1 | |
+| `CabinCheckbox` | C V | per use | Kit | 1 | car-ui-lib checkbox list item parity. |
+| `CabinRadio` and `CabinRadioGroup` | C V | per use | Kit | 1 | |
 | `CabinMultiPositionSelector` | C V | per use | Kit (C), New (V) | 1 | Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle. |
 | `CabinActionSlot` | C V | per action | Kit (C), New (V) | 1 | A user-pinned shortcut slot (dock, control center, steering-wheel key mapping). A small fixed number of slots, not a free canvas. |
 | `CabinMenu` | C V | NavigateSimple | Kit (C), New (V) | 1 | Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Compose kit caps rows with a fixed maxItems; no drive-state limit yet. |
@@ -92,8 +92,8 @@ SystemUI and car-ui-lib migrations need them.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinSlider` | C V | per use | Kit (C), Scaffold (V) | 1 | Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion. |
-| `CabinStepper` | C V | per use | Kit (C), Scaffold (V) | 1 | Press-and-hold repeat built in (absorbs PressHoldRepeater). |
+| `CabinSlider` | C V | per use | Kit | 1 | Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion. |
+| `CabinStepper` | C V | per use | Kit | 1 | Press-and-hold repeat built in (absorbs PressHoldRepeater). |
 | `CabinTextField` | C V | OpenKeyboard | Kit (C), New (V) | 1 | Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH. Compose kit has maxLength; not yet wired to LIMIT_STRING_LENGTH. |
 | `CabinSearchField` | C V | OpenKeyboard | Kit (C), New (V) | 1 | Voice first; keyboard only when parked. Absorbs Autocomplete. |
 | `CabinPinField` | C V | ParkedOnly | Kit (C), New (V) | 2 | Keyguard and valet. |

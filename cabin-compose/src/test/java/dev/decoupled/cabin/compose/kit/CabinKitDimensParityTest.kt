@@ -34,6 +34,7 @@ class CabinKitDimensParityTest {
     fun composeMetricsMatchSharedDimens() {
         same(CabinKitDimens.touchMin, CabinKitMetrics.touchMin, "touchMin")
         same(CabinKitDimens.control, CabinKitMetrics.control, "control")
+        same(CabinKitDimens.controlInset, CabinKitMetrics.controlInset, "controlInset")
         same(CabinKitDimens.gapXs, CabinKitMetrics.gapXs, "gapXs")
         same(CabinKitDimens.gapSm, CabinKitMetrics.gapSm, "gapSm")
         same(CabinKitDimens.gapMd, CabinKitMetrics.gapMd, "gapMd")

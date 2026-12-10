@@ -210,24 +210,6 @@ public final class dev/decoupled/cabin/views/compliance/CabinComplianceHost$Comp
 	public final fun nearest (Landroid/view/View;)Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;
 }
 
-public final class dev/decoupled/cabin/views/input/CabinSliderView : dev/decoupled/cabin/views/scaffold/CabinScaffoldView {
-	public fun <init> (Landroid/content/Context;)V
-	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
-	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
-	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun bind (Ldev/decoupled/cabin/foundation/components/input/CabinSliderState;)V
-	public final fun setOnAction (Lkotlin/jvm/functions/Function1;)V
-}
-
-public final class dev/decoupled/cabin/views/input/CabinStepperView : dev/decoupled/cabin/views/scaffold/CabinScaffoldView {
-	public fun <init> (Landroid/content/Context;)V
-	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
-	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
-	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun bind (Ldev/decoupled/cabin/foundation/components/input/CabinStepperState;)V
-	public final fun setOnAction (Lkotlin/jvm/functions/Function1;)V
-}
-
 public final class dev/decoupled/cabin/views/kit/CabinAppBarView : android/widget/FrameLayout {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -330,6 +312,31 @@ public final class dev/decoupled/cabin/views/kit/CabinButtonView : android/widge
 	public final fun setInteraction (Ldev/decoupled/cabin/compliance/CabinInteraction;)V
 	public final fun setMinWidthDp (F)V
 	public final fun setStyle (Ldev/decoupled/cabin/views/kit/CabinButtonStyle;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinCheckboxView : dev/decoupled/cabin/views/kit/CabinChoiceView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getChecked ()Z
+	public final fun setChecked (Z)V
+	public final fun setOnCheckedChangeListener (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class dev/decoupled/cabin/views/kit/CabinChoiceView : android/widget/LinearLayout {
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;ILdev/decoupled/cabin/views/kit/MarkKind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getAccessibilityClassName ()Ljava/lang/CharSequence;
+	public final fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun getLabel ()Ljava/lang/CharSequence;
+	public final fun isActive ()Z
+	protected fun onAttachedToWindow ()V
+	protected fun onDetachedFromWindow ()V
+	public fun onInitializeAccessibilityNodeInfo (Landroid/view/accessibility/AccessibilityNodeInfo;)V
+	public fun performClick ()Z
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+	public final fun setInteraction (Ldev/decoupled/cabin/compliance/CabinInteraction;)V
+	public final fun setLabel (Ljava/lang/CharSequence;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinDialog {
@@ -623,6 +630,15 @@ public final class dev/decoupled/cabin/views/kit/CabinProgressBarView : android/
 	public final fun setThicknessDp (F)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinRadioGroupView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/util/List;ILkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinRadioPreferenceView : dev/decoupled/cabin/views/kit/CabinPreferenceRowView {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -632,6 +648,16 @@ public final class dev/decoupled/cabin/views/kit/CabinRadioPreferenceView : dev/
 	public final fun bind (Ljava/lang/CharSequence;ZLkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;)V
 	public final fun bind (Ljava/lang/CharSequence;ZLkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;I)V
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinRadioPreferenceView;Ljava/lang/CharSequence;ZLkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;IILjava/lang/Object;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinRadioView : dev/decoupled/cabin/views/kit/CabinChoiceView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getChecked ()Z
+	public final fun setChecked (Z)V
+	public final fun setOnSelectListener (Lkotlin/jvm/functions/Function0;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinRestrictedHintView : android/widget/LinearLayout {
@@ -657,6 +683,46 @@ public final class dev/decoupled/cabin/views/kit/CabinSeekBarPreferenceView : an
 	public final fun bind (Ljava/lang/CharSequence;FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;ILkotlin/ranges/ClosedFloatingPointRange;ILjava/lang/CharSequence;Lkotlin/jvm/functions/Function0;)V
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinSeekBarPreferenceView;Ljava/lang/CharSequence;FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;ILkotlin/ranges/ClosedFloatingPointRange;ILjava/lang/CharSequence;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
 	public final fun isActive ()Z
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinSegmentedControlView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/util/List;ILkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;)V
+	public final fun bind (Ljava/util/List;ILkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/util/List;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinSegmentedControlView;Ljava/util/List;ILkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/util/List;ILjava/lang/Object;)V
+	public final fun isActive ()Z
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinSliderView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;)V
+	public final fun bind (FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/ranges/ClosedFloatingPointRange;)V
+	public final fun bind (FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/ranges/ClosedFloatingPointRange;I)V
+	public final fun bind (FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/ranges/ClosedFloatingPointRange;II)V
+	public final fun bind (FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/ranges/ClosedFloatingPointRange;IILjava/lang/CharSequence;)V
+	public final fun bind (FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/ranges/ClosedFloatingPointRange;IILjava/lang/CharSequence;Lkotlin/jvm/functions/Function0;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinSliderView;FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/ranges/ClosedFloatingPointRange;IILjava/lang/CharSequence;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+	public final fun isActive ()Z
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinStepperView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
+	public final fun bind (Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
+	public final fun bind (Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;F)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinStepperView;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;FILjava/lang/Object;)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
@@ -686,6 +752,26 @@ public final class dev/decoupled/cabin/views/kit/CabinSwitchView : android/widge
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 	public final fun setInteraction (Ldev/decoupled/cabin/compliance/CabinInteraction;)V
 	public final fun setOnCheckedChangeListener (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinToggleButtonView : android/widget/Button {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getAccessibilityClassName ()Ljava/lang/CharSequence;
+	public final fun getChecked ()Z
+	public final fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun getStateText ()Ljava/lang/CharSequence;
+	public final fun isActive ()Z
+	public fun onInitializeAccessibilityNodeInfo (Landroid/view/accessibility/AccessibilityNodeInfo;)V
+	public fun performClick ()Z
+	public final fun setChecked (Z)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+	public final fun setIcon (I)V
+	public final fun setInteraction (Ldev/decoupled/cabin/compliance/CabinInteraction;)V
+	public final fun setOnCheckedChangeListener (Lkotlin/jvm/functions/Function1;)V
+	public final fun setStateText (Ljava/lang/CharSequence;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinTwoActionPreferenceView : android/widget/LinearLayout {
