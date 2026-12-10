@@ -26,6 +26,10 @@ import dev.decoupled.cabin.compose.CabinSystemBarSlots
 import dev.decoupled.cabin.compose.StatusDeepLink
 import dev.decoupled.cabin.foundation.hvac.CabinClimateTileState
 import dev.decoupled.cabin.foundation.media.CabinMediaNowPlayingState
+import dev.decoupled.cabin.foundation.media.CabinMediaSource
+import dev.decoupled.cabin.foundation.media.CabinRadioBand
+import dev.decoupled.cabin.foundation.media.CabinRadioState
+import dev.decoupled.cabin.foundation.media.CabinRadioStation
 
 internal object SinkFixtures {
     fun systemBarSlots(onAction: (String) -> Unit): CabinSystemBarSlots =
@@ -89,6 +93,22 @@ internal object SinkFixtures {
         temperatureC = Signal.Value(21, atMillis = 1L),
         fanLevel = Signal.Value(2, atMillis = 1L),
         seatHeatLevel = Signal.Value(1, atMillis = 1L),
+    )
+
+    val mediaSources: List<CabinMediaSource> = listOf(
+        CabinMediaSource("radio", "Radio", CabinMediaSource.Kind.Radio),
+        CabinMediaSource("phone", "Phone", CabinMediaSource.Kind.Bluetooth, available = false),
+        CabinMediaSource("usb", "USB", CabinMediaSource.Kind.Usb),
+    )
+
+    val radio: CabinRadioState = CabinRadioState(
+        band = CabinRadioBand.Fm,
+        station = CabinRadioStation("987", CabinRadioBand.Fm, "98.7", "Cabin Radio"),
+        metadata = "Night Drive",
+        presets = listOf(
+            CabinRadioStation("987", CabinRadioBand.Fm, "98.7", "Cabin Radio"),
+            CabinRadioStation("1011", CabinRadioBand.Fm, "101.1"),
+        ),
     )
 
     fun mediaLive(): CabinMediaNowPlayingState = CabinMediaNowPlayingState(

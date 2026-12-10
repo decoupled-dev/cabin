@@ -961,6 +961,10 @@ public final class dev/decoupled/cabin/views/kit/CabinListeningIndicatorView : a
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinListeningIndicatorView;Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;FILjava/lang/Object;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinMediaLibraryViewsKt {
+	public static final fun iconRes (Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;)I
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinMenuView : android/widget/LinearLayout {
 	public static final field Companion Ldev/decoupled/cabin/views/kit/CabinMenuView$Companion;
 	public fun <init> (Landroid/content/Context;)V
@@ -1402,6 +1406,15 @@ public final class dev/decoupled/cabin/views/kit/CabinSliderView : android/widge
 	public final fun bind (FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/ranges/ClosedFloatingPointRange;IILjava/lang/CharSequence;Lkotlin/jvm/functions/Function0;)V
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinSliderView;FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/ranges/ClosedFloatingPointRange;IILjava/lang/CharSequence;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
 	public final fun isActive ()Z
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinSourceSwitcherView : android/widget/HorizontalScrollView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 

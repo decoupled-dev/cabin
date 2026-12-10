@@ -162,16 +162,16 @@ media-seek-bar|MediaSeekBar|media|Media seek bar|MediaComplex|compose||false|fal
 shuffle-repeat|ShuffleRepeat|media|Shuffle / repeat|MediaTransport|compose||false|false|compose
 rating-like|RatingLike|media|Rating / like|MediaTransport|compose||false|false|compose
 album-art|AlbumArt|media|Album art|Glance|compose||false|false|compose
-queue-list|QueueList|media|Queue list|MediaComplex|compose||false|false|compose
+queue-list|QueueList|media|Queue list|MediaComplex|compose||false|kit|compose
 browse-tree|BrowseTree|media|Browse tree|MediaComplex|compose||false|false|compose
-source-switcher|SourceSwitcher|media|Source switcher|MediaComplex|compose||false|false|compose
+source-switcher|SourceSwitcher|media|Source switcher|MediaComplex|compose||false|kit|compose
 audio-zone-selector|AudioZoneSelector|media|Audio-zone selector|MediaComplex|compose||false|false|compose
 volume-panel|VolumePanel|media|Volume panel|MediaTransport|compose||false|false|compose
 fade-balance-panel|FadeBalancePanel|media|Fade / balance panel|OpenComplexApp|compose||false|false|compose
 eq-controls|EqControls|media|EQ controls|OpenComplexApp|compose||false|false|compose
 audio-visualizer|AudioVisualizer|media|Audio visualizer|Glance|compose||false|false|compose
 radio-tuner|RadioTuner|media|Radio tuner|MediaTransport|compose||false|false|compose
-radio-presets|RadioPresets|media|Radio presets|MediaTransport|compose||false|false|compose
+radio-presets|RadioPresets|media|Radio presets|MediaTransport|compose||false|kit|compose
 station-list|StationList|media|Station list|MediaComplex|compose||false|false|compose
 hd-metadata-card|HdMetadataCard|media|HD / DAB metadata|Glance|compose||false|false|compose
 podcast-controls|PodcastControls|media|Podcast controls|MediaComplex|compose||false|false|compose

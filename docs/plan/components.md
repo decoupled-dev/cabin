@@ -185,12 +185,12 @@ between the system bars; missing steering-wheel track skip drew criticism.
 | `CabinMediaProgress` | C | MediaTransport | Kit | done | Seek is tap-to-set while moving. |
 | `CabinTrackInfo` and `CabinArtwork` | C | Glance | Kit | done | |
 | `CabinMediaBrowse` | C | MediaComplex | Kit (entry only) | 3 | Browse tree honoring browsable and playable content-style hints. |
-| `CabinQueueList` | C | MediaComplex | Scaffold | 3 | |
-| `CabinSourceSwitcher` | C V | NavigateSimple | Scaffold | 3 | |
-| `CabinRadioCard` | C | MediaTransport | Scaffold | 3 | Tuner, band, metadata. |
-| `CabinRadioPresets` | C | MediaTransport | Scaffold | 3 | |
+| `CabinQueueList` | C | MediaComplex | Kit | 3 | Current item marked "Now playing"; LIMIT_CONTENT caps the rows. |
+| `CabinSourceSwitcher` | C V | NavigateSimple | Kit | 3 | Unavailable sources stay listed, greyed. Views: `CabinSourceSwitcherView`. |
+| `CabinRadioCard` | C | MediaTransport | Kit | 3 | Tuner, band, metadata; seek and presets stay usable while driving. |
+| `CabinRadioPresets` | C | MediaTransport | Kit | 3 | At most six in a row (`CabinRadioMaxPresets`). |
 | `CabinAudioSettingsPanel` | C | VehicleAdjust | Scaffold | 4 | Fade, balance, equalizer; per-user persistence. |
-| `CabinMediaErrorState` | C | NavigateSimple | New | 3 | Sign-in or error with a resolution action (CDD 3.14). |
+| `CabinMediaErrorState` | C | NavigateSimple | Kit | 3 | Sign-in or error with a resolution action (CDD 3.14). |
 | `CabinVideoPlayerChrome` | C | ParkedOnly | Scaffold | 5 | Honors NO_VIDEO. |
 
 ### Navigation chrome

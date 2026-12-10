@@ -164,29 +164,6 @@ fun CabinAlbumArt(
 }
 
 /**
- * Experimental scaffold: Queue list.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinQueueList(
-    state: CabinQueueListState = CabinQueueListState(),
-    onAction: (CabinQueueListAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Queue list" },
-        family = "media",
-        testTag = "cabin_queue_list",
-        interaction = CabinQueueListInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinQueueListAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Browse tree.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -205,29 +182,6 @@ fun CabinBrowseTree(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinBrowseTreeAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Source switcher.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSourceSwitcher(
-    state: CabinSourceSwitcherState = CabinSourceSwitcherState(),
-    onAction: (CabinSourceSwitcherAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Source switcher" },
-        family = "media",
-        testTag = "cabin_source_switcher",
-        interaction = CabinSourceSwitcherInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinSourceSwitcherAction.Activate) },
         modifier = modifier,
     )
 }
@@ -366,29 +320,6 @@ fun CabinRadioTuner(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinRadioTunerAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Radio presets.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinRadioPresets(
-    state: CabinRadioPresetsState = CabinRadioPresetsState(),
-    onAction: (CabinRadioPresetsAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Radio presets" },
-        family = "media",
-        testTag = "cabin_radio_presets",
-        interaction = CabinRadioPresetsInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinRadioPresetsAction.Activate) },
         modifier = modifier,
     )
 }

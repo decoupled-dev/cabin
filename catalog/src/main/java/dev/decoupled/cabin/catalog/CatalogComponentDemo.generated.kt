@@ -180,13 +180,10 @@ import dev.decoupled.cabin.compose.media.CabinHdMetadataCard
 import dev.decoupled.cabin.compose.media.CabinLyricsView
 import dev.decoupled.cabin.compose.media.CabinMediaSeekBar
 import dev.decoupled.cabin.compose.media.CabinPodcastControls
-import dev.decoupled.cabin.compose.media.CabinQueueList
-import dev.decoupled.cabin.compose.media.CabinRadioPresets
 import dev.decoupled.cabin.compose.media.CabinRadioTuner
 import dev.decoupled.cabin.compose.media.CabinRatingLike
 import dev.decoupled.cabin.compose.media.CabinRearSeatMediaControls
 import dev.decoupled.cabin.compose.media.CabinShuffleRepeat
-import dev.decoupled.cabin.compose.media.CabinSourceSwitcher
 import dev.decoupled.cabin.compose.media.CabinStationList
 import dev.decoupled.cabin.compose.media.CabinTransportControls
 import dev.decoupled.cabin.compose.media.CabinVideoPlayerChrome
@@ -468,13 +465,10 @@ import dev.decoupled.cabin.foundation.components.media.CabinHdMetadataCardState
 import dev.decoupled.cabin.foundation.components.media.CabinLyricsViewState
 import dev.decoupled.cabin.foundation.components.media.CabinMediaSeekBarState
 import dev.decoupled.cabin.foundation.components.media.CabinPodcastControlsState
-import dev.decoupled.cabin.foundation.components.media.CabinQueueListState
-import dev.decoupled.cabin.foundation.components.media.CabinRadioPresetsState
 import dev.decoupled.cabin.foundation.components.media.CabinRadioTunerState
 import dev.decoupled.cabin.foundation.components.media.CabinRatingLikeState
 import dev.decoupled.cabin.foundation.components.media.CabinRearSeatMediaControlsState
 import dev.decoupled.cabin.foundation.components.media.CabinShuffleRepeatState
-import dev.decoupled.cabin.foundation.components.media.CabinSourceSwitcherState
 import dev.decoupled.cabin.foundation.components.media.CabinStationListState
 import dev.decoupled.cabin.foundation.components.media.CabinTransportControlsState
 import dev.decoupled.cabin.foundation.components.media.CabinVideoPlayerChromeState
@@ -699,16 +693,13 @@ fun CatalogComponentDemo(
         "shuffle-repeat" -> CabinShuffleRepeat(state = CabinShuffleRepeatState(variant = variant.ifBlank { CabinShuffleRepeatState().variant }, ui = ui), modifier = modifier)
         "rating-like" -> CabinRatingLike(state = CabinRatingLikeState(variant = variant.ifBlank { CabinRatingLikeState().variant }, ui = ui), modifier = modifier)
         "album-art" -> CabinAlbumArt(state = CabinAlbumArtState(variant = variant.ifBlank { CabinAlbumArtState().variant }, ui = ui), modifier = modifier)
-        "queue-list" -> CabinQueueList(state = CabinQueueListState(variant = variant.ifBlank { CabinQueueListState().variant }, ui = ui), modifier = modifier)
         "browse-tree" -> CabinBrowseTree(state = CabinBrowseTreeState(variant = variant.ifBlank { CabinBrowseTreeState().variant }, ui = ui), modifier = modifier)
-        "source-switcher" -> CabinSourceSwitcher(state = CabinSourceSwitcherState(variant = variant.ifBlank { CabinSourceSwitcherState().variant }, ui = ui), modifier = modifier)
         "audio-zone-selector" -> CabinAudioZoneSelector(state = CabinAudioZoneSelectorState(variant = variant.ifBlank { CabinAudioZoneSelectorState().variant }, ui = ui), modifier = modifier)
         "volume-panel" -> CabinVolumePanel(state = CabinVolumePanelState(variant = variant.ifBlank { CabinVolumePanelState().variant }, ui = ui), modifier = modifier)
         "fade-balance-panel" -> CabinFadeBalancePanel(state = CabinFadeBalancePanelState(variant = variant.ifBlank { CabinFadeBalancePanelState().variant }, ui = ui), modifier = modifier)
         "eq-controls" -> CabinEqControls(state = CabinEqControlsState(variant = variant.ifBlank { CabinEqControlsState().variant }, ui = ui), modifier = modifier)
         "audio-visualizer" -> CabinAudioVisualizer(state = CabinAudioVisualizerState(variant = variant.ifBlank { CabinAudioVisualizerState().variant }, ui = ui), modifier = modifier)
         "radio-tuner" -> CabinRadioTuner(state = CabinRadioTunerState(variant = variant.ifBlank { CabinRadioTunerState().variant }, ui = ui), modifier = modifier)
-        "radio-presets" -> CabinRadioPresets(state = CabinRadioPresetsState(variant = variant.ifBlank { CabinRadioPresetsState().variant }, ui = ui), modifier = modifier)
         "station-list" -> CabinStationList(state = CabinStationListState(variant = variant.ifBlank { CabinStationListState().variant }, ui = ui), modifier = modifier)
         "hd-metadata-card" -> CabinHdMetadataCard(state = CabinHdMetadataCardState(variant = variant.ifBlank { CabinHdMetadataCardState().variant }, ui = ui), modifier = modifier)
         "podcast-controls" -> CabinPodcastControls(state = CabinPodcastControlsState(variant = variant.ifBlank { CabinPodcastControlsState().variant }, ui = ui), modifier = modifier)

@@ -26,6 +26,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.foundation.media.CabinMediaSource
 import dev.decoupled.cabin.foundation.user.CabinKeyguardAction
 import dev.decoupled.cabin.foundation.user.CabinKeyguardMethod
 import dev.decoupled.cabin.foundation.user.CabinKeyguardState
@@ -198,4 +199,21 @@ class CabinSystemViewsTest {
             .filterIsInstance<android.widget.TextView>()
             .first { it.isAccessibilityHeading }
             .text.toString()
+
+    @Test
+    fun sourceSwitcher_greysUnavailableAndSelects() {
+        val switcher = show(CabinSourceSwitcherView(themed), host(VehicleUiState.moving()))
+        val picked = mutableListOf<String>()
+        switcher.bind(
+            listOf(
+                CabinMediaSource("radio", "Radio", CabinMediaSource.Kind.Radio),
+                CabinMediaSource("phone", "Phone", CabinMediaSource.Kind.Bluetooth, available = false),
+            ),
+            "radio",
+        ) { picked += it }
+        assertEquals("Phone, not connected", switcher.pills[1].contentDescription.toString())
+        switcher.pills[1].performClick()
+        switcher.pills[0].performClick()
+        assertEquals(listOf("radio"), picked)
+    }
 }

@@ -11,6 +11,18 @@ Experimental APIs.
 
 ### Added
 
+- Media library pieces: `CabinQueueList` (current item marked, capped
+  under `LIMIT_CONTENT`), `CabinSourceSwitcher` with a Views twin
+  `CabinSourceSwitcherView` (unavailable sources greyed), `CabinRadioCard`
+  (band, frequency, station, broadcast text, seek and play) and
+  `CabinRadioPresets` (at most six), all `MediaTransport` or as the
+  catalog gates them, and `CabinMediaErrorState` for sign-in and error
+  states with one resolution action (CDD 3.14). Foundation
+  `CabinMediaQueueItem`, `CabinMediaSource`, `CabinRadioState`,
+  `CabinRadioStation` and their actions. Replaces the generated
+  `CabinQueueList`, `CabinSourceSwitcher` and `CabinRadioPresets`
+  scaffolds; their generated foundation models stay.
+
 - Brand overlay demo: `tools/generate_cabin_overlays.py` now builds one
   token base and RRO pair per file in `tokens/brands/`, and a second
   fictional brand, Alderfinch Motors on the Precision look, joins

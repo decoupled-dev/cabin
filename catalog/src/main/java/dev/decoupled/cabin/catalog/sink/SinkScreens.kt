@@ -46,8 +46,9 @@ import dev.decoupled.cabin.compose.hvac.CabinAirflowDirection
 import dev.decoupled.cabin.compose.hvac.CabinFanSpeed
 import dev.decoupled.cabin.compose.kit.CabinMiniPlayer
 import dev.decoupled.cabin.compose.kit.CabinPreference
+import dev.decoupled.cabin.compose.kit.CabinRadioCard
+import dev.decoupled.cabin.compose.kit.CabinSourceSwitcher
 import dev.decoupled.cabin.compose.layout.CabinAdaptiveScaffold
-import dev.decoupled.cabin.compose.media.CabinQueueList
 import dev.decoupled.cabin.compose.settings.CabinSettingsSearch
 import dev.decoupled.cabin.compose.theme.LocalCabinColors
 import dev.decoupled.cabin.compose.vehicle.CabinDoorControl
@@ -166,7 +167,8 @@ private fun MediaScreen(onAction: (String) -> Unit) {
         onAction = { onAction("Media · $it") },
     )
     CabinMiniPlayer(SinkFixtures.mediaLive(), { onAction("Mini player · $it") })
-    CabinQueueList(onAction = { onAction("Queue") })
+    CabinSourceSwitcher(SinkFixtures.mediaSources, "radio", { onAction("Source · $it") })
+    CabinRadioCard(SinkFixtures.radio, { onAction("Radio · $it") })
 }
 
 @OptIn(CabinScaffold::class)

@@ -10259,6 +10259,10 @@ public final class dev/decoupled/cabin/foundation/maps/CabinNextTurnState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/media/CabinMediaLibraryModelsKt {
+	public static final field CabinRadioMaxPresets I
+}
+
 public abstract interface class dev/decoupled/cabin/foundation/media/CabinMediaNowPlayingAction {
 }
 
@@ -10330,6 +10334,159 @@ public final class dev/decoupled/cabin/foundation/media/CabinMediaNowPlayingStat
 
 public final class dev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState$Companion {
 	public final fun empty ()Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/media/CabinMediaQueueAction {
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinMediaQueueAction$Play : dev/decoupled/cabin/foundation/media/CabinMediaQueueAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/media/CabinMediaQueueAction$Play;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinMediaQueueAction$Play;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinMediaQueueAction$Play;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinMediaQueueItem {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/media/CabinMediaQueueItem;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinMediaQueueItem;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinMediaQueueItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSubtitle ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinMediaSource {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;Z)Ldev/decoupled/cabin/foundation/media/CabinMediaSource;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinMediaSource;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinMediaSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailable ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKind ()Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinMediaSource$Kind : java/lang/Enum {
+	public static final field App Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;
+	public static final field Bluetooth Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;
+	public static final field Radio Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;
+	public static final field Usb Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/media/CabinMediaSource$Kind;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/media/CabinRadioAction {
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinRadioAction$PlayPause : dev/decoupled/cabin/foundation/media/CabinRadioAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/media/CabinRadioAction$PlayPause;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinRadioAction$PlayPreset : dev/decoupled/cabin/foundation/media/CabinRadioAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/media/CabinRadioAction$PlayPreset;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinRadioAction$PlayPreset;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinRadioAction$PlayPreset;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinRadioAction$SeekDown : dev/decoupled/cabin/foundation/media/CabinRadioAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/media/CabinRadioAction$SeekDown;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinRadioAction$SeekUp : dev/decoupled/cabin/foundation/media/CabinRadioAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/media/CabinRadioAction$SeekUp;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinRadioAction$SelectBand : dev/decoupled/cabin/foundation/media/CabinRadioAction {
+	public fun <init> (Ldev/decoupled/cabin/foundation/media/CabinRadioBand;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public final fun copy (Ldev/decoupled/cabin/foundation/media/CabinRadioBand;)Ldev/decoupled/cabin/foundation/media/CabinRadioAction$SelectBand;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinRadioAction$SelectBand;Ldev/decoupled/cabin/foundation/media/CabinRadioBand;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinRadioAction$SelectBand;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBand ()Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinRadioBand : java/lang/Enum {
+	public static final field Am Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public static final field Dab Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public static final field Fm Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinRadioState {
+	public fun <init> (Ldev/decoupled/cabin/foundation/media/CabinRadioBand;Ldev/decoupled/cabin/foundation/media/CabinRadioStation;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Z)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/foundation/media/CabinRadioBand;Ldev/decoupled/cabin/foundation/media/CabinRadioStation;Ljava/util/List;Ljava/lang/String;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public final fun component2 ()Ldev/decoupled/cabin/foundation/media/CabinRadioStation;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Z
+	public final fun copy (Ldev/decoupled/cabin/foundation/media/CabinRadioBand;Ldev/decoupled/cabin/foundation/media/CabinRadioStation;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Z)Ldev/decoupled/cabin/foundation/media/CabinRadioState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinRadioState;Ldev/decoupled/cabin/foundation/media/CabinRadioBand;Ldev/decoupled/cabin/foundation/media/CabinRadioStation;Ljava/util/List;Ljava/lang/String;Ljava/util/List;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinRadioState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBand ()Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public final fun getBands ()Ljava/util/List;
+	public final fun getMetadata ()Ljava/lang/String;
+	public final fun getPlaying ()Z
+	public final fun getPresets ()Ljava/util/List;
+	public final fun getStation ()Ldev/decoupled/cabin/foundation/media/CabinRadioStation;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinRadioStation {
+	public fun <init> (Ljava/lang/String;Ldev/decoupled/cabin/foundation/media/CabinRadioBand;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/decoupled/cabin/foundation/media/CabinRadioBand;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/decoupled/cabin/foundation/media/CabinRadioBand;Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/media/CabinRadioStation;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinRadioStation;Ljava/lang/String;Ldev/decoupled/cabin/foundation/media/CabinRadioBand;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinRadioStation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBand ()Ldev/decoupled/cabin/foundation/media/CabinRadioBand;
+	public final fun getFrequency ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class dev/decoupled/cabin/foundation/notification/CabinNotification {

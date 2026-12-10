@@ -125,4 +125,13 @@
         <item quantity="one">Too many attempts. Try again in %1$d second.</item>
         <item quantity="other">Too many attempts. Try again in %1$d seconds.</item>
     </plurals>
+    <string name="cabin_views_kit_radio_band_fm">FM</string>
+    <string name="cabin_views_kit_radio_band_am">AM</string>
+    <string name="cabin_views_kit_radio_band_dab">DAB</string>
+    <string name="cabin_views_kit_radio_seek_down">Seek down</string>
+    <string name="cabin_views_kit_radio_seek_up">Seek up</string>
+    <string name="cabin_views_kit_radio_no_station">No station</string>
+    <string name="cabin_views_kit_radio_bands">Band</string>
+    <string name="cabin_views_kit_media_now_playing">Now playing</string>
+    <string name="cabin_views_kit_media_source_unavailable">%1$s, not connected</string>
 </resources>

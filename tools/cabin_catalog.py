@@ -114,10 +114,10 @@ _RAW = """
 `CabinMediaProgress`|Media|C|MediaTransport|done|||||Seek is tap-to-set while moving.
 `CabinTrackInfo` and `CabinArtwork`|Media|C|Glance|done|||||
 `CabinMediaBrowse`|Media|C|MediaComplex|3|CabinMediaBrowseEntry|||entry only|Browse tree honoring browsable and playable content-style hints.
-`CabinQueueList`|Media|C|MediaComplex|3|||y||
-`CabinSourceSwitcher`|Media|C V|NavigateSimple|3|||y||
-`CabinRadioCard`|Media|C|MediaTransport|3|||y||Tuner, band, metadata.
-`CabinRadioPresets`|Media|C|MediaTransport|3|||y||
+`CabinQueueList`|Media|C|MediaComplex|3|||||Current item marked "Now playing"; LIMIT_CONTENT caps the rows.
+`CabinSourceSwitcher`|Media|C V|NavigateSimple|3|||||Unavailable sources stay listed, greyed. Views: `CabinSourceSwitcherView`.
+`CabinRadioCard`|Media|C|MediaTransport|3|||||Tuner, band, metadata; seek and presets stay usable while driving.
+`CabinRadioPresets`|Media|C|MediaTransport|3|||||At most six in a row (`CabinRadioMaxPresets`).
 `CabinAudioSettingsPanel`|Media|C|VehicleAdjust|4|||y||Fade, balance, equalizer; per-user persistence.
 `CabinMediaErrorState`|Media|C|NavigateSimple|3|||||Sign-in or error with a resolution action (CDD 3.14).
 `CabinVideoPlayerChrome`|Media|C|ParkedOnly|5|||y||Honors NO_VIDEO.
