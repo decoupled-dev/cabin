@@ -46,6 +46,7 @@ const sidebars: SidebarsConfig = {
         'compliance/ux-restrictions',
         'compliance/accessibility-glanceability',
         'compliance/safety-critical',
+        'compliance/checklist',
       ],
     },
   ],

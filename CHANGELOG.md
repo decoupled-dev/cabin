@@ -11,6 +11,9 @@ Experimental APIs.
 
 ### Added
 
+- Docs: [compliance checklist](docs/compliance/checklist.md) with the
+  full gate matrix for every interaction and a pre-ship checklist.
+
 - Trips and air: `CabinChargingStationCard` (connector chips with power
   and free count; none free is a warning), `CabinChargingStopCard`,
   `CabinTripChargePlanner` (arrival charge, total time, stops, Start) and

@@ -51,6 +51,7 @@ catalog, component inspector) lives under [`catalog/`](catalog/README.md)
 - [Principles](docs/principles.md)
 - [Driving restrictions](docs/compliance/driving-restrictions.md)
 - [UX restrictions](docs/compliance/ux-restrictions.md)
+- [Compliance checklist](docs/compliance/checklist.md): full gate matrix and pre-ship checklist
 - [Safety-critical](docs/compliance/safety-critical.md)
 - [System bars](docs/components/system-bars.md) · [Status bars](docs/components/status-bars.md)
 - [Media](docs/components/media.md) · [HVAC](docs/components/hvac.md) · [EV](docs/components/ev.md) · [Vehicle controls](docs/components/vehicle-controls.md)

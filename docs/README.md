@@ -51,6 +51,7 @@ and dual UI component library (Jetpack Compose + legacy Views).
 | [Restriction states](compliance/restriction-states.md) | MVP state machine + System/Status Bar matrix |
 | [Driving restrictions](compliance/driving-restrictions.md) | Distraction minimization, gated interactions |
 | [UX restrictions](compliance/ux-restrictions.md) | Touch targets, density, contrast, day/night |
+| [Compliance checklist](compliance/checklist.md) | Full gate matrix and the pre-ship checklist |
 | [Accessibility & glanceability](compliance/accessibility-glanceability.md) | Font size, readability, driver glance patterns |
 | [Safety-critical UI](compliance/safety-critical.md) | Deterministic behavior, fail-safe defaults |
 
