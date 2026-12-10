@@ -26,11 +26,13 @@ import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.Signal
+import dev.decoupled.cabin.foundation.hvac.CabinAirflow
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
 import dev.decoupled.cabin.foundation.hvac.CabinClimateState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
@@ -517,4 +519,152 @@ class CabinSeatClimateControlView @JvmOverloads constructor(
         steeringHeat.checked = steeringHeatOn == true
         steeringHeat.setOnCheckedChangeListener { onAction(CabinClimateAction.ToggleSteeringHeat) }
     }
+}
+
+/**
+ * Full climate panel, for an overlay over any app: zone temperatures, fan
+ * (Auto and levels), A/C, recirculation and sync, airflow presets when the
+ * vehicle offers them, defrost, and seat climate per zone (steering-wheel
+ * heat with the first zone). Single taps are `HvacQuick` and work while
+ * moving; airflow is `HvacAdjust` and is held. Content only: the host owns
+ * the window. The Views twin of the Compose `CabinClimateScreen` panel.
+ */
+class CabinClimatePanelView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : LinearLayout(context, attrs, defStyleAttr) {
+
+    private val zonesRow = LinearLayout(context)
+    private val zoneTemps = listOf(CabinZoneTemperatureView(context), CabinZoneTemperatureView(context))
+
+    /** Auto, then levels 1..fanMax. */
+    val fan = CabinSegmentedControlView(context)
+
+    val ac = CabinToggleButtonView(context)
+    val recirculation = CabinToggleButtonView(context)
+    val sync = CabinToggleButtonView(context)
+
+    /** Hidden when the vehicle offers no airflow presets. */
+    val airflow = CabinSegmentedControlView(context)
+    private val airflowLabel = sectionLabel(R.string.cabin_views_kit_climate_airflow)
+
+    val defrost = CabinDefrostControlsView(context)
+    private val seatsRow = LinearLayout(context)
+    private val seats = listOf(CabinSeatClimateControlView(context), CabinSeatClimateControlView(context))
+
+    init {
+        orientation = VERTICAL
+        val gap = px(CabinKitDimens.gapMd)
+        zonesRow.orientation = HORIZONTAL
+        zonesRow.addView(zoneTemps[0])
+        zonesRow.addView(View(context), LayoutParams(0, 0, 1f))
+        zonesRow.addView(zoneTemps[1])
+        val modes = LinearLayout(context).apply { orientation = HORIZONTAL }
+        listOf(
+            Triple(ac, R.drawable.cabin_ic_air_conditioning, R.string.cabin_views_kit_climate_ac),
+            Triple(recirculation, R.drawable.cabin_ic_recirculation, R.string.cabin_views_kit_climate_recirculation),
+            Triple(sync, R.drawable.cabin_ic_sync, R.string.cabin_views_kit_climate_sync),
+        ).forEachIndexed { index, (button, icon, label) ->
+            button.interaction = CabinInteraction.HvacQuick
+            button.setIcon(icon)
+            button.text = context.getString(label)
+            val params = LayoutParams(0, px(CabinKitDimens.control), 1f)
+            if (index > 0) params.marginStart = px(CabinKitDimens.gapSm)
+            modes.addView(button, params)
+        }
+        seatsRow.orientation = HORIZONTAL
+        seats.forEachIndexed { index, seat ->
+            val params = LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f)
+            if (index > 0) params.marginStart = gap
+            seatsRow.addView(seat, params)
+        }
+        val sections = listOf<View>(
+            zonesRow,
+            sectionLabel(R.string.cabin_views_kit_climate_fan), fan,
+            sectionLabel(R.string.cabin_views_kit_climate_modes), modes,
+            airflowLabel, airflow,
+            defrost,
+            sectionLabel(R.string.cabin_views_kit_climate_seats), seatsRow,
+        )
+        sections.forEachIndexed { index, view ->
+            val params = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
+            if (index > 0) params.topMargin = if (view is TextView) gap else px(CabinKitDimens.gapSm)
+            addView(view, params)
+        }
+    }
+
+    @JvmOverloads
+    fun bind(
+        state: CabinClimateState,
+        onAction: (CabinClimateAction) -> Unit,
+        format: (Float) -> String = ::cabinFormatCelsius,
+    ) {
+        zoneTemps.forEachIndexed { index, view ->
+            val zone = state.zones.getOrNull(index)
+            view.visibility = if (zone == null) INVISIBLE else VISIBLE
+            zone?.let { view.bind(it, onAction, format) }
+        }
+        bindFan(state, onAction)
+        ac.checked = state.acOn
+        ac.setOnCheckedChangeListener { onAction(CabinClimateAction.ToggleAc) }
+        recirculation.checked = state.recirculationOn
+        recirculation.setOnCheckedChangeListener { onAction(CabinClimateAction.ToggleRecirculation) }
+        sync.checked = state.zonesSynced
+        sync.setOnCheckedChangeListener { onAction(CabinClimateAction.ToggleSync) }
+        bindAirflow(state, onAction)
+        defrost.bind(state, onAction)
+        seats.forEachIndexed { index, view ->
+            val zone = state.zones.getOrNull(index)
+            view.visibility = if (zone == null) INVISIBLE else VISIBLE
+            zone?.let { view.bind(it, onAction, state.steeringHeatOn.takeIf { index == 0 }) }
+        }
+    }
+
+    private fun bindFan(state: CabinClimateState, onAction: (CabinClimateAction) -> Unit) {
+        val auto = context.getString(R.string.cabin_views_kit_climate_fan_auto)
+        val levels = (1..state.fanMax).map { it.toString() }
+        val level = when (val signal = state.fanLevel) {
+            is Signal.Value -> signal.value
+            is Signal.Stale -> signal.last
+            else -> -1
+        }
+        fan.bind(
+            options = listOf(auto) + levels,
+            selectedIndex = if (state.fanAuto) 0 else level.takeIf { it in 1..state.fanMax } ?: -1,
+            onSelect = { onAction(if (it == 0) CabinClimateAction.SetFanAuto else CabinClimateAction.SetFanLevel(it)) },
+            interaction = CabinInteraction.HvacQuick,
+            descriptions = listOf(auto) + levels.map { context.getString(R.string.cabin_views_kit_climate_fan_level, it) },
+        )
+    }
+
+    private fun bindAirflow(state: CabinClimateState, onAction: (CabinClimateAction) -> Unit) {
+        val options = state.airflowOptions
+        val shown = if (options.isEmpty()) GONE else VISIBLE
+        airflow.visibility = shown
+        airflowLabel.visibility = shown
+        if (options.isEmpty()) return
+        airflow.bind(
+            options = options.map { context.getString(it.labelRes()) },
+            selectedIndex = options.indexOf(state.airflow),
+            onSelect = { onAction(CabinClimateAction.SetAirflow(options[it])) },
+            interaction = CabinInteraction.HvacAdjust,
+        )
+    }
+
+    private fun sectionLabel(@StringRes text: Int): TextView = TextView(context).apply {
+        setText(text)
+        labelStyle()
+        setTextColor(KitPalette(context).look.onSurfaceVariant)
+        isAccessibilityHeading = true
+    }
+}
+
+@StringRes
+private fun CabinAirflow.labelRes(): Int = when (this) {
+    CabinAirflow.Face -> R.string.cabin_views_kit_airflow_face
+    CabinAirflow.FaceAndFloor -> R.string.cabin_views_kit_airflow_face_floor
+    CabinAirflow.Floor -> R.string.cabin_views_kit_airflow_floor
+    CabinAirflow.FloorAndWindshield -> R.string.cabin_views_kit_airflow_floor_windshield
+    CabinAirflow.Windshield -> R.string.cabin_views_kit_airflow_windshield
 }

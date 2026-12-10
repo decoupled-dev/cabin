@@ -104,7 +104,7 @@ _RAW = """
 `CabinDefrostControls`|Climate|C V|HvacQuick|2|||y||Front, rear, max and mirror heat. Always allowed.
 `CabinSeatClimateControl`|Climate|C V|HvacQuick|3|CabinSeatHeatButton, CabinSeatVentButton||||Heat and ventilation levels; steering-wheel heat. Views: `CabinSeatClimateControlView`, `CabinSeatVentButtonView`.
 `CabinAirflowSelector`|Climate|C|HvacAdjust|3|||||Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming.
-`CabinClimatePanel`|Climate|C V|HvacAdjust|3|CabinClimateScreen|||screen|Full panel as an overlay over any app.
+`CabinClimatePanel`|Climate|C V|HvacAdjust|3|CabinClimateScreen||||Full panel as an overlay over any app. Views: `CabinClimatePanelView` (content only; the host owns the window).
 `CabinAirQualityCard`|Climate|C|Glance|4|||y||
 `CabinPreconditionScheduler`|Climate|C|ParkedOnly|4|||y||
 `CabinMediaNowPlaying`|Media|C V|MediaTransport|done|||||

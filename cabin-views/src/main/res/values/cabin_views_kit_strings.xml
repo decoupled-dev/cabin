@@ -168,4 +168,13 @@
     <string name="cabin_views_kit_widget_edit_done">Done</string>
     <string name="cabin_views_kit_widget_edit_parked">Edit widgets when parked</string>
     <string name="cabin_views_kit_media_browse_empty">Nothing here yet</string>
+    <string name="cabin_views_kit_climate_fan">Fan</string>
+    <string name="cabin_views_kit_climate_fan_auto">Auto</string>
+    <string name="cabin_views_kit_climate_fan_level">Fan level %1$s</string>
+    <string name="cabin_views_kit_climate_ac">A/C</string>
+    <string name="cabin_views_kit_climate_recirculation">Recirc</string>
+    <string name="cabin_views_kit_climate_sync">Sync</string>
+    <string name="cabin_views_kit_climate_modes">Modes</string>
+    <string name="cabin_views_kit_climate_seats">Seats</string>
+    <string name="cabin_views_kit_climate_airflow">Airflow</string>
 </resources>

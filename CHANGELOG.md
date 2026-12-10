@@ -11,6 +11,11 @@ Experimental APIs.
 
 ### Added
 
+- `CabinClimatePanelView`: the full climate panel for Views hosts (zone
+  temperatures, fan, A/C, recirculation, sync, airflow presets, defrost,
+  seat climate with steering-wheel heat), content only for an overlay the
+  host owns.
+
 - `CabinMediaBrowse`: one level of a media browse tree; folders and
   playable items follow the app's content-style hints (`CabinContentStyle`
   list or grid), back through the path, loading and empty states, and a

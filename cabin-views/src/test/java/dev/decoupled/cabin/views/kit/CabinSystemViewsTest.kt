@@ -31,7 +31,9 @@ import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionAction
 import dev.decoupled.cabin.foundation.comms.CabinProjectionState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionStatus
+import dev.decoupled.cabin.foundation.hvac.CabinAirflow
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
+import dev.decoupled.cabin.foundation.hvac.CabinClimateState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
 import dev.decoupled.cabin.foundation.kit.CabinDriverSide
 import dev.decoupled.cabin.foundation.kit.CabinLauncherApp
@@ -326,5 +328,32 @@ class CabinSystemViewsTest {
         assertEquals(View.GONE, card.surfaceSlot.visibility)
         card.reconnect.performClick()
         assertEquals(listOf(CabinProjectionAction.Open, CabinProjectionAction.Reconnect), actions)
+    }
+
+    @Test
+    fun climatePanel_quickControlsWorkWhileMovingAndAirflowIsHeld() {
+        val panel = show(CabinClimatePanelView(themed), host(VehicleUiState.moving()))
+        val actions = mutableListOf<CabinClimateAction>()
+        val state = CabinClimateState(
+            zones = listOf(CabinClimateZone("driver", "Driver", Signal.Value(21f, 0L), Signal.Value(0, 0L))),
+            fanLevel = Signal.Value(2, 0L),
+            fanAuto = false,
+            acOn = false,
+            recirculationOn = false,
+            frontDefrostOn = false,
+            rearDefrostOn = false,
+            zonesSynced = false,
+            steeringHeatOn = false,
+            airflow = CabinAirflow.Face,
+            airflowOptions = listOf(CabinAirflow.Face, CabinAirflow.Floor),
+        )
+        panel.bind(state, { actions += it })
+        panel.ac.performClick()
+        panel.fan.getChildAt(0).performClick()
+        panel.airflow.getChildAt(1).performClick()
+        assertEquals(View.VISIBLE, panel.airflow.visibility)
+        assertEquals(listOf(CabinClimateAction.ToggleAc, CabinClimateAction.SetFanAuto), actions)
+        panel.bind(state.copy(airflowOptions = emptyList()), { actions += it })
+        assertEquals(View.GONE, panel.airflow.visibility)
     }
 }

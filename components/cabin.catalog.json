@@ -1095,8 +1095,8 @@
       "gate": "HvacAdjust",
       "phase": "3",
       "compose": "Kit",
-      "views": "New",
-      "partial": "screen"
+      "views": "Kit",
+      "partial": null
     },
     {
       "label": "CabinAirQualityCard",
