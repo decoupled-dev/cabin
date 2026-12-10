@@ -116,4 +116,13 @@
     <string name="cabin_views_kit_blocking_exit">Exit</string>
     <string name="cabin_views_kit_user_switcher_title">Profiles</string>
     <string name="cabin_views_kit_user_switching">Switching to %1$s…</string>
+    <string name="cabin_views_kit_keyguard_pin_prompt">Enter PIN</string>
+    <string name="cabin_views_kit_keyguard_pattern_prompt">Draw your pattern</string>
+    <string name="cabin_views_kit_keyguard_wrong_pin">Wrong PIN. Try again.</string>
+    <string name="cabin_views_kit_keyguard_wrong_pattern">Wrong pattern. Try again.</string>
+    <string name="cabin_views_kit_keyguard_pattern_area">Pattern area</string>
+    <plurals name="cabin_views_kit_keyguard_lockout">
+        <item quantity="one">Too many attempts. Try again in %1$d second.</item>
+        <item quantity="other">Too many attempts. Try again in %1$d seconds.</item>
+    </plurals>
 </resources>

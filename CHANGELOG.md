@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- `CabinKeyguardView` (Views, content only): PIN keypad or pattern grid,
+  whose lock screen it is, and one message line for a wrong entry, the
+  lockout countdown or "Available when parked". Entry is `ParkedOnly` by
+  default; a passenger display passes its zone's interaction. The host
+  keeps and checks the credential: foundation `CabinKeyguardState` carries
+  only how much has been entered, and `CabinKeyguardAction` reports
+  digits, deletes and pattern cells. `CabinPatternView` adds a dot skipped
+  over in a straight line, as the platform does.
+
 - Views platform surfaces, content only (SystemUI owns their windows):
   `CabinSystemDialogView` (scrim plus dialog panel; the scrim tap and Back
   ask to dismiss), `CabinSystemToastView` (app icon and two lines, no

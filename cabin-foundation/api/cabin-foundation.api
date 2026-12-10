@@ -10430,6 +10430,96 @@ public final class dev/decoupled/cabin/foundation/notification/CabinNotification
 	public static final field CabinHeadsUpMaxButtons I
 }
 
+public abstract interface class dev/decoupled/cabin/foundation/user/CabinKeyguardAction {
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinKeyguardAction$Delete : dev/decoupled/cabin/foundation/user/CabinKeyguardAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$Delete;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinKeyguardAction$Digit : dev/decoupled/cabin/foundation/user/CabinKeyguardAction {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$Digit;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$Digit;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$Digit;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDigit ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinKeyguardAction$PatternCell : dev/decoupled/cabin/foundation/user/CabinKeyguardAction {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$PatternCell;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$PatternCell;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$PatternCell;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCell ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinKeyguardAction$PatternDone : dev/decoupled/cabin/foundation/user/CabinKeyguardAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$PatternDone;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinKeyguardAction$PatternStart : dev/decoupled/cabin/foundation/user/CabinKeyguardAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$PatternStart;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinKeyguardAction$Submit : dev/decoupled/cabin/foundation/user/CabinKeyguardAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/user/CabinKeyguardAction$Submit;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinKeyguardMethod : java/lang/Enum {
+	public static final field Pattern Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;
+	public static final field Pin Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinKeyguardModelsKt {
+	public static final field CabinKeyguardMinPinCells I
+}
+
+public final class dev/decoupled/cabin/foundation/user/CabinKeyguardState {
+	public fun <init> ()V
+	public fun <init> (Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;ILjava/lang/Integer;ZILdev/decoupled/cabin/foundation/user/CabinProfile;)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;ILjava/lang/Integer;ZILdev/decoupled/cabin/foundation/user/CabinProfile;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Z
+	public final fun component5 ()I
+	public final fun component6 ()Ldev/decoupled/cabin/foundation/user/CabinProfile;
+	public final fun copy (Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;ILjava/lang/Integer;ZILdev/decoupled/cabin/foundation/user/CabinProfile;)Ldev/decoupled/cabin/foundation/user/CabinKeyguardState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/user/CabinKeyguardState;Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;ILjava/lang/Integer;ZILdev/decoupled/cabin/foundation/user/CabinProfile;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/user/CabinKeyguardState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntered ()I
+	public final fun getError ()Z
+	public final fun getLockedOut ()Z
+	public final fun getLockoutSeconds ()I
+	public final fun getMethod ()Ldev/decoupled/cabin/foundation/user/CabinKeyguardMethod;
+	public final fun getPinCells ()I
+	public final fun getPinLength ()Ljava/lang/Integer;
+	public final fun getProfile ()Ldev/decoupled/cabin/foundation/user/CabinProfile;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/user/CabinProfile {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V

@@ -20,11 +20,15 @@ import android.app.Activity
 import android.content.Context
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.foundation.user.CabinKeyguardAction
+import dev.decoupled.cabin.foundation.user.CabinKeyguardMethod
+import dev.decoupled.cabin.foundation.user.CabinKeyguardState
 import dev.decoupled.cabin.foundation.user.CabinProfile
 import dev.decoupled.cabin.foundation.user.CabinProfileAction
 import dev.decoupled.cabin.foundation.user.CabinProfileSwitcherState
@@ -33,6 +37,7 @@ import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -119,4 +124,78 @@ class CabinSystemViewsTest {
         switcher.showSwitching(null)
         assertNull(switcher.switchingLabel)
     }
+
+    @Test
+    fun keyguard_pinIsHeldWhileMovingAndReportsDigitsWhenParked() {
+        val host = host(VehicleUiState.moving())
+        val keyguard = show(CabinKeyguardView(themed), host)
+        val actions = mutableListOf<CabinKeyguardAction>()
+        keyguard.bind(CabinKeyguardState(pinLength = 4, profile = CabinProfile("10", "Alex Chen")), { actions += it })
+        assertEquals("Available when parked", keyguard.messageText.toString())
+        keyguard.keypadView.keys[0].performClick()
+        assertTrue(actions.isEmpty())
+        host.updateState(VehicleUiState.parked())
+        assertEquals("", keyguard.messageText.toString())
+        keyguard.keypadView.keys[0].performClick()
+        keyguard.keypadView.keys.last().performClick()
+        assertEquals(listOf(CabinKeyguardAction.Digit(1), CabinKeyguardAction.Delete), actions)
+        // Known length: no done key; 9 digits, 0 and delete.
+        assertEquals(11, keyguard.keypadView.keys.size)
+        keyguard.bind(CabinKeyguardState(entered = 2), { actions += it })
+        assertEquals(12, keyguard.keypadView.keys.size)
+    }
+
+    @Test
+    fun keyguard_lockoutRefusesKeysAndCountsDown() {
+        val keyguard = show(CabinKeyguardView(themed))
+        val actions = mutableListOf<CabinKeyguardAction>()
+        keyguard.bind(CabinKeyguardState(pinLength = 4, error = true, lockoutSeconds = 30), { actions += it })
+        assertEquals("Too many attempts. Try again in 30 seconds.", keyguard.messageText.toString())
+        keyguard.keypadView.keys[4].performClick()
+        assertTrue(actions.isEmpty())
+        keyguard.bind(CabinKeyguardState(pinLength = 4, error = true), { actions += it })
+        assertEquals("Wrong PIN. Try again.", keyguard.messageText.toString())
+        keyguard.keypadView.keys[4].performClick()
+        assertEquals(listOf<CabinKeyguardAction>(CabinKeyguardAction.Digit(5)), actions)
+    }
+
+    @Test
+    fun pattern_strokeAddsSkippedDotAndReportsLift() {
+        val keyguard = show(CabinKeyguardView(themed))
+        val actions = mutableListOf<CabinKeyguardAction>()
+        keyguard.bind(CabinKeyguardState(method = CabinKeyguardMethod.Pattern), { actions += it })
+        val grid = keyguard.patternView
+        val root = grid.rootView
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, 1920, 720)
+        val step = minOf(grid.width, grid.height) / 3f
+        val left = (grid.width - step * 3) / 2f
+        val top = (grid.height - step * 3) / 2f
+        fun touch(action: Int, col: Int, row: Int) {
+            val now = SystemClock.uptimeMillis()
+            val event = MotionEvent.obtain(now, now, action, left + step * (col + 0.5f), top + step * (row + 0.5f), 0)
+            grid.onTouchEvent(event)
+            event.recycle()
+        }
+        touch(MotionEvent.ACTION_DOWN, 0, 0)
+        touch(MotionEvent.ACTION_MOVE, 2, 0)
+        touch(MotionEvent.ACTION_MOVE, 2, 2)
+        touch(MotionEvent.ACTION_UP, 2, 2)
+        assertEquals(listOf(0, 1, 2, 5, 8), grid.cells)
+        assertEquals(CabinKeyguardAction.PatternStart, actions.first())
+        assertEquals(CabinKeyguardAction.PatternDone, actions.last())
+        assertEquals("Draw your pattern", keyguard.contentDescriptionOrPrompt())
+    }
+
+    private fun CabinKeyguardView.contentDescriptionOrPrompt(): String =
+        (0 until childCount).asSequence()
+            .map { getChildAt(it) }
+            .filterIsInstance<android.widget.LinearLayout>()
+            .flatMap { col -> (0 until col.childCount).map(col::getChildAt).asSequence() }
+            .filterIsInstance<android.widget.TextView>()
+            .first { it.isAccessibilityHeading }
+            .text.toString()
 }
