@@ -67,3 +67,25 @@ data class CabinGearState(
 
 private const val DefaultMinorPerMajor = 4
 private val DefaultGears = listOf(CabinGear.Park, CabinGear.Reverse, CabinGear.Neutral, CabinGear.Drive)
+
+/**
+ * Telltale color meaning from ISO 2575: red is danger, amber is caution,
+ * green is a function on, blue is high beam, white is information.
+ */
+enum class CabinTelltaleColor { Red, Amber, Green, Blue, White }
+
+/**
+ * One secondary indicator. Primary safety telltales (brake, airbag, oil
+ * pressure) stay with the platform's certified cluster path, not Cabin.
+ *
+ * @param on whether it is lit; unavailable or faulted is shown, not hidden
+ */
+data class CabinTelltale(
+    val id: String,
+    val label: String,
+    val color: CabinTelltaleColor,
+    val on: Signal<Boolean>,
+)
+
+/** How much the cluster shows. */
+enum class CabinClusterMode { Full, Minimal, Calm }

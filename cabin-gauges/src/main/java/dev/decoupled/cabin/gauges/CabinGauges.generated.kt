@@ -153,24 +153,6 @@ fun CabinDigitalSpeed(
 
 @dev.decoupled.cabin.foundation.CabinScaffold
 @Composable
-fun CabinTelltaleStrip(
-    state: CabinTelltaleStripState = CabinTelltaleStripState(),
-    onAction: (CabinTelltaleStripAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinGaugeHost(
-        title = state.label.ifBlank { "Telltale strip" },
-        testTag = "cabin_telltale_strip",
-        interaction = CabinTelltaleStripInteraction,
-        ui = state.ui,
-        onActivate = { onAction(CabinTelltaleStripAction.Activate) },
-        modifier = modifier,
-        family = "gauges",
-    )
-}
-
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
 fun CabinWarningOverlay(
     state: CabinWarningOverlayState = CabinWarningOverlayState(),
     onAction: (CabinWarningOverlayAction) -> Unit = {},
@@ -200,24 +182,6 @@ fun CabinClusterInfoPanel(
         interaction = CabinClusterInfoPanelInteraction,
         ui = state.ui,
         onActivate = { onAction(CabinClusterInfoPanelAction.Activate) },
-        modifier = modifier,
-        family = "gauges",
-    )
-}
-
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinClusterModeSwitcher(
-    state: CabinClusterModeSwitcherState = CabinClusterModeSwitcherState(),
-    onAction: (CabinClusterModeSwitcherAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinGaugeHost(
-        title = state.label.ifBlank { "Cluster mode switcher" },
-        testTag = "cabin_cluster_mode_switcher",
-        interaction = CabinClusterModeSwitcherInteraction,
-        ui = state.ui,
-        onActivate = { onAction(CabinClusterModeSwitcherAction.Activate) },
         modifier = modifier,
         family = "gauges",
     )

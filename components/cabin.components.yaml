@@ -4992,7 +4992,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
-      "kit": false,
+      "kit": true,
       "module": "gauges"
     },
     {
@@ -5037,7 +5037,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
-      "kit": false,
+      "kit": true,
       "module": "gauges"
     },
     {

@@ -354,10 +354,10 @@ tick-scale|TickScale|gauges|Tick / scale primitive|Glance|compose||false|false|g
 gear-indicator|GearIndicator|gauges|Gear indicator|Glance|compose||false|kit|gauges
 digital-speed|DigitalSpeed|gauges|Digital speed|Glance|compose||true|false|gauges
 speed-limit-indicator|SpeedLimitIndicator|gauges|Speed-limit indicator|Glance|compose||false|kit|gauges
-telltale-strip|TelltaleStrip|gauges|Telltale strip|Glance|compose||false|false|gauges
+telltale-strip|TelltaleStrip|gauges|Telltale strip|Glance|compose||false|kit|gauges
 warning-overlay|WarningOverlay|gauges|Warning overlay|Glance|compose||false|false|gauges
 cluster-info-panel|ClusterInfoPanel|gauges|Cluster info panel|Glance|compose||false|false|gauges
-cluster-mode-switcher|ClusterModeSwitcher|gauges|Cluster mode switcher|NavigateSimple|compose||false|false|gauges
+cluster-mode-switcher|ClusterModeSwitcher|gauges|Cluster mode switcher|NavigateSimple|compose||false|kit|gauges
 hud-primitive|HudPrimitive|gauges|HUD primitive|Glance|compose||false|false|gauges
 cluster-theme-set|ClusterThemeSet|gauges|Cluster theme set|Glance|compose||false|false|gauges
 focus-area|FocusArea|navigation|Focus area|NavigateSimple|compose,views||false|kit|compose

@@ -1,3 +1,12 @@
+public final class dev/decoupled/cabin/gauges/CabinClusterKitKt {
+	public static final fun CabinClusterMediaCard (Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinClusterModeSwitcher (Ldev/decoupled/cabin/foundation/cluster/CabinClusterMode;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinClusterNavCard (Ldev/decoupled/cabin/foundation/maps/CabinNextTurnState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinClusterTheme (Ldev/decoupled/cabin/tokens/CabinLook;Ldev/decoupled/cabin/tokens/CabinColorScheme;Ldev/decoupled/cabin/compliance/VehicleUiState;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinClusterWarningOverlay (Ldev/decoupled/cabin/foundation/vehicle/CabinVehicleWarning;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinTelltaleStrip (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/gauges/CabinGaugeKitKt {
 	public static final fun CabinArcGauge-V-9fs2A (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/cluster/CabinGaugeScale;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinGearIndicator (Ldev/decoupled/cabin/foundation/cluster/CabinGearState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -10,7 +19,6 @@ public final class dev/decoupled/cabin/gauges/CabinGaugeKitKt {
 
 public final class dev/decoupled/cabin/gauges/CabinGauges_generatedKt {
 	public static final fun CabinClusterInfoPanel (Ldev/decoupled/cabin/foundation/components/gauges/CabinClusterInfoPanelState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinClusterModeSwitcher (Ldev/decoupled/cabin/foundation/components/gauges/CabinClusterModeSwitcherState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinClusterThemeSet (Ldev/decoupled/cabin/foundation/components/gauges/CabinClusterThemeSetState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinDigitalSpeed (Ldev/decoupled/cabin/foundation/components/gauges/CabinDigitalSpeedState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinGForce (Ldev/decoupled/cabin/foundation/components/gauges/CabinGForceState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -19,9 +27,16 @@ public final class dev/decoupled/cabin/gauges/CabinGauges_generatedKt {
 	public static final fun CabinSegmentedGauge (Ldev/decoupled/cabin/foundation/components/gauges/CabinSegmentedGaugeState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSpeedometer (Ldev/decoupled/cabin/foundation/components/gauges/CabinSpeedometerState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinTachometer (Ldev/decoupled/cabin/foundation/components/gauges/CabinTachometerState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinTelltaleStrip (Ldev/decoupled/cabin/foundation/components/gauges/CabinTelltaleStripState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinTickScale (Ldev/decoupled/cabin/foundation/components/gauges/CabinTickScaleState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinWarningOverlay (Ldev/decoupled/cabin/foundation/components/gauges/CabinWarningOverlayState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/decoupled/cabin/gauges/CabinHudPrimitives {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/decoupled/cabin/gauges/CabinHudPrimitives;
+	public final fun Limit (Ldev/decoupled/cabin/compliance/Signal;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public final fun NextTurn (Ldev/decoupled/cabin/foundation/maps/CabinNextTurnState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public final fun Speed (Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/gauges/scaffold/CabinGaugeHostKt {

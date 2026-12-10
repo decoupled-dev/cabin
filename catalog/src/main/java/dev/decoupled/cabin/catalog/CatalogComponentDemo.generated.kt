@@ -313,7 +313,6 @@ import dev.decoupled.cabin.foundation.components.feedback.CabinSplashScreenState
 import dev.decoupled.cabin.foundation.components.feedback.CabinTagState
 import dev.decoupled.cabin.foundation.components.feedback.CabinTooltipState
 import dev.decoupled.cabin.foundation.components.gauges.CabinClusterInfoPanelState
-import dev.decoupled.cabin.foundation.components.gauges.CabinClusterModeSwitcherState
 import dev.decoupled.cabin.foundation.components.gauges.CabinClusterThemeSetState
 import dev.decoupled.cabin.foundation.components.gauges.CabinDigitalSpeedState
 import dev.decoupled.cabin.foundation.components.gauges.CabinGForceState
@@ -322,7 +321,6 @@ import dev.decoupled.cabin.foundation.components.gauges.CabinNeedleState
 import dev.decoupled.cabin.foundation.components.gauges.CabinSegmentedGaugeState
 import dev.decoupled.cabin.foundation.components.gauges.CabinSpeedometerState
 import dev.decoupled.cabin.foundation.components.gauges.CabinTachometerState
-import dev.decoupled.cabin.foundation.components.gauges.CabinTelltaleStripState
 import dev.decoupled.cabin.foundation.components.gauges.CabinTickScaleState
 import dev.decoupled.cabin.foundation.components.gauges.CabinWarningOverlayState
 import dev.decoupled.cabin.foundation.components.hvac.CabinAirQualityIndicatorState
@@ -491,7 +489,6 @@ import dev.decoupled.cabin.foundation.components.voice.CabinVoiceConfirmCancelSt
 import dev.decoupled.cabin.foundation.components.voice.CabinVoiceResultsCardState
 import dev.decoupled.cabin.foundation.components.voice.CabinYouCanSayBarState
 import dev.decoupled.cabin.gauges.CabinClusterInfoPanel
-import dev.decoupled.cabin.gauges.CabinClusterModeSwitcher
 import dev.decoupled.cabin.gauges.CabinClusterThemeSet
 import dev.decoupled.cabin.gauges.CabinDigitalSpeed
 import dev.decoupled.cabin.gauges.CabinGForce
@@ -500,7 +497,6 @@ import dev.decoupled.cabin.gauges.CabinNeedle
 import dev.decoupled.cabin.gauges.CabinSegmentedGauge
 import dev.decoupled.cabin.gauges.CabinSpeedometer
 import dev.decoupled.cabin.gauges.CabinTachometer
-import dev.decoupled.cabin.gauges.CabinTelltaleStrip
 import dev.decoupled.cabin.gauges.CabinTickScale
 import dev.decoupled.cabin.gauges.CabinWarningOverlay
 
@@ -746,10 +742,8 @@ fun CatalogComponentDemo(
         "needle" -> CabinNeedle(state = CabinNeedleState(variant = variant.ifBlank { CabinNeedleState().variant }, ui = ui), modifier = modifier)
         "tick-scale" -> CabinTickScale(state = CabinTickScaleState(variant = variant.ifBlank { CabinTickScaleState().variant }, ui = ui), modifier = modifier)
         "digital-speed" -> CabinDigitalSpeed(state = CabinDigitalSpeedState(variant = variant.ifBlank { CabinDigitalSpeedState().variant }, ui = ui), modifier = modifier)
-        "telltale-strip" -> CabinTelltaleStrip(state = CabinTelltaleStripState(variant = variant.ifBlank { CabinTelltaleStripState().variant }, ui = ui), modifier = modifier)
         "warning-overlay" -> CabinWarningOverlay(state = CabinWarningOverlayState(variant = variant.ifBlank { CabinWarningOverlayState().variant }, ui = ui), modifier = modifier)
         "cluster-info-panel" -> CabinClusterInfoPanel(state = CabinClusterInfoPanelState(variant = variant.ifBlank { CabinClusterInfoPanelState().variant }, ui = ui), modifier = modifier)
-        "cluster-mode-switcher" -> CabinClusterModeSwitcher(state = CabinClusterModeSwitcherState(variant = variant.ifBlank { CabinClusterModeSwitcherState().variant }, ui = ui), modifier = modifier)
         "hud-primitive" -> CabinHudPrimitive(state = CabinHudPrimitiveState(variant = variant.ifBlank { CabinHudPrimitiveState().variant }, ui = ui), modifier = modifier)
         "cluster-theme-set" -> CabinClusterThemeSet(state = CabinClusterThemeSetState(variant = variant.ifBlank { CabinClusterThemeSetState().variant }, ui = ui), modifier = modifier)
         else -> {}

@@ -38,4 +38,10 @@
     <string name="cabin_gauges_gear_manual_short_a11y">Manual</string>
     <string name="cabin_gauges_gear_manual_a11y">Manual, gear %1$d</string>
     <string name="cabin_gauges_speed_limit_none">No speed limit known</string>
+    <string name="cabin_gauges_telltale_unknown">%1$s, status unknown</string>
+    <string name="cabin_gauges_telltales_none">No indicators on</string>
+    <string name="cabin_gauges_cluster_mode_full">Full</string>
+    <string name="cabin_gauges_cluster_mode_minimal">Minimal</string>
+    <string name="cabin_gauges_cluster_mode_calm">Calm</string>
+    <string name="cabin_gauges_cluster_media">Now playing: %1$s</string>
 </resources>

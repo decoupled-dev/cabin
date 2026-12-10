@@ -411,14 +411,14 @@ A 2024 recall of about 2.2 million cars was for warning text below the
 | `CabinPowerMeter` | C | Glance | Kit | 5 | Power and regen; tachometer variant. |
 | `CabinGearIndicator` | C | Glance | Kit | 5 | |
 | `CabinSpeedLimitIndicator` | C | Glance | Kit | 5 | |
-| `CabinTelltaleStrip` | C | Glance | Scaffold | 5 | Secondary indicators only, ISO 2575 color meaning, minimum text height check. |
-| `CabinClusterNavCard` | C | Glance | Scaffold | 5 | |
-| `CabinClusterMediaCard` | C | Glance | Scaffold | 5 | |
+| `CabinTelltaleStrip` | C | Glance | Kit | 5 | Secondary indicators only, ISO 2575 color meaning (`CabinTelltaleColor`), labels never below the label role; unknown state shown muted, never hidden. |
+| `CabinClusterNavCard` | C | Glance | Kit | 5 | |
+| `CabinClusterMediaCard` | C | Glance | Kit | 5 | |
 | `CabinClusterAssistView` | C | Glance | New | 5 | Lane and lead vehicle, minimal. |
-| `CabinClusterWarningOverlay` | C | Glance | Scaffold | 5 | |
-| `CabinClusterModeSwitcher` | C | Glance | Scaffold | 5 | Full, minimal and calm. |
-| `CabinHudPrimitives` | C | Glance | Scaffold | 5 | Speed, next turn, limit. Nothing else. |
-| `CabinClusterTheme` | C | n/a | Scaffold | 5 | The six looks applied to the cluster. |
+| `CabinClusterWarningOverlay` | C | Glance | Kit | 5 | |
+| `CabinClusterModeSwitcher` | C | Glance | Kit | 5 | Full, minimal and calm. |
+| `CabinHudPrimitives` | C | Glance | Kit | 5 | Speed, next turn, limit. Nothing else. |
+| `CabinClusterTheme` | C | n/a | Kit | 5 | The six looks applied to the cluster. |
 
 ## Tier 3: reference screens
 

@@ -239,14 +239,14 @@ System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home,
 `CabinPowerMeter`|Cluster and gauges|C|Glance|5|||||Power and regen; tachometer variant.
 `CabinGearIndicator`|Cluster and gauges|C|Glance|5|||||
 `CabinSpeedLimitIndicator`|Cluster and gauges|C|Glance|5|||||
-`CabinTelltaleStrip`|Cluster and gauges|C|Glance|5|||y||Secondary indicators only, ISO 2575 color meaning, minimum text height check.
-`CabinClusterNavCard`|Cluster and gauges|C|Glance|5|||y||
-`CabinClusterMediaCard`|Cluster and gauges|C|Glance|5|||y||
+`CabinTelltaleStrip`|Cluster and gauges|C|Glance|5|||||Secondary indicators only, ISO 2575 color meaning (`CabinTelltaleColor`), labels never below the label role; unknown state shown muted, never hidden.
+`CabinClusterNavCard`|Cluster and gauges|C|Glance|5|||||
+`CabinClusterMediaCard`|Cluster and gauges|C|Glance|5|||||
 `CabinClusterAssistView`|Cluster and gauges|C|Glance|5|||||Lane and lead vehicle, minimal.
-`CabinClusterWarningOverlay`|Cluster and gauges|C|Glance|5|||y||
-`CabinClusterModeSwitcher`|Cluster and gauges|C|Glance|5|||y||Full, minimal and calm.
-`CabinHudPrimitives`|Cluster and gauges|C|Glance|5|||y||Speed, next turn, limit. Nothing else.
-`CabinClusterTheme`|Cluster and gauges|C|n/a|5|||y||The six looks applied to the cluster.
+`CabinClusterWarningOverlay`|Cluster and gauges|C|Glance|5|||||
+`CabinClusterModeSwitcher`|Cluster and gauges|C|Glance|5|||||Full, minimal and calm.
+`CabinHudPrimitives`|Cluster and gauges|C|Glance|5|||||Speed, next turn, limit. Nothing else.
+`CabinClusterTheme`|Cluster and gauges|C|n/a|5|||||The six looks applied to the cluster.
 """
 
 COLUMNS = ("label", "section", "stacks", "gate", "phase", "impl", "parts", "scaffold", "partial", "notes")

@@ -3323,7 +3323,7 @@
       ],
       "gate": "Glance",
       "phase": "5",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -3339,7 +3339,7 @@
       ],
       "gate": "Glance",
       "phase": "5",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -3355,7 +3355,7 @@
       ],
       "gate": "Glance",
       "phase": "5",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -3387,7 +3387,7 @@
       ],
       "gate": "Glance",
       "phase": "5",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -3403,7 +3403,7 @@
       ],
       "gate": "Glance",
       "phase": "5",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -3419,7 +3419,7 @@
       ],
       "gate": "Glance",
       "phase": "5",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -3435,7 +3435,7 @@
       ],
       "gate": "n/a",
       "phase": "5",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     }

@@ -285,6 +285,15 @@ public final class dev/decoupled/cabin/foundation/adas/CabinParkingSensorState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/cluster/CabinClusterMode : java/lang/Enum {
+	public static final field Calm Ldev/decoupled/cabin/foundation/cluster/CabinClusterMode;
+	public static final field Full Ldev/decoupled/cabin/foundation/cluster/CabinClusterMode;
+	public static final field Minimal Ldev/decoupled/cabin/foundation/cluster/CabinClusterMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/cluster/CabinClusterMode;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/cluster/CabinClusterMode;
+}
+
 public final class dev/decoupled/cabin/foundation/cluster/CabinGaugeScale {
 	public fun <init> (FFFILjava/lang/Float;Ljava/lang/Float;)V
 	public synthetic fun <init> (FFFILjava/lang/Float;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -336,6 +345,34 @@ public final class dev/decoupled/cabin/foundation/cluster/CabinGearState {
 	public final fun getManualGear ()Ljava/lang/Integer;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/cluster/CabinTelltale {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;Ldev/decoupled/cabin/compliance/Signal;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;
+	public final fun component4 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/foundation/cluster/CabinTelltale;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/cluster/CabinTelltale;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;Ldev/decoupled/cabin/compliance/Signal;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/cluster/CabinTelltale;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOn ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/cluster/CabinTelltaleColor : java/lang/Enum {
+	public static final field Amber Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;
+	public static final field Blue Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;
+	public static final field Green Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;
+	public static final field Red Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;
+	public static final field White Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/cluster/CabinTelltaleColor;
 }
 
 public final class dev/decoupled/cabin/foundation/comms/CabinBluetoothDevice {

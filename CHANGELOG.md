@@ -11,6 +11,16 @@ Experimental APIs.
 
 ### Added
 
+- Cluster in `cabin-gauges`: `CabinTelltaleStrip` (secondary indicators,
+  ISO 2575 color meaning from tokens, unknown state shown muted, labels
+  never below the label role), `CabinClusterNavCard`,
+  `CabinClusterMediaCard`, `CabinClusterWarningOverlay`,
+  `CabinClusterModeSwitcher` (full, minimal, calm), `CabinHudPrimitives`
+  (speed, next turn, limit) and `CabinClusterTheme` (any look, night by
+  default). Foundation `CabinTelltale`, `CabinTelltaleColor` and
+  `CabinClusterMode`. Replaces the generated `CabinTelltaleStrip` and
+  `CabinClusterModeSwitcher` scaffolds.
+
 - Cluster gauges in `cabin-gauges`: `CabinArcGauge`, `CabinRadialGauge`
   (tick scale and needle) and `CabinLinearGauge`, all with warning and
   critical bands; `CabinSpeedDisplay` (digits or dial), `CabinPowerMeter`
