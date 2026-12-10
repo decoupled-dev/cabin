@@ -11,6 +11,13 @@ Experimental APIs.
 
 ### Added
 
+- `CabinVolumeDialog` / `CabinVolumeDialogView` (one row per volume group,
+  mute and a stepped slider, `MediaTransport`) and `CabinBrightnessControl`
+  / `CabinBrightnessControlView` (slider plus an optional adaptive toggle,
+  `VehicleQuick`); both work while moving and are panel-hostable. Foundation
+  models `CabinVolumeGroup`, `CabinVolumeAction`, `CabinBrightnessState` and
+  `CabinBrightnessAction`.
+
 - Notifications on both stacks: `CabinNotificationCard`,
   `CabinHeadsUpNotification` (two buttons at most) and
   `CabinNotificationCenter` (clear all, `LIMIT_CONTENT`, empty state), with

@@ -357,6 +357,15 @@ public final class dev/decoupled/cabin/views/kit/CabinBannerView : android/widge
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinBrightnessControlView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/controls/CabinBrightnessState;Lkotlin/jvm/functions/Function1;)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinButtonStyle : java/lang/Enum {
 	public static final field Filled Ldev/decoupled/cabin/views/kit/CabinButtonStyle;
 	public static final field Outline Ldev/decoupled/cabin/views/kit/CabinButtonStyle;
@@ -1442,6 +1451,15 @@ public final class dev/decoupled/cabin/views/kit/CabinTwoActionPreferenceView$Se
 	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinVolumeDialogView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinZoneTemperatureView : android/widget/FrameLayout {

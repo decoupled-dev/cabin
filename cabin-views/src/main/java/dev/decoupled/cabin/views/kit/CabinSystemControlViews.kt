@@ -1,0 +1,180 @@
+/*
+ * Copyright (C) 2026 The Cabin Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.decoupled.cabin.views.kit
+
+import android.content.Context
+import android.util.AttributeSet
+import android.view.Gravity
+import android.widget.LinearLayout
+import androidx.annotation.VisibleForTesting
+import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
+import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
+import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
+import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
+import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
+import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.views.R
+import dev.decoupled.cabin.views.compliance.CabinComplianceHost
+import kotlin.math.roundToInt
+
+/**
+ * Volume dialog: one row per volume group, each a mute button and a stepped
+ * slider. Volume is `MediaTransport`, allowed in every drive state.
+ * Panel-hostable; takes its width from its container. The Views twin of
+ * the Compose `CabinVolumeDialog`.
+ */
+class CabinVolumeDialogView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : LinearLayout(context, attrs, defStyleAttr) {
+
+    private var host: CabinComplianceHost? = null
+    private val rows = mutableListOf<Pair<CabinIconButtonView, CabinSliderView>>()
+
+    init {
+        orientation = VERTICAL
+        val p = KitPalette(context)
+        background = roundRect(p.colors.surface, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        val pad = px(CabinKitDimens.gapLg)
+        setPadding(pad, pad, pad, pad)
+    }
+
+    fun bind(groups: List<CabinVolumeGroup>, onAction: (CabinVolumeAction) -> Unit) {
+        // Rebuild only when the group count changes, so a slider in use keeps its touch.
+        if (rows.size != groups.size) {
+            removeAllViews()
+            rows.clear()
+            val gap = px(CabinKitDimens.gapMd)
+            groups.indices.forEach { i ->
+                val row = LinearLayout(context).apply {
+                    orientation = HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                }
+                val mute = CabinIconButtonView(context).apply { interaction = CabinInteraction.MediaTransport }
+                val slider = CabinSliderView(context)
+                mute.setCompliance(host)
+                slider.setCompliance(host)
+                row.addView(mute)
+                row.addView(slider, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = gap })
+                val params = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
+                if (i > 0) params.topMargin = gap
+                addView(row, params)
+                rows += mute to slider
+            }
+        }
+        groups.forEachIndexed { i, group ->
+            val (mute, slider) = rows[i]
+            val muteLabel = if (group.muted) R.string.cabin_views_kit_volume_unmute else R.string.cabin_views_kit_volume_mute
+            mute.setIcon(group.kind.iconRes(), context.getString(muteLabel, group.label))
+            mute.style = if (group.muted) CabinButtonStyle.Filled else CabinButtonStyle.Tonal
+            mute.setOnClickListener { onAction(CabinVolumeAction.ToggleMute(group.id)) }
+            slider.bind(
+                value = group.level.toFloat(),
+                onValueChange = { v ->
+                    val level = v.roundToInt()
+                    if (level != group.level) onAction(CabinVolumeAction.SetLevel(group.id, level))
+                },
+                interaction = CabinInteraction.MediaTransport,
+                contentDescription = group.label,
+                valueRange = 0f..group.max.toFloat(),
+                steps = (group.max - 1).coerceAtLeast(0),
+                valueText = if (group.muted) context.getString(MutedLabel) else group.level.toString(),
+            )
+        }
+    }
+
+    /** Uses [host] for every row instead of the nearest installed one. */
+    fun setCompliance(host: CabinComplianceHost?) {
+        this.host = host
+        rows.forEach { (mute, slider) ->
+            mute.setCompliance(host)
+            slider.setCompliance(host)
+        }
+    }
+
+    @get:VisibleForTesting
+    internal val rowViews: List<Pair<CabinIconButtonView, CabinSliderView>> get() = rows
+}
+
+/**
+ * Display brightness: a stepped slider and, when the display has it, an
+ * adaptive toggle. Brightness is `VehicleQuick`, allowed in every drive
+ * state. Panel-hostable. The Views twin of the Compose
+ * `CabinBrightnessControl`.
+ */
+class CabinBrightnessControlView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : LinearLayout(context, attrs, defStyleAttr) {
+
+    private val slider = CabinSliderView(context)
+    private val auto = CabinToggleButtonView(context)
+
+    init {
+        orientation = HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        addView(slider, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
+        auto.interaction = CabinInteraction.VehicleQuick
+        auto.text = context.getString(R.string.cabin_views_kit_brightness_auto)
+        val params = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+        params.marginStart = px(CabinKitDimens.gapMd)
+        addView(auto, params)
+    }
+
+    fun bind(state: CabinBrightnessState, onAction: (CabinBrightnessAction) -> Unit) {
+        slider.bind(
+            value = state.level.toFloat(),
+            onValueChange = { v ->
+                val level = v.roundToInt()
+                if (level != state.level) onAction(CabinBrightnessAction.SetLevel(level))
+            },
+            interaction = CabinInteraction.VehicleQuick,
+            contentDescription = context.getString(R.string.cabin_views_kit_brightness),
+            valueRange = 0f..state.max.toFloat(),
+            steps = (state.max - 1).coerceAtLeast(0),
+            icon = R.drawable.cabin_ic_sun,
+        )
+        auto.visibility = if (state.auto == null) GONE else VISIBLE
+        auto.checked = state.auto == true
+        auto.setOnCheckedChangeListener { onAction(CabinBrightnessAction.ToggleAuto) }
+    }
+
+    /** Uses [host] for both controls instead of the nearest installed one. */
+    fun setCompliance(host: CabinComplianceHost?) {
+        slider.setCompliance(host)
+        auto.setCompliance(host)
+    }
+
+    @get:VisibleForTesting
+    internal val sliderView: CabinSliderView get() = slider
+
+    @get:VisibleForTesting
+    internal val autoView: CabinToggleButtonView get() = auto
+}
+
+private fun CabinVolumeGroupKind.iconRes(): Int = when (this) {
+    CabinVolumeGroupKind.Media -> R.drawable.cabin_ic_music
+    CabinVolumeGroupKind.Navigation -> R.drawable.cabin_ic_navigation
+    CabinVolumeGroupKind.Call -> R.drawable.cabin_ic_phone
+    CabinVolumeGroupKind.Alert -> R.drawable.cabin_ic_volume
+    CabinVolumeGroupKind.Voice -> R.drawable.cabin_ic_mic
+}
+
+private val MutedLabel = R.string.cabin_views_kit_volume_muted

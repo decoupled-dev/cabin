@@ -1,0 +1,113 @@
+/*
+ * Copyright (C) 2026 The Cabin Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.decoupled.cabin.views.kit
+
+import android.app.Activity
+import android.content.Context
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
+import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
+import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
+import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
+import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
+import dev.decoupled.cabin.views.compliance.CabinComplianceHost
+import dev.decoupled.cabin.views.theme.CabinThemeResolver
+import dev.decoupled.cabin.views.theme.CabinThemes
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Volume dialog and brightness control on Views. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class CabinSystemControlViewsTest {
+
+    private lateinit var activity: Activity
+    private lateinit var themed: Context
+
+    @Before
+    fun setUp() {
+        activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        themed = CabinThemeResolver.wrap(activity, CabinThemes.ThemeCabin)
+    }
+
+    private fun host(state: VehicleUiState = VehicleUiState.parked()) = CabinComplianceHost(initialState = state)
+
+    private fun <V : View> show(view: V, host: CabinComplianceHost = host()): V {
+        val root = FrameLayout(themed)
+        CabinComplianceHost.install(root, host)
+        root.addView(
+            view,
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT),
+        )
+        activity.setContentView(root)
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, 1920, 720)
+        return view
+    }
+
+    private fun right() = KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_RIGHT)
+
+    @Test
+    fun volume_rowsWorkWhileMoving() {
+        val dialog = show(CabinVolumeDialogView(themed), host(VehicleUiState.moving()))
+        val actions = mutableListOf<CabinVolumeAction>()
+        val groups = listOf(
+            CabinVolumeGroup("media", "Media", level = 4, max = 10),
+            CabinVolumeGroup(
+                "nav",
+                "Navigation",
+                level = 2,
+                max = 10,
+                kind = CabinVolumeGroupKind.Navigation,
+                muted = true,
+            ),
+        )
+        dialog.bind(groups, { actions += it })
+        assertEquals(2, dialog.rowViews.size)
+        assertEquals("Unmute Navigation", dialog.rowViews[1].first.contentDescription.toString())
+        dialog.rowViews[0].second.seekBar.onKeyDown(KeyEvent.KEYCODE_DPAD_RIGHT, right())
+        dialog.rowViews[1].first.performClick()
+        assertEquals(listOf(CabinVolumeAction.SetLevel("media", 5), CabinVolumeAction.ToggleMute("nav")), actions)
+    }
+
+    @Test
+    fun brightness_autoToggleOnlyWhenTheDisplayHasIt() {
+        val control = show(CabinBrightnessControlView(themed), host(VehicleUiState.moving()))
+        val actions = mutableListOf<CabinBrightnessAction>()
+        control.bind(CabinBrightnessState(level = 3, max = 10), { actions += it })
+        assertEquals(View.GONE, control.autoView.visibility)
+        control.bind(CabinBrightnessState(level = 3, max = 10, auto = false), { actions += it })
+        assertEquals(View.VISIBLE, control.autoView.visibility)
+        control.sliderView.seekBar.onKeyDown(KeyEvent.KEYCODE_DPAD_RIGHT, right())
+        control.autoView.performClick()
+        assertEquals(listOf(CabinBrightnessAction.SetLevel(4), CabinBrightnessAction.ToggleAuto), actions)
+        assertFalse(control.autoView.checked)
+    }
+}

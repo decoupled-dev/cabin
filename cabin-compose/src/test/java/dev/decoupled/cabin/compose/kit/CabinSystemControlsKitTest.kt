@@ -1,0 +1,67 @@
+/*
+ * Copyright (C) 2026 The Cabin Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.decoupled.cabin.compose.kit
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.compose.theme.CabinTheme
+import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
+import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
+import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
+import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w1920dp-h720dp")
+class CabinSystemControlsKitTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun volume_muteWhileMoving() {
+        val actions = mutableListOf<CabinVolumeAction>()
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                CabinVolumeDialog(listOf(CabinVolumeGroup("media", "Media", level = 4, max = 10)), { actions += it })
+            }
+        }
+        composeRule.onNodeWithText("4").assertExists()
+        composeRule.onNodeWithContentDescription("Mute Media").performClick()
+        assertEquals(listOf<CabinVolumeAction>(CabinVolumeAction.ToggleMute("media")), actions)
+    }
+
+    @Test
+    fun brightness_autoToggle() {
+        val actions = mutableListOf<CabinBrightnessAction>()
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                CabinBrightnessControl(CabinBrightnessState(level = 3, max = 10, auto = true), { actions += it })
+            }
+        }
+        composeRule.onNodeWithText("Auto").performClick()
+        assertEquals(listOf<CabinBrightnessAction>(CabinBrightnessAction.ToggleAuto), actions)
+    }
+}

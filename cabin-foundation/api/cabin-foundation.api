@@ -9645,6 +9645,103 @@ public final class dev/decoupled/cabin/foundation/components/voice/CabinYouCanSa
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class dev/decoupled/cabin/foundation/controls/CabinBrightnessAction {
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinBrightnessAction$SetLevel : dev/decoupled/cabin/foundation/controls/CabinBrightnessAction {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Ldev/decoupled/cabin/foundation/controls/CabinBrightnessAction$SetLevel;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinBrightnessAction$SetLevel;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinBrightnessAction$SetLevel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLevel ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinBrightnessAction$ToggleAuto : dev/decoupled/cabin/foundation/controls/CabinBrightnessAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/controls/CabinBrightnessAction$ToggleAuto;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinBrightnessState {
+	public fun <init> (IILjava/lang/Boolean;)V
+	public synthetic fun <init> (IILjava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun copy (IILjava/lang/Boolean;)Ldev/decoupled/cabin/foundation/controls/CabinBrightnessState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinBrightnessState;IILjava/lang/Boolean;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinBrightnessState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuto ()Ljava/lang/Boolean;
+	public final fun getLevel ()I
+	public final fun getMax ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/controls/CabinVolumeAction {
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinVolumeAction$SetLevel : dev/decoupled/cabin/foundation/controls/CabinVolumeAction {
+	public fun <init> (Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy (Ljava/lang/String;I)Ldev/decoupled/cabin/foundation/controls/CabinVolumeAction$SetLevel;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinVolumeAction$SetLevel;Ljava/lang/String;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinVolumeAction$SetLevel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGroupId ()Ljava/lang/String;
+	public final fun getLevel ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinVolumeAction$ToggleMute : dev/decoupled/cabin/foundation/controls/CabinVolumeAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/controls/CabinVolumeAction$ToggleMute;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinVolumeAction$ToggleMute;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinVolumeAction$ToggleMute;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGroupId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinVolumeGroup {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;IILdev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;IILdev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;IILdev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;Z)Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroup;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroup;Ljava/lang/String;Ljava/lang/String;IILdev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroup;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKind ()Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getLevel ()I
+	public final fun getMax ()I
+	public final fun getMuted ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind : java/lang/Enum {
+	public static final field Alert Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+	public static final field Call Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+	public static final field Media Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+	public static final field Navigation Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+	public static final field Voice Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+}
+
 public final class dev/decoupled/cabin/foundation/ev/CabinEnergyState {
 	public fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/String;ZI)V
 	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/String;ZIILkotlin/jvm/internal/DefaultConstructorMarker;)V

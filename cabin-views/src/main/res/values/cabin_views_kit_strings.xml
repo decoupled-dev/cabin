@@ -90,4 +90,9 @@
     <string name="cabin_views_kit_notification_center">Notifications</string>
     <string name="cabin_views_kit_notification_clear_all">Clear all</string>
     <string name="cabin_views_kit_notification_empty">No notifications</string>
+    <string name="cabin_views_kit_volume_mute">Mute %1$s</string>
+    <string name="cabin_views_kit_volume_unmute">Unmute %1$s</string>
+    <string name="cabin_views_kit_volume_muted">Muted</string>
+    <string name="cabin_views_kit_brightness">Brightness</string>
+    <string name="cabin_views_kit_brightness_auto">Auto</string>
 </resources>

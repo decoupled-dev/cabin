@@ -223,8 +223,8 @@ System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home,
 `CabinNotificationCenter`|System chrome|V C|NavigateSimple|2|||||
 `CabinNotificationCard`|System chrome|V C|NavigateSimple|2|||||Play and mute actions for car-extended notifications (CDD 3.8.3).
 `CabinQuickControls`|System chrome|V C|per row|2|||y||Quick control rows in the style of car-qc-lib.
-`CabinVolumeDialog`|System chrome|V C|MediaTransport|2|||y||One row per volume group.
-`CabinBrightnessControl`|System chrome|V C|VehicleQuick|2|||y||
+`CabinVolumeDialog`|System chrome|V C|MediaTransport|2|||||One row per volume group.
+`CabinBrightnessControl`|System chrome|V C|VehicleQuick|2|||||
 `CabinUserSwitcher`|System chrome|V|NavigateSimple|2|||y||Full-screen grid and transition.
 `CabinSystemDialog`|System chrome|V|NavigateSimple|2|||||
 `CabinSystemToast`|System chrome|V|Glance|2|||||
