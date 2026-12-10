@@ -1323,7 +1323,7 @@
       ],
       "gate": "VehicleAdjust",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -1531,7 +1531,7 @@
       ],
       "gate": "MediaComplex",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2754,7 +2754,7 @@
       ],
       "gate": "StatusDeepLinkSettings",
       "phase": "4",
-      "compose": "New",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

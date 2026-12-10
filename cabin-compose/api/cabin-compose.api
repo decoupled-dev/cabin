@@ -1026,6 +1026,12 @@ public final class dev/decoupled/cabin/compose/kit/CabinSettingsMetrics {
 	public final fun getTwoPaneMin-D9Ej5fM ()F
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinSettingsPanelsKitKt {
+	public static final fun CabinAudioSettingsPanel (Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinUnitsSettings (Ljava/util/List;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinWaypointList (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinSheetSide : java/lang/Enum {
 	public static final field Bottom Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
 	public static final field End Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
@@ -1287,6 +1293,13 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSea
 	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSettingsPanelsKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSettingsPanelsKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt;
 	public static field lambda-1 Lkotlin/jvm/functions/Function3;
@@ -1354,7 +1367,6 @@ public final class dev/decoupled/cabin/compose/maps/CabinMapsScaffold_generatedK
 	public static final fun CabinRouteOptions (Ldev/decoupled/cabin/foundation/components/maps/CabinRouteOptionsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinTrafficIndicator (Ldev/decoupled/cabin/foundation/components/maps/CabinTrafficIndicatorState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinTurnInstruction (Ldev/decoupled/cabin/foundation/components/maps/CabinTurnInstructionState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinWaypointList (Ldev/decoupled/cabin/foundation/components/maps/CabinWaypointListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/media/CabinMediaScaffold_generatedKt {

@@ -143,7 +143,6 @@ import dev.decoupled.cabin.compose.maps.CabinParkingAvailability
 import dev.decoupled.cabin.compose.maps.CabinRouteOptions
 import dev.decoupled.cabin.compose.maps.CabinTrafficIndicator
 import dev.decoupled.cabin.compose.maps.CabinTurnInstruction
-import dev.decoupled.cabin.compose.maps.CabinWaypointList
 import dev.decoupled.cabin.compose.media.CabinAlbumArt
 import dev.decoupled.cabin.compose.media.CabinAudioVisualizer
 import dev.decoupled.cabin.compose.media.CabinAudioZoneSelector
@@ -394,7 +393,6 @@ import dev.decoupled.cabin.foundation.components.maps.CabinParkingAvailabilitySt
 import dev.decoupled.cabin.foundation.components.maps.CabinRouteOptionsState
 import dev.decoupled.cabin.foundation.components.maps.CabinTrafficIndicatorState
 import dev.decoupled.cabin.foundation.components.maps.CabinTurnInstructionState
-import dev.decoupled.cabin.foundation.components.maps.CabinWaypointListState
 import dev.decoupled.cabin.foundation.components.media.CabinAlbumArtState
 import dev.decoupled.cabin.foundation.components.media.CabinAudioVisualizerState
 import dev.decoupled.cabin.foundation.components.media.CabinAudioZoneSelectorState
@@ -697,7 +695,6 @@ fun CatalogComponentDemo(
         "arrival-panel" -> CabinArrivalPanel(state = CabinArrivalPanelState(variant = variant.ifBlank { CabinArrivalPanelState().variant }, ui = ui), modifier = modifier)
         "route-options" -> CabinRouteOptions(state = CabinRouteOptionsState(variant = variant.ifBlank { CabinRouteOptionsState().variant }, ui = ui), modifier = modifier)
         "traffic-indicator" -> CabinTrafficIndicator(state = CabinTrafficIndicatorState(variant = variant.ifBlank { CabinTrafficIndicatorState().variant }, ui = ui), modifier = modifier)
-        "waypoint-list" -> CabinWaypointList(state = CabinWaypointListState(variant = variant.ifBlank { CabinWaypointListState().variant }, ui = ui), modifier = modifier)
         "parking-availability" -> CabinParkingAvailability(state = CabinParkingAvailabilityState(variant = variant.ifBlank { CabinParkingAvailabilityState().variant }, ui = ui), modifier = modifier)
         "in-call-screen" -> CabinInCallScreen(state = CabinInCallScreenState(variant = variant.ifBlank { CabinInCallScreenState().variant }, ui = ui), modifier = modifier)
         "incoming-call-hud" -> CabinIncomingCallHud(state = CabinIncomingCallHudState(variant = variant.ifBlank { CabinIncomingCallHudState().variant }, ui = ui), modifier = modifier)

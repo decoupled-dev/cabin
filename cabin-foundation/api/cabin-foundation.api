@@ -11008,6 +11008,47 @@ public final class dev/decoupled/cabin/foundation/kit/CabinTextLimitKt {
 	public static final fun cabinLimitText (Ljava/lang/CharSequence;Ljava/lang/Integer;)Ljava/lang/CharSequence;
 }
 
+public final class dev/decoupled/cabin/foundation/kit/CabinUnitOption {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinUnitOption;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinUnitOption;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinUnitOption;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinUnitProperty : java/lang/Enum {
+	public static final field Distance Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public static final field EvBattery Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public static final field FuelConsumption Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public static final field FuelVolume Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public static final field Speed Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public static final field Temperature Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public static final field TirePressure Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinUnitSetting {
+	public fun <init> (Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;Ljava/util/List;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinUnitSetting;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinUnitSetting;Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinUnitSetting;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOptions ()Ljava/util/List;
+	public final fun getProperty ()Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;
+	public final fun getSelectedId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/kit/CabinWidget {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;IZ)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;IZILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -11267,12 +11308,146 @@ public final class dev/decoupled/cabin/foundation/maps/CabinTripSummaryState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/maps/CabinWaypoint {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ldev/decoupled/cabin/foundation/maps/CabinWaypoint;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinWaypoint;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinWaypoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCharging ()Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getEtaText ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/maps/CabinWaypointAction {
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinWaypointAction$Move : dev/decoupled/cabin/foundation/maps/CabinWaypointAction {
+	public fun <init> (Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy (Ljava/lang/String;I)Ldev/decoupled/cabin/foundation/maps/CabinWaypointAction$Move;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinWaypointAction$Move;Ljava/lang/String;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinWaypointAction$Move;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getToIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinWaypointAction$Open : dev/decoupled/cabin/foundation/maps/CabinWaypointAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinWaypointAction$Open;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinWaypointAction$Open;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinWaypointAction$Open;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinWaypointAction$Remove : dev/decoupled/cabin/foundation/maps/CabinWaypointAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinWaypointAction$Remove;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinWaypointAction$Remove;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinWaypointAction$Remove;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/media/CabinAudioSettingsAction {
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$Reset : dev/decoupled/cabin/foundation/media/CabinAudioSettingsAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$Reset;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetBalance : dev/decoupled/cabin/foundation/media/CabinAudioSettingsAction {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetBalance;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetBalance;FILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetBalance;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBalance ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetBand : dev/decoupled/cabin/foundation/media/CabinAudioSettingsAction {
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetBand;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetBand;IIILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetBand;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGainDb ()I
+	public final fun getIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetFade : dev/decoupled/cabin/foundation/media/CabinAudioSettingsAction {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetFade;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetFade;FILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsAction$SetFade;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFade ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinAudioSettingsState {
+	public fun <init> (FFLjava/util/List;Lkotlin/ranges/IntRange;)V
+	public synthetic fun <init> (FFLjava/util/List;Lkotlin/ranges/IntRange;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Lkotlin/ranges/IntRange;
+	public final fun copy (FFLjava/util/List;Lkotlin/ranges/IntRange;)Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsState;FFLjava/util/List;Lkotlin/ranges/IntRange;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinAudioSettingsState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBalance ()F
+	public final fun getBands ()Ljava/util/List;
+	public final fun getFade ()F
+	public final fun getGainRange ()Lkotlin/ranges/IntRange;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/media/CabinContentStyle : java/lang/Enum {
 	public static final field Grid Ldev/decoupled/cabin/foundation/media/CabinContentStyle;
 	public static final field List Ldev/decoupled/cabin/foundation/media/CabinContentStyle;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/media/CabinContentStyle;
 	public static fun values ()[Ldev/decoupled/cabin/foundation/media/CabinContentStyle;
+}
+
+public final class dev/decoupled/cabin/foundation/media/CabinEqBand {
+	public fun <init> (Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy (Ljava/lang/String;I)Ldev/decoupled/cabin/foundation/media/CabinEqBand;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/media/CabinEqBand;Ljava/lang/String;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/media/CabinEqBand;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGainDb ()I
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class dev/decoupled/cabin/foundation/media/CabinMediaBrowseAction {

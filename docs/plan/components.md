@@ -189,7 +189,7 @@ between the system bars; missing steering-wheel track skip drew criticism.
 | `CabinSourceSwitcher` | C V | NavigateSimple | Kit | 3 | Unavailable sources stay listed, greyed. Views: `CabinSourceSwitcherView`. |
 | `CabinRadioCard` | C | MediaTransport | Kit | 3 | Tuner, band, metadata; seek and presets stay usable while driving. |
 | `CabinRadioPresets` | C | MediaTransport | Kit | 3 | At most six in a row (`CabinRadioMaxPresets`). |
-| `CabinAudioSettingsPanel` | C | VehicleAdjust | Scaffold | 4 | Fade, balance, equalizer; per-user persistence. |
+| `CabinAudioSettingsPanel` | C | VehicleAdjust | Kit | 4 | Fade, balance, equalizer; per-user persistence. |
 | `CabinMediaErrorState` | C | NavigateSimple | Kit | 3 | Sign-in or error with a resolution action (CDD 3.14). |
 | `CabinVideoPlayerChrome` | C | ParkedOnly | Scaffold | 5 | Honors NO_VIDEO. |
 
@@ -209,7 +209,7 @@ Cabin does not render maps. It provides the chrome around a map surface.
 | `CabinPlaceCard` | C | NavigateSimple | Kit | 3 | |
 | `CabinPoiChips` | C | FilterOrSort | Kit | 3 | |
 | `CabinNavSearch` | C | OpenKeyboard | Kit | 3 | Voice is the default path (a leading "Say a destination" button that works while moving); destination entry is the worst touch task in the studies. |
-| `CabinWaypointList` | C | MediaComplex | Scaffold | 4 | |
+| `CabinWaypointList` | C | MediaComplex | Kit | 4 | |
 | `CabinChargingStopCard` | C | Glance | Scaffold | 4 | Charging stops inside a route. |
 | `CabinNavWidget` | C | NavigateSimple | Kit | 3 | Home card. |
 
@@ -339,7 +339,7 @@ criticized; moving learned controls in an update is resented.
 | `CabinSettingsScaffold` | C V | NavigateSimple | Kit | 3 | Two-pane menu and detail; one pane with back below 840 dp. Views: `CabinSettingsScaffoldView`. |
 | `CabinSettingsSearch` | C | OpenKeyboard | Kit | 3 | Hits show their path; voice while moving. |
 | `CabinEntityHeader` | C V | Glance | Kit | 3 | App, device or profile header. Views: `CabinEntityHeaderView`. |
-| `CabinUnitsSettings` | C | StatusDeepLinkSettings | New | 4 | Bound to the seven display-unit properties. |
+| `CabinUnitsSettings` | C | StatusDeepLinkSettings | Kit | 4 | Bound to the seven display-unit properties. |
 
 ### Users and setup
 

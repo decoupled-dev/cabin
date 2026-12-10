@@ -256,7 +256,7 @@ poi-chips|PoiChips|nav|POI category chips|FilterOrSort|compose||false|kit|compos
 arrival-panel|ArrivalPanel|nav|Arrival panel|Glance|compose||false|false|compose
 route-options|RouteOptions|nav|Route options|OpenComplexApp|compose||false|false|compose
 traffic-indicator|TrafficIndicator|nav|Traffic indicator|Glance|compose||false|false|compose
-waypoint-list|WaypointList|nav|Waypoint list|OpenComplexApp|compose||false|false|compose
+waypoint-list|WaypointList|nav|Waypoint list|OpenComplexApp|compose||false|kit|compose
 trip-summary|TripSummary|nav|Trip summary|OpenComplexApp|compose||false|kit|compose
 parking-availability|ParkingAvailability|nav|Parking availability|Glance|compose||false|false|compose
 nav-widget|NavWidget|nav|Nav widget|Glance|compose||false|kit|compose

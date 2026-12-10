@@ -118,7 +118,7 @@ _RAW = """
 `CabinSourceSwitcher`|Media|C V|NavigateSimple|3|||||Unavailable sources stay listed, greyed. Views: `CabinSourceSwitcherView`.
 `CabinRadioCard`|Media|C|MediaTransport|3|||||Tuner, band, metadata; seek and presets stay usable while driving.
 `CabinRadioPresets`|Media|C|MediaTransport|3|||||At most six in a row (`CabinRadioMaxPresets`).
-`CabinAudioSettingsPanel`|Media|C|VehicleAdjust|4|||y||Fade, balance, equalizer; per-user persistence.
+`CabinAudioSettingsPanel`|Media|C|VehicleAdjust|4|||||Fade, balance, equalizer; per-user persistence.
 `CabinMediaErrorState`|Media|C|NavigateSimple|3|||||Sign-in or error with a resolution action (CDD 3.14).
 `CabinVideoPlayerChrome`|Media|C|ParkedOnly|5|||y||Honors NO_VIDEO.
 `CabinMapContainer`|Navigation chrome|C|Glance|3|||||Slot with safe insets for bars and cards; map as backdrop with floating, dockable cards (screens track). The host passes the bar insets as `contentPadding`; four corner slots.
@@ -131,7 +131,7 @@ _RAW = """
 `CabinPlaceCard`|Navigation chrome|C|NavigateSimple|3|||||
 `CabinPoiChips`|Navigation chrome|C|FilterOrSort|3|||||
 `CabinNavSearch`|Navigation chrome|C|OpenKeyboard|3|||||Voice is the default path (a leading "Say a destination" button that works while moving); destination entry is the worst touch task in the studies.
-`CabinWaypointList`|Navigation chrome|C|MediaComplex|4|||y||
+`CabinWaypointList`|Navigation chrome|C|MediaComplex|4|||||
 `CabinChargingStopCard`|Navigation chrome|C|Glance|4|||y||Charging stops inside a route.
 `CabinNavWidget`|Navigation chrome|C|NavigateSimple|3|||||Home card.
 `CabinDialer`|Communications|C|OpenComplexApp|3|||||Recents, contacts and dial pad tabs. Calling from a list is NavigateSimple; the keypad is OpenKeyboard and honors NO_DIALPAD.

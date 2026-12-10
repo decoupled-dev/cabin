@@ -34,3 +34,19 @@ data class CabinSettingsSearchResult(
     val title: String,
     val path: List<String> = emptyList(),
 )
+
+/** The seven display-unit vehicle properties (`*_DISPLAY_UNITS`). */
+enum class CabinUnitProperty { Distance, Speed, Temperature, FuelVolume, FuelConsumption, TirePressure, EvBattery }
+
+/** One unit choice, such as "km" or "mi". */
+data class CabinUnitOption(val id: String, val label: String)
+
+/**
+ * One display-unit property with the units the vehicle supports (from
+ * the property's config array) and the one in use.
+ */
+data class CabinUnitSetting(
+    val property: CabinUnitProperty,
+    val options: List<CabinUnitOption>,
+    val selectedId: String?,
+)

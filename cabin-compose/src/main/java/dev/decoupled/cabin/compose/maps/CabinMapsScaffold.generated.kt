@@ -256,29 +256,6 @@ fun CabinTrafficIndicator(
 }
 
 /**
- * Experimental scaffold: Waypoint list.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinWaypointList(
-    state: CabinWaypointListState = CabinWaypointListState(),
-    onAction: (CabinWaypointListAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Waypoint list" },
-        family = "nav",
-        testTag = "cabin_waypoint_list",
-        interaction = CabinWaypointListInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinWaypointListAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Parking availability.
  * Restriction-aware; token-driven host. Not a production visual.
  */

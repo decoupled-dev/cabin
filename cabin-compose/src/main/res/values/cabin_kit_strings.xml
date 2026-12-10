@@ -302,4 +302,22 @@
     <string name="cabin_kit_parking_front">Front</string>
     <string name="cabin_kit_parking_rear">Rear</string>
     <string name="cabin_kit_parking_clear">All clear</string>
+    <string name="cabin_kit_units_distance">Distance</string>
+    <string name="cabin_kit_units_speed">Speed</string>
+    <string name="cabin_kit_units_temperature">Temperature</string>
+    <string name="cabin_kit_units_fuel_volume">Fuel volume</string>
+    <string name="cabin_kit_units_fuel_consumption">Fuel consumption</string>
+    <string name="cabin_kit_units_tire_pressure">Tire pressure</string>
+    <string name="cabin_kit_units_ev_battery">Battery energy</string>
+    <string name="cabin_kit_audio_fade">Fade</string>
+    <string name="cabin_kit_audio_balance">Balance</string>
+    <string name="cabin_kit_audio_reset">Reset</string>
+    <string name="cabin_kit_audio_eq">Equalizer</string>
+    <string name="cabin_kit_audio_gain">%1$+d dB</string>
+    <string name="cabin_kit_audio_fade_value">Front %1$d%%, rear %2$d%%</string>
+    <string name="cabin_kit_audio_balance_value">Left %1$d%%, right %2$d%%</string>
+    <string name="cabin_kit_waypoint_move_up">Move %1$s up</string>
+    <string name="cabin_kit_waypoint_move_down">Move %1$s down</string>
+    <string name="cabin_kit_waypoint_remove">Remove %1$s</string>
+    <string name="cabin_kit_waypoint_charging">Charging stop</string>
 </resources>

@@ -54,3 +54,30 @@ sealed interface CabinMediaNowPlayingAction {
     data object OpenSource : CabinMediaNowPlayingAction
     data class SeekTo(val positionMs: Long) : CabinMediaNowPlayingAction
 }
+
+/** One equalizer band and its gain in dB. */
+data class CabinEqBand(val label: String, val gainDb: Int)
+
+/**
+ * Audio settings. The host persists them per user.
+ *
+ * @param fade -1 (rear) to 1 (front)
+ * @param balance -1 (left) to 1 (right)
+ */
+data class CabinAudioSettingsState(
+    val fade: Float,
+    val balance: Float,
+    val bands: List<CabinEqBand>,
+    val gainRange: IntRange = DefaultEqGainMin..DefaultEqGainMax,
+)
+
+/** What the audio settings panel asks the host to do. */
+sealed interface CabinAudioSettingsAction {
+    data class SetFade(val fade: Float) : CabinAudioSettingsAction
+    data class SetBalance(val balance: Float) : CabinAudioSettingsAction
+    data class SetBand(val index: Int, val gainDb: Int) : CabinAudioSettingsAction
+    data object Reset : CabinAudioSettingsAction
+}
+
+private const val DefaultEqGainMin = -6
+private const val DefaultEqGainMax = 6

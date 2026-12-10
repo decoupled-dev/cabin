@@ -242,7 +242,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `arrival-panel` | nav | scaffold | — | Glance | compose |  |
 | `route-options` | nav | scaffold | — | OpenComplexApp | compose |  |
 | `traffic-indicator` | nav | scaffold | — | Glance | compose |  |
-| `waypoint-list` | nav | scaffold | — | OpenComplexApp | compose |  |
+| `waypoint-list` | nav | kit | — | OpenComplexApp | compose |  |
 | `trip-summary` | nav | kit | — | OpenComplexApp | compose |  |
 | `parking-availability` | nav | scaffold | — | Glance | compose |  |
 | `nav-widget` | nav | kit | — | Glance | compose |  |

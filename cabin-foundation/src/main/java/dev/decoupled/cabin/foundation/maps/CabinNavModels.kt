@@ -117,3 +117,23 @@ sealed interface CabinPlaceAction {
 
 /** A point-of-interest category, such as charging or food. */
 data class CabinPoiCategory(val id: String, val label: String)
+
+/**
+ * One stop on a route.
+ *
+ * @param charging the stop is a charging stop
+ */
+data class CabinWaypoint(
+    val id: String,
+    val name: String,
+    val detail: String? = null,
+    val etaText: String? = null,
+    val charging: Boolean = false,
+)
+
+/** What the waypoint list asks the host to do. */
+sealed interface CabinWaypointAction {
+    data class Open(val id: String) : CabinWaypointAction
+    data class Move(val id: String, val toIndex: Int) : CabinWaypointAction
+    data class Remove(val id: String) : CabinWaypointAction
+}

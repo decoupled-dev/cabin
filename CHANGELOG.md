@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- `CabinUnitsSettings` (the seven display-unit properties, one segmented
+  choice each), `CabinAudioSettingsPanel` (fade, balance, equalizer and
+  reset; `VehicleAdjust`; the host persists per user) and
+  `CabinWaypointList` (ordered stops with move and remove; editing is
+  `MediaComplex`). Foundation `CabinUnitProperty`/`Option`/`Setting`,
+  `CabinAudioSettingsState`/`Action`, `CabinEqBand`, `CabinWaypoint` and
+  `CabinWaypointAction`. Replaces the generated `CabinWaypointList`
+  scaffold.
+
 - Cameras: `CabinCameraView` / `CabinCameraChromeView` (selector, Camera2
   surface slot and guidelines slot, hitch variant; switching is
   `VehicleQuick`) and `CabinParkingSensorOverlay` (front and rear zones,
