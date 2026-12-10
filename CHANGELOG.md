@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- Quick vehicle controls (`VehicleQuick`, usable while moving):
+  `CabinDoorLockControl` / `CabinDoorLockControlView`, `CabinLightControl`
+  (requested switch plus actual lamp state), `CabinDriveModeSelector` /
+  `CabinDriveModeSelectorView` and `CabinRegenSelector`. New foundation
+  package `vehicle` with `CabinLightMode`, `CabinLightState`,
+  `CabinDriveMode`, `CabinDriveModeState` and `CabinRegenState`. Replaces
+  the generated `CabinLightControl`, `CabinDriveModeSelector` and
+  `CabinRegenSelector` scaffolds.
+
 - `CabinHomeScaffold`: H1 Split home layout with the driving zone pinned
   on the driver's physical side, a primary area and a fixed column of
   card slots that stay put when content comes and goes.

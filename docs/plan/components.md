@@ -255,14 +255,14 @@ state plus warning.
 | --- | --- | --- | --- | --- | --- |
 | `CabinQuickControlTile` | C | VehicleQuick | Kit | done | |
 | `CabinPositionControl` | C | VehicleAdjust | New | 4 | Generic position plus jog control for the `_POS` and `_MOVE` property pairs. |
-| `CabinDoorLockControl` | C V | VehicleQuick | Scaffold | 4 | |
+| `CabinDoorLockControl` | C V | VehicleQuick | Kit | 4 | Never guesses: an unavailable lock signal shows a dash and does nothing. Views: `CabinDoorLockControlView`. |
 | `CabinWindowControl` | C | VehicleAdjust | Scaffold | 4 | Includes window lock. |
 | `CabinMirrorControl` | C | VehicleAdjust | Scaffold | 4 | Fold, tilt, adjust in one place. |
 | `CabinTrunkControl` | C | VehicleAdjust | Scaffold | 4 | Hold to confirm. |
-| `CabinLightControl` | C | VehicleQuick | Scaffold | 4 | Shows actual state separately from the requested switch. |
+| `CabinLightControl` | C | VehicleQuick | Kit | 4 | Shows actual state separately from the requested switch. |
 | `CabinWiperSettings` | C | VehicleAdjust | Scaffold | 4 | Settings only. Wipers, indicators, hazards and horn stay physical (Euro NCAP 2026). |
-| `CabinDriveModeSelector` | C V | VehicleQuick | Scaffold | 4 | One screen, one tap per mode. |
-| `CabinRegenSelector` | C | VehicleQuick | Scaffold | 4 | |
+| `CabinDriveModeSelector` | C V | VehicleQuick | Kit | 4 | One screen, one tap per mode. Views: `CabinDriveModeSelectorView`. |
+| `CabinRegenSelector` | C | VehicleQuick | Kit | 4 | |
 | `CabinSeatAdjust` and `CabinSeatMemory` | C | VehicleAdjust | Scaffold | 4 | |
 | `CabinSteeringAdjust` | C | ParkedOnly | Scaffold | 4 | |
 | `CabinAmbientLightCard` | C | VehicleAdjust | Scaffold | 4 | Can follow the active look. Vendor property; ships with an adapter interface. |

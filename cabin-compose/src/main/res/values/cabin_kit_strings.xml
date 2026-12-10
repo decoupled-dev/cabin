@@ -195,4 +195,16 @@
     <string name="cabin_kit_widget_edit_done">Done</string>
     <string name="cabin_kit_widget_edit_parked">Edit widgets when parked</string>
     <string name="cabin_kit_media_browse_empty">Nothing here yet</string>
+    <string name="cabin_kit_lock_title">Door locks</string>
+    <string name="cabin_kit_lock_locked">Locked</string>
+    <string name="cabin_kit_lock_unlocked">Unlocked</string>
+    <string name="cabin_kit_light_title">Headlights</string>
+    <string name="cabin_kit_light_off">Off</string>
+    <string name="cabin_kit_light_auto">Auto</string>
+    <string name="cabin_kit_light_parking">Parking</string>
+    <string name="cabin_kit_light_on">On</string>
+    <string name="cabin_kit_light_actual_on">Lights are on</string>
+    <string name="cabin_kit_light_actual_off">Lights are off</string>
+    <string name="cabin_kit_drive_mode_title">Drive mode</string>
+    <string name="cabin_kit_regen_title">Regeneration</string>
 </resources>

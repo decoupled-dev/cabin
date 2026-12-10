@@ -190,9 +190,9 @@ Planning status lives in [the component plan](../plan/components.md).
 | `seat-memory` | vehicle | scaffold | — | VehicleAdjust | compose |  |
 | `charge-port-door` | vehicle | scaffold | — | VehicleAdjust | compose |  |
 | `wiper-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
-| `light-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
-| `drive-mode-selector` | vehicle | scaffold | — | VehicleAdjust | compose |  |
-| `regen-selector` | vehicle | scaffold | — | VehicleAdjust | compose |  |
+| `light-control` | vehicle | kit | — | VehicleAdjust | compose |  |
+| `drive-mode-selector` | vehicle | kit | — | VehicleAdjust | compose |  |
+| `regen-selector` | vehicle | kit | — | VehicleAdjust | compose |  |
 | `suspension-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
 | `steering-feel` | vehicle | scaffold | — | VehicleAdjust | compose |  |
 | `traction-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |

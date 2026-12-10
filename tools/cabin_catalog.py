@@ -153,14 +153,14 @@ _RAW = """
 `CabinVoiceConfirm`|Voice and assistant|C|NavigateSimple|5|||y||Confirm or cancel before any vehicle action.
 `CabinQuickControlTile`|Vehicle controls|C|VehicleQuick|done|||||
 `CabinPositionControl`|Vehicle controls|C|VehicleAdjust|4|||||Generic position plus jog control for the `_POS` and `_MOVE` property pairs.
-`CabinDoorLockControl`|Vehicle controls|C V|VehicleQuick|4|||y||
+`CabinDoorLockControl`|Vehicle controls|C V|VehicleQuick|4|||||Never guesses: an unavailable lock signal shows a dash and does nothing. Views: `CabinDoorLockControlView`.
 `CabinWindowControl`|Vehicle controls|C|VehicleAdjust|4|||y||Includes window lock.
 `CabinMirrorControl`|Vehicle controls|C|VehicleAdjust|4|||y||Fold, tilt, adjust in one place.
 `CabinTrunkControl`|Vehicle controls|C|VehicleAdjust|4|||y||Hold to confirm.
-`CabinLightControl`|Vehicle controls|C|VehicleQuick|4|||y||Shows actual state separately from the requested switch.
+`CabinLightControl`|Vehicle controls|C|VehicleQuick|4|||||Shows actual state separately from the requested switch.
 `CabinWiperSettings`|Vehicle controls|C|VehicleAdjust|4|||y||Settings only. Wipers, indicators, hazards and horn stay physical (Euro NCAP 2026).
-`CabinDriveModeSelector`|Vehicle controls|C V|VehicleQuick|4|||y||One screen, one tap per mode.
-`CabinRegenSelector`|Vehicle controls|C|VehicleQuick|4|||y||
+`CabinDriveModeSelector`|Vehicle controls|C V|VehicleQuick|4|||||One screen, one tap per mode. Views: `CabinDriveModeSelectorView`.
+`CabinRegenSelector`|Vehicle controls|C|VehicleQuick|4|||||
 `CabinSeatAdjust` and `CabinSeatMemory`|Vehicle controls|C|VehicleAdjust|4|||y||
 `CabinSteeringAdjust`|Vehicle controls|C|ParkedOnly|4|||y||
 `CabinAmbientLightCard`|Vehicle controls|C|VehicleAdjust|4|||y||Can follow the active look. Vendor property; ships with an adapter interface.

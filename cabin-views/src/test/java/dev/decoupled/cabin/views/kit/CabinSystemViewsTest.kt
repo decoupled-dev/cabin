@@ -45,6 +45,8 @@ import dev.decoupled.cabin.foundation.user.CabinKeyguardState
 import dev.decoupled.cabin.foundation.user.CabinProfile
 import dev.decoupled.cabin.foundation.user.CabinProfileAction
 import dev.decoupled.cabin.foundation.user.CabinProfileSwitcherState
+import dev.decoupled.cabin.foundation.vehicle.CabinDriveMode
+import dev.decoupled.cabin.foundation.vehicle.CabinDriveModeState
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
@@ -355,5 +357,23 @@ class CabinSystemViewsTest {
         assertEquals(listOf(CabinClimateAction.ToggleAc, CabinClimateAction.SetFanAuto), actions)
         panel.bind(state.copy(airflowOptions = emptyList()), { actions += it })
         assertEquals(View.GONE, panel.airflow.visibility)
+    }
+
+    @Test
+    fun lockAndDriveMode_workWhileMoving() {
+        val host = host(VehicleUiState.moving())
+        val lock = show(CabinDoorLockControlView(themed), host)
+        val events = mutableListOf<Any>()
+        lock.bind(Signal.Value(false, 0L)) { events += it }
+        assertEquals("Unlocked", lock.toggle.text.toString())
+        lock.toggle.performClick()
+        lock.bind(Signal.Unavailable) { events += it }
+        lock.toggle.performClick()
+        val modes = show(CabinDriveModeSelectorView(themed), host)
+        modes.bind(CabinDriveModeState(listOf(CabinDriveMode("eco", "Eco"), CabinDriveMode("sport", "Sport")), "eco")) {
+            events += it
+        }
+        modes.segments.getChildAt(1).performClick()
+        assertEquals(listOf<Any>(true, "sport"), events)
     }
 }

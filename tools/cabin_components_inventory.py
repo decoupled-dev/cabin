@@ -204,9 +204,9 @@ mirror-control|MirrorControl|vehicle|Mirror control|VehicleAdjust|compose||false
 seat-memory|SeatMemory|vehicle|Seat memory|VehicleAdjust|compose||false|false|compose
 charge-port-door|ChargePortDoor|vehicle|Charge-port door|VehicleAdjust|compose||false|false|compose
 wiper-control|WiperControl|vehicle|Wiper control|VehicleAdjust|compose||false|false|compose
-light-control|LightControl|vehicle|Light control|VehicleAdjust|compose||false|false|compose
-drive-mode-selector|DriveModeSelector|vehicle|Drive-mode selector|VehicleAdjust|compose||false|false|compose
-regen-selector|RegenSelector|vehicle|Regen-level selector|VehicleAdjust|compose||false|false|compose
+light-control|LightControl|vehicle|Light control|VehicleAdjust|compose||false|kit|compose
+drive-mode-selector|DriveModeSelector|vehicle|Drive-mode selector|VehicleAdjust|compose||false|kit|compose
+regen-selector|RegenSelector|vehicle|Regen-level selector|VehicleAdjust|compose||false|kit|compose
 suspension-control|SuspensionControl|vehicle|Suspension / ride height|VehicleAdjust|compose||false|false|compose
 steering-feel|SteeringFeel|vehicle|Steering feel|VehicleAdjust|compose||false|false|compose
 traction-control|TractionControl|vehicle|Traction control|VehicleAdjust|compose||false|false|compose
