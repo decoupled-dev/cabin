@@ -21,12 +21,16 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
 import dev.decoupled.cabin.foundation.controls.CabinHardKeyFeedbackState
 import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
+import dev.decoupled.cabin.foundation.controls.CabinQuickControl
+import dev.decoupled.cabin.foundation.controls.CabinQuickControlAction
+import dev.decoupled.cabin.foundation.controls.CabinQuickControlKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.voice.CabinVoicePhase
@@ -127,5 +131,20 @@ class CabinSystemControlsKitTest {
         }
         composeRule.onNodeWithContentDescription("Microphone in use").assertIsNotEnabled().performClick()
         assertEquals(0, opened)
+    }
+
+    @Test
+    fun quickControls_eachRowFollowsItsOwnGate() {
+        val actions = mutableListOf<CabinQuickControlAction>()
+        val quick = listOf(
+            CabinQuickControl("wifi", "Wi-Fi", CabinQuickControlKind.Toggle(false), CabinInteraction.NavigateSimple),
+            CabinQuickControl("setup", "Set up a phone", CabinQuickControlKind.Action, CabinInteraction.ParkedOnly),
+        )
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) { CabinQuickControls(quick, { actions += it }) }
+        }
+        composeRule.onNodeWithText("Wi-Fi").performClick()
+        composeRule.onNodeWithText("Set up a phone").performClick()
+        assertEquals(listOf<CabinQuickControlAction>(CabinQuickControlAction.Toggle("wifi", true)), actions)
     }
 }

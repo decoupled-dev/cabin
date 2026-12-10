@@ -48,6 +48,9 @@ import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
 import dev.decoupled.cabin.foundation.controls.CabinHardKeyFeedbackState
 import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
+import dev.decoupled.cabin.foundation.controls.CabinQuickControl
+import dev.decoupled.cabin.foundation.controls.CabinQuickControlAction
+import dev.decoupled.cabin.foundation.controls.CabinQuickControlKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
@@ -238,6 +241,61 @@ fun CabinDisplayInputLock(
                 onConfirm = onUnlock,
                 interaction = CabinInteraction.NavigateSimple,
             )
+        }
+    }
+}
+
+/**
+ * Quick control rows in the style of car-qc-lib: switches, actions and
+ * stepped levels, each gated by its own interaction. Panel-hostable.
+ *
+ * @param icon leading icon for a row, or null for none
+ */
+@Composable
+fun CabinQuickControls(
+    controls: List<CabinQuickControl>,
+    onAction: (CabinQuickControlAction) -> Unit,
+    modifier: Modifier = Modifier,
+    icon: (CabinQuickControl) -> ImageVector? = { null },
+) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapXs)) {
+        controls.forEach { control ->
+            when (val kind = control.kind) {
+                is CabinQuickControlKind.Toggle -> CabinSwitchRow(
+                    headline = control.title,
+                    checked = kind.checked,
+                    onCheckedChange = { onAction(CabinQuickControlAction.Toggle(control.id, it)) },
+                    interaction = control.interaction,
+                    supporting = control.subtitle,
+                    leadingIcon = icon(control),
+                )
+                CabinQuickControlKind.Action -> CabinListItem(
+                    headline = control.title,
+                    onClick = { onAction(CabinQuickControlAction.Activate(control.id)) },
+                    interaction = control.interaction,
+                    supporting = control.subtitle,
+                    leadingIcon = icon(control),
+                )
+                is CabinQuickControlKind.Level -> Column(
+                    Modifier.padding(horizontal = CabinKitMetrics.gapLg, vertical = CabinKitMetrics.gapSm),
+                    verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapXs),
+                ) {
+                    Text(control.title, style = CabinTheme.look.type.body)
+                    CabinSlider(
+                        value = kind.level.toFloat(),
+                        onValueChange = { v ->
+                            val level = v.roundToInt()
+                            if (level != kind.level) onAction(CabinQuickControlAction.SetLevel(control.id, level))
+                        },
+                        interaction = control.interaction,
+                        contentDescription = control.title,
+                        valueRange = 0f..kind.max.toFloat(),
+                        steps = (kind.max - 1).coerceAtLeast(0),
+                        icon = icon(control),
+                        valueText = kind.level.toString(),
+                    )
+                }
+            }
         }
     }
 }

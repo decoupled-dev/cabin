@@ -3039,8 +3039,8 @@
       ],
       "gate": "per row",
       "phase": "2",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {

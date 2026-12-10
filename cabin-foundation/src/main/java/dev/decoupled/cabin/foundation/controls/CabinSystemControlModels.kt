@@ -16,6 +16,8 @@
 
 package dev.decoupled.cabin.foundation.controls
 
+import dev.decoupled.cabin.compliance.CabinInteraction
+
 /** What a volume group carries, for its icon. */
 enum class CabinVolumeGroupKind { Media, Navigation, Call, Alert, Voice }
 
@@ -82,3 +84,39 @@ data class CabinHardKeyFeedbackState(
     val value: String,
     val fraction: Float? = null,
 )
+
+/** What a quick control row does. */
+sealed interface CabinQuickControlKind {
+    /** A switch; the whole row toggles. */
+    data class Toggle(val checked: Boolean) : CabinQuickControlKind
+
+    /** Opens or runs something. */
+    data object Action : CabinQuickControlKind
+
+    /** A stepped level, 0..[max]. */
+    data class Level(val level: Int, val max: Int) : CabinQuickControlKind {
+        init {
+            require(max > 0) { "max must be positive" }
+            require(level in 0..max) { "level must be within 0..max" }
+        }
+    }
+}
+
+/**
+ * One quick control row in the style of car-qc-lib (`QCRow`). Each row
+ * declares its own [interaction], so the Restriction Engine gates rows one
+ * by one.
+ */
+data class CabinQuickControl(
+    val id: String,
+    val title: String,
+    val kind: CabinQuickControlKind,
+    val interaction: CabinInteraction,
+    val subtitle: String? = null,
+)
+
+sealed interface CabinQuickControlAction {
+    data class Toggle(val id: String, val checked: Boolean) : CabinQuickControlAction
+    data class Activate(val id: String) : CabinQuickControlAction
+    data class SetLevel(val id: String, val level: Int) : CabinQuickControlAction
+}

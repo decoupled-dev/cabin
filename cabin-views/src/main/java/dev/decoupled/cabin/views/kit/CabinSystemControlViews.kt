@@ -31,6 +31,9 @@ import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
 import dev.decoupled.cabin.foundation.controls.CabinHardKeyFeedbackState
 import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
+import dev.decoupled.cabin.foundation.controls.CabinQuickControl
+import dev.decoupled.cabin.foundation.controls.CabinQuickControlAction
+import dev.decoupled.cabin.foundation.controls.CabinQuickControlKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
@@ -307,6 +310,109 @@ class CabinDisplayInputLockView @JvmOverloads constructor(
 
     @get:VisibleForTesting
     internal val unlockButton: CabinHoldToConfirmButtonView get() = unlock
+}
+
+/**
+ * Quick control rows in the style of car-qc-lib: switches, actions and
+ * stepped levels, each gated by its own interaction. Panel-hostable. The
+ * Views twin of the Compose `CabinQuickControls`.
+ */
+class CabinQuickControlsView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : LinearLayout(context, attrs, defStyleAttr) {
+
+    private var host: CabinComplianceHost? = null
+    private var last: (() -> Unit)? = null
+
+    init {
+        orientation = VERTICAL
+    }
+
+    /** @param iconRes leading icon for a row, or 0 for none */
+    @JvmOverloads
+    fun bind(
+        controls: List<CabinQuickControl>,
+        onAction: (CabinQuickControlAction) -> Unit,
+        iconRes: (CabinQuickControl) -> Int = { 0 },
+    ) {
+        last = { bind(controls, onAction, iconRes) }
+        removeAllViews()
+        controls.forEach { control ->
+            val row = when (val kind = control.kind) {
+                is CabinQuickControlKind.Toggle -> CabinListItemView(context).apply {
+                    setCompliance(host)
+                    bind(
+                        headline = control.title,
+                        trailing = CabinListItemView.Trailing.Switch(kind.checked) {
+                            onAction(CabinQuickControlAction.Toggle(control.id, it))
+                        },
+                        supporting = control.subtitle,
+                        leadingIcon = iconRes(control),
+                        interaction = control.interaction,
+                    )
+                }
+                CabinQuickControlKind.Action -> CabinListItemView(context).apply {
+                    setCompliance(host)
+                    bind(
+                        headline = control.title,
+                        trailing = CabinListItemView.Trailing.Chevron,
+                        supporting = control.subtitle,
+                        leadingIcon = iconRes(control),
+                        onClick = { onAction(CabinQuickControlAction.Activate(control.id)) },
+                        interaction = control.interaction,
+                    )
+                }
+                is CabinQuickControlKind.Level -> levelRow(control, kind, onAction, iconRes(control))
+            }
+            addView(row, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+        }
+    }
+
+    /** Uses [host] for every row instead of the nearest installed one. */
+    fun setCompliance(host: CabinComplianceHost?) {
+        this.host = host
+        last?.invoke()
+    }
+
+    @get:VisibleForTesting
+    internal val rows: List<android.view.View> get() = (0 until childCount).map { getChildAt(it) }
+
+    private fun levelRow(
+        control: CabinQuickControl,
+        kind: CabinQuickControlKind.Level,
+        onAction: (CabinQuickControlAction) -> Unit,
+        icon: Int,
+    ): LinearLayout {
+        val p = KitPalette(context)
+        val column = LinearLayout(context).apply { orientation = VERTICAL }
+        val pad = px(CabinKitDimens.gapLg)
+        column.setPadding(pad, px(CabinKitDimens.gapSm), pad, px(CabinKitDimens.gapSm))
+        val title = TextView(context).apply {
+            text = control.title
+            textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+            setTextColor(p.colors.onSurface)
+        }
+        val slider = CabinSliderView(context)
+        slider.setCompliance(host)
+        slider.bind(
+            value = kind.level.toFloat(),
+            onValueChange = { v ->
+                val level = v.roundToInt()
+                if (level != kind.level) onAction(CabinQuickControlAction.SetLevel(control.id, level))
+            },
+            interaction = control.interaction,
+            contentDescription = control.title,
+            valueRange = 0f..kind.max.toFloat(),
+            steps = (kind.max - 1).coerceAtLeast(0),
+            icon = icon,
+            valueText = kind.level.toString(),
+        )
+        column.addView(title)
+        column.addView(slider, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+        return column
+    }
 }
 
 private fun CabinHardKeyKind.iconRes(): Int = when (this) {

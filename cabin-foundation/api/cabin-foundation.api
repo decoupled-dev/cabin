@@ -9711,6 +9711,100 @@ public final class dev/decoupled/cabin/foundation/controls/CabinHardKeyKind : ja
 	public static fun values ()[Ldev/decoupled/cabin/foundation/controls/CabinHardKeyKind;
 }
 
+public final class dev/decoupled/cabin/foundation/controls/CabinQuickControl {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind;
+	public final fun component4 ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/controls/CabinQuickControl;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinQuickControl;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinQuickControl;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun getKind ()Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind;
+	public final fun getSubtitle ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/controls/CabinQuickControlAction {
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinQuickControlAction$Activate : dev/decoupled/cabin/foundation/controls/CabinQuickControlAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlAction$Activate;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinQuickControlAction$Activate;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlAction$Activate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinQuickControlAction$SetLevel : dev/decoupled/cabin/foundation/controls/CabinQuickControlAction {
+	public fun <init> (Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy (Ljava/lang/String;I)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlAction$SetLevel;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinQuickControlAction$SetLevel;Ljava/lang/String;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlAction$SetLevel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLevel ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinQuickControlAction$Toggle : dev/decoupled/cabin/foundation/controls/CabinQuickControlAction {
+	public fun <init> (Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlAction$Toggle;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinQuickControlAction$Toggle;Ljava/lang/String;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlAction$Toggle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecked ()Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/controls/CabinQuickControlKind {
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Action : dev/decoupled/cabin/foundation/controls/CabinQuickControlKind {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Action;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Level : dev/decoupled/cabin/foundation/controls/CabinQuickControlKind {
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Level;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Level;IIILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Level;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLevel ()I
+	public final fun getMax ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Toggle : dev/decoupled/cabin/foundation/controls/CabinQuickControlKind {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Toggle;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Toggle;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/controls/CabinQuickControlKind$Toggle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecked ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface class dev/decoupled/cabin/foundation/controls/CabinVolumeAction {
 }
 

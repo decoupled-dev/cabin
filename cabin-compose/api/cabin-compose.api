@@ -987,6 +987,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinSystemControlsKitKt {
 	public static final fun CabinBrightnessControl (Ldev/decoupled/cabin/foundation/controls/CabinBrightnessState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinDisplayInputLock (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinHardKeyFeedback (Ldev/decoupled/cabin/foundation/controls/CabinHardKeyFeedbackState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinQuickControls (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVolumeDialog (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 

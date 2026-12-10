@@ -25,11 +25,15 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessAction
 import dev.decoupled.cabin.foundation.controls.CabinBrightnessState
 import dev.decoupled.cabin.foundation.controls.CabinHardKeyFeedbackState
 import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
+import dev.decoupled.cabin.foundation.controls.CabinQuickControl
+import dev.decoupled.cabin.foundation.controls.CabinQuickControlAction
+import dev.decoupled.cabin.foundation.controls.CabinQuickControlKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
@@ -185,5 +189,22 @@ class CabinSystemControlViewsTest {
         assertEquals(1, opened)
         chip.bind(microphone = true, camera = true) { opened++ }
         assertEquals("Microphone and camera in use", chip.contentDescription.toString())
+    }
+
+    private val quick = listOf(
+        CabinQuickControl("wifi", "Wi-Fi", CabinQuickControlKind.Toggle(true), CabinInteraction.NavigateSimple),
+        CabinQuickControl("setup", "Set up a phone", CabinQuickControlKind.Action, CabinInteraction.ParkedOnly),
+        CabinQuickControl("light", "Ambient light", CabinQuickControlKind.Level(2, 5), CabinInteraction.VehicleQuick),
+    )
+
+    @Test
+    fun quickControls_eachRowFollowsItsOwnGate() {
+        val controls = show(CabinQuickControlsView(themed), host(VehicleUiState.moving()))
+        val actions = mutableListOf<CabinQuickControlAction>()
+        controls.bind(quick, { actions += it })
+        assertEquals(3, controls.rows.size)
+        controls.rows[0].performClick()
+        controls.rows[1].performClick() // ParkedOnly: held while moving
+        assertEquals(listOf<CabinQuickControlAction>(CabinQuickControlAction.Toggle("wifi", false)), actions)
     }
 }

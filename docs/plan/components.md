@@ -381,7 +381,7 @@ disabled).
 | `CabinHeadsUpNotification` | V C | NavigateSimple | Kit | 2 | Two actions at most. |
 | `CabinNotificationCenter` | V C | NavigateSimple | Kit | 2 | |
 | `CabinNotificationCard` | V C | NavigateSimple | Kit | 2 | Play and mute actions for car-extended notifications (CDD 3.8.3). |
-| `CabinQuickControls` | V C | per row | Scaffold | 2 | Quick control rows in the style of car-qc-lib. |
+| `CabinQuickControls` | V C | per row | Kit | 2 | Quick control rows in the style of car-qc-lib. |
 | `CabinVolumeDialog` | V C | MediaTransport | Kit | 2 | One row per volume group. |
 | `CabinBrightnessControl` | V C | VehicleQuick | Kit | 2 | |
 | `CabinUserSwitcher` | V | NavigateSimple | Scaffold | 2 | Full-screen grid and transition. |

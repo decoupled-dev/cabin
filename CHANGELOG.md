@@ -11,6 +11,11 @@ Experimental APIs.
 
 ### Added
 
+- `CabinQuickControls` / `CabinQuickControlsView`: quick control rows in
+  the style of car-qc-lib (switch, action, stepped level), each gated by
+  its own interaction. Foundation `CabinQuickControl`,
+  `CabinQuickControlKind` and `CabinQuickControlAction`.
+
 - `CabinPrivacyChip` / `CabinPrivacyChipView`: microphone and camera
   in-use chip for the status bar, hidden when idle, small pill with a full
   touch target; the privacy panel follows `StatusDeepLinkInformational`
