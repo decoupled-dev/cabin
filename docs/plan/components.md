@@ -81,7 +81,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinSegmentedControl` | C V | per use | Kit (C), New (V) | 1 | Max five segments; replaces ButtonGroup. |
 | `CabinHoldToConfirmButton` | C V | VehicleAdjust | Kit (C), New (V) | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending. |
 | `CabinChip` and `CabinChipGroup` | C | FilterOrSort or NavigateSimple | Kit | 1 | Assist, filter and suggestion variants. Matches Car App Library 1.9 chips. |
-| `CabinSwitch` | C V | per use | Kit (C), Scaffold (V) | 1 | |
+| `CabinSwitch` | C V | per use | Kit | 1 | Views: `CabinSwitchView`, state hoisted like Compose. |
 | `CabinCheckbox` | C V | per use | Kit (C), New (V) | 1 | car-ui-lib checkbox list item parity. |
 | `CabinRadio` and `CabinRadioGroup` | C V | per use | Kit (C), New (V) | 1 | |
 | `CabinMultiPositionSelector` | C V | per use | Kit (C), New (V) | 1 | Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle. |
@@ -335,7 +335,7 @@ criticized; moving learned controls in an update is resented.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinPreference` family | C V | StatusDeepLinkSettings | Scaffold | 1 | Parity with the car-ui-lib set: basic, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text) and the UX-restrictable variant. |
+| `CabinPreference` family | C V | StatusDeepLinkSettings | Kit | 1 | Parity with the car-ui-lib set: basic, category, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text). Every row takes an interaction, so each is UX-restrictable: blocked rows dim and show a lock with "Available when parked" (no restricted toast). Views: `Cabin*PreferenceView` classes in `views.kit`; the Views seek bar is the platform SeekBar tinted from the look. |
 | `CabinSettingsScaffold` | C V | NavigateSimple | Scaffold | 3 | Two-pane menu and detail. |
 | `CabinSettingsSearch` | C | OpenKeyboard | Scaffold | 3 | |
 | `CabinEntityHeader` | C V | Glance | New | 3 | App, device or profile header. |

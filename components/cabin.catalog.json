@@ -120,7 +120,7 @@
       "gate": "per use",
       "phase": "1",
       "compose": "Kit",
-      "views": "Scaffold",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -2664,7 +2664,19 @@
       "symbols": [
         "CabinPreference"
       ],
-      "parts": [],
+      "parts": [
+        "CabinPreferenceCategory",
+        "CabinSwitchPreference",
+        "CabinPrimarySwitchPreference",
+        "CabinRadioPreference",
+        "CabinListPreference",
+        "CabinMultiSelectListPreference",
+        "CabinDropDownPreference",
+        "CabinEditTextPreference",
+        "CabinSeekBarPreference",
+        "CabinFooterPreference",
+        "CabinTwoActionPreference"
+      ],
       "section": "Settings",
       "stacks": [
         "C",
@@ -2672,8 +2684,8 @@
       ],
       "gate": "StatusDeepLinkSettings",
       "phase": "1",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {

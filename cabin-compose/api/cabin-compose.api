@@ -760,6 +760,70 @@ public final class dev/decoupled/cabin/compose/kit/CabinNoticeKitKt {
 	public static final fun CabinBadge-eaDK9VM (Landroidx/compose/ui/Modifier;Ljava/lang/Integer;JJLandroidx/compose/runtime/Composer;II)V
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinPreferenceKitKt {
+	public static final fun CabinDropDownPreference (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinEditTextPreference (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinFooterPreference (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinListPreference (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinMultiSelectListPreference (Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinPreference (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinPreferenceCategory (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinPrimarySwitchPreference (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinRadioPreference (Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSeekBarPreference (Ljava/lang/String;FLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Lkotlin/ranges/ClosedFloatingPointRange;ILjava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+	public static final fun CabinSwitchPreference (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinTwoActionPreference (Ljava/lang/String;Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class dev/decoupled/cabin/compose/kit/CabinPreferenceSecondary {
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Icon : dev/decoupled/cabin/compose/kit/CabinPreferenceSecondary {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Icon;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Icon;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Icon;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Switch : dev/decoupled/cabin/compose/kit/CabinPreferenceSecondary {
+	public static final field $stable I
+	public fun <init> (ZLkotlin/jvm/functions/Function1;Ljava/lang/String;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lkotlin/jvm/functions/Function1;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ZLkotlin/jvm/functions/Function1;Ljava/lang/String;)Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Switch;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Switch;ZLkotlin/jvm/functions/Function1;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Switch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecked ()Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getOnCheckedChange ()Lkotlin/jvm/functions/Function1;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Text : dev/decoupled/cabin/compose/kit/CabinPreferenceSecondary {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Text;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Text;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinPreferenceSecondary$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinPrimitivesKt {
 	public static final fun CabinBackdrop (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinButton (Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compose/kit/CabinButtonStyle;Landroidx/compose/ui/graphics/Shape;Ljava/lang/String;Landroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
@@ -1048,7 +1112,6 @@ public final class dev/decoupled/cabin/compose/selection/CabinSelectionScaffold_
 }
 
 public final class dev/decoupled/cabin/compose/settings/CabinSettingsScaffold_generatedKt {
-	public static final fun CabinPreference (Ldev/decoupled/cabin/foundation/components/settings/CabinPreferenceState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinPreferenceScaffold (Ldev/decoupled/cabin/foundation/components/settings/CabinPreferenceScaffoldState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSettingsHomepage (Ldev/decoupled/cabin/foundation/components/settings/CabinSettingsHomepageState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSettingsSearch (Ldev/decoupled/cabin/foundation/components/settings/CabinSettingsSearchState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V

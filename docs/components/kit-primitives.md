@@ -120,6 +120,30 @@ the system animator scale; loops stop when motion is reduced.
 For a charging status use `CabinSeverity.Success` with
 `icon = CabinIcons.Bolt`.
 
+## Preferences
+
+Settings rows with car-ui-lib preference parity (`CabinPreferenceKit.kt`;
+Views twins in `views.kit`, see [views](../platforms/views.md#views-kit-experimental)).
+State is hoisted: each one reports the requested value and the caller
+stores it. Rows are `CabinListItem`s underneath, so blocked rows dim and show
+the lock in place of car-ui-lib's restricted toast.
+
+| Composable | car-ui-lib | Interaction |
+| --- | --- | --- |
+| `CabinPreference` | `CarUiPreference` | Optional; required with `onClick` |
+| `CabinPreferenceCategory` | `PreferenceCategory` | None |
+| `CabinSwitchPreference` / `CabinPrimarySwitchPreference` | `CarUiSwitchPreference` / `CarUiPrimarySwitchPreference` | Required |
+| `CabinRadioPreference` | `CarUiRadioButtonPreference` | Required |
+| `CabinListPreference` / `CabinMultiSelectListPreference` | `CarUiListPreference` / `CarUiMultiSelectListPreference` | Gates the row and OK; Cancel is `NavigateSimple` |
+| `CabinDropDownPreference` | `CarUiDropDownPreference` | Gates the row and the menu; five entries at most |
+| `CabinEditTextPreference` | `CarUiEditTextPreference` | Gates the row and OK; the field is `OpenKeyboard` |
+| `CabinSeekBarPreference` | `CarUiSeekBarDialogPreference` | Gates the inline slider |
+| `CabinFooterPreference` | `CarUiFooterPreference` | None |
+| `CabinTwoActionPreference` + `CabinPreferenceSecondary` | `CarUiTwoAction*Preference` | Main and second control gated separately |
+
+Strings (OK, Cancel) in `cabin_kit_layout_strings.xml`. Migration guide:
+[From car-ui-lib](../adoption/car-ui-lib-migration.md).
+
 ## Compliance
 
 - Every activating primitive asks `cabinGate(interaction)`; no driving policy

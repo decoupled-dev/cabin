@@ -49,7 +49,8 @@ Views Theme Kit types: `dev.decoupled.cabin.views.theme.CabinThemes`,
 `…CabinStatusBarView` (Alpha). Domain: `…CabinClimateTileView`,
 `…CabinMediaNowPlayingView` (Alpha). Views kit (Experimental):
 `dev.decoupled.cabin.views.kit` (`CabinButtonView`, `CabinListItemView`,
-`CabinPagedListView`, `CabinAppBarView`, `CabinDialogView`, …); see
+`CabinPagedListView`, `CabinAppBarView`, `CabinDialogView`, `CabinSwitchView`,
+the `Cabin*PreferenceView` family, …); see
 [views](platforms/views.md#views-kit-experimental).
 
 Compose Theme + bars (Experimental): `dev.decoupled.cabin.compose.theme.CabinTheme`,

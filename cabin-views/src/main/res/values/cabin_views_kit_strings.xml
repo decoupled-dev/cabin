@@ -24,4 +24,7 @@
     <string name="cabin_views_kit_list_more_when_parked">More when parked</string>
     <string name="cabin_views_kit_bar_back">Back</string>
     <string name="cabin_views_kit_bar_close">Close</string>
+    <string name="cabin_views_kit_input_when_parked">Typing available when parked</string>
+    <string name="cabin_views_kit_preference_ok">OK</string>
+    <string name="cabin_views_kit_preference_cancel">Cancel</string>
 </resources>

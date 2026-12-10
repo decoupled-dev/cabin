@@ -73,6 +73,7 @@ const sidebars: SidebarsConfig = {
         'adoption/theme-kit',
         'adoption/packaging',
         'adoption/migration',
+        'adoption/car-ui-lib-migration',
         'adoption/aosp-upstream',
       ],
     },

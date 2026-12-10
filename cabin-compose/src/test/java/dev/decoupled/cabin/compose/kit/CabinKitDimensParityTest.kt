@@ -56,6 +56,7 @@ class CabinKitDimensParityTest {
         same(CabinKitDimens.DIALOG_MAX_WIDTH, CabinFeedbackMetrics.dialogMaxWidth, "dialogMaxWidth")
         same(CabinKitDimens.DIALOG_ACTION_MIN_WIDTH, CabinFeedbackMetrics.dialogActionMinWidth, "dialogActionMinWidth")
         assertEquals(CabinKitDimens.APP_BAR_MAX_ACTIONS, CabinAppBarMaxActions)
+        assertEquals(CabinKitDimens.MENU_MAX_ITEMS, CabinInputMetrics.MenuMaxItems)
         assertEquals(CabinKitDimens.DISABLED_ALPHA, DisabledAlpha, 0f)
     }
 }

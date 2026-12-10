@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.settings.*
 
 /**
- * Experimental scaffold: Preference row.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinPreference(
-    state: CabinPreferenceState = CabinPreferenceState(),
-    onAction: (CabinPreferenceAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Preference row" },
-        family = "settings",
-        testTag = "cabin_preference",
-        interaction = CabinPreferenceInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinPreferenceAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Two-pane settings.
  * Restriction-aware; token-driven host. Not a production visual.
  */

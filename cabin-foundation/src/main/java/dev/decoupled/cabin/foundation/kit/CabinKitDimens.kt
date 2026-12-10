@@ -78,6 +78,9 @@ object CabinKitDimens {
     /** Most actions a dialog shows. */
     const val DIALOG_MAX_ACTIONS: Int = 2
 
+    /** Most rows a menu shows; a longer list is a page, not a menu. */
+    const val MENU_MAX_ITEMS: Int = 5
+
     /** Content alpha for controls the Restriction Engine substitutes or blocks. */
     const val DISABLED_ALPHA: Float = 0.38f
 }

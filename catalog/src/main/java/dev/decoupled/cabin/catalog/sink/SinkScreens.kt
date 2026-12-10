@@ -34,6 +34,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compose.CabinClimateTile
 import dev.decoupled.cabin.compose.CabinMediaNowPlaying
 import dev.decoupled.cabin.compose.CabinStatusBar
@@ -43,10 +44,10 @@ import dev.decoupled.cabin.compose.ev.CabinChargeSessionCard
 import dev.decoupled.cabin.compose.ev.CabinRangeEstimator
 import dev.decoupled.cabin.compose.hvac.CabinAirflowDirection
 import dev.decoupled.cabin.compose.hvac.CabinFanSpeed
+import dev.decoupled.cabin.compose.kit.CabinPreference
 import dev.decoupled.cabin.compose.layout.CabinAdaptiveScaffold
 import dev.decoupled.cabin.compose.media.CabinMiniPlayer
 import dev.decoupled.cabin.compose.media.CabinQueueList
-import dev.decoupled.cabin.compose.settings.CabinPreference
 import dev.decoupled.cabin.compose.settings.CabinSettingsSearch
 import dev.decoupled.cabin.compose.theme.LocalCabinColors
 import dev.decoupled.cabin.compose.vehicle.CabinDoorControl
@@ -198,11 +199,19 @@ private fun SettingsScreen(onAction: (String) -> Unit) {
         primary = {
             Column(modifier = Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 CabinSettingsSearch(onAction = { onAction("Search") })
-                CabinPreference(onAction = { onAction("Display") })
+                CabinPreference(
+                    title = "Display",
+                    onClick = { onAction("Display") },
+                    interaction = CabinInteraction.StatusDeepLinkSettings,
+                )
             }
         },
         secondary = {
-            CabinPreference(onAction = { onAction("Sound") })
+            CabinPreference(
+                title = "Sound",
+                onClick = { onAction("Sound") },
+                interaction = CabinInteraction.StatusDeepLinkSettings,
+            )
         },
     )
 }

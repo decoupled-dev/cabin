@@ -66,6 +66,11 @@ Restriction Engine contract. Planning status per component:
 | `CabinDialogView`, `CabinDialog.show` | `CabinDialog` | `AlertDialogBuilder` |
 | `CabinRestrictedHintView` | `CabinRestrictedHint` | — |
 | `CabinProgressBarView` | `CabinProgressBar` | toolbar progress bar |
+| `CabinSwitchView` | `CabinSwitch` | switch widget |
+| `CabinPreferenceView` and the other `Cabin*PreferenceView` classes | `CabinPreference` family | `CarUiPreference` family |
+
+Class-by-class mapping and a worked settings screen:
+[From car-ui-lib](../adoption/car-ui-lib-migration.md).
 
 **Theme.** Kit views read the `cabin_*` attributes, so their context needs
 `Theme.Cabin` or a look overlay; they throw without one.
@@ -92,6 +97,13 @@ shown and allowed. On older releases, route back to the listener yourself.
 `ListAdapter`, so `CabinViews` takes no RecyclerView dependency. Derive
 `contentLimit` from `LIMIT_CONTENT` in your restrictions adapter; the view
 never reads drive state.
+
+**Preferences.** Each preference view has a `bind(...)` with the same
+arguments as its Compose twin; state is hoisted, so bind again after a
+change. The list, multi-select and edit-text dialogs gate their rows and OK
+action with the preference's host, since a dialog window sits outside the
+screen's view tree. The seek bar preference is the platform `SeekBar`
+tinted from the look.
 
 **Not yet on Views:** the look's active style (underline, outline), edge style
 and label font. Selected rows use the primary container, and labels use the

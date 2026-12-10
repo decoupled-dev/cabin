@@ -217,7 +217,6 @@ import dev.decoupled.cabin.compose.selection.CabinMultiSelectToolbar
 import dev.decoupled.cabin.compose.selection.CabinSelectionCard
 import dev.decoupled.cabin.compose.selection.CabinToggleTile
 import dev.decoupled.cabin.compose.selection.CabinTriStateToggle
-import dev.decoupled.cabin.compose.settings.CabinPreference
 import dev.decoupled.cabin.compose.settings.CabinPreferenceScaffold
 import dev.decoupled.cabin.compose.settings.CabinSettingsHomepage
 import dev.decoupled.cabin.compose.settings.CabinSettingsSearch
@@ -514,7 +513,6 @@ import dev.decoupled.cabin.foundation.components.selection.CabinSelectionCardSta
 import dev.decoupled.cabin.foundation.components.selection.CabinToggleTileState
 import dev.decoupled.cabin.foundation.components.selection.CabinTriStateToggleState
 import dev.decoupled.cabin.foundation.components.settings.CabinPreferenceScaffoldState
-import dev.decoupled.cabin.foundation.components.settings.CabinPreferenceState
 import dev.decoupled.cabin.foundation.components.settings.CabinSettingsHomepageState
 import dev.decoupled.cabin.foundation.components.settings.CabinSettingsSearchState
 import dev.decoupled.cabin.foundation.components.settings.CabinSettingsTileState
@@ -707,7 +705,6 @@ fun CatalogComponentDemo(
         "driving-restricted-state" -> CabinDrivingRestrictedState(state = CabinDrivingRestrictedStateState(variant = variant.ifBlank { CabinDrivingRestrictedStateState().variant }, ui = ui), modifier = modifier)
         "tag" -> CabinTag(state = CabinTagState(variant = variant.ifBlank { CabinTagState().variant }, ui = ui), modifier = modifier)
         "splash-screen" -> CabinSplashScreen(state = CabinSplashScreenState(variant = variant.ifBlank { CabinSplashScreenState().variant }, ui = ui), modifier = modifier)
-        "preference" -> CabinPreference(state = CabinPreferenceState(variant = variant.ifBlank { CabinPreferenceState().variant }, ui = ui), modifier = modifier)
         "preference-scaffold" -> CabinPreferenceScaffold(state = CabinPreferenceScaffoldState(variant = variant.ifBlank { CabinPreferenceScaffoldState().variant }, ui = ui), modifier = modifier)
         "settings-search" -> CabinSettingsSearch(state = CabinSettingsSearchState(variant = variant.ifBlank { CabinSettingsSearchState().variant }, ui = ui), modifier = modifier)
         "settings-tile" -> CabinSettingsTile(state = CabinSettingsTileState(variant = variant.ifBlank { CabinSettingsTileState().variant }, ui = ui), modifier = modifier)

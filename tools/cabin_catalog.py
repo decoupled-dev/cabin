@@ -47,7 +47,7 @@ _RAW = """
 `CabinSegmentedControl`|Actions and selection|C V|per use|1|||||Max five segments; replaces ButtonGroup.
 `CabinHoldToConfirmButton`|Actions and selection|C V|VehicleAdjust|1|||||Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending.
 `CabinChip` and `CabinChipGroup`|Actions and selection|C|FilterOrSort or NavigateSimple|1|||||Assist, filter and suggestion variants. Matches Car App Library 1.9 chips.
-`CabinSwitch`|Actions and selection|C V|per use|1||CabinSwitchRow|||
+`CabinSwitch`|Actions and selection|C V|per use|1||CabinSwitchRow|||Views: `CabinSwitchView`, state hoisted like Compose.
 `CabinCheckbox`|Actions and selection|C V|per use|1|||||car-ui-lib checkbox list item parity.
 `CabinRadio` and `CabinRadioGroup`|Actions and selection|C V|per use|1|||||
 `CabinMultiPositionSelector`|Actions and selection|C V|per use|1|||||Off, low, medium, high style levels. Generalizes `CabinLevelDots` and seat heat. Absorbs TriStateToggle.
@@ -201,7 +201,7 @@ _RAW = """
 `CabinCalmMode`|Launcher|C|Glance|3|||||Reduced screen: time, media line, next turn.
 `CabinSuggestionCard`|Launcher|C|NavigateSimple|3|||y||
 `CabinWallpaperPicker`|Launcher|C|ParkedOnly|5|||y||
-`CabinPreference` family|Settings|C V|StatusDeepLinkSettings|1|||y||Parity with the car-ui-lib set: basic, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text) and the UX-restrictable variant.
+`CabinPreference` family|Settings|C V|StatusDeepLinkSettings|1||CabinPreferenceCategory,CabinSwitchPreference,CabinPrimarySwitchPreference,CabinRadioPreference,CabinListPreference,CabinMultiSelectListPreference,CabinDropDownPreference,CabinEditTextPreference,CabinSeekBarPreference,CabinFooterPreference,CabinTwoActionPreference|||Parity with the car-ui-lib set: basic, category, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text). Every row takes an interaction, so each is UX-restrictable: blocked rows dim and show a lock with "Available when parked" (no restricted toast). Views: `Cabin*PreferenceView` classes in `views.kit`; the Views seek bar is the platform SeekBar tinted from the look.
 `CabinSettingsScaffold`|Settings|C V|NavigateSimple|3|||y||Two-pane menu and detail.
 `CabinSettingsSearch`|Settings|C|OpenKeyboard|3|||y||
 `CabinEntityHeader`|Settings|C V|Glance|3|||||App, device or profile header.

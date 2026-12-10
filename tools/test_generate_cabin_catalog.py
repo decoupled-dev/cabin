@@ -54,6 +54,11 @@ class GenerateCabinCatalogTest(unittest.TestCase):
 
     def test_status_comes_from_code(self) -> None:
         status = gen.compute_status(_row("`CabinSwitch`"), self.code, self.inventory)
+        self.assertEqual(status, {"compose": "Kit", "views": "Kit"})
+        # Without the hand-written CabinSwitchView, the frozen Views scaffold counts.
+        code = copy.deepcopy(self.code)
+        code["views"].discard("CabinSwitch")
+        status = gen.compute_status(_row("`CabinSwitch`"), code, self.inventory)
         self.assertEqual(status, {"compose": "Kit", "views": "Scaffold"})
         status = gen.compute_status(_row("`CabinStatusBar`", "V C"), self.code, self.inventory)
         self.assertEqual(status, {"compose": "Spec", "views": "Spec"})

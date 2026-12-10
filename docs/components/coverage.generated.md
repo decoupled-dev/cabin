@@ -27,7 +27,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `hold-to-confirm` | action | kit | — | VehicleAdjust | compose |  |
 | `safety-action` | action | scaffold | — | VehicleAdjust | compose |  |
 | `press-hold-repeater` | action | scaffold | scaffold | NavigateSimple | compose |  |
-| `switch` | selection | kit | scaffold | NavigateSimple | compose |  |
+| `switch` | selection | kit | kit | NavigateSimple | compose |  |
 | `checkbox` | selection | kit | — | NavigateSimple | compose |  |
 | `radio` | selection | kit | — | NavigateSimple | compose |  |
 | `radio-group` | selection | kit | — | NavigateSimple | compose |  |
@@ -136,7 +136,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `status-pill` | feedback | kit | — | Glance | compose |  |
 | `tag` | feedback | scaffold | — | Glance | compose |  |
 | `splash-screen` | feedback | scaffold | — | Glance | compose |  |
-| `preference` | settings | scaffold | scaffold | StatusDeepLinkSettings | compose | variants: switch, checkbox, list, slider, edit-text |
+| `preference` | settings | kit | kit | StatusDeepLinkSettings | compose | variants: switch, checkbox, list, slider, edit-text |
 | `preference-scaffold` | settings | scaffold | scaffold | StatusDeepLinkSettings | compose |  |
 | `settings-search` | settings | scaffold | — | OpenKeyboard | compose |  |
 | `settings-tile` | settings | scaffold | — | StatusDeepLinkSettings | compose |  |

@@ -21,19 +21,32 @@ Experimental APIs.
   `ListView`), `CabinAppBarView` (back or close, title, tabs slot, up to three
   actions, progress), `CabinDialogView` with `CabinDialog.show`,
   `CabinRestrictedHintView` and `CabinProgressBarView`. This is the
-  car-ui-lib parity set for toolbar, list and dialog; preferences follow.
+  car-ui-lib parity set for toolbar, list and dialog. `CabinSwitchView`
+  joins it, with state hoisted like the Compose `CabinSwitch`.
+- **`CabinPreference` family** on both stacks (Experimental), with
+  car-ui-lib preference parity: basic, category, switch, primary switch,
+  radio, list, multi-select, dropdown, edit text, seek bar, footer and
+  two-action (plain, icon, switch, text). Compose: `CabinPreference`,
+  `CabinSwitchPreference`, … in `compose.kit`; Views: `CabinPreferenceView`,
+  `CabinSwitchPreferenceView`, … in `views.kit`. Every activating row takes
+  a `CabinInteraction`, so each one is UX-restrictable.
+- [From car-ui-lib](docs/adoption/car-ui-lib-migration.md): a class map from
+  car-ui-lib to Cabin on both stacks, with a worked settings screen.
 - `CabinComplianceHost.install(root, host)` and `nearest(view)`: kit views
   use the nearest installed host when they have none of their own, and fail
   closed (blocked) when there is none.
 - `CabinKitDimens` in `cabin-foundation`: kit sizes in dp shared by both
-  stacks; a Compose test pins `CabinKitMetrics` to it.
+  stacks (including `MENU_MAX_ITEMS`); a Compose test pins `CabinKitMetrics`
+  to it.
 
 ### Changed
 
 - **Breaking (Experimental scaffolds):** the generated Views scaffolds
   `views.action.CabinButtonView`, `views.collection.CabinListItemView`,
-  `views.collection.CabinPagedListView` and `views.feedback.CabinDialogView`
-  are removed; the hand-written `views.kit` classes replace them. The
+  `views.collection.CabinPagedListView`, `views.feedback.CabinDialogView`,
+  `views.selection.CabinSwitchView` and `views.settings.CabinPreferenceView`
+  are removed, and so is the Compose scaffold `compose.settings.CabinPreference`;
+  the hand-written kit classes replace them. The
   component generator now skips a Views scaffold whenever a hand-written
   `Cabin<Name>View` exists, and `--check` reports orphaned scaffold files.
 - The Cabin rules (`tools/check_cabin_rules.py`) now cover the Views kit:

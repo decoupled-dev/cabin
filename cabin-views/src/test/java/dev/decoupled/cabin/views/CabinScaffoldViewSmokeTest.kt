@@ -68,11 +68,11 @@ class CabinScaffoldViewSmokeTest {
             CabinThemes.ThemeCabin,
         )
         val host = CabinComplianceHost(initialState = VehicleUiState.moving())
-        val view = dev.decoupled.cabin.views.settings.CabinPreferenceView(context)
+        val view = dev.decoupled.cabin.views.settings.CabinPreferenceScaffoldView(context)
         view.setCompliance(host)
-        val actions = mutableListOf<dev.decoupled.cabin.foundation.components.settings.CabinPreferenceAction>()
+        val actions = mutableListOf<dev.decoupled.cabin.foundation.components.settings.CabinPreferenceScaffoldAction>()
         view.setOnAction { actions += it }
-        view.findViewWithTag<View>("cabin_preference_activate").performClick()
+        view.findViewWithTag<View>("cabin_preference_scaffold_activate").performClick()
         assertTrue(actions.isEmpty())
     }
 }
