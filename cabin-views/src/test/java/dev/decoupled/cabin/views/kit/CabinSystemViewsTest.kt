@@ -32,6 +32,7 @@ import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
 import dev.decoupled.cabin.foundation.kit.CabinDriverSide
 import dev.decoupled.cabin.foundation.kit.CabinLauncherApp
+import dev.decoupled.cabin.foundation.kit.CabinSettingsPage
 import dev.decoupled.cabin.foundation.media.CabinMediaSource
 import dev.decoupled.cabin.foundation.user.CabinKeyguardAction
 import dev.decoupled.cabin.foundation.user.CabinKeyguardMethod
@@ -43,6 +44,7 @@ import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -284,5 +286,28 @@ class CabinSystemViewsTest {
             listOf(CabinClimateAction.SeatVentCycle("driver"), CabinClimateAction.ToggleSteeringHeat),
             actions,
         )
+    }
+
+    @Test
+    fun settingsScaffold_collapsesToOnePaneWhenNarrow() {
+        val scaffold = show(CabinSettingsScaffoldView(themed), host(VehicleUiState.moving()))
+        val opened = mutableListOf<String>()
+        scaffold.bind(listOf(CabinSettingsPage("display", "Display"), CabinSettingsPage("sound", "Sound")), "sound") {
+            opened += it
+        }
+        scaffold.pageRows[0].performClick()
+        assertEquals(listOf("display"), opened)
+        val density = themed.resources.displayMetrics.density
+        scaffold.measure(
+            View.MeasureSpec.makeMeasureSpec((600 * density).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec((400 * density).toInt(), View.MeasureSpec.EXACTLY),
+        )
+        assertFalse(scaffold.isTwoPane)
+        assertEquals(View.VISIBLE, scaffold.detailSlot.visibility)
+        scaffold.measure(
+            View.MeasureSpec.makeMeasureSpec((1200 * density).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec((400 * density).toInt(), View.MeasureSpec.EXACTLY),
+        )
+        assertTrue(scaffold.isTwoPane)
     }
 }

@@ -166,6 +166,12 @@ object CabinKitDimens {
     /** Entity header leading icon or avatar edge. */
     const val ENTITY_ICON: Float = 72f
 
+    /** Settings scaffold: narrowest width that shows menu and detail side by side. */
+    const val SETTINGS_TWO_PANE_MIN: Float = 840f
+
+    /** Settings scaffold menu pane width in two-pane mode. */
+    const val SETTINGS_MENU_WIDTH: Float = 360f
+
     /** Listening indicator box and bar width. */
     const val LISTENING_WIDTH: Float = 96f
     const val LISTENING_HEIGHT: Float = 48f

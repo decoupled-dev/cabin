@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- Settings: `CabinSettingsScaffold` / `CabinSettingsScaffoldView` (menu
+  and page side by side from 840 dp, one pane with back below) and
+  `CabinSettingsSearch` (hits with their path, empty state, voice while
+  moving). Foundation `CabinSettingsPage` and `CabinSettingsSearchResult`.
+  Replaces the generated `CabinSettingsSearch` scaffold.
+
 - Climate: seat ventilation (`CabinClimateZone.seatVentLevel`,
   `CabinSeatVentButton` / `CabinSeatVentButtonView`), heated steering
   wheel (`CabinClimateState.steeringHeatOn`), `CabinSeatClimateControl` /

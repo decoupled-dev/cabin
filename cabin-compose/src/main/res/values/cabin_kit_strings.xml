@@ -174,4 +174,7 @@
     <string name="cabin_kit_airflow_floor">Feet</string>
     <string name="cabin_kit_airflow_floor_windshield">Feet and windshield</string>
     <string name="cabin_kit_airflow_windshield">Windshield</string>
+    <string name="cabin_kit_settings_search">Search settings</string>
+    <string name="cabin_kit_settings_no_results">No settings match</string>
+    <string name="cabin_kit_settings_no_results_message">Try another word, or ask by voice.</string>
 </resources>

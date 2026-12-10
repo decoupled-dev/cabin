@@ -10563,6 +10563,8 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field PROGRESS_THIN F
 	public static final field RECENT_TASK_WIDTH F
 	public static final field SELECTION_MARK_STROKE F
+	public static final field SETTINGS_MENU_WIDTH F
+	public static final field SETTINGS_TWO_PANE_MIN F
 	public static final field SHEET_HEIGHT F
 	public static final field SHEET_WIDTH F
 	public static final field SPEED_LIMIT F
@@ -10654,6 +10656,38 @@ public final class dev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Open
 	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Open;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Open;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinSettingsPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinSettingsPage;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinSettingsPage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinSettingsPage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinSettingsSearchResult {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ldev/decoupled/cabin/foundation/kit/CabinSettingsSearchResult;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinSettingsSearchResult;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinSettingsSearchResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPath ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

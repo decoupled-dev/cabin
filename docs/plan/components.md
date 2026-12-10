@@ -336,8 +336,8 @@ criticized; moving learned controls in an update is resented.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinPreference` family | C V | StatusDeepLinkSettings | Kit | 1 | Parity with the car-ui-lib set: basic, category, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text). Every row takes an interaction, so each is UX-restrictable: blocked rows dim and show a lock with "Available when parked" (no restricted toast). Views: `Cabin*PreferenceView` classes in `views.kit`; the Views seek bar is the platform SeekBar tinted from the look. |
-| `CabinSettingsScaffold` | C V | NavigateSimple | Scaffold | 3 | Two-pane menu and detail. |
-| `CabinSettingsSearch` | C | OpenKeyboard | Scaffold | 3 | |
+| `CabinSettingsScaffold` | C V | NavigateSimple | Kit | 3 | Two-pane menu and detail; one pane with back below 840 dp. Views: `CabinSettingsScaffoldView`. |
+| `CabinSettingsSearch` | C | OpenKeyboard | Kit | 3 | Hits show their path; voice while moving. |
 | `CabinEntityHeader` | C V | Glance | Kit | 3 | App, device or profile header. Views: `CabinEntityHeaderView`. |
 | `CabinUnitsSettings` | C | StatusDeepLinkSettings | New | 4 | Bound to the seven display-unit properties. |
 

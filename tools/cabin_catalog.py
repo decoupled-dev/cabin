@@ -202,8 +202,8 @@ _RAW = """
 `CabinSuggestionCard`|Launcher|C|NavigateSimple|3|||||What to do and why, with an optional dismiss.
 `CabinWallpaperPicker`|Launcher|C|ParkedOnly|5|||y||
 `CabinPreference` family|Settings|C V|StatusDeepLinkSettings|1||CabinPreferenceCategory,CabinSwitchPreference,CabinPrimarySwitchPreference,CabinRadioPreference,CabinListPreference,CabinMultiSelectListPreference,CabinDropDownPreference,CabinEditTextPreference,CabinSeekBarPreference,CabinFooterPreference,CabinTwoActionPreference|||Parity with the car-ui-lib set: basic, category, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text). Every row takes an interaction, so each is UX-restrictable: blocked rows dim and show a lock with "Available when parked" (no restricted toast). Views: `Cabin*PreferenceView` classes in `views.kit`; the Views seek bar is the platform SeekBar tinted from the look.
-`CabinSettingsScaffold`|Settings|C V|NavigateSimple|3|||y||Two-pane menu and detail.
-`CabinSettingsSearch`|Settings|C|OpenKeyboard|3|||y||
+`CabinSettingsScaffold`|Settings|C V|NavigateSimple|3|||||Two-pane menu and detail; one pane with back below 840 dp. Views: `CabinSettingsScaffoldView`.
+`CabinSettingsSearch`|Settings|C|OpenKeyboard|3|||||Hits show their path; voice while moving.
 `CabinEntityHeader`|Settings|C V|Glance|3|||||App, device or profile header. Views: `CabinEntityHeaderView`.
 `CabinUnitsSettings`|Settings|C|StatusDeepLinkSettings|4|||||Bound to the seven display-unit properties.
 `CabinProfileSwitcher`|Users and setup|C V|NavigateSimple|2|||||Includes the guest entry required by the CDD; "Add profile" is ParkedOnly (NO_SETUP).

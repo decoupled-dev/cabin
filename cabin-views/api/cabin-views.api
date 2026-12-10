@@ -1447,6 +1447,16 @@ public final class dev/decoupled/cabin/views/kit/CabinSegmentedControlView : and
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinSettingsScaffoldView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public final fun getDetailSlot ()Landroid/widget/FrameLayout;
+	public final fun isTwoPane ()Z
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinSheetSide : java/lang/Enum {
 	public static final field Bottom Ldev/decoupled/cabin/views/kit/CabinSheetSide;
 	public static final field End Ldev/decoupled/cabin/views/kit/CabinSheetSide;

@@ -49,29 +49,6 @@ fun CabinPreferenceScaffold(
 }
 
 /**
- * Experimental scaffold: Settings search.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSettingsSearch(
-    state: CabinSettingsSearchState = CabinSettingsSearchState(),
-    onAction: (CabinSettingsSearchAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Settings search" },
-        family = "settings",
-        testTag = "cabin_settings_search",
-        interaction = CabinSettingsSearchInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinSettingsSearchAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Settings tile.
  * Restriction-aware; token-driven host. Not a production visual.
  */

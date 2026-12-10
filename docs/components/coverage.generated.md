@@ -138,7 +138,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `splash-screen` | feedback | scaffold | — | Glance | compose |  |
 | `preference` | settings | kit | kit | StatusDeepLinkSettings | compose | variants: switch, checkbox, list, slider, edit-text |
 | `preference-scaffold` | settings | scaffold | scaffold | StatusDeepLinkSettings | compose |  |
-| `settings-search` | settings | scaffold | — | OpenKeyboard | compose |  |
+| `settings-search` | settings | kit | — | OpenKeyboard | compose |  |
 | `settings-tile` | settings | scaffold | — | StatusDeepLinkSettings | compose |  |
 | `settings-homepage` | settings | scaffold | — | StatusDeepLinkSettings | compose |  |
 | `mini-player` | media | kit | — | MediaTransport | compose |  |

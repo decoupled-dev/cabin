@@ -984,6 +984,18 @@ public final class dev/decoupled/cabin/compose/kit/CabinSelectionKitKt {
 	public static final fun CabinRadioGroup (Ljava/util/List;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinSettingsKitKt {
+	public static final fun CabinSettingsScaffold (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSettingsSearch (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinSettingsMetrics {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/CabinSettingsMetrics;
+	public final fun getMenuWidth-D9Ej5fM ()F
+	public final fun getTwoPaneMin-D9Ej5fM ()F
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinSheetSide : java/lang/Enum {
 	public static final field Bottom Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
 	public static final field End Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
@@ -1290,7 +1302,6 @@ public final class dev/decoupled/cabin/compose/selection/CabinSelectionScaffold_
 public final class dev/decoupled/cabin/compose/settings/CabinSettingsScaffold_generatedKt {
 	public static final fun CabinPreferenceScaffold (Ldev/decoupled/cabin/foundation/components/settings/CabinPreferenceScaffoldState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSettingsHomepage (Ldev/decoupled/cabin/foundation/components/settings/CabinSettingsHomepageState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinSettingsSearch (Ldev/decoupled/cabin/foundation/components/settings/CabinSettingsSearchState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSettingsTile (Ldev/decoupled/cabin/foundation/components/settings/CabinSettingsTileState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 

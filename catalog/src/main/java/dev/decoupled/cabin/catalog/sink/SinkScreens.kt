@@ -47,9 +47,9 @@ import dev.decoupled.cabin.compose.hvac.CabinFanSpeed
 import dev.decoupled.cabin.compose.kit.CabinMiniPlayer
 import dev.decoupled.cabin.compose.kit.CabinPreference
 import dev.decoupled.cabin.compose.kit.CabinRadioCard
+import dev.decoupled.cabin.compose.kit.CabinSettingsSearch
 import dev.decoupled.cabin.compose.kit.CabinSourceSwitcher
 import dev.decoupled.cabin.compose.layout.CabinAdaptiveScaffold
-import dev.decoupled.cabin.compose.settings.CabinSettingsSearch
 import dev.decoupled.cabin.compose.theme.LocalCabinColors
 import dev.decoupled.cabin.compose.vehicle.CabinDoorControl
 import dev.decoupled.cabin.compose.vehicle.CabinLockControl
@@ -200,7 +200,7 @@ private fun SettingsScreen(onAction: (String) -> Unit) {
             .height(260.dp),
         primary = {
             Column(modifier = Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                CabinSettingsSearch(onAction = { onAction("Search") })
+                CabinSettingsSearch("", { onAction("Search") }, emptyList(), onOpen = onAction)
                 CabinPreference(
                     title = "Display",
                     onClick = { onAction("Display") },

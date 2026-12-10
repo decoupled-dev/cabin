@@ -152,7 +152,7 @@ tag|Tag|feedback|Tag|Glance|compose||false|false|compose
 splash-screen|SplashScreen|feedback|Splash / loading screen|Glance|compose||false|false|compose
 preference|Preference|settings|Preference row|StatusDeepLinkSettings|compose,views|switch,checkbox,list,slider,edit-text|false|kit|compose
 preference-scaffold|PreferenceScaffold|settings|Two-pane settings|StatusDeepLinkSettings|compose,views||false|false|compose
-settings-search|SettingsSearch|settings|Settings search|OpenKeyboard|compose||false|false|compose
+settings-search|SettingsSearch|settings|Settings search|OpenKeyboard|compose||false|kit|compose
 settings-tile|SettingsTile|settings|Settings tile|StatusDeepLinkSettings|compose||false|false|compose
 settings-homepage|SettingsHomepage|settings|Settings homepage|StatusDeepLinkSettings|compose||false|false|compose
 mini-player|MiniPlayer|media|Mini player|MediaTransport|compose||false|kit|compose
