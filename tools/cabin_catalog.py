@@ -172,17 +172,17 @@ _RAW = """
 `CabinVehicleModelSlot`|Vehicle controls|C|Glance|4|||||Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine and no real car model; a neutral silhouette only.
 `CabinVehicleHotspots`|Vehicle controls|C|per action|4|||||Tap points over the vehicle view (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine (screens track).
 `CabinEnergyCard`|Energy and charging|C|Glance|done|||||
-`CabinRangeDisplay`|Energy and charging|C V|Glance|4|||y||Percent and distance together, both as Signals.
-`CabinChargeSessionCard`|Energy and charging|C|Glance|4|||y||Rate, time remaining, limit.
-`CabinChargeLimitControl`|Energy and charging|C|VehicleAdjust|4|||y||Stepped.
+`CabinRangeDisplay`|Energy and charging|C V|Glance|4|||||Percent and distance together, both as Signals. Views: `CabinRangeDisplayView`.
+`CabinChargeSessionCard`|Energy and charging|C|Glance|4|||||Rate, time remaining, limit.
+`CabinChargeLimitControl`|Energy and charging|C|VehicleAdjust|4|||||Stepped.
 `CabinChargingSchedule`|Energy and charging|C|ParkedOnly|4|||y||
-`CabinChargePortControl`|Energy and charging|C|VehicleAdjust|4|||y||
+`CabinChargePortControl`|Energy and charging|C|VehicleAdjust|4|||||
 `CabinChargingStationCard`|Energy and charging|C|NavigateSimple|4|||y||With connector chips.
-`CabinEnergyFlowDiagram`|Energy and charging|C|Glance|4|||y||
-`CabinConsumptionChart`|Energy and charging|C|Glance|4|||y||
+`CabinEnergyFlowDiagram`|Energy and charging|C|Glance|4|||||
+`CabinConsumptionChart`|Energy and charging|C|Glance|4|||||
 `CabinSparkline`|Energy and charging|C|Glance|4|||||Token-only trend line for cards (energy, range, trip) (screens track).
 `CabinTripChargePlanner`|Energy and charging|C|OpenComplexApp|4|||y||
-`CabinFuelLevel`|Energy and charging|C V|Glance|4|||y||Combustion and hybrid parity, including the hybrid range breakdown.
+`CabinFuelLevel`|Energy and charging|C V|Glance|4|||||Combustion and hybrid parity, including the hybrid range breakdown. Views: `CabinFuelLevelView`.
 `CabinAdasStatusChip`|Driver assistance and cameras|C V|Glance|4|||y||One state vocabulary: off, enabled, active, driver override, error, unavailable.
 `CabinAutomationStateBar`|Driver assistance and cameras|C V|Glance|4|||||Persistent, identical on every screen.
 `CabinAdasSettingsList`|Driver assistance and cameras|C|VehicleAdjust|4|||||All assistance and alert settings in one shallow list that shows what is on and off, generated from the enabled, state and warning property triples, with a one-action personal profile.

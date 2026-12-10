@@ -72,29 +72,6 @@ fun CabinRangeOnMap(
 }
 
 /**
- * Experimental scaffold: Charge session card.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinChargeSessionCard(
-    state: CabinChargeSessionCardState = CabinChargeSessionCardState(),
-    onAction: (CabinChargeSessionCardAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Charge session card" },
-        family = "ev",
-        testTag = "cabin_charge_session_card",
-        interaction = CabinChargeSessionCardInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinChargeSessionCardAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Charge limit slider.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -210,52 +187,6 @@ fun CabinConnectorTypeChip(
 }
 
 /**
- * Experimental scaffold: Energy flow diagram.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinEnergyFlowDiagram(
-    state: CabinEnergyFlowDiagramState = CabinEnergyFlowDiagramState(),
-    onAction: (CabinEnergyFlowDiagramAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Energy flow diagram" },
-        family = "ev",
-        testTag = "cabin_energy_flow_diagram",
-        interaction = CabinEnergyFlowDiagramInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinEnergyFlowDiagramAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Consumption chart.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinConsumptionChart(
-    state: CabinConsumptionChartState = CabinConsumptionChartState(),
-    onAction: (CabinConsumptionChartAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Consumption chart" },
-        family = "ev",
-        testTag = "cabin_consumption_chart",
-        interaction = CabinConsumptionChartInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinConsumptionChartAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Regen indicator.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -343,29 +274,6 @@ fun CabinV2xControls(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinV2xControlsAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Fuel level.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinFuelLevel(
-    state: CabinFuelLevelState = CabinFuelLevelState(),
-    onAction: (CabinFuelLevelAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Fuel level" },
-        family = "ev",
-        testTag = "cabin_fuel_level",
-        interaction = CabinFuelLevelInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinFuelLevelAction.Activate) },
         modifier = modifier,
     )
 }

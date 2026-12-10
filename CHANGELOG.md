@@ -11,6 +11,17 @@ Experimental APIs.
 
 ### Added
 
+- Energy: `CabinRangeDisplay` / `CabinRangeDisplayView` (percent and
+  distance together), `CabinFuelLevel` / `CabinFuelLevelView` (with the
+  hybrid electric range), `CabinChargeSessionCard`, `CabinChargeLimitControl`
+  (stepped), `CabinChargePortControl`, `CabinSparkline`,
+  `CabinConsumptionChart` and `CabinEnergyFlowDiagram`. Foundation
+  `CabinChargeSessionState`, `CabinChargeLimitState`,
+  `CabinChargePortState`/`Action`, `CabinFuelState`,
+  `CabinConsumptionPoint` and `CabinEnergyFlow`. Replaces the generated
+  `CabinChargeSessionCard`, `CabinEnergyFlowDiagram`,
+  `CabinConsumptionChart` and `CabinFuelLevel` scaffolds.
+
 - Vehicle status: `CabinTirePressureCard` (display unit, vehicle's low
   flag), `CabinVehicleStatusCard` (open doors, windows, trunk; unknown is
   never counted as closed), `CabinWarningList` (most severe first,

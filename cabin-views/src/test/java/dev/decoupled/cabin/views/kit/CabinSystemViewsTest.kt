@@ -31,6 +31,8 @@ import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionAction
 import dev.decoupled.cabin.foundation.comms.CabinProjectionState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionStatus
+import dev.decoupled.cabin.foundation.ev.CabinEnergyState
+import dev.decoupled.cabin.foundation.ev.CabinFuelState
 import dev.decoupled.cabin.foundation.hvac.CabinAirflow
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
 import dev.decoupled.cabin.foundation.hvac.CabinClimateState
@@ -375,5 +377,18 @@ class CabinSystemViewsTest {
         }
         modes.segments.getChildAt(1).performClick()
         assertEquals(listOf<Any>(true, "sport"), events)
+    }
+
+    @Test
+    fun rangeAndFuel_showBothFiguresAndWarnWhenLow() {
+        val range = show(CabinRangeDisplayView(themed))
+        range.bind(CabinEnergyState(Signal.Value(82, 0L), Signal.Value("340 km", 0L)))
+        assertEquals("82% · 340 km", range.text.toString())
+        assertEquals("Battery 82%, range 340 km", range.contentDescription.toString())
+        val fuel = show(CabinFuelLevelView(themed))
+        fuel.bind(CabinFuelState(Signal.Value(10, 0L), Signal.Value("80 km", 0L)))
+        assertEquals("Fuel low 10%", fuel.titleText.toString())
+        assertEquals(0.1f, fuel.barFraction, 0.001f)
+        assertEquals("Fuel low, Fuel 10%, range 80 km", fuel.contentDescription.toString())
     }
 }

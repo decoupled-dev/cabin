@@ -282,17 +282,17 @@ showpieces in the J.D. Power China data.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinEnergyCard` | C | Glance | Kit | done | |
-| `CabinRangeDisplay` | C V | Glance | Scaffold | 4 | Percent and distance together, both as Signals. |
-| `CabinChargeSessionCard` | C | Glance | Scaffold | 4 | Rate, time remaining, limit. |
-| `CabinChargeLimitControl` | C | VehicleAdjust | Scaffold | 4 | Stepped. |
+| `CabinRangeDisplay` | C V | Glance | Kit | 4 | Percent and distance together, both as Signals. Views: `CabinRangeDisplayView`. |
+| `CabinChargeSessionCard` | C | Glance | Kit | 4 | Rate, time remaining, limit. |
+| `CabinChargeLimitControl` | C | VehicleAdjust | Kit | 4 | Stepped. |
 | `CabinChargingSchedule` | C | ParkedOnly | Scaffold | 4 | |
-| `CabinChargePortControl` | C | VehicleAdjust | Scaffold | 4 | |
+| `CabinChargePortControl` | C | VehicleAdjust | Kit | 4 | |
 | `CabinChargingStationCard` | C | NavigateSimple | Scaffold | 4 | With connector chips. |
-| `CabinEnergyFlowDiagram` | C | Glance | Scaffold | 4 | |
-| `CabinConsumptionChart` | C | Glance | Scaffold | 4 | |
-| `CabinSparkline` | C | Glance | New | 4 | Token-only trend line for cards (energy, range, trip) (screens track). |
+| `CabinEnergyFlowDiagram` | C | Glance | Kit | 4 | |
+| `CabinConsumptionChart` | C | Glance | Kit | 4 | |
+| `CabinSparkline` | C | Glance | Kit | 4 | Token-only trend line for cards (energy, range, trip) (screens track). |
 | `CabinTripChargePlanner` | C | OpenComplexApp | Scaffold | 4 | |
-| `CabinFuelLevel` | C V | Glance | Scaffold | 4 | Combustion and hybrid parity, including the hybrid range breakdown. |
+| `CabinFuelLevel` | C V | Glance | Kit | 4 | Combustion and hybrid parity, including the hybrid range breakdown. Views: `CabinFuelLevelView`. |
 
 ### Driver assistance and cameras
 

@@ -68,13 +68,9 @@ import dev.decoupled.cabin.compose.comms.CabinVoicemail
 import dev.decoupled.cabin.compose.ev.CabinChargeLimitSlider
 import dev.decoupled.cabin.compose.ev.CabinChargePortStatus
 import dev.decoupled.cabin.compose.ev.CabinChargePrecondition
-import dev.decoupled.cabin.compose.ev.CabinChargeSessionCard
 import dev.decoupled.cabin.compose.ev.CabinChargingSchedule
 import dev.decoupled.cabin.compose.ev.CabinChargingStationCard
 import dev.decoupled.cabin.compose.ev.CabinConnectorTypeChip
-import dev.decoupled.cabin.compose.ev.CabinConsumptionChart
-import dev.decoupled.cabin.compose.ev.CabinEnergyFlowDiagram
-import dev.decoupled.cabin.compose.ev.CabinFuelLevel
 import dev.decoupled.cabin.compose.ev.CabinHybridRangeBreakdown
 import dev.decoupled.cabin.compose.ev.CabinRangeEstimator
 import dev.decoupled.cabin.compose.ev.CabinRangeOnMap
@@ -306,13 +302,9 @@ import dev.decoupled.cabin.foundation.components.comms.CabinVoicemailState
 import dev.decoupled.cabin.foundation.components.ev.CabinChargeLimitSliderState
 import dev.decoupled.cabin.foundation.components.ev.CabinChargePortStatusState
 import dev.decoupled.cabin.foundation.components.ev.CabinChargePreconditionState
-import dev.decoupled.cabin.foundation.components.ev.CabinChargeSessionCardState
 import dev.decoupled.cabin.foundation.components.ev.CabinChargingScheduleState
 import dev.decoupled.cabin.foundation.components.ev.CabinChargingStationCardState
 import dev.decoupled.cabin.foundation.components.ev.CabinConnectorTypeChipState
-import dev.decoupled.cabin.foundation.components.ev.CabinConsumptionChartState
-import dev.decoupled.cabin.foundation.components.ev.CabinEnergyFlowDiagramState
-import dev.decoupled.cabin.foundation.components.ev.CabinFuelLevelState
 import dev.decoupled.cabin.foundation.components.ev.CabinHybridRangeBreakdownState
 import dev.decoupled.cabin.foundation.components.ev.CabinRangeEstimatorState
 import dev.decoupled.cabin.foundation.components.ev.CabinRangeOnMapState
@@ -689,19 +681,15 @@ fun CatalogComponentDemo(
         "guest-mode" -> CabinGuestMode(state = CabinGuestModeState(variant = variant.ifBlank { CabinGuestModeState().variant }, ui = ui), modifier = modifier)
         "range-estimator" -> CabinRangeEstimator(state = CabinRangeEstimatorState(variant = variant.ifBlank { CabinRangeEstimatorState().variant }, ui = ui), modifier = modifier)
         "range-on-map" -> CabinRangeOnMap(state = CabinRangeOnMapState(variant = variant.ifBlank { CabinRangeOnMapState().variant }, ui = ui), modifier = modifier)
-        "charge-session-card" -> CabinChargeSessionCard(state = CabinChargeSessionCardState(variant = variant.ifBlank { CabinChargeSessionCardState().variant }, ui = ui), modifier = modifier)
         "charge-limit-slider" -> CabinChargeLimitSlider(state = CabinChargeLimitSliderState(variant = variant.ifBlank { CabinChargeLimitSliderState().variant }, ui = ui), modifier = modifier)
         "charging-schedule" -> CabinChargingSchedule(state = CabinChargingScheduleState(variant = variant.ifBlank { CabinChargingScheduleState().variant }, ui = ui), modifier = modifier)
         "charge-port-status" -> CabinChargePortStatus(state = CabinChargePortStatusState(variant = variant.ifBlank { CabinChargePortStatusState().variant }, ui = ui), modifier = modifier)
         "charging-station-card" -> CabinChargingStationCard(state = CabinChargingStationCardState(variant = variant.ifBlank { CabinChargingStationCardState().variant }, ui = ui), modifier = modifier)
         "connector-type-chip" -> CabinConnectorTypeChip(state = CabinConnectorTypeChipState(variant = variant.ifBlank { CabinConnectorTypeChipState().variant }, ui = ui), modifier = modifier)
-        "energy-flow-diagram" -> CabinEnergyFlowDiagram(state = CabinEnergyFlowDiagramState(variant = variant.ifBlank { CabinEnergyFlowDiagramState().variant }, ui = ui), modifier = modifier)
-        "consumption-chart" -> CabinConsumptionChart(state = CabinConsumptionChartState(variant = variant.ifBlank { CabinConsumptionChartState().variant }, ui = ui), modifier = modifier)
         "regen-indicator" -> CabinRegenIndicator(state = CabinRegenIndicatorState(variant = variant.ifBlank { CabinRegenIndicatorState().variant }, ui = ui), modifier = modifier)
         "charge-precondition" -> CabinChargePrecondition(state = CabinChargePreconditionState(variant = variant.ifBlank { CabinChargePreconditionState().variant }, ui = ui), modifier = modifier)
         "trip-charge-planner" -> CabinTripChargePlanner(state = CabinTripChargePlannerState(variant = variant.ifBlank { CabinTripChargePlannerState().variant }, ui = ui), modifier = modifier)
         "v2x-controls" -> CabinV2xControls(state = CabinV2xControlsState(variant = variant.ifBlank { CabinV2xControlsState().variant }, ui = ui), modifier = modifier)
-        "fuel-level" -> CabinFuelLevel(state = CabinFuelLevelState(variant = variant.ifBlank { CabinFuelLevelState().variant }, ui = ui), modifier = modifier)
         "hybrid-range-breakdown" -> CabinHybridRangeBreakdown(state = CabinHybridRangeBreakdownState(variant = variant.ifBlank { CabinHybridRangeBreakdownState().variant }, ui = ui), modifier = modifier)
         "map-controls" -> CabinMapControls(state = CabinMapControlsState(variant = variant.ifBlank { CabinMapControlsState().variant }, ui = ui), modifier = modifier)
         "eta-panel" -> CabinEtaPanel(state = CabinEtaPanelState(variant = variant.ifBlank { CabinEtaPanelState().variant }, ui = ui), modifier = modifier)

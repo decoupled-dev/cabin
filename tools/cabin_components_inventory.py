@@ -227,19 +227,19 @@ valet-mode|ValetMode|vehicle|Valet mode|ParkedOnly|compose||false|false|compose
 guest-mode|GuestMode|vehicle|Guest mode|ParkedOnly|compose||false|false|compose
 range-estimator|RangeEstimator|ev|Range estimator|Glance|compose||true|false|compose
 range-on-map|RangeOnMap|ev|Range on map|Glance|compose||false|false|compose
-charge-session-card|ChargeSessionCard|ev|Charge session card|Glance|compose||true|false|compose
+charge-session-card|ChargeSessionCard|ev|Charge session card|Glance|compose||true|kit|compose
 charge-limit-slider|ChargeLimitSlider|ev|Charge limit slider|VehicleAdjust|compose||false|false|compose
 charging-schedule|ChargingSchedule|ev|Charging schedule|ParkedOnly|compose||false|false|compose
 charge-port-status|ChargePortStatus|ev|Charge-port status|Glance|compose||true|false|compose
 charging-station-card|ChargingStationCard|ev|Charging-station card|Glance|compose||false|false|compose
 connector-type-chip|ConnectorTypeChip|ev|Connector-type chip|Glance|compose||false|false|compose
-energy-flow-diagram|EnergyFlowDiagram|ev|Energy flow diagram|Glance|compose||true|false|compose
-consumption-chart|ConsumptionChart|ev|Consumption chart|Glance|compose||true|false|compose
+energy-flow-diagram|EnergyFlowDiagram|ev|Energy flow diagram|Glance|compose||true|kit|compose
+consumption-chart|ConsumptionChart|ev|Consumption chart|Glance|compose||true|kit|compose
 regen-indicator|RegenIndicator|ev|Regen indicator|Glance|compose||true|false|compose
 charge-precondition|ChargePrecondition|ev|Precondition for charging|HvacAdjust|compose||false|false|compose
 trip-charge-planner|TripChargePlanner|ev|Trip charge planner|ParkedOnly|compose||false|false|compose
 v2x-controls|V2xControls|ev|V2L / V2H controls|VehicleAdjust|compose||false|false|compose
-fuel-level|FuelLevel|ev|Fuel level|Glance|compose||true|false|compose
+fuel-level|FuelLevel|ev|Fuel level|Glance|compose||true|kit|compose
 hybrid-range-breakdown|HybridRangeBreakdown|ev|Hybrid range breakdown|Glance|compose||true|false|compose
 map-container|MapContainer|nav|Map container|Glance|compose||false|kit|compose
 map-controls|MapControls|nav|Map controls|NavigateSimple|compose||false|false|compose

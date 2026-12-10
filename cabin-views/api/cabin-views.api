@@ -748,6 +748,14 @@ public final class dev/decoupled/cabin/views/kit/CabinFooterPreferenceView : and
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinFooterPreferenceView;Ljava/lang/CharSequence;IILjava/lang/Object;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinFuelLevelView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/ev/CabinFuelState;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinGridCellView : android/widget/LinearLayout {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -1375,6 +1383,14 @@ public final class dev/decoupled/cabin/views/kit/CabinRadioView : dev/decoupled/
 	public final fun getChecked ()Z
 	public final fun setChecked (Z)V
 	public final fun setOnSelectListener (Lkotlin/jvm/functions/Function0;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinRangeDisplayView : android/widget/TextView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/ev/CabinEnergyState;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinRestrictedHintView : android/widget/LinearLayout {

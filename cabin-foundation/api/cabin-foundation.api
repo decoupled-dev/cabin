@@ -10242,6 +10242,99 @@ public final class dev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind 
 	public static fun values ()[Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
 }
 
+public final class dev/decoupled/cabin/foundation/ev/CabinChargeLimitState {
+	public fun <init> (ILjava/util/List;)V
+	public synthetic fun <init> (ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;)Ldev/decoupled/cabin/foundation/ev/CabinChargeLimitState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/ev/CabinChargeLimitState;ILjava/util/List;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinChargeLimitState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLimitPercent ()I
+	public final fun getSteps ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/ev/CabinChargePortAction {
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinChargePortAction$ReleaseCable : dev/decoupled/cabin/foundation/ev/CabinChargePortAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/ev/CabinChargePortAction$ReleaseCable;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinChargePortAction$SetOpen : dev/decoupled/cabin/foundation/ev/CabinChargePortAction {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/decoupled/cabin/foundation/ev/CabinChargePortAction$SetOpen;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/ev/CabinChargePortAction$SetOpen;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinChargePortAction$SetOpen;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOpen ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinChargePortState {
+	public fun <init> (Ldev/decoupled/cabin/compliance/Signal;ZLdev/decoupled/cabin/compliance/Signal;)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/Signal;ZLdev/decoupled/cabin/compliance/Signal;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component2 ()Z
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun copy (Ldev/decoupled/cabin/compliance/Signal;ZLdev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/foundation/ev/CabinChargePortState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/ev/CabinChargePortState;Ldev/decoupled/cabin/compliance/Signal;ZLdev/decoupled/cabin/compliance/Signal;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinChargePortState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCableConnected ()Z
+	public final fun getCableLocked ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getOpen ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinChargeSessionState {
+	public fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;IZ)V
+	public final fun component1 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component4 ()I
+	public final fun component5 ()Z
+	public final fun copy (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;IZ)Ldev/decoupled/cabin/foundation/ev/CabinChargeSessionState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/ev/CabinChargeSessionState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;IZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinChargeSessionState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCharging ()Z
+	public final fun getLimitPercent ()I
+	public final fun getPercent ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getRateText ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getTimeRemainingText ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinConsumptionPoint {
+	public fun <init> (Ljava/lang/String;F)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()F
+	public final fun copy (Ljava/lang/String;F)Ldev/decoupled/cabin/foundation/ev/CabinConsumptionPoint;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/ev/CabinConsumptionPoint;Ljava/lang/String;FILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinConsumptionPoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinEnergyFlow : java/lang/Enum {
+	public static final field Charging Ldev/decoupled/cabin/foundation/ev/CabinEnergyFlow;
+	public static final field Driving Ldev/decoupled/cabin/foundation/ev/CabinEnergyFlow;
+	public static final field Idle Ldev/decoupled/cabin/foundation/ev/CabinEnergyFlow;
+	public static final field Regenerating Ldev/decoupled/cabin/foundation/ev/CabinEnergyFlow;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/ev/CabinEnergyFlow;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/ev/CabinEnergyFlow;
+}
+
 public final class dev/decoupled/cabin/foundation/ev/CabinEnergyState {
 	public fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/String;ZI)V
 	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/String;ZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -10257,6 +10350,24 @@ public final class dev/decoupled/cabin/foundation/ev/CabinEnergyState {
 	public final fun getCharging ()Z
 	public final fun getLowThresholdPercent ()I
 	public final fun getNote ()Ljava/lang/String;
+	public final fun getRangeText ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinFuelState {
+	public fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;I)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component4 ()I
+	public final fun copy (Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;I)Ldev/decoupled/cabin/foundation/ev/CabinFuelState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/ev/CabinFuelState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinFuelState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getElectricRangeText ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getLowThresholdPercent ()I
+	public final fun getPercent ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun getRangeText ()Ldev/decoupled/cabin/compliance/Signal;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;

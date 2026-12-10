@@ -41,10 +41,10 @@ import dev.decoupled.cabin.compose.CabinMediaNowPlaying
 import dev.decoupled.cabin.compose.CabinStatusBar
 import dev.decoupled.cabin.compose.CabinSystemBar
 import dev.decoupled.cabin.compose.ev.CabinChargeLimitSlider
-import dev.decoupled.cabin.compose.ev.CabinChargeSessionCard
 import dev.decoupled.cabin.compose.ev.CabinRangeEstimator
 import dev.decoupled.cabin.compose.hvac.CabinAirflowDirection
 import dev.decoupled.cabin.compose.hvac.CabinFanSpeed
+import dev.decoupled.cabin.compose.kit.CabinChargeSessionCard
 import dev.decoupled.cabin.compose.kit.CabinMiniPlayer
 import dev.decoupled.cabin.compose.kit.CabinPreference
 import dev.decoupled.cabin.compose.kit.CabinRadioCard
@@ -58,6 +58,7 @@ import dev.decoupled.cabin.compose.vehicle.CabinLockControl
 import dev.decoupled.cabin.foundation.CabinDisplayProfile
 import dev.decoupled.cabin.foundation.CabinScaffold
 import dev.decoupled.cabin.foundation.CabinWindowSizeClass
+import dev.decoupled.cabin.foundation.ev.CabinChargeSessionState
 import dev.decoupled.cabin.foundation.vehicle.CabinWindow
 
 @Composable
@@ -155,7 +156,7 @@ private fun DashboardScreen(onAction: (String) -> Unit) {
                     state = SinkFixtures.climateLive(),
                     onAction = { onAction("Dashboard climate · $it") },
                 )
-                CabinChargeSessionCard(onAction = { onAction("Dashboard charge") })
+                CabinChargeSessionCard(SinkCharge)
             }
         },
     )
@@ -188,7 +189,7 @@ private fun ClimateScreen(onAction: (String) -> Unit) {
 @Composable
 private fun ChargeScreen(onAction: (String) -> Unit) {
     CabinRangeEstimator(onAction = { onAction("Range") })
-    CabinChargeSessionCard(onAction = { onAction("Session") })
+    CabinChargeSessionCard(SinkCharge)
     CabinChargeLimitSlider(onAction = { onAction("Limit") })
 }
 
@@ -232,3 +233,14 @@ private fun VehicleScreen(onAction: (String) -> Unit) {
 }
 
 private const val SinkWindowOpen = 40
+
+private val SinkCharge = CabinChargeSessionState(
+    percent = Signal.Value(SinkChargePercent, 0L),
+    rateText = Signal.Value("50 kW", 0L),
+    timeRemainingText = Signal.Value("35 min", 0L),
+    limitPercent = SinkChargeLimit,
+    charging = true,
+)
+
+private const val SinkChargePercent = 62
+private const val SinkChargeLimit = 80
