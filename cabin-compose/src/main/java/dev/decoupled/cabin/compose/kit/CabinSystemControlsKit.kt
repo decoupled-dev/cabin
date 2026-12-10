@@ -55,6 +55,7 @@ import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.foundation.user.CabinProfile
 import kotlin.math.roundToInt
 
 /**
@@ -296,6 +297,54 @@ fun CabinQuickControls(
                     )
                 }
             }
+        }
+    }
+}
+
+/**
+ * Control center: the pull-down panel. The current profile and an edit
+ * entry on top, then brightness when given, then the quick controls. Each
+ * control keeps its own gate; editing the layout is setup, so the edit
+ * entry is `ParkedOnly`. Panel-hostable; takes its size from its container.
+ *
+ * @param onEdit opens the host's editor, or null for no edit entry
+ */
+@Composable
+fun CabinControlCenter(
+    controls: List<CabinQuickControl>,
+    onAction: (CabinQuickControlAction) -> Unit,
+    modifier: Modifier = Modifier,
+    profile: CabinProfile? = null,
+    brightness: CabinBrightnessState? = null,
+    onBrightness: (CabinBrightnessAction) -> Unit = {},
+    onEdit: (() -> Unit)? = null,
+    icon: (CabinQuickControl) -> ImageVector? = { null },
+) {
+    val look = CabinTheme.look
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = look.shapes.large,
+        color = look.colors.surface,
+        border = look.edgeBorder(),
+    ) {
+        Column(
+            Modifier.padding(CabinKitMetrics.gapLg),
+            verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd),
+        ) {
+            if (profile != null || onEdit != null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { profile?.let { CabinProfileCard(it) } }
+                    onEdit?.let { edit ->
+                        CabinButton(
+                            onClick = edit,
+                            interaction = CabinInteraction.ParkedOnly,
+                            style = CabinButtonStyle.Plain,
+                        ) { CabinLabel(stringResource(R.string.cabin_kit_control_center_edit)) }
+                    }
+                }
+            }
+            brightness?.let { CabinBrightnessControl(it, onBrightness) }
+            CabinQuickControls(controls, onAction, icon = icon)
         }
     }
 }

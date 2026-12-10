@@ -109,4 +109,5 @@
     <string name="cabin_views_kit_profile_guest">Guest</string>
     <string name="cabin_views_kit_profile_add">Add profile</string>
     <string name="cabin_views_kit_profile_current">%1$s, current profile</string>
+    <string name="cabin_views_kit_control_center_edit">Edit</string>
 </resources>

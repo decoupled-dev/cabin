@@ -326,7 +326,7 @@ criticized; moving learned controls in an update is resented.
 | `CabinWidgetHost` | C | NavigateSimple | Scaffold | 3 | Hosts app widgets as cards. |
 | `CabinWidgetEditMode` | C | ParkedOnly | Scaffold | 3 | Includes the picker. |
 | `CabinRecentsSwitcher` | C | NavigateSimple | Scaffold | 3 | |
-| `CabinControlCenter` | C V | NavigateSimple | New | 2 | Pull-down quick controls; editable when parked. |
+| `CabinControlCenter` | C V | NavigateSimple | Kit | 2 | Pull-down quick controls; editable when parked. |
 | `CabinCalmMode` | C | Glance | New | 3 | Reduced screen: time, media line, next turn. |
 | `CabinSuggestionCard` | C | NavigateSimple | Scaffold | 3 | |
 | `CabinWallpaperPicker` | C | ParkedOnly | Scaffold | 5 | |

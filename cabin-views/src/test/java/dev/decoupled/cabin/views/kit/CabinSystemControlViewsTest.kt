@@ -241,4 +241,26 @@ class CabinSystemControlViewsTest {
         card.bind(CabinProfile("10", "Alex Chen"), "Driver")
         assertEquals("Alex Chen, Driver", card.contentDescription.toString())
     }
+
+    @Test
+    fun controlCenter_editWaitsForParkedAndRowsKeepTheirGates() {
+        val host = host(VehicleUiState.moving())
+        val center = show(CabinControlCenterView(themed), host)
+        val actions = mutableListOf<CabinQuickControlAction>()
+        var edits = 0
+        center.bind(
+            quick,
+            { actions += it },
+            profile = CabinProfile("10", "Alex Chen"),
+            brightness = CabinBrightnessState(3, 10),
+            onEdit = { edits++ },
+        )
+        center.editButton.performClick()
+        center.quickControls.rows[0].performClick()
+        assertEquals(0, edits)
+        assertEquals(listOf<CabinQuickControlAction>(CabinQuickControlAction.Toggle("wifi", false)), actions)
+        host.updateState(VehicleUiState.parked())
+        center.editButton.performClick()
+        assertEquals(1, edits)
+    }
 }

@@ -38,6 +38,7 @@ import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.foundation.user.CabinProfile
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import kotlin.math.roundToInt
@@ -413,6 +414,84 @@ class CabinQuickControlsView @JvmOverloads constructor(
         column.addView(slider, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         return column
     }
+}
+
+/**
+ * Control center: the pull-down panel. The current profile and an edit
+ * entry on top, then brightness when given, then the quick controls. Each
+ * control keeps its own gate; the edit entry is `ParkedOnly`.
+ * Panel-hostable. The Views twin of the Compose `CabinControlCenter`.
+ */
+class CabinControlCenterView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : LinearLayout(context, attrs, defStyleAttr) {
+
+    private val header = LinearLayout(context)
+    private val profileCard = CabinProfileCardView(context)
+    private val edit = CabinButtonView(context)
+    private val brightnessControl = CabinBrightnessControlView(context)
+    private val quick = CabinQuickControlsView(context)
+
+    init {
+        orientation = VERTICAL
+        val p = KitPalette(context)
+        background = roundRect(p.colors.surface, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        val pad = px(CabinKitDimens.gapLg)
+        setPadding(pad, pad, pad, pad)
+        header.orientation = HORIZONTAL
+        header.gravity = Gravity.CENTER_VERTICAL
+        header.addView(profileCard, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
+        edit.style = CabinButtonStyle.Plain
+        edit.interaction = CabinInteraction.ParkedOnly
+        edit.text = context.getString(R.string.cabin_views_kit_control_center_edit)
+        header.addView(edit)
+        val gap = px(CabinKitDimens.gapMd)
+        addView(header, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+        listOf(brightnessControl, quick).forEach {
+            val params = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
+            params.topMargin = gap
+            addView(it, params)
+        }
+    }
+
+    /**
+     * @param onEdit opens the host's editor, or null for no edit entry
+     * @param iconRes leading icon for a quick control row, or 0 for none
+     */
+    @JvmOverloads
+    fun bind(
+        controls: List<CabinQuickControl>,
+        onAction: (CabinQuickControlAction) -> Unit,
+        profile: CabinProfile? = null,
+        brightness: CabinBrightnessState? = null,
+        onBrightness: (CabinBrightnessAction) -> Unit = {},
+        onEdit: (() -> Unit)? = null,
+        iconRes: (CabinQuickControl) -> Int = { 0 },
+    ) {
+        if (profile != null) profileCard.bind(profile)
+        profileCard.visibility = if (profile == null) INVISIBLE else VISIBLE
+        edit.visibility = if (onEdit == null) GONE else VISIBLE
+        edit.setOnClickListener { onEdit?.invoke() }
+        header.visibility = if (profile == null && onEdit == null) GONE else VISIBLE
+        brightnessControl.visibility = if (brightness == null) GONE else VISIBLE
+        if (brightness != null) brightnessControl.bind(brightness, onBrightness)
+        quick.bind(controls, onAction, iconRes)
+    }
+
+    /** Uses [host] for every control instead of the nearest installed one. */
+    fun setCompliance(host: CabinComplianceHost?) {
+        edit.setCompliance(host)
+        brightnessControl.setCompliance(host)
+        quick.setCompliance(host)
+    }
+
+    @get:VisibleForTesting
+    internal val editButton: CabinButtonView get() = edit
+
+    @get:VisibleForTesting
+    internal val quickControls: CabinQuickControlsView get() = quick
 }
 
 private fun CabinHardKeyKind.iconRes(): Int = when (this) {

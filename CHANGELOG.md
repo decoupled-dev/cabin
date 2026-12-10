@@ -11,6 +11,10 @@ Experimental APIs.
 
 ### Added
 
+- `CabinControlCenter` / `CabinControlCenterView`: the pull-down panel,
+  composed of the profile card, brightness and quick controls; every
+  control keeps its own gate and the edit entry is `ParkedOnly`.
+
 - Profiles on both stacks: `CabinProfileAvatar`, `CabinProfileCard` and
   `CabinProfileSwitcher` (current profile marked, the CDD guest entry
   always present, "Add profile" gated `ParkedOnly`), with Views twins.

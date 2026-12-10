@@ -171,4 +171,30 @@ class CabinSystemControlsKitTest {
         composeRule.onNodeWithText("Driver").assertExists()
         assertEquals(listOf<CabinProfileAction>(CabinProfileAction.Switch("12")), actions)
     }
+
+    @Test
+    fun controlCenter_editIsParkedOnly() {
+        var edits = 0
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                CabinControlCenter(
+                    controls = listOf(
+                        CabinQuickControl(
+                            "wifi",
+                            "Wi-Fi",
+                            CabinQuickControlKind.Toggle(true),
+                            CabinInteraction.NavigateSimple,
+                        ),
+                    ),
+                    onAction = {},
+                    profile = CabinProfile("10", "Alex Chen"),
+                    onEdit = { edits++ },
+                )
+            }
+        }
+        composeRule.onNodeWithText("Alex Chen").assertExists()
+        composeRule.onNodeWithText("Edit").performClick()
+        composeRule.onNodeWithText("Wi-Fi").assertExists()
+        assertEquals(0, edits)
+    }
 }

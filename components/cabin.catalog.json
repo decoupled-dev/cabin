@@ -2609,8 +2609,8 @@
       ],
       "gate": "NavigateSimple",
       "phase": "2",
-      "compose": "New",
-      "views": "New",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {

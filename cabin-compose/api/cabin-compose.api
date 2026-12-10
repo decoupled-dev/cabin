@@ -1001,6 +1001,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinStatusIndicator {
 
 public final class dev/decoupled/cabin/compose/kit/CabinSystemControlsKitKt {
 	public static final fun CabinBrightnessControl (Ldev/decoupled/cabin/foundation/controls/CabinBrightnessState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinControlCenter (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/foundation/user/CabinProfile;Ldev/decoupled/cabin/foundation/controls/CabinBrightnessState;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinDisplayInputLock (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinHardKeyFeedback (Ldev/decoupled/cabin/foundation/controls/CabinHardKeyFeedbackState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinQuickControls (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
@@ -1080,8 +1081,10 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinPro
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt;
 	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
 	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/launcher/CabinLauncherScaffold_generatedKt {
