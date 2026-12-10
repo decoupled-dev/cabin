@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- `CabinMiniPlayer` / `CabinMiniPlayerView`: minimized media bar on
+  `CabinMediaNowPlayingState` (artwork slot, title and artist, transport
+  allowed in every drive state, open-source gated as `NavigateSimple`, thin
+  progress line), panel-hostable. Replaces the generated `CabinMiniPlayer`
+  scaffold; its generated foundation models stay.
+
 - Climate bar and defrost controls on both stacks: `CabinClimateBar` /
   `CabinClimateBarView` (zones by physical side in every layout direction,
   positions never move, panel-hostable) and `CabinDefrostControls` /

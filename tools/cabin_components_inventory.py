@@ -155,7 +155,7 @@ preference-scaffold|PreferenceScaffold|settings|Two-pane settings|StatusDeepLink
 settings-search|SettingsSearch|settings|Settings search|OpenKeyboard|compose||false|false|compose
 settings-tile|SettingsTile|settings|Settings tile|StatusDeepLinkSettings|compose||false|false|compose
 settings-homepage|SettingsHomepage|settings|Settings homepage|StatusDeepLinkSettings|compose||false|false|compose
-mini-player|MiniPlayer|media|Mini player|MediaTransport|compose||false|false|compose
+mini-player|MiniPlayer|media|Mini player|MediaTransport|compose||false|kit|compose
 dock-player|DockPlayer|media|Dock player|MediaTransport|compose||false|false|compose
 transport-controls|TransportControls|media|Transport controls|MediaTransport|compose||false|false|compose
 media-seek-bar|MediaSeekBar|media|Media seek bar|MediaComplex|compose||false|false|compose

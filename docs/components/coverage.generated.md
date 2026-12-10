@@ -141,7 +141,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `settings-search` | settings | scaffold | — | OpenKeyboard | compose |  |
 | `settings-tile` | settings | scaffold | — | StatusDeepLinkSettings | compose |  |
 | `settings-homepage` | settings | scaffold | — | StatusDeepLinkSettings | compose |  |
-| `mini-player` | media | scaffold | — | MediaTransport | compose |  |
+| `mini-player` | media | kit | — | MediaTransport | compose |  |
 | `dock-player` | media | scaffold | — | MediaTransport | compose |  |
 | `transport-controls` | media | scaffold | — | MediaTransport | compose |  |
 | `media-seek-bar` | media | scaffold | — | MediaComplex | compose |  |

@@ -28,6 +28,8 @@ import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
 import dev.decoupled.cabin.foundation.hvac.CabinClimateState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
+import dev.decoupled.cabin.foundation.media.CabinMediaNowPlayingAction
+import dev.decoupled.cabin.foundation.media.CabinMediaNowPlayingState
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
@@ -207,6 +209,49 @@ class CabinKeypadChromeViewsTest {
         val bar = show(CabinClimateBarView(themed))
         bar.bind(climate(listOf(driver)), {})
         assertEquals(View.INVISIBLE, (bar.rightZone.first.parent as View).visibility)
+    }
+
+    private fun nowPlaying(hasSource: Boolean = true) = CabinMediaNowPlayingState(
+        title = Signal.Value("Blue in Green", 0L),
+        artist = Signal.Value("Miles Davis", 0L),
+        sourceLabel = Signal.Value("Radio", 0L),
+        isPlaying = true,
+        artworkAvailable = false,
+        positionMs = Signal.Value(60_000L, 0L),
+        durationMs = Signal.Value(240_000L, 0L),
+        hasSource = hasSource,
+    )
+
+    @Test
+    fun miniPlayer_transportWorksWhileMovingButOpeningNeedsTheGate() {
+        val host = host(VehicleUiState.moving())
+        val player = show(CabinMiniPlayerView(themed), host)
+        val actions = mutableListOf<CabinMediaNowPlayingAction>()
+        player.bind(nowPlaying(), { actions += it })
+        assertEquals(themed.px(dev.decoupled.cabin.foundation.kit.CabinKitDimens.MINI_PLAYER), player.measuredHeight)
+        assertEquals("Pause", player.transport[1].contentDescription.toString())
+        player.transport[1].performClick()
+        player.transport[2].performClick()
+        player.trackArea.performClick() // NavigateSimple: allowed while moving
+        assertEquals(
+            listOf(
+                CabinMediaNowPlayingAction.PlayPause,
+                CabinMediaNowPlayingAction.Next,
+                CabinMediaNowPlayingAction.OpenSource,
+            ),
+            actions,
+        )
+    }
+
+    @Test
+    fun miniPlayer_withoutSourceSaysSoAndDisablesTransport() {
+        val player = show(CabinMiniPlayerView(themed))
+        val actions = mutableListOf<CabinMediaNowPlayingAction>()
+        player.bind(nowPlaying(hasSource = false), { actions += it })
+        assertEquals("Nothing playing", player.titleText.toString())
+        assertFalse(player.transport[1].isEnabled)
+        player.trackArea.performClick()
+        assertTrue(actions.isEmpty())
     }
 
     @Test

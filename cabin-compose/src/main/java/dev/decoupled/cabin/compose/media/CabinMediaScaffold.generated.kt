@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.media.*
 
 /**
- * Experimental scaffold: Mini player.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinMiniPlayer(
-    state: CabinMiniPlayerState = CabinMiniPlayerState(),
-    onAction: (CabinMiniPlayerAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Mini player" },
-        family = "media",
-        testTag = "cabin_mini_player",
-        interaction = CabinMiniPlayerInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinMiniPlayerAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Dock player.
  * Restriction-aware; token-driven host. Not a production visual.
  */

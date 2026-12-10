@@ -181,7 +181,6 @@ import dev.decoupled.cabin.compose.media.CabinFadeBalancePanel
 import dev.decoupled.cabin.compose.media.CabinHdMetadataCard
 import dev.decoupled.cabin.compose.media.CabinLyricsView
 import dev.decoupled.cabin.compose.media.CabinMediaSeekBar
-import dev.decoupled.cabin.compose.media.CabinMiniPlayer
 import dev.decoupled.cabin.compose.media.CabinPodcastControls
 import dev.decoupled.cabin.compose.media.CabinQueueList
 import dev.decoupled.cabin.compose.media.CabinRadioPresets
@@ -476,7 +475,6 @@ import dev.decoupled.cabin.foundation.components.media.CabinFadeBalancePanelStat
 import dev.decoupled.cabin.foundation.components.media.CabinHdMetadataCardState
 import dev.decoupled.cabin.foundation.components.media.CabinLyricsViewState
 import dev.decoupled.cabin.foundation.components.media.CabinMediaSeekBarState
-import dev.decoupled.cabin.foundation.components.media.CabinMiniPlayerState
 import dev.decoupled.cabin.foundation.components.media.CabinPodcastControlsState
 import dev.decoupled.cabin.foundation.components.media.CabinQueueListState
 import dev.decoupled.cabin.foundation.components.media.CabinRadioPresetsState
@@ -709,7 +707,6 @@ fun CatalogComponentDemo(
         "settings-search" -> CabinSettingsSearch(state = CabinSettingsSearchState(variant = variant.ifBlank { CabinSettingsSearchState().variant }, ui = ui), modifier = modifier)
         "settings-tile" -> CabinSettingsTile(state = CabinSettingsTileState(variant = variant.ifBlank { CabinSettingsTileState().variant }, ui = ui), modifier = modifier)
         "settings-homepage" -> CabinSettingsHomepage(state = CabinSettingsHomepageState(variant = variant.ifBlank { CabinSettingsHomepageState().variant }, ui = ui), modifier = modifier)
-        "mini-player" -> CabinMiniPlayer(state = CabinMiniPlayerState(variant = variant.ifBlank { CabinMiniPlayerState().variant }, ui = ui), modifier = modifier)
         "dock-player" -> CabinDockPlayer(state = CabinDockPlayerState(variant = variant.ifBlank { CabinDockPlayerState().variant }, ui = ui), modifier = modifier)
         "transport-controls" -> CabinTransportControls(state = CabinTransportControlsState(variant = variant.ifBlank { CabinTransportControlsState().variant }, ui = ui), modifier = modifier)
         "media-seek-bar" -> CabinMediaSeekBar(state = CabinMediaSeekBarState(variant = variant.ifBlank { CabinMediaSeekBarState().variant }, ui = ui), modifier = modifier)

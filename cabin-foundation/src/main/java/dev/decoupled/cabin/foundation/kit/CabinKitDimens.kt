@@ -144,6 +144,10 @@ object CabinKitDimens {
     const val LEVEL_DOT: Float = 10f
     val levelDotGap: Float = gapXs + 1f
 
+    /** Mini player height and its artwork edge. */
+    const val MINI_PLAYER: Float = 96f
+    const val MINI_PLAYER_ARTWORK: Float = 72f
+
     /** Controls in a bar (dock, climate bar). */
     val barControl: Float = control + gapSm
 

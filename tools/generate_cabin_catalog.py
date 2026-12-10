@@ -72,6 +72,7 @@ HELPERS: dict[str, str] = {
     "CabinBackdrop": "look backdrop behind screens",
     "CabinArtworkPlaceholder": "artwork well for media cards",
     "CabinTrackInfo": "title and artist block inside media cards",
+    "CabinMediaMetrics": "media kit dimension constants",
     "CabinMediaScreen": "Tier 3 reference screen (table kept by hand)",
     "CabinScreenFrame": "frame shared by the reference screens",
     "CabinDestinations": "dock destinations for the reference screens",

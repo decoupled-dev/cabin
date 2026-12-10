@@ -27,15 +27,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -48,6 +51,7 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compose.R
 import dev.decoupled.cabin.compose.theme.CabinTheme
+import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.media.CabinMediaNowPlayingAction
 import dev.decoupled.cabin.foundation.media.CabinMediaNowPlayingState
 
@@ -239,4 +243,108 @@ fun CabinNowPlayingCard(
             modifier = Modifier.align(Alignment.CenterHorizontally),
         )
     }
+}
+
+/**
+ * Minimized media bar, hostable between the system bars as a Scalable UI
+ * panel: artwork, title and artist, then previous, play-pause and next, with
+ * a thin progress line along the bottom. Transport is `MediaTransport`,
+ * allowed in every drive state; tapping the track opens the source
+ * (`NavigateSimple`). Takes its size from its container.
+ *
+ * @param artwork the source's art; an abstract placeholder when null
+ */
+@Composable
+fun CabinMiniPlayer(
+    state: CabinMediaNowPlayingState,
+    onAction: (CabinMediaNowPlayingAction) -> Unit,
+    modifier: Modifier = Modifier,
+    artwork: (@Composable () -> Unit)? = null,
+) {
+    val look = CabinTheme.look
+    val title = cabinSignalText(state.title) { it }
+    val artist = cabinSignalText(state.artist) { it }
+    val canOpen = state.hasSource && cabinGate(CabinInteraction.NavigateSimple) == GateDisposition.Allow
+    val position = state.positionMs.valueOrNull()
+    val duration = state.durationMs.valueOrNull()
+    val fraction = if (position != null && duration != null && duration > 0) position.toFloat() / duration else 0f
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(CabinMediaMetrics.miniPlayer),
+        shape = look.shapes.large,
+        color = look.colors.surface,
+        border = look.edgeBorder(),
+    ) {
+        Box {
+            Row(
+                Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = CabinKitMetrics.gapMd),
+                horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Surface(
+                    onClick = { onAction(CabinMediaNowPlayingAction.OpenSource) },
+                    enabled = canOpen,
+                    modifier = Modifier.weight(1f),
+                    shape = look.shapes.medium,
+                    color = Color.Transparent,
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            Modifier
+                                .size(CabinMediaMetrics.miniArtwork)
+                                .clip(look.shapes.medium),
+                        ) {
+                            if (artwork != null) artwork() else CabinArtworkPlaceholder(Modifier.fillMaxSize())
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapXs)) {
+                            Text(
+                                if (state.hasSource) title.text else stringResource(R.string.cabin_kit_media_no_source),
+                                style = look.type.titleSmall,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (state.hasSource) {
+                                Text(
+                                    artist.text,
+                                    style = look.type.body,
+                                    color = look.colors.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                }
+                CabinMediaTransport(
+                    isPlaying = state.isPlaying,
+                    onAction = onAction,
+                    size = CabinKitMetrics.control,
+                    playWidth = CabinKitMetrics.controlLarge,
+                    enabled = state.hasSource,
+                )
+            }
+            if (state.hasSource) {
+                CabinProgressBar(
+                    fraction = fraction,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(horizontal = CabinKitMetrics.gapLg),
+                    height = CabinKitMetrics.hairline * 3,
+                )
+            }
+        }
+    }
+}
+
+/** Sizes of the media kit pieces. */
+object CabinMediaMetrics {
+    /** Mini player height and its artwork edge. */
+    val miniPlayer: Dp = CabinKitDimens.MINI_PLAYER.dp
+    val miniArtwork: Dp = CabinKitDimens.MINI_PLAYER_ARTWORK.dp
 }

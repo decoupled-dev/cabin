@@ -9816,6 +9816,8 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field LEVEL_DOT F
 	public static final field MENU_MAX_ITEMS I
 	public static final field MENU_MIN_WIDTH F
+	public static final field MINI_PLAYER F
+	public static final field MINI_PLAYER_ARTWORK F
 	public static final field OUTLINE_STROKE F
 	public static final field PIN_CELL_HEIGHT F
 	public static final field PIN_CELL_WIDTH F

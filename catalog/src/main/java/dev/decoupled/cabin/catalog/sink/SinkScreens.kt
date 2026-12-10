@@ -44,9 +44,9 @@ import dev.decoupled.cabin.compose.ev.CabinChargeSessionCard
 import dev.decoupled.cabin.compose.ev.CabinRangeEstimator
 import dev.decoupled.cabin.compose.hvac.CabinAirflowDirection
 import dev.decoupled.cabin.compose.hvac.CabinFanSpeed
+import dev.decoupled.cabin.compose.kit.CabinMiniPlayer
 import dev.decoupled.cabin.compose.kit.CabinPreference
 import dev.decoupled.cabin.compose.layout.CabinAdaptiveScaffold
-import dev.decoupled.cabin.compose.media.CabinMiniPlayer
 import dev.decoupled.cabin.compose.media.CabinQueueList
 import dev.decoupled.cabin.compose.settings.CabinSettingsSearch
 import dev.decoupled.cabin.compose.theme.LocalCabinColors
@@ -165,7 +165,7 @@ private fun MediaScreen(onAction: (String) -> Unit) {
         state = SinkFixtures.mediaLive(),
         onAction = { onAction("Media · $it") },
     )
-    CabinMiniPlayer(onAction = { onAction("Mini player") })
+    CabinMiniPlayer(SinkFixtures.mediaLive(), { onAction("Mini player · $it") })
     CabinQueueList(onAction = { onAction("Queue") })
 }
 

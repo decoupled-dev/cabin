@@ -732,8 +732,16 @@ public final class dev/decoupled/cabin/compose/kit/CabinMediaKitKt {
 	public static final fun CabinMediaBrowseEntry (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinMediaProgress (Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinMediaTransport-nSlTg7c (ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;FFZLandroidx/compose/runtime/Composer;II)V
+	public static final fun CabinMiniPlayer (Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinNowPlayingCard (Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinTrackInfo (Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinMediaMetrics {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/CabinMediaMetrics;
+	public final fun getMiniArtwork-D9Ej5fM ()F
+	public final fun getMiniPlayer-D9Ej5fM ()F
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinMenuItem {
@@ -1041,7 +1049,6 @@ public final class dev/decoupled/cabin/compose/media/CabinMediaScaffold_generate
 	public static final fun CabinHdMetadataCard (Ldev/decoupled/cabin/foundation/components/media/CabinHdMetadataCardState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinLyricsView (Ldev/decoupled/cabin/foundation/components/media/CabinLyricsViewState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinMediaSeekBar (Ldev/decoupled/cabin/foundation/components/media/CabinMediaSeekBarState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinMiniPlayer (Ldev/decoupled/cabin/foundation/components/media/CabinMiniPlayerState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinPodcastControls (Ldev/decoupled/cabin/foundation/components/media/CabinPodcastControlsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinQueueList (Ldev/decoupled/cabin/foundation/components/media/CabinQueueListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinRadioPresets (Ldev/decoupled/cabin/foundation/components/media/CabinRadioPresetsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V

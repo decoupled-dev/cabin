@@ -180,7 +180,7 @@ between the system bars; missing steering-wheel track skip drew criticism.
 | --- | --- | --- | --- | --- | --- |
 | `CabinMediaNowPlaying` | C V | MediaTransport | Spec | done | |
 | `CabinNowPlayingCard` | C | MediaTransport | Kit | done | |
-| `CabinMiniPlayer` | C V | MediaTransport | Scaffold | 2 | Minimized control bar; hostable between system bars per 26Q4. Absorbs DockPlayer. |
+| `CabinMiniPlayer` | C V | MediaTransport | Kit | 2 | Minimized control bar; hostable between system bars per 26Q4. Absorbs DockPlayer. |
 | `CabinMediaTransport` | C | MediaTransport | Kit | 3 | Add custom-action slots (replaces RatingLike, PodcastControls, ShuffleRepeat). |
 | `CabinMediaProgress` | C | MediaTransport | Kit | done | Seek is tap-to-set while moving. |
 | `CabinTrackInfo` and `CabinArtwork` | C | Glance | Kit | done | |
