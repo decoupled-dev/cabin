@@ -144,7 +144,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinLabel` | C | Glance | Kit | done | |
 | `CabinSignalText` | C | Glance | Kit | done | Renders Value, Stale, Unavailable and Fault. |
 | `CabinLevelDots` | C | Glance | Kit | done | |
-| `CabinIcons` | C V | n/a | Kit (C), New (V) | 1 to 4 | Grow to the full set the catalog needs; original drawings only. |
+| `CabinIcons` | C V | n/a | Kit | 1 to 4 | Grow to the full set the catalog needs; original drawings only. Views drawables and `views.kit.CabinIcons` are generated from the Compose paths (`tools/generate_cabin_icons.py`). |
 
 ## Tier 2: cards and domain controls
 

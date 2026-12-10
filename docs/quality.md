@@ -27,7 +27,7 @@ run means a green CI run.
 | fast | Apache-2.0 header on every source file | `tools/license_headers.py` | missing header |
 | fast | Cabin rules (below) | `tools/check_cabin_rules.py` | new finding |
 | fast | Soong thin deps, no umbrella module, SystemUI stays Views-only | `tools/check_soong_thin_deps.py` | violation |
-| fast | Generated tokens and scaffolds match their sources | `generate_cabin_*.py --check` | drift |
+| fast | Generated tokens, scaffolds and Views icons match their sources | `generate_cabin_*.py --check` | drift |
 | fast | Catalog tables match `tools/cabin_catalog.py`; every public kit composable is cataloged; no row names a missing symbol | `tools/generate_cabin_catalog.py --check` | drift / gate |
 | fast | Token gates: safety lock, 4.5:1 contrast, required roles | `tools/cabin_looks.py` (via token codegen) | violation |
 | fast | Tool self-tests | `tools/test_*.py` | failure |

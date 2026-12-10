@@ -95,7 +95,7 @@ _RAW = """
 `CabinLabel`|Feedback and status|C|Glance|done|||||
 `CabinSignalText`|Feedback and status|C|Glance|done|cabinSignalText||||Renders Value, Stale, Unavailable and Fault.
 `CabinLevelDots`|Feedback and status|C|Glance|done|||||
-`CabinIcons`|Feedback and status|C V|n/a|1 to 4|||||Grow to the full set the catalog needs; original drawings only.
+`CabinIcons`|Feedback and status|C V|n/a|1 to 4|||||Grow to the full set the catalog needs; original drawings only. Views drawables and `views.kit.CabinIcons` are generated from the Compose paths (`tools/generate_cabin_icons.py`).
 `CabinClimateBar`|Climate|C V|HvacQuick|2|||y||Persistent strip: driver and passenger temperature at the corners, seat heat, defrost. Positions never move. Hostable as a Scalable UI decor panel.
 `CabinClimateTile`|Climate|C V|HvacPeek|done|||||
 `CabinZoneTemperature`|Climate|C V|HvacQuick|2|||||Plus and minus targets at least 76 dp (Polestar 3 was faulted for small ones).

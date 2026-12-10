@@ -40,11 +40,13 @@ fast() {
   step "Component codegen drift"; python3 tools/generate_cabin_components.py --check
   step "Catalog drift";           python3 tools/generate_cabin_catalog.py --check
   step "Overlay codegen drift";   python3 tools/generate_cabin_overlays.py --check
+  step "Icon codegen drift";      python3 tools/generate_cabin_icons.py --check
   step "Tool tests"
   python3 tools/test_generate_cabin_tokens.py
   python3 tools/test_generate_cabin_components.py
   python3 tools/test_generate_cabin_catalog.py
   python3 tools/test_generate_cabin_overlays.py
+  python3 tools/test_generate_cabin_icons.py
   python3 tools/test_check_cabin_rules.py
 }
 

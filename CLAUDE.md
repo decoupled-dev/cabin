@@ -59,6 +59,7 @@ python3 tools/aosp_compile_check.py --aosp /home/dc/Abhinav/aosp-17
 python3 tools/generate_cabin_tokens.py       # after tokens/cabin.tokens.json
 python3 tools/generate_cabin_components.py   # after tools/cabin_components_inventory.py
 python3 tools/generate_cabin_catalog.py      # after tools/cabin_catalog.py or new kit composables
+python3 tools/generate_cabin_icons.py        # after editing a Compose CabinIcons path
 
 # Sample app
 ./gradlew :catalog:installDebug

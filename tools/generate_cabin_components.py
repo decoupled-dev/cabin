@@ -526,8 +526,9 @@ def check_drift() -> int:
         if path.read_text(encoding="utf-8") != expected:
             drifted.append(f"stale {rel}")
     # A family whose every Views scaffold was replaced leaves its old file behind.
+    # Files written by other generators (the Views icon set) carry their own marker.
     for path in sorted(VIEWS_DIR.rglob("*.generated.kt")):
-        if path not in outputs:
+        if path not in outputs and "generate_cabin_components" in path.read_text(encoding="utf-8"):
             drifted.append(f"orphan {path.relative_to(ROOT).as_posix()} (delete it)")
     if drifted:
         print("error: component codegen drift detected:", file=sys.stderr)

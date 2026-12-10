@@ -498,6 +498,64 @@ public class dev/decoupled/cabin/views/kit/CabinIconButtonView : android/widget/
 	public final fun setStyle (Ldev/decoupled/cabin/views/kit/CabinButtonStyle;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinIcons {
+	public static final field AirConditioning I
+	public static final field Apps I
+	public static final field Arrive I
+	public static final field ArrowBack I
+	public static final field Backspace I
+	public static final field Bluetooth I
+	public static final field Bolt I
+	public static final field Car I
+	public static final field Check I
+	public static final field ChevronDown I
+	public static final field ChevronForward I
+	public static final field ChevronRight I
+	public static final field ChevronUp I
+	public static final field Close I
+	public static final field Defrost I
+	public static final field DriveMode I
+	public static final field Edit I
+	public static final field Empty I
+	public static final field Fan I
+	public static final field Fault I
+	public static final field Home I
+	public static final field INSTANCE Ldev/decoupled/cabin/views/kit/CabinIcons;
+	public static final field Info I
+	public static final field Lights I
+	public static final field Lock I
+	public static final field Mic I
+	public static final field Minus I
+	public static final field Music I
+	public static final field Navigation I
+	public static final field Next I
+	public static final field NoPermission I
+	public static final field Offline I
+	public static final field Pause I
+	public static final field Phone I
+	public static final field PlanExpired I
+	public static final field Play I
+	public static final field Plus I
+	public static final field Previous I
+	public static final field Queue I
+	public static final field RearDefrost I
+	public static final field Recirculation I
+	public static final field Search I
+	public static final field SeatHeat I
+	public static final field Settings I
+	public static final field Signal I
+	public static final field SignedOut I
+	public static final field Source I
+	public static final field Straight I
+	public static final field Success I
+	public static final field Sun I
+	public static final field Sync I
+	public static final field TurnLeft I
+	public static final field TurnRight I
+	public static final field Volume I
+	public static final field Warning I
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinKeyValueRowView : android/widget/LinearLayout {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V

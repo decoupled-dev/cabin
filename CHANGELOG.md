@@ -11,6 +11,11 @@ Experimental APIs.
 
 ### Added
 
+- Views `CabinIcons`: the whole Compose icon set as vector drawables
+  (`cabin_ic_*`) plus an object of resource IDs with the same names,
+  generated from the Compose paths by `tools/generate_cabin_icons.py`
+  (drift-checked in `tools/quality.sh`). The Views close icon now uses the
+  same 2.4 stroke as Compose.
 - **Views kit** (`dev.decoupled.cabin.views.kit`, Experimental): the first
   Tier 1 primitives on Views, matching their Compose twins in size, gating
   and meaning. `CabinButtonView` and `CabinIconButtonView` (filled, tonal,

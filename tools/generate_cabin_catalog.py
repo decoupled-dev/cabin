@@ -113,6 +113,10 @@ def scan_code() -> dict[str, set[str]]:
     views: set[str] = set()
     for path in _sources(VIEWS_DIR):
         views.update(_VIEW_RE.findall(path.read_text(encoding="utf-8")))
+    # The Views icon set is generated from the Compose icons, not a frozen scaffold.
+    icons = VIEWS_DIR / "dev" / "decoupled" / "cabin" / "views" / "kit" / "CabinIcons.generated.kt"
+    if icons.exists():
+        views.update(_OBJ_RE.findall(icons.read_text(encoding="utf-8")))
     return {"kit": kit, "spec": spec, "views": views, "helpers": helpers}
 
 
