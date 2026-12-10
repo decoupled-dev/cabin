@@ -40,7 +40,7 @@ function subscribe(onStoreChange: () => void) {
 
 function readStoredScheme(): Scheme {
   const stored = window.localStorage.getItem(STORAGE_KEY);
-  return stored === "day" || stored === "night" ? stored : "night";
+  return stored === "day" || stored === "night" ? stored : "day";
 }
 
 /** The site wears the Quiet look; its scheme follows the one header toggle. */
@@ -60,7 +60,7 @@ export function SchemeProvider({ children }: { children: React.ReactNode }) {
   const scheme = useSyncExternalStore(
     subscribe,
     readStoredScheme,
-    () => "night" as Scheme,
+    () => "day" as Scheme,
   );
 
   useEffect(() => {

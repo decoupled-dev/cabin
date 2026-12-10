@@ -68,16 +68,16 @@ export const metadata: Metadata = {
   },
 };
 
-/* Applies the stored scheme before first paint, so day visitors don't see a night flash. */
+/* Applies the stored scheme before first paint, so night visitors don't see a day flash. */
 const schemeScript = `try{var s=localStorage.getItem("cabin-www-scheme");if(s==="day"||s==="night"){var d=document.documentElement;d.setAttribute("data-scheme",s);d.setAttribute("data-cabin-scheme",s)}}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      data-scheme="night"
+      data-scheme="day"
       data-cabin-look="quiet"
-      data-cabin-scheme="night"
+      data-cabin-scheme="day"
       className={fontVars}
       suppressHydrationWarning
     >
