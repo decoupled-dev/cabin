@@ -109,3 +109,19 @@ sealed interface CabinPreconditionAction {
     data class SetReadyBy(val minute: Int) : CabinPreconditionAction
     data class ToggleDay(val day: DayOfWeek) : CabinPreconditionAction
 }
+
+/** Air quality band, from the host's index. */
+enum class CabinAirQuality { Good, Moderate, Poor }
+
+/**
+ * Cabin and outside air quality.
+ *
+ * @param pm25Text the PM2.5 reading with its unit, formatted by the host
+ * @param suggestRecirculation outside air is worse than inside: offer recirculation
+ */
+data class CabinAirQualityState(
+    val inside: Signal<CabinAirQuality>,
+    val outside: Signal<CabinAirQuality>,
+    val pm25Text: Signal<String>,
+    val suggestRecirculation: Boolean = false,
+)

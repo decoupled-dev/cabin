@@ -224,13 +224,11 @@ public final class dev/decoupled/cabin/compose/ev/CabinEvScaffold_generatedKt {
 	public static final fun CabinChargeLimitSlider (Ldev/decoupled/cabin/foundation/components/ev/CabinChargeLimitSliderState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinChargePortStatus (Ldev/decoupled/cabin/foundation/components/ev/CabinChargePortStatusState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinChargePrecondition (Ldev/decoupled/cabin/foundation/components/ev/CabinChargePreconditionState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinChargingStationCard (Ldev/decoupled/cabin/foundation/components/ev/CabinChargingStationCardState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinConnectorTypeChip (Ldev/decoupled/cabin/foundation/components/ev/CabinConnectorTypeChipState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinHybridRangeBreakdown (Ldev/decoupled/cabin/foundation/components/ev/CabinHybridRangeBreakdownState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinRangeEstimator (Ldev/decoupled/cabin/foundation/components/ev/CabinRangeEstimatorState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinRangeOnMap (Ldev/decoupled/cabin/foundation/components/ev/CabinRangeOnMapState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinRegenIndicator (Ldev/decoupled/cabin/foundation/components/ev/CabinRegenIndicatorState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinTripChargePlanner (Ldev/decoupled/cabin/foundation/components/ev/CabinTripChargePlannerState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinV2xControls (Ldev/decoupled/cabin/foundation/components/ev/CabinV2xControlsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
@@ -1136,6 +1134,13 @@ public final class dev/decoupled/cabin/compose/kit/CabinToastAction {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinTripKitKt {
+	public static final fun CabinAirQualityCard (Ldev/decoupled/cabin/foundation/hvac/CabinAirQualityState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinChargingStationCard (Ldev/decoupled/cabin/foundation/ev/CabinChargingStation;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinChargingStopCard (Ldev/decoupled/cabin/foundation/ev/CabinChargingStop;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinTripChargePlanner (Ldev/decoupled/cabin/foundation/ev/CabinTripChargePlan;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinVehicleAdjustKitKt {
 	public static final fun CabinMirrorControl (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinPositionControl (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/runtime/Composer;II)V
@@ -1314,6 +1319,15 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSet
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public static field lambda-2 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinTripKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinTripKitKt;
 	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V

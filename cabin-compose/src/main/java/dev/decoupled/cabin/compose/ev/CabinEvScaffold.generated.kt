@@ -118,29 +118,6 @@ fun CabinChargePortStatus(
 }
 
 /**
- * Experimental scaffold: Charging-station card.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinChargingStationCard(
-    state: CabinChargingStationCardState = CabinChargingStationCardState(),
-    onAction: (CabinChargingStationCardAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Charging-station card" },
-        family = "ev",
-        testTag = "cabin_charging_station_card",
-        interaction = CabinChargingStationCardInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinChargingStationCardAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Connector-type chip.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -205,29 +182,6 @@ fun CabinChargePrecondition(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinChargePreconditionAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Trip charge planner.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinTripChargePlanner(
-    state: CabinTripChargePlannerState = CabinTripChargePlannerState(),
-    onAction: (CabinTripChargePlannerAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Trip charge planner" },
-        family = "ev",
-        testTag = "cabin_trip_charge_planner",
-        interaction = CabinTripChargePlannerInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinTripChargePlannerAction.Activate) },
         modifier = modifier,
     )
 }

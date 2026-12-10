@@ -1110,7 +1110,7 @@
       ],
       "gate": "Glance",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -1547,7 +1547,7 @@
       ],
       "gate": "Glance",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2279,7 +2279,7 @@
       ],
       "gate": "NavigateSimple",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2343,7 +2343,7 @@
       ],
       "gate": "OpenComplexApp",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

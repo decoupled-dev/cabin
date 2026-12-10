@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- Trips and air: `CabinChargingStationCard` (connector chips with power
+  and free count; none free is a warning), `CabinChargingStopCard`,
+  `CabinTripChargePlanner` (arrival charge, total time, stops, Start) and
+  `CabinAirQualityCard` (inside and outside bands, PM2.5, recirculation
+  offer on `HvacQuick`). Foundation `CabinConnector`,
+  `CabinChargingStation`, `CabinChargingStop`, `CabinTripChargePlan`,
+  `CabinAirQuality` and `CabinAirQualityState`. Replaces the generated
+  `CabinChargingStationCard` and `CabinTripChargePlanner` scaffolds.
+
 - Schedules: `CabinDateTimePicker` (day picker over the coming days, then
   `CabinTimePicker`), `CabinChargingSchedule` (switch rows such as
   "Mon–Fri · 11:00 PM–6:00 AM", host editor on tap, Add) and

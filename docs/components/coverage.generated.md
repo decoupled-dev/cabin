@@ -217,13 +217,13 @@ Planning status lives in [the component plan](../plan/components.md).
 | `charge-limit-slider` | ev | scaffold | — | VehicleAdjust | compose |  |
 | `charging-schedule` | ev | kit | — | ParkedOnly | compose |  |
 | `charge-port-status` | ev | scaffold | — | Glance | compose |  |
-| `charging-station-card` | ev | scaffold | — | Glance | compose |  |
+| `charging-station-card` | ev | kit | — | Glance | compose |  |
 | `connector-type-chip` | ev | scaffold | — | Glance | compose |  |
 | `energy-flow-diagram` | ev | kit | — | Glance | compose |  |
 | `consumption-chart` | ev | kit | — | Glance | compose |  |
 | `regen-indicator` | ev | scaffold | — | Glance | compose |  |
 | `charge-precondition` | ev | scaffold | — | HvacAdjust | compose |  |
-| `trip-charge-planner` | ev | scaffold | — | ParkedOnly | compose |  |
+| `trip-charge-planner` | ev | kit | — | ParkedOnly | compose |  |
 | `v2x-controls` | ev | scaffold | — | VehicleAdjust | compose |  |
 | `fuel-level` | ev | kit | — | Glance | compose |  |
 | `hybrid-range-breakdown` | ev | scaffold | — | Glance | compose |  |

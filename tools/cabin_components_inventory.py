@@ -231,13 +231,13 @@ charge-session-card|ChargeSessionCard|ev|Charge session card|Glance|compose||tru
 charge-limit-slider|ChargeLimitSlider|ev|Charge limit slider|VehicleAdjust|compose||false|false|compose
 charging-schedule|ChargingSchedule|ev|Charging schedule|ParkedOnly|compose||false|kit|compose
 charge-port-status|ChargePortStatus|ev|Charge-port status|Glance|compose||true|false|compose
-charging-station-card|ChargingStationCard|ev|Charging-station card|Glance|compose||false|false|compose
+charging-station-card|ChargingStationCard|ev|Charging-station card|Glance|compose||false|kit|compose
 connector-type-chip|ConnectorTypeChip|ev|Connector-type chip|Glance|compose||false|false|compose
 energy-flow-diagram|EnergyFlowDiagram|ev|Energy flow diagram|Glance|compose||true|kit|compose
 consumption-chart|ConsumptionChart|ev|Consumption chart|Glance|compose||true|kit|compose
 regen-indicator|RegenIndicator|ev|Regen indicator|Glance|compose||true|false|compose
 charge-precondition|ChargePrecondition|ev|Precondition for charging|HvacAdjust|compose||false|false|compose
-trip-charge-planner|TripChargePlanner|ev|Trip charge planner|ParkedOnly|compose||false|false|compose
+trip-charge-planner|TripChargePlanner|ev|Trip charge planner|ParkedOnly|compose||false|kit|compose
 v2x-controls|V2xControls|ev|V2L / V2H controls|VehicleAdjust|compose||false|false|compose
 fuel-level|FuelLevel|ev|Fuel level|Glance|compose||true|kit|compose
 hybrid-range-breakdown|HybridRangeBreakdown|ev|Hybrid range breakdown|Glance|compose||true|false|compose

@@ -168,7 +168,7 @@ out vent aiming and temperature buried in menus.
 | `CabinSeatClimateControl` | C V | HvacQuick | Kit | 3 | Heat and ventilation levels; steering-wheel heat. Views: `CabinSeatClimateControlView`, `CabinSeatVentButtonView`. |
 | `CabinAirflowSelector` | C | HvacAdjust | Kit | 3 | Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming. |
 | `CabinClimatePanel` | C V | HvacAdjust | Kit | 3 | Full panel as an overlay over any app. Views: `CabinClimatePanelView` (content only; the host owns the window). |
-| `CabinAirQualityCard` | C | Glance | Scaffold | 4 | |
+| `CabinAirQualityCard` | C | Glance | Kit | 4 | |
 | `CabinPreconditionScheduler` | C | ParkedOnly | Kit | 4 | |
 
 ### Media
@@ -210,7 +210,7 @@ Cabin does not render maps. It provides the chrome around a map surface.
 | `CabinPoiChips` | C | FilterOrSort | Kit | 3 | |
 | `CabinNavSearch` | C | OpenKeyboard | Kit | 3 | Voice is the default path (a leading "Say a destination" button that works while moving); destination entry is the worst touch task in the studies. |
 | `CabinWaypointList` | C | MediaComplex | Kit | 4 | |
-| `CabinChargingStopCard` | C | Glance | Scaffold | 4 | Charging stops inside a route. |
+| `CabinChargingStopCard` | C | Glance | Kit | 4 | Charging stops inside a route. |
 | `CabinNavWidget` | C | NavigateSimple | Kit | 3 | Home card. |
 
 ### Communications
@@ -287,11 +287,11 @@ showpieces in the J.D. Power China data.
 | `CabinChargeLimitControl` | C | VehicleAdjust | Kit | 4 | Stepped. |
 | `CabinChargingSchedule` | C | ParkedOnly | Kit | 4 | |
 | `CabinChargePortControl` | C | VehicleAdjust | Kit | 4 | |
-| `CabinChargingStationCard` | C | NavigateSimple | Scaffold | 4 | With connector chips. |
+| `CabinChargingStationCard` | C | NavigateSimple | Kit | 4 | With connector chips. |
 | `CabinEnergyFlowDiagram` | C | Glance | Kit | 4 | |
 | `CabinConsumptionChart` | C | Glance | Kit | 4 | |
 | `CabinSparkline` | C | Glance | Kit | 4 | Token-only trend line for cards (energy, range, trip) (screens track). |
-| `CabinTripChargePlanner` | C | OpenComplexApp | Scaffold | 4 | |
+| `CabinTripChargePlanner` | C | OpenComplexApp | Kit | 4 | |
 | `CabinFuelLevel` | C V | Glance | Kit | 4 | Combustion and hybrid parity, including the hybrid range breakdown. Views: `CabinFuelLevelView`. |
 
 ### Driver assistance and cameras

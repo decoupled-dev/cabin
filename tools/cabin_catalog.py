@@ -105,7 +105,7 @@ _RAW = """
 `CabinSeatClimateControl`|Climate|C V|HvacQuick|3|CabinSeatHeatButton, CabinSeatVentButton||||Heat and ventilation levels; steering-wheel heat. Views: `CabinSeatClimateControlView`, `CabinSeatVentButtonView`.
 `CabinAirflowSelector`|Climate|C|HvacAdjust|3|||||Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming.
 `CabinClimatePanel`|Climate|C V|HvacAdjust|3|CabinClimateScreen||||Full panel as an overlay over any app. Views: `CabinClimatePanelView` (content only; the host owns the window).
-`CabinAirQualityCard`|Climate|C|Glance|4|||y||
+`CabinAirQualityCard`|Climate|C|Glance|4|||||
 `CabinPreconditionScheduler`|Climate|C|ParkedOnly|4|||||
 `CabinMediaNowPlaying`|Media|C V|MediaTransport|done|||||
 `CabinNowPlayingCard`|Media|C|MediaTransport|done|||||
@@ -132,7 +132,7 @@ _RAW = """
 `CabinPoiChips`|Navigation chrome|C|FilterOrSort|3|||||
 `CabinNavSearch`|Navigation chrome|C|OpenKeyboard|3|||||Voice is the default path (a leading "Say a destination" button that works while moving); destination entry is the worst touch task in the studies.
 `CabinWaypointList`|Navigation chrome|C|MediaComplex|4|||||
-`CabinChargingStopCard`|Navigation chrome|C|Glance|4|||y||Charging stops inside a route.
+`CabinChargingStopCard`|Navigation chrome|C|Glance|4|||||Charging stops inside a route.
 `CabinNavWidget`|Navigation chrome|C|NavigateSimple|3|||||Home card.
 `CabinDialer`|Communications|C|OpenComplexApp|3|||||Recents, contacts and dial pad tabs. Calling from a list is NavigateSimple; the keypad is OpenKeyboard and honors NO_DIALPAD.
 `CabinIncomingCallAlert`|Communications|C V|NavigateSimple|2|||||Heads-up form; answer and decline only.
@@ -177,11 +177,11 @@ _RAW = """
 `CabinChargeLimitControl`|Energy and charging|C|VehicleAdjust|4|||||Stepped.
 `CabinChargingSchedule`|Energy and charging|C|ParkedOnly|4|||||
 `CabinChargePortControl`|Energy and charging|C|VehicleAdjust|4|||||
-`CabinChargingStationCard`|Energy and charging|C|NavigateSimple|4|||y||With connector chips.
+`CabinChargingStationCard`|Energy and charging|C|NavigateSimple|4|||||With connector chips.
 `CabinEnergyFlowDiagram`|Energy and charging|C|Glance|4|||||
 `CabinConsumptionChart`|Energy and charging|C|Glance|4|||||
 `CabinSparkline`|Energy and charging|C|Glance|4|||||Token-only trend line for cards (energy, range, trip) (screens track).
-`CabinTripChargePlanner`|Energy and charging|C|OpenComplexApp|4|||y||
+`CabinTripChargePlanner`|Energy and charging|C|OpenComplexApp|4|||||
 `CabinFuelLevel`|Energy and charging|C V|Glance|4|||||Combustion and hybrid parity, including the hybrid range breakdown. Views: `CabinFuelLevelView`.
 `CabinAdasStatusChip`|Driver assistance and cameras|C V|Glance|4|||||One state vocabulary: off, enabled, active, driver override, error, unavailable (`CabinAdasState`). Views: `CabinAdasStatusChipView`.
 `CabinAutomationStateBar`|Driver assistance and cameras|C V|Glance|4|||||Persistent, identical on every screen. Views: `CabinAutomationStateBarView`.

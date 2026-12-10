@@ -332,4 +332,24 @@
     <string name="cabin_kit_precondition_ready_by">Ready by</string>
     <string name="cabin_kit_precondition_target">Target %1$s</string>
     <string name="cabin_kit_precondition_days">Repeat</string>
+    <string name="cabin_kit_station_connector">%1$s %2$s</string>
+    <string name="cabin_kit_station_available">%1$d of %2$d free</string>
+    <string name="cabin_kit_station_a11y">%1$s, %2$s</string>
+    <string name="cabin_kit_charge_stop_title">Charging stop</string>
+    <string name="cabin_kit_charge_stop_levels">Arrive %1$d%%, leave %2$d%%</string>
+    <string name="cabin_kit_charge_stop_time">Charge %1$s</string>
+    <string name="cabin_kit_trip_plan_arrival">Arrive with %1$s</string>
+    <plurals name="cabin_kit_trip_plan_stops">
+        <item quantity="one">%1$d charging stop</item>
+        <item quantity="other">%1$d charging stops</item>
+    </plurals>
+    <string name="cabin_kit_trip_plan_start">Start</string>
+    <string name="cabin_kit_air_title">Air quality</string>
+    <string name="cabin_kit_air_inside">Inside</string>
+    <string name="cabin_kit_air_outside">Outside</string>
+    <string name="cabin_kit_air_good">Good</string>
+    <string name="cabin_kit_air_moderate">Moderate</string>
+    <string name="cabin_kit_air_poor">Poor</string>
+    <string name="cabin_kit_air_pm25">PM2.5 %1$s</string>
+    <string name="cabin_kit_air_recirculate">Recirculate</string>
 </resources>

@@ -100,3 +100,45 @@ sealed interface CabinScheduleAction {
     data class Edit(val id: String) : CabinScheduleAction
     data class SetEnabled(val id: String, val enabled: Boolean) : CabinScheduleAction
 }
+
+/**
+ * One connector type at a station.
+ *
+ * @param available free connectors now, or null when the network does not say
+ */
+data class CabinConnector(
+    val label: String,
+    val powerText: String,
+    val available: Int? = null,
+    val total: Int? = null,
+)
+
+/** A charging station, as a search or map result. */
+data class CabinChargingStation(
+    val id: String,
+    val name: String,
+    val distanceText: String,
+    val connectors: List<CabinConnector>,
+    val priceText: String? = null,
+)
+
+/** A charging stop inside a route. */
+data class CabinChargingStop(
+    val stationName: String,
+    val arrivalPercent: Int,
+    val departurePercent: Int,
+    val chargeTimeText: String,
+    val etaText: String? = null,
+)
+
+/**
+ * A trip's charge plan: the stops and the charge left on arrival.
+ *
+ * @param totalTimeText driving plus charging time, formatted by the host
+ */
+data class CabinTripChargePlan(
+    val destination: String,
+    val stops: List<CabinChargingStop>,
+    val arrivalPercent: Signal<Int>,
+    val totalTimeText: String,
+)
