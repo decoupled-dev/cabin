@@ -35,7 +35,7 @@ component is in the [component plan](../plan/components.md).
 | `CarUiHeaderListItem` | `CabinListHeader` | `CabinSectionHeaderView` | |
 | `CarUiRadioButtonListItemAdapter` | `CabinListItem` rows with `Radio` | `CabinListItemView` rows with `Radio` | Selection state is hoisted |
 | `AlertDialogBuilder` | `CabinDialog` | `CabinDialog.show`, `CabinDialogView` | Two actions at most |
-| `CarUiShortcutsPopup` | `CabinMenu` | — | Views menu not yet |
+| `CarUiShortcutsPopup` | `CabinMenu` | `CabinMenuView.show(anchor, …)` | At most five rows; closes after a choice |
 | `PreferenceFragment` | A `Column` of preferences | A `LinearLayout` of preference views | No fragment base class; see the example |
 | `CarUiPreference` | `CabinPreference` | `CabinPreferenceView` | Chevron or current value |
 | `PreferenceCategory` | `CabinPreferenceCategory` | `CabinPreferenceCategoryView` | |

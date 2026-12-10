@@ -36,4 +36,11 @@
     <string name="cabin_views_kit_badge_count">%1$d new</string>
     <string name="cabin_views_kit_badge_dot">New</string>
     <string name="cabin_views_kit_badge_overflow">%1$d+</string>
+    <string name="cabin_views_kit_input_voice">Voice input</string>
+    <string name="cabin_views_kit_input_search">Search</string>
+    <string name="cabin_views_kit_input_clear">Clear</string>
+    <string name="cabin_views_kit_hold_to_confirm">Hold to confirm</string>
+    <string name="cabin_views_kit_slot_add">Add</string>
+    <string name="cabin_views_kit_slot_add_shortcut">Add shortcut</string>
+    <string name="cabin_views_kit_slot_edit">Edit %1$s</string>
 </resources>

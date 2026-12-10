@@ -84,7 +84,7 @@
       "gate": "VehicleAdjust",
       "phase": "1",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -172,7 +172,7 @@
       "gate": "per use",
       "phase": "1",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -189,7 +189,7 @@
       "gate": "per action",
       "phase": "1",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -206,7 +206,7 @@
       "gate": "NavigateSimple",
       "phase": "1",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -257,7 +257,7 @@
       "gate": "OpenKeyboard",
       "phase": "1",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -274,7 +274,7 @@
       "gate": "OpenKeyboard",
       "phase": "1",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {

@@ -68,6 +68,15 @@ class CabinKitDimensParityTest {
         assertEquals(CabinKitDimens.APP_BAR_MAX_ACTIONS, CabinAppBarMaxActions)
         assertEquals(CabinKitDimens.MENU_MAX_ITEMS, CabinInputMetrics.MenuMaxItems)
         assertEquals(CabinKitDimens.TABS_MAX, CabinTabsMax)
+        same(CabinKitDimens.MENU_MIN_WIDTH, CabinInputMetrics.menuMinWidth, "menuMinWidth")
+        assertEquals(CabinKitDimens.HOLD_TO_CONFIRM_MILLIS, CabinInputMetrics.HoldToConfirmMillis)
+        assertEquals(CabinKitDimens.HOLD_FILL_ALPHA, CabinInputMetrics.HoldFillAlpha, 0f)
+        same(CabinKitDimens.EDIT_BADGE, CabinInputMetrics.editBadge, "editBadge")
+        same(CabinKitDimens.EDIT_BADGE_ICON, CabinInputMetrics.editBadgeIcon, "editBadgeIcon")
+        same(CabinKitDimens.DASH_STROKE, CabinInputMetrics.dashStroke, "dashStroke")
+        same(CabinKitDimens.DASH_LENGTH, CabinInputMetrics.dashLength, "dashLength")
+        same(CabinKitDimens.selectorTrack, CabinInputMetrics.selectorTrack, "selectorTrack")
+        same(CabinKitDimens.actionSlot, CabinInputMetrics.actionSlot, "actionSlot")
         assertEquals(CabinKitDimens.DISABLED_ALPHA, DisabledAlpha, 0f)
     }
 }

@@ -40,6 +40,12 @@ object CabinKitDimens {
     /** Bar under a selected control in the Underline active style. */
     val activeIndicator: Float = gapXs
 
+    /** Recessed track of a multi-position selector. */
+    val selectorTrack: Float = touchMin + TRACK_INSET * 2
+
+    /** Side of a square action slot. */
+    val actionSlot: Float = touchMin + gapMd + gapXs
+
     /** Primary transport controls; also the narrowest tab. */
     val controlLarge: Float = control + gapMd - gapXs
 
@@ -80,6 +86,23 @@ object CabinKitDimens {
     /** Dialog panel maximum width and action minimum width. */
     const val DIALOG_MAX_WIDTH: Float = 720f
     const val DIALOG_ACTION_MIN_WIDTH: Float = 160f
+
+    /** Narrowest a menu grows. */
+    const val MENU_MIN_WIDTH: Float = 280f
+
+    /** How long a hold-to-confirm press must last. */
+    const val HOLD_TO_CONFIRM_MILLIS: Int = 1200
+
+    /** Opacity of the hold-to-confirm progress fill. */
+    const val HOLD_FILL_ALPHA: Float = 0.35f
+
+    /** Edit badge on an action slot, and its icon. */
+    const val EDIT_BADGE: Float = 28f
+    const val EDIT_BADGE_ICON: Float = 16f
+
+    /** Dashed outline of an empty action slot: stroke and dash length. */
+    const val DASH_STROKE: Float = 2f
+    const val DASH_LENGTH: Float = 6f
 
     /** Widest a toast pill grows. */
     const val TOAST_MAX_WIDTH: Float = 880f

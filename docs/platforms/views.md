@@ -79,6 +79,10 @@ Restriction Engine contract. Planning status per component:
 | `CabinBannerView`, `CabinStateMessageView` | `CabinBanner`, `CabinStateMessage` | — |
 | `CabinBadgeView`, `CabinStatusPillView` | `CabinBadge`, `CabinStatusPill` | — |
 | `CabinIcons` (drawable IDs) | `CabinIcons` | — |
+| `CabinTextFieldView`, `CabinSearchFieldView` | `CabinTextField`, `CabinSearchField` | — |
+| `CabinMenuView` | `CabinMenu` | `CarUiShortcutsPopup` |
+| `CabinHoldToConfirmButtonView` | `CabinHoldToConfirmButton` | — |
+| `CabinMultiPositionSelectorView`, `CabinActionSlotView` | `CabinMultiPositionSelector`, `CabinActionSlot` | — |
 | `CabinPreferenceView` and the other `Cabin*PreferenceView` classes | `CabinPreference` family | `CarUiPreference` family |
 
 Class-by-class mapping and a worked settings screen:

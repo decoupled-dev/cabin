@@ -9761,14 +9761,21 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field APP_BAR_MAX_ACTIONS I
 	public static final field BADGE F
 	public static final field BADGE_DOT F
+	public static final field DASH_LENGTH F
+	public static final field DASH_STROKE F
 	public static final field DIALOG_ACTION_MIN_WIDTH F
 	public static final field DIALOG_MAX_ACTIONS I
 	public static final field DIALOG_MAX_WIDTH F
 	public static final field DISABLED_ALPHA F
+	public static final field EDIT_BADGE F
+	public static final field EDIT_BADGE_ICON F
 	public static final field HAIRLINE F
+	public static final field HOLD_FILL_ALPHA F
+	public static final field HOLD_TO_CONFIRM_MILLIS I
 	public static final field ICON_LG F
 	public static final field INSTANCE Ldev/decoupled/cabin/foundation/kit/CabinKitDimens;
 	public static final field MENU_MAX_ITEMS I
+	public static final field MENU_MIN_WIDTH F
 	public static final field PROGRESS_THIN F
 	public static final field SELECTION_MARK_STROKE F
 	public static final field STATE_ICON F
@@ -9778,6 +9785,7 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field TOAST_DURATION_MILLIS J
 	public static final field TOAST_MAX_WIDTH F
 	public static final field TRACK_INSET F
+	public final fun getActionSlot ()F
 	public final fun getActiveIndicator ()F
 	public final fun getAppBar ()F
 	public final fun getAppBarProgress ()F
@@ -9796,6 +9804,7 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public final fun getSelectionMark ()F
 	public final fun getSelectionMarkCorner ()F
 	public final fun getSelectionMarkDot ()F
+	public final fun getSelectorTrack ()F
 	public final fun getTouchMin ()F
 }
 

@@ -34,6 +34,7 @@ import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -263,10 +264,10 @@ class CabinPreferenceViewsTest {
         pref.row.performClick()
         val menu = requireNotNull(pref.menu)
         assertTrue(menu.isShowing)
-        val list = requireNotNull(menu.listView)
-        val item = list.adapter.getView(1, null, list) as CabinListItemView
-        assertTrue(item.isRowEnabled)
-        item.performClick()
+        val rows = (menu.contentView as CabinMenuView).rows
+        assertNotNull(rows[0].compoundDrawablesRelative[0])
+        assertNull(rows[1].compoundDrawablesRelative[0])
+        rows[1].performClick()
         assertEquals(1, picked)
         assertFalse(menu.isShowing)
     }
@@ -276,7 +277,7 @@ class CabinPreferenceViewsTest {
         val pref = show(CabinDropDownPreferenceView(themed), parked())
         pref.bind("Pick", (1..8).map { "Option $it" }, 0, {}, CabinInteraction.OpenComplexApp)
         pref.row.performClick()
-        assertEquals(5, requireNotNull(pref.menu?.listView).adapter.count)
+        assertEquals(5, (requireNotNull(pref.menu).contentView as CabinMenuView).rows.size)
     }
 
     @Test

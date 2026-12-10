@@ -24,14 +24,12 @@ import android.text.TextUtils
 import android.util.AttributeSet
 import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
-import android.widget.BaseAdapter
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.ListPopupWindow
+import android.widget.PopupWindow
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.Switch
@@ -400,7 +398,7 @@ class CabinDropDownPreferenceView @JvmOverloads constructor(
 
     /** The open menu, if any. */
     @get:VisibleForTesting
-    internal var menu: ListPopupWindow? = null
+    internal var menu: PopupWindow? = null
         private set
 
     @JvmOverloads
@@ -416,50 +414,14 @@ class CabinDropDownPreferenceView @JvmOverloads constructor(
         require(selectedIndex in -1 until entries.size) { "selectedIndex out of range" }
         val value = entries.getOrNull(selectedIndex)
         row.bind(title, CabinListItemView.Trailing.Text(value ?: ""), summary, icon, onClick = {
-            menu = showMenu(entries.take(CabinKitDimens.MENU_MAX_ITEMS), selectedIndex, interaction, onSelect)
-        }, interaction = interaction, maxLines = PreferenceMaxLines)
-    }
-
-    private fun showMenu(
-        entries: List<CharSequence>,
-        selectedIndex: Int,
-        interaction: CabinInteraction,
-        onSelect: (Int) -> Unit,
-    ): ListPopupWindow {
-        val p = KitPalette(context)
-        val host = complianceHost
-        val popup = ListPopupWindow(context)
-        popup.setAdapter(object : BaseAdapter() {
-            override fun getCount(): Int = entries.size
-            override fun getItem(position: Int): Any = entries[position]
-            override fun getItemId(position: Int): Long = position.toLong()
-            override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-                val item = convertView as? CabinListItemView ?: CabinListItemView(context)
-                item.setCompliance(host)
-                item.bind(
-                    entries[position],
-                    CabinListItemView.Trailing.Radio(position == selectedIndex),
-                    onClick = {
-                        popup.dismiss()
-                        if (position != selectedIndex) onSelect(position)
-                    },
-                    interaction = interaction,
-                )
-                return item
+            // The selected entry carries a check, like the Compose dropdown preference.
+            val items = entries.mapIndexed { index, entry ->
+                CabinMenuView.Item(entry, {
+                    if (index != selectedIndex) onSelect(index)
+                }, if (index == selectedIndex) CabinIcons.Check else 0)
             }
-        })
-        popup.anchorView = row
-        popup.isModal = true
-        popup.setBackgroundDrawable(
-            roundRect(
-                p.look.surfaceContainerHigh,
-                p.shape.cornerLargePx,
-                p.colors.outline,
-                px(CabinKitDimens.HAIRLINE),
-            ),
-        )
-        popup.show()
-        return popup
+            menu = CabinMenuView.show(row, items, interaction, host = complianceHost)
+        }, interaction = interaction, maxLines = PreferenceMaxLines)
     }
 }
 
