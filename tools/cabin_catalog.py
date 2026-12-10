@@ -45,7 +45,7 @@ _RAW = """
 `CabinIconButton`|Actions and selection|C V|NavigateSimple|1|||||Icon sizes 44, 36 and 24 dp per Design for Driving. Views: `CabinIconButtonView` with settable button and icon size.
 `CabinToggleButton`|Actions and selection|C V|per use|1|||||State must be readable without color alone.
 `CabinSegmentedControl`|Actions and selection|C V|per use|1|||||Max five segments; replaces ButtonGroup.
-`CabinHoldToConfirmButton`|Actions and selection|C V|VehicleAdjust|1|||||Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending.
+`CabinHoldToConfirmButton`|Actions and selection|C V|VehicleAdjust|1|||||Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit.
 `CabinChip` and `CabinChipGroup`|Actions and selection|C|FilterOrSort or NavigateSimple|1|||||Assist, filter and suggestion variants. Matches Car App Library 1.9 chips.
 `CabinSwitch`|Actions and selection|C V|per use|1||CabinSwitchRow|||Views: `CabinSwitchView`, state hoisted like Compose.
 `CabinCheckbox`|Actions and selection|C V|per use|1|||||car-ui-lib checkbox list item parity.

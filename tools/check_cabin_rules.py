@@ -71,6 +71,8 @@ RULES = {
              "Policy lives in the Restriction Engine; widgets must not check speed/gear themselves."),
         Rule("CR008", "No network, GMS or downloadable fonts in libraries",
              "AOSP-upstream bar: libraries must work offline on any AAOS build."),
+        Rule("CR009", "No stdout debugging in library code",
+             "println / printStackTrace spam logcat on every car; use android.util.Log behind a tag, or remove."),
     )
 }
 
@@ -160,6 +162,8 @@ def check_file(path: Path) -> list[Finding]:
             if re.match(r"(com\.google\.android\.gms|java\.net\.(URL|HttpURLConnection)|okhttp3|androidx\.compose\.ui\.text\.googlefonts)\b", target):
                 add("CR008", i)
             continue
+        if re.search(r"(?<![\w.])(println|print)\(|\.printStackTrace\(\)|System\.(out|err)\.", line):
+            add("CR009", i)
         if in_kit(rel):
             if re.search(r"\bColor\(\s*0x|\bColor\(\s*red\s*=|\bColor\.(Red|Green|Blue|Yellow|Cyan|Magenta|Gray|LightGray|DarkGray)\b", line):
                 add("CR003", i)

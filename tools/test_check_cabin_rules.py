@@ -95,6 +95,11 @@ class CabinRulesTest(unittest.TestCase):
     def test_cr008_network_or_gms(self) -> None:
         self.assertIn("CR008", self.ids("cabin-compose/src/main/java/A.kt", "import androidx.compose.ui.text.googlefonts.GoogleFont\n"))
 
+    def test_cr009_stdout_debugging(self) -> None:
+        self.assertIn("CR009", self.ids("cabin-compose/src/main/java/A.kt", '    println("HOLD down")\n'))
+        self.assertIn("CR009", self.ids("cabin-views/src/main/java/A.kt", "    e.printStackTrace()\n"))
+        self.assertNotIn("CR009", self.ids("cabin-views/src/main/java/A.kt", "    writer.println(line)\n"))
+
     def test_suppression_on_line_above(self) -> None:
         code = "// cabin-rules: allow CR003 — brand demo swatch\nval c = Color(0xFF112233)\n"
         self.assertNotIn("CR003", self.ids(f"{KIT}/A.kt", code))

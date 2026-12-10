@@ -79,7 +79,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinIconButton` | C V | NavigateSimple | Kit | 1 | Icon sizes 44, 36 and 24 dp per Design for Driving. Views: `CabinIconButtonView` with settable button and icon size. |
 | `CabinToggleButton` | C V | per use | Kit | 1 | State must be readable without color alone. |
 | `CabinSegmentedControl` | C V | per use | Kit | 1 | Max five segments; replaces ButtonGroup. |
-| `CabinHoldToConfirmButton` | C V | VehicleAdjust | Kit (C), New (V) | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. Compose kit has the progress fill; haptic on commit pending. |
+| `CabinHoldToConfirmButton` | C V | VehicleAdjust | Kit (C), New (V) | 1 | Merges LongPressButton, SafetyActionButton and ConfirmSafetyAction. For trunk, charge port, factory reset. Progress fill, haptic on commit. |
 | `CabinChip` and `CabinChipGroup` | C | FilterOrSort or NavigateSimple | Kit | 1 | Assist, filter and suggestion variants. Matches Car App Library 1.9 chips. |
 | `CabinSwitch` | C V | per use | Kit | 1 | Views: `CabinSwitchView`, state hoisted like Compose. |
 | `CabinCheckbox` | C V | per use | Kit | 1 | car-ui-lib checkbox list item parity. |

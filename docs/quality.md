@@ -74,6 +74,7 @@ plan's definition of done).
 | CR006 | No raw `clickable` / `toggleable` / `selectable` in kit or screens | Cabin controls enforce 76 dp targets, semantics and gating |
 | CR007 | Kit and screens never read speed, gear or driving flags | Policy lives in the Restriction Engine |
 | CR008 | No GMS, network or downloadable fonts in libraries | Must work on any AAOS build, offline |
+| CR009 | No `println`, `printStackTrace` or `System.out` in libraries | Debug output spams logcat on every car |
 
 A deliberate exception is suppressed on its line or the line above, with a
 reason:

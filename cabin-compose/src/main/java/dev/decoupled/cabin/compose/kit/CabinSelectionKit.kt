@@ -65,8 +65,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
@@ -420,14 +422,13 @@ fun CabinHoldToConfirmButton(
     val enabled = cabinGate(interaction) == GateDisposition.Allow
     val hint = stringResource(R.string.cabin_kit_hold_to_confirm)
     val currentOnConfirm by rememberUpdatedState(onConfirm)
+    val haptics = LocalHapticFeedback.current
     var pressed by remember { mutableStateOf(false) }
     val progress = remember { Animatable(0f) }
     LaunchedEffect(pressed, enabled, holdMillis) {
-        println("HOLD effect $pressed $enabled")
         if (pressed && enabled) {
-            println("HOLD start")
             progress.animateTo(1f, tween(holdMillis, easing = LinearEasing))
-            println("HOLD done")
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
             currentOnConfirm()
             pressed = false
         } else {
@@ -442,10 +443,8 @@ fun CabinHoldToConfirmButton(
                 if (!enabled) return@pointerInput
                 awaitEachGesture {
                     awaitFirstDown()
-                    println("HOLD down")
                     pressed = true
-                    val up = waitForUpOrCancellation()
-                    println("HOLD up $up")
+                    waitForUpOrCancellation()
                     pressed = false
                 }
             }
