@@ -55,7 +55,7 @@ _RAW = """
 `CabinMenu`|Actions and selection|C V|NavigateSimple|1|||||Short action menu; car-ui-lib shortcuts popup parity. Max items limited while moving. Compose kit caps rows with a fixed maxItems; no drive-state limit yet.
 `CabinSlider`|Input|C V|per use|1|||||Tap-to-set and stepped; substitutes to a stepper while moving, because precision drag fails in motion.
 `CabinStepper`|Input|C V|per use|1|||y||Press-and-hold repeat built in (absorbs PressHoldRepeater).
-`CabinTextField`|Input|C V|OpenKeyboard|1|||||Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH. Compose kit has maxLength; not yet wired to LIMIT_STRING_LENGTH.
+`CabinTextField`|Input|C V|OpenKeyboard|1|||||Blocked while moving with a voice handoff; honors LIMIT_STRING_LENGTH through the Restriction Engine (`maxStringLength`) on both kits.
 `CabinSearchField`|Input|C V|OpenKeyboard|1|||||Voice first; keyboard only when parked. Absorbs Autocomplete.
 `CabinPinField`|Input|C V|ParkedOnly|2|||||Keyguard and valet.
 `CabinNumericKeypad`|Input|C V|ParkedOnly|2|||||
@@ -71,7 +71,7 @@ _RAW = """
 `CabinSheet`|Surfaces and layout|C V|NavigateSimple|2|||||Side and bottom variants. Never covers the dock or the driving zone. Merges SideSheet, BottomSheet, ModalDrawer, SideDrawer.
 `CabinExpandableSection`|Surfaces and layout|C|NavigateSimple|3|||||Merges Accordion and ExpandableContainer.
 `CabinAdaptiveScaffold`|Surfaces and layout|C|Glance|1||CabinSizeClassSwitcher|||Single pane, list-detail, supporting pane, split. Add breakpoints at 690, 840, 1280 and 1920 dp wide to match the AOSP OEM token overlays.
-`CabinPagedList`|Surfaces and layout|C V|NavigateSimple|1|||||Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Both kits have page buttons, position indicator and content limit; alphabet jump pending. The Views kit pages a platform ListView, so it adds no RecyclerView dependency.
+`CabinPagedList`|Surfaces and layout|C V|NavigateSimple|1|||||Paged scrolling with up and down buttons, position indicator, alphabet jump, content limiting under LIMIT_CONTENT. CarUiRecyclerView parity. Merges PagedScroll, ScrollButtons, ScrollPositionIndicator, SectionedList, GroupedList, JumpList. Both kits have page buttons, position indicator and content limit; the limit also follows LIMIT_CONTENT through the Restriction Engine (`maxContentItems`). Alphabet jump pending. The Views kit pages a platform ListView, so it adds no RecyclerView dependency.
 `CabinListItem`|Surfaces and layout|C V|NavigateSimple|1||CabinListHeader|||Content, header, checkbox, radio, switch and two-action variants. Views kit draws selected rows on the primary container; the look's active style (underline, outline) is Compose only so far.
 `CabinGrid`|Surfaces and layout|C V|NavigateSimple|1||CabinGridCell|||Adaptive columns; app and media grids.
 `CabinKeyValueRow`|Surfaces and layout|C V|Glance|1|||||Merges InfoRow and DescriptionList.

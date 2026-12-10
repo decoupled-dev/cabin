@@ -152,6 +152,8 @@ private fun EntryField(
     val allowed = cabinGate(interaction) == GateDisposition.Allow
     val alpha = if (allowed) 1f else DisabledAlpha
     val clearable = onSearch != null && value.isNotEmpty()
+    // The caller's cap, lowered by the engine's LIMIT_STRING_LENGTH.
+    val cap = listOfNotNull(maxLength, CabinTheme.compliance.maxStringLength()).minOrNull()
     Row(
         modifier = modifier.heightIn(min = CabinKitMetrics.touchMin),
         horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm),
@@ -189,7 +191,7 @@ private fun EntryField(
                 }
                 BasicTextField(
                     value = value,
-                    onValueChange = { onValueChange(if (maxLength != null) it.take(maxLength) else it) },
+                    onValueChange = { onValueChange(if (cap != null) it.take(cap) else it) },
                     modifier = Modifier
                         .weight(1f)
                         .semantics {

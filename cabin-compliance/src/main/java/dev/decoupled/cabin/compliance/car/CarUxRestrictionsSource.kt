@@ -65,5 +65,7 @@ class CarUxRestrictionsSource(
         CarUxRestrictionsMapping.toVehicleUiState(
             requiresDistractionOptimization = isRequiresDistractionOptimization,
             activeRestrictions = activeRestrictions,
+            maxStringLength = maxRestrictedStringLength,
+            maxContentItems = maxCumulativeContentItems,
         )
 }

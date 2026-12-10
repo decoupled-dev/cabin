@@ -52,12 +52,16 @@ object CarUxRestrictionsMapping {
      * @param activeRestrictions `CarUxRestrictions.getActiveRestrictions()`
      * @param parked gear/park signal when the host has one
      * @param speedKph vehicle speed when the host has one
+     * @param maxStringLength `CarUxRestrictions.getMaxRestrictedStringLength()`
+     * @param maxContentItems `CarUxRestrictions.getMaxCumulativeContentItems()`
      */
     fun toVehicleUiState(
         requiresDistractionOptimization: Boolean,
         activeRestrictions: Int,
         parked: Boolean? = null,
         speedKph: Float? = null,
+        maxStringLength: Int? = null,
+        maxContentItems: Int? = null,
     ): VehicleUiState {
         val flags = buildSet {
             if (requiresDistractionOptimization) add(UxRestriction.DistractionOptimized)
@@ -68,6 +72,8 @@ object CarUxRestrictionsMapping {
             if (activeRestrictions has UX_RESTRICTIONS_LIMIT_STRING_LENGTH) {
                 add(UxRestriction.LimitStringLength)
             }
+            if (activeRestrictions has UX_RESTRICTIONS_LIMIT_CONTENT) add(UxRestriction.LimitContent)
+            if (activeRestrictions has UX_RESTRICTIONS_NO_DIALPAD) add(UxRestriction.NoDialpad)
         }
         return if (requiresDistractionOptimization) {
             VehicleUiState(
@@ -76,6 +82,8 @@ object CarUxRestrictionsMapping {
                 isDriving = true,
                 uxRestrictions = flags,
                 label = "CarUxRestrictions(DO)",
+                maxStringLength = maxStringLength,
+                maxContentItems = maxContentItems,
             )
         } else {
             VehicleUiState(
@@ -84,6 +92,8 @@ object CarUxRestrictionsMapping {
                 isDriving = false,
                 uxRestrictions = flags,
                 label = if (parked == true) "CarUxRestrictions(parked)" else "CarUxRestrictions(idle)",
+                maxStringLength = maxStringLength,
+                maxContentItems = maxContentItems,
             )
         }
     }

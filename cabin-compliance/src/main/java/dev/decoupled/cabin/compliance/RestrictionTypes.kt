@@ -114,6 +114,12 @@ enum class UxRestriction {
     NoVideo,
     LimitStringLength,
 
+    /** Cap how many items a list or browse tree shows (`UX_RESTRICTIONS_LIMIT_CONTENT`). */
+    LimitContent,
+
+    /** No dial pad for entering a number (`UX_RESTRICTIONS_NO_DIALPAD`). */
+    NoDialpad,
+
     /** Explicit distraction-optimization / UX restriction profile. */
     DistractionOptimized,
 }

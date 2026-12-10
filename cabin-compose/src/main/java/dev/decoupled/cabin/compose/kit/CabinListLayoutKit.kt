@@ -66,6 +66,7 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compose.R
 import dev.decoupled.cabin.compose.theme.CabinTheme
+import dev.decoupled.cabin.foundation.kit.cabinLimitText
 import kotlinx.coroutines.launch
 
 // ---------------------------------------------------------------- list item
@@ -269,10 +270,17 @@ private fun TrailingRowContent(
                 .weight(1f)
                 .alpha(alpha),
         ) {
-            Text(headline, style = look.type.titleSmall, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+            // LIMIT_STRING_LENGTH: the Restriction Engine's cut, like car-ui-lib's complyString.
+            val limit = CabinTheme.compliance.maxStringLength()
+            Text(
+                cabinLimitText(headline, limit).toString(),
+                style = look.type.titleSmall,
+                maxLines = maxLines,
+                overflow = TextOverflow.Ellipsis,
+            )
             if (supporting != null) {
                 Text(
-                    supporting,
+                    cabinLimitText(supporting, limit).toString(),
                     style = look.type.body,
                     color = if (selected) Color.Unspecified else look.colors.onSurfaceVariant,
                     maxLines = maxLines,
@@ -395,11 +403,12 @@ private fun RadioMark(selected: Boolean, modifier: Modifier = Modifier) {
  * one viewport and is disabled at its end of the list. The buttons are gated
  * as [CabinInteraction.NavigateSimple].
  *
- * When [contentLimit] is set and [itemCount] exceeds it, only that many items
- * are shown, followed by a [CabinRestrictedHint]. The caller derives the
- * limit from UX restrictions; this component never reads drive state.
+ * When [itemCount] exceeds the limit, only that many items are shown,
+ * followed by a [CabinRestrictedHint]. The limit is the smaller of
+ * [contentLimit] and the Restriction Engine's item limit under
+ * `LIMIT_CONTENT`.
  *
- * @param contentLimit maximum items to show, or null for no limit
+ * @param contentLimit the caller's own maximum, or null; the engine's limit still applies
  * @param limitHint text of the hint row shown when the list is cut short
  */
 @Composable
@@ -414,8 +423,9 @@ fun CabinPagedList(
     itemContent: @Composable (index: Int) -> Unit,
 ) {
     require(contentLimit == null || contentLimit >= 0) { "contentLimit must not be negative" }
-    val limited = contentLimit != null && itemCount > contentLimit
-    val shown = if (contentLimit != null && limited) contentLimit else itemCount
+    val limit = listOfNotNull(contentLimit, CabinTheme.compliance.maxContentItems()).minOrNull()
+    val limited = limit != null && itemCount > limit
+    val shown = if (limit != null && limited) limit else itemCount
     val scope = rememberCoroutineScope()
     val motion = cabinMotion<Float>()
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapMd)) {

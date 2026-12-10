@@ -48,10 +48,10 @@ import dev.decoupled.cabin.views.compliance.CabinComplianceHost
  * the view adds no dependency beyond the platform. [listView] is exposed for
  * item listeners and selection.
  *
- * When [contentLimit] is set and the adapter has more items, only that many
- * are shown, followed by a [CabinRestrictedHintView]. The caller derives the
- * limit from UX restrictions (`LIMIT_CONTENT`); this view never reads drive
- * state.
+ * When the adapter has more items than the limit, only that many are shown,
+ * followed by a [CabinRestrictedHintView]. The limit is the smaller of
+ * [contentLimit] and the Restriction Engine's item limit under
+ * `LIMIT_CONTENT` (`CabinComplianceHost.maxContentItems`).
  */
 class CabinPagedListView @JvmOverloads constructor(
     context: Context,
@@ -66,6 +66,10 @@ class CabinPagedListView @JvmOverloads constructor(
     private val pageDown = CabinIconButtonView(context)
     private val indicator = PositionIndicatorView(context)
     private val limited = LimitedAdapter()
+    private val gate = KitGate(this) {
+        @Suppress("SENSELESS_COMPARISON") // the gate can call back before limited exists
+        if (limited != null) limited.notifyDataSetChanged()
+    }
 
     private val onScroll = ViewTreeObserver.OnScrollChangedListener { refreshPaging() }
 
@@ -77,7 +81,7 @@ class CabinPagedListView @JvmOverloads constructor(
             refreshPaging()
         }
 
-    /** Maximum rows to show, or null for no limit. */
+    /** Maximum rows to show, or null for no limit of the caller's own; the engine's limit still applies. */
     var contentLimit: Int? = null
         set(value) {
             require(value == null || value >= 0) { "contentLimit must not be negative" }
@@ -131,6 +135,7 @@ class CabinPagedListView @JvmOverloads constructor(
 
     /** Uses [host] for the page buttons instead of the nearest installed one. */
     fun setCompliance(host: CabinComplianceHost?) {
+        gate.setExplicit(host)
         pageUp.setCompliance(host)
         pageDown.setCompliance(host)
     }
@@ -154,11 +159,13 @@ class CabinPagedListView @JvmOverloads constructor(
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         viewTreeObserver.addOnScrollChangedListener(onScroll)
+        gate.onAttached()
         refreshPaging()
     }
 
     override fun onDetachedFromWindow() {
         viewTreeObserver.removeOnScrollChangedListener(onScroll)
+        gate.onDetached()
         super.onDetachedFromWindow()
     }
 
@@ -200,9 +207,11 @@ class CabinPagedListView @JvmOverloads constructor(
 
         private val sourceCount: Int get() = source?.count ?: 0
 
-        val isLimited: Boolean get() = contentLimit.let { it != null && sourceCount > it }
+        private val limit: Int? get() = listOfNotNull(contentLimit, gate.maxContentItems()).minOrNull()
 
-        private val shown: Int get() = if (isLimited) contentLimit ?: sourceCount else sourceCount
+        val isLimited: Boolean get() = limit.let { it != null && sourceCount > it }
+
+        private val shown: Int get() = if (isLimited) limit ?: sourceCount else sourceCount
 
         override fun getCount(): Int = shown + if (isLimited) 1 else 0
 

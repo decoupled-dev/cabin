@@ -86,13 +86,15 @@ fun CabinSeatHeatButton(
         checked = level > 0,
         onCheckedChange = { onAction(CabinClimateAction.SeatHeatCycle(zone.id)) },
         interaction = CabinInteraction.HvacQuick,
-        modifier = (if (label == null) {
-            modifier.size(
-                size,
-            )
-        } else {
-            modifier
-        }).semantics { contentDescription = description },
+        modifier = (
+            if (label == null) {
+                modifier.size(
+                    size,
+                )
+            } else {
+                modifier
+            }
+            ).semantics { contentDescription = description },
         contentPadding = if (label == null) PaddingValues() else PaddingValues(horizontal = CabinKitMetrics.gapLg),
     ) {
         if (label == null) {
@@ -131,13 +133,15 @@ fun CabinFanSelector(
     CabinSegmentedControl(
         options = options,
         selected = selected,
-        onSelect = { if (it == 0) {
-            onAction(
-                CabinClimateAction.SetFanAuto,
-            )
-        } else {
-            onAction(CabinClimateAction.SetFanLevel(it))
-        } },
+        onSelect = {
+            if (it == 0) {
+                onAction(
+                    CabinClimateAction.SetFanAuto,
+                )
+            } else {
+                onAction(CabinClimateAction.SetFanLevel(it))
+            }
+        },
         interaction = CabinInteraction.HvacQuick,
         label = { if (it == 0) auto else it.toString() },
         optionDescription = { if (it == 0) auto else levelDescriptions.getValue(it) },

@@ -11,6 +11,16 @@ Experimental APIs.
 
 ### Added
 
+- LIMIT_STRING_LENGTH and LIMIT_CONTENT reach the widgets. `VehicleUiState`
+  gains `maxStringLength` and `maxContentItems` (filled by
+  `CarUxRestrictionsSource` from `CarUxRestrictions`), `UxRestriction` gains
+  `LimitContent` and `NoDialpad`, and `CabinCompliance` gains
+  `maxStringLength(state)` and `maxContentItems(state)`, which default to the
+  AAOS values (120 and 21) when the platform gives none. On both stacks,
+  text and search fields cap input, list rows cut their text with an
+  ellipsis, and paged lists cap their items. See
+  `docs/compliance/restriction-states.md`.
+
 - Views `CabinIcons`: the whole Compose icon set as vector drawables
   (`cabin_ic_*`) plus an object of resource IDs with the same names,
   generated from the Compose paths by `tools/generate_cabin_icons.py`

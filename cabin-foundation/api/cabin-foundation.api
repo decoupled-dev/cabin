@@ -9831,6 +9831,10 @@ public final class dev/decoupled/cabin/foundation/kit/CabinStateKind : java/lang
 	public static fun values ()[Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
 }
 
+public final class dev/decoupled/cabin/foundation/kit/CabinTextLimitKt {
+	public static final fun cabinLimitText (Ljava/lang/CharSequence;Ljava/lang/Integer;)Ljava/lang/CharSequence;
+}
+
 public final class dev/decoupled/cabin/foundation/maps/CabinManeuver : java/lang/Enum {
 	public static final field Arrive Ldev/decoupled/cabin/foundation/maps/CabinManeuver;
 	public static final field Straight Ldev/decoupled/cabin/foundation/maps/CabinManeuver;

@@ -43,6 +43,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import org.junit.Assert.assertEquals
@@ -233,6 +234,38 @@ class CabinListKitTest {
         composeRule.onNodeWithText("Station 2").assertExists()
         composeRule.onAllNodesWithText("Station 3").assertCountEquals(0)
         composeRule.onNodeWithText("More when parked").assertExists()
+    }
+
+    @Test
+    fun pagedList_engineLimitUnderLimitContent() {
+        val limiting = VehicleUiState.restricted().copy(
+            uxRestrictions = setOf(UxRestriction.LimitContent),
+            maxContentItems = 4,
+        )
+        composeRule.setContent {
+            CabinTheme(vehicleState = limiting) {
+                CabinPagedList(itemCount = 10) { index ->
+                    CabinListItem(headline = "Station $index", trailing = CabinListItemTrailing.None)
+                }
+            }
+        }
+        composeRule.onNodeWithText("Station 3").assertExists()
+        composeRule.onAllNodesWithText("Station 4").assertCountEquals(0)
+        composeRule.onNodeWithText("More when parked").assertExists()
+    }
+
+    @Test
+    fun listItem_cutsTextUnderLimitStringLength() {
+        val limiting = VehicleUiState.restricted().copy(
+            uxRestrictions = setOf(UxRestriction.LimitStringLength),
+            maxStringLength = 10,
+        )
+        composeRule.setContent {
+            CabinTheme(vehicleState = limiting) {
+                CabinListItem(headline = "Bluetooth audio settings", trailing = CabinListItemTrailing.None)
+            }
+        }
+        composeRule.onNodeWithText("Bluetooth\u2026").assertExists()
     }
 
     @Test

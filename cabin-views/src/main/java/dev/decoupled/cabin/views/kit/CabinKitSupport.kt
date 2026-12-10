@@ -34,6 +34,7 @@ import androidx.annotation.DimenRes
 import androidx.annotation.DrawableRes
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
+import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.tokens.CabinActiveStyle
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
@@ -192,6 +193,21 @@ internal class KitGate(private val view: View, private val onChange: () -> Unit)
         if (interaction == null) GateDisposition.Block else host?.disposition(interaction) ?: GateDisposition.Block
 
     fun allows(interaction: CabinInteraction?): Boolean = disposition(interaction) == GateDisposition.Allow
+
+    /**
+     * The Restriction Engine's text limit now, or null for none. Fails
+     * closed: with no host the platform default applies.
+     */
+    fun maxStringLength(): Int? {
+        val h = host ?: return VehicleUiState.DEFAULT_MAX_STRING_LENGTH
+        return h.maxStringLength()
+    }
+
+    /** The Restriction Engine's list item limit now, or null for none; fails closed like [maxStringLength]. */
+    fun maxContentItems(): Int? {
+        val h = host ?: return VehicleUiState.DEFAULT_MAX_CONTENT_ITEMS
+        return h.maxContentItems()
+    }
 
     /** Touch minimum in px: the token, raised by the host's minimum while moving. */
     fun touchMinPx(): Int {

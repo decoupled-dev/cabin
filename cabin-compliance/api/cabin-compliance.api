@@ -1,8 +1,15 @@
 public abstract interface class dev/decoupled/cabin/compliance/CabinCompliance {
 	public abstract fun allows (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
 	public abstract fun disposition (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compliance/GateDisposition;
+	public abstract fun maxContentItems (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
+	public abstract fun maxStringLength (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
 	public abstract fun touchTargetMinDp (Ldev/decoupled/cabin/compliance/VehicleUiState;)I
 	public abstract fun uiMode (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compliance/CabinUiMode;
+}
+
+public final class dev/decoupled/cabin/compliance/CabinCompliance$DefaultImpls {
+	public static fun maxContentItems (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
+	public static fun maxStringLength (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
 }
 
 public final class dev/decoupled/cabin/compliance/CabinInteraction : java/lang/Enum {
@@ -33,6 +40,8 @@ public final class dev/decoupled/cabin/compliance/CabinRestrictionEngine : dev/d
 	public synthetic fun <init> (Ldev/decoupled/cabin/compliance/CabinUiMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun allows (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
 	public fun disposition (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compliance/GateDisposition;
+	public fun maxContentItems (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
+	public fun maxStringLength (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
 	public fun touchTargetMinDp (Ldev/decoupled/cabin/compliance/VehicleUiState;)I
 	public fun uiMode (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compliance/CabinUiMode;
 }
@@ -110,7 +119,9 @@ public final class dev/decoupled/cabin/compliance/Signal$Value : dev/decoupled/c
 
 public final class dev/decoupled/cabin/compliance/UxRestriction : java/lang/Enum {
 	public static final field DistractionOptimized Ldev/decoupled/cabin/compliance/UxRestriction;
+	public static final field LimitContent Ldev/decoupled/cabin/compliance/UxRestriction;
 	public static final field LimitStringLength Ldev/decoupled/cabin/compliance/UxRestriction;
+	public static final field NoDialpad Ldev/decoupled/cabin/compliance/UxRestriction;
 	public static final field NoFiltering Ldev/decoupled/cabin/compliance/UxRestriction;
 	public static final field NoKeyboard Ldev/decoupled/cabin/compliance/UxRestriction;
 	public static final field NoSetup Ldev/decoupled/cabin/compliance/UxRestriction;
@@ -122,20 +133,26 @@ public final class dev/decoupled/cabin/compliance/UxRestriction : java/lang/Enum
 
 public final class dev/decoupled/cabin/compliance/VehicleUiState {
 	public static final field Companion Ldev/decoupled/cabin/compliance/VehicleUiState$Companion;
+	public static final field DEFAULT_MAX_CONTENT_ITEMS I
+	public static final field DEFAULT_MAX_STRING_LENGTH I
 	public static final field DEFAULT_MOVING_SPEED_THRESHOLD_KPH F
 	public fun <init> ()V
-	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Boolean;Ljava/util/Set;FLjava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Boolean;Ljava/util/Set;FLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Boolean;Ljava/util/Set;FLjava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Boolean;Ljava/util/Set;FLjava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/Boolean;
 	public final fun component2 ()Ljava/lang/Float;
 	public final fun component3 ()Ljava/lang/Boolean;
 	public final fun component4 ()Ljava/util/Set;
 	public final fun component5 ()F
 	public final fun component6 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Boolean;Ljava/util/Set;FLjava/lang/String;)Ldev/decoupled/cabin/compliance/VehicleUiState;
-	public static synthetic fun copy$default (Ldev/decoupled/cabin/compliance/VehicleUiState;Ljava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Boolean;Ljava/util/Set;FLjava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/compliance/VehicleUiState;
+	public final fun component7 ()Ljava/lang/Integer;
+	public final fun component8 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Boolean;Ljava/util/Set;FLjava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)Ldev/decoupled/cabin/compliance/VehicleUiState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compliance/VehicleUiState;Ljava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Boolean;Ljava/util/Set;FLjava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Ldev/decoupled/cabin/compliance/VehicleUiState;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMaxContentItems ()Ljava/lang/Integer;
+	public final fun getMaxStringLength ()Ljava/lang/Integer;
 	public final fun getMovingSpeedThresholdKph ()F
 	public final fun getParkMode ()Ljava/lang/Boolean;
 	public final fun getSpeedKph ()Ljava/lang/Float;
@@ -183,8 +200,8 @@ public final class dev/decoupled/cabin/compliance/car/CarUxRestrictionsMapping {
 	public static final field UX_RESTRICTIONS_NO_TEXT_MESSAGE I
 	public static final field UX_RESTRICTIONS_NO_VIDEO I
 	public static final field UX_RESTRICTIONS_NO_VOICE_TRANSCRIPTION I
-	public final fun toVehicleUiState (ZILjava/lang/Boolean;Ljava/lang/Float;)Ldev/decoupled/cabin/compliance/VehicleUiState;
-	public static synthetic fun toVehicleUiState$default (Ldev/decoupled/cabin/compliance/car/CarUxRestrictionsMapping;ZILjava/lang/Boolean;Ljava/lang/Float;ILjava/lang/Object;)Ldev/decoupled/cabin/compliance/VehicleUiState;
+	public final fun toVehicleUiState (ZILjava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Integer;)Ldev/decoupled/cabin/compliance/VehicleUiState;
+	public static synthetic fun toVehicleUiState$default (Ldev/decoupled/cabin/compliance/car/CarUxRestrictionsMapping;ZILjava/lang/Boolean;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Ldev/decoupled/cabin/compliance/VehicleUiState;
 }
 
 public final class dev/decoupled/cabin/compliance/car/CarUxRestrictionsSource : java/lang/AutoCloseable {

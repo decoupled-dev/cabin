@@ -36,6 +36,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.foundation.kit.cabinLimitText
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
@@ -94,6 +95,10 @@ class CabinListItemView @JvmOverloads constructor(
     private val iconWell = FrameLayout(context)
     private val leadingIcon = ImageView(context)
     private val headline = TextView(context)
+
+    /** The headline as drawn, after any LIMIT_STRING_LENGTH cut. */
+    @get:VisibleForTesting
+    internal val headlineView: TextView get() = headline
     private val supporting = TextView(context)
     private val trailingBox = LinearLayout(context)
     private val trailingText = TextView(context)
@@ -112,6 +117,10 @@ class CabinListItemView @JvmOverloads constructor(
     private var onClick: (() -> Unit)? = null
     private var interaction: CabinInteraction? = null
     private var selectedRow = false
+
+    // Bound text before the Restriction Engine's LIMIT_STRING_LENGTH cut.
+    private var headlineText: CharSequence = ""
+    private var supportingText: CharSequence? = null
 
     @DrawableRes
     private var leadingRes = 0
@@ -185,9 +194,9 @@ class CabinListItemView @JvmOverloads constructor(
             trailing is Trailing.Switch || trailing is Trailing.Checkbox || trailing is Trailing.Action
         require(!activating || interaction != null) { "An activating CabinListItemView needs an interaction" }
         require(maxLines >= 1) { "maxLines must be at least 1" }
-        this.headline.text = headline
+        headlineText = headline
+        supportingText = supporting
         this.headline.maxLines = maxLines
-        this.supporting.text = supporting
         this.supporting.maxLines = maxLines
         this.supporting.visibility = if (supporting == null) GONE else VISIBLE
         this.trailing = trailing
@@ -281,6 +290,9 @@ class CabinListItemView @JvmOverloads constructor(
         @Suppress("SENSELESS_COMPARISON")
         if (gate == null) return
         val p = KitPalette(context)
+        val limit = gate.maxStringLength()
+        headline.text = cabinLimitText(headlineText, limit)
+        supporting.text = supportingText?.let { cabinLimitText(it, limit) }
         val alpha = if (isRowEnabled) 1f else CabinKitDimens.DISABLED_ALPHA
         refreshRow(p, alpha)
         refreshTrailing(p, alpha)

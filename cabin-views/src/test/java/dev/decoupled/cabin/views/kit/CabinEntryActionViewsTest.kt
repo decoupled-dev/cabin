@@ -30,6 +30,7 @@ import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.FrameLayout
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.views.R
@@ -101,6 +102,21 @@ class CabinEntryActionViewsTest {
         field.bind("Garag", { value = it }, CabinInteraction.OpenKeyboard, maxLength = 5)
         assertEquals("x", value)
         assertEquals(EditorInfo.IME_ACTION_DONE, field.field.imeOptions)
+    }
+
+    @Test
+    fun textField_engineCapsInputUnderLimitStringLength() {
+        val host = parked()
+        val field = show(CabinTextFieldView(themed), host)
+        var value = ""
+        field.bind(value, { value = it }, CabinInteraction.OpenKeyboard, maxLength = 20)
+        val limiting = VehicleUiState.parked().copy(
+            uxRestrictions = setOf(UxRestriction.LimitStringLength),
+            maxStringLength = 4,
+        )
+        host.updateState(limiting)
+        field.field.setText("Home address")
+        assertEquals("Home", value)
     }
 
     @Test

@@ -77,6 +77,35 @@ deep climate setup stays blocked.
 Unavailable / stale / fault **presentation** is always required when signals
 are bad — that is display honesty, not an “interaction allow.”
 
+## Platform limits (LIMIT_STRING_LENGTH, LIMIT_CONTENT)
+
+Some UX restrictions carry a number rather than a yes or no. Adapters put
+both the flag and the platform's value in `VehicleUiState`;
+`CarUxRestrictionsSource` and `CarUxRestrictionsMapping` fill them from
+`CarUxRestrictions`.
+
+| Restriction | Flag | Value in `VehicleUiState` | Engine answer | Default when the value is missing |
+| --- | --- | --- | --- | --- |
+| `UX_RESTRICTIONS_LIMIT_STRING_LENGTH` | `LimitStringLength` | `maxStringLength` (`getMaxRestrictedStringLength()`) | `CabinCompliance.maxStringLength(state)` | 120, the AAOS default |
+| `UX_RESTRICTIONS_LIMIT_CONTENT` | `LimitContent` | `maxContentItems` (`getMaxCumulativeContentItems()`) | `CabinCompliance.maxContentItems(state)` | 21, the AAOS default |
+
+The engine returns null when the flag is not active. Widgets read the answer
+through the host (`CabinComplianceHost.maxStringLength()` on Views,
+`CabinComplianceState.maxStringLength()` on Compose) and never look at the
+flags themselves. With no host they fail closed: the defaults apply.
+
+What the kits do with the limits:
+
+- Text and search fields accept at most the smaller of their own
+  `maxLength` and the engine's string limit. Text already typed stays.
+- List rows cut headline and supporting text to the string limit with an
+  ellipsis (car-ui-lib `complyString` parity).
+- Paged lists show at most the smaller of their own `contentLimit` and the
+  engine's item limit, then a "More when parked" row.
+
+`UX_RESTRICTIONS_NO_DIALPAD` maps to `UxRestriction.NoDialpad` for the dial
+pad (catalog phase 3).
+
 ## Planned policy API sketch
 
 ```kotlin

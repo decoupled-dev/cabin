@@ -30,6 +30,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import org.junit.Assert.assertEquals
@@ -73,6 +74,28 @@ class CabinEntryKitTest {
         composeRule.onNodeWithText("Vehicle name").assertExists()
         composeRule.onNodeWithContentDescription("Name").assertIsEnabled().performTextInput("Roadster")
         assertEquals(listOf("Road"), changes)
+    }
+
+    @Test
+    fun textField_engineCapsInputUnderLimitStringLength() {
+        val changes = mutableListOf<String>()
+        val limiting = VehicleUiState.parked().copy(
+            uxRestrictions = setOf(UxRestriction.LimitStringLength),
+            maxStringLength = 3,
+        )
+        composeRule.setContent {
+            CabinTheme(vehicleState = limiting) {
+                CabinTextField(
+                    value = "",
+                    onValueChange = { changes += it },
+                    interaction = CabinInteraction.OpenKeyboard,
+                    label = "Name",
+                    maxLength = 10,
+                )
+            }
+        }
+        composeRule.onNodeWithContentDescription("Name").performTextInput("Roadster")
+        assertEquals(listOf("Roa"), changes)
     }
 
     @Test

@@ -40,4 +40,26 @@ interface CabinCompliance {
      * Programs may tighten via policy overlays later.
      */
     fun touchTargetMinDp(state: VehicleUiState): Int
+
+    /**
+     * Longest text a widget may show or accept now, or null for no limit.
+     * Non-null while [UxRestriction.LimitStringLength] is active.
+     */
+    fun maxStringLength(state: VehicleUiState): Int? =
+        if (UxRestriction.LimitStringLength in state.uxRestrictions) {
+            state.maxStringLength ?: VehicleUiState.DEFAULT_MAX_STRING_LENGTH
+        } else {
+            null
+        }
+
+    /**
+     * Most items a list may show now, or null for no limit. Non-null while
+     * [UxRestriction.LimitContent] is active.
+     */
+    fun maxContentItems(state: VehicleUiState): Int? =
+        if (UxRestriction.LimitContent in state.uxRestrictions) {
+            state.maxContentItems ?: VehicleUiState.DEFAULT_MAX_CONTENT_ITEMS
+        } else {
+            null
+        }
 }

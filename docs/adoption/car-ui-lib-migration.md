@@ -15,7 +15,8 @@ component is in the [component plan](../plan/components.md).
 | `CarUxRestrictionsUtil` listener in each screen | One `CabinComplianceHost` per window, fed by `CarUxRestrictionsSource` |
 | `UxRestrictablePreference.setUxRestricted(true)` | Every activating component takes a `CabinInteraction`; the Restriction Engine decides |
 | Restricted toast on tap | The blocked control dims, shows a lock and announces "Available when parked" |
-| `setMaxItems` / content limiting on lists | `contentLimit` on the paged list, derived from `LIMIT_CONTENT` |
+| `setMaxItems` / content limiting on lists | The paged list follows `LIMIT_CONTENT` through the Restriction Engine; `contentLimit` lowers it further |
+| `CarUxRestrictionsUtil.complyString` | List rows and text fields follow `LIMIT_STRING_LENGTH` through the Restriction Engine |
 | OEM plugin or RRO on car-ui-lib layouts | Tokens and look overlays ([theme kit](theme-kit.md)); the widget code stays the same |
 | Views only | Compose and Views share sizes, strings and gating |
 

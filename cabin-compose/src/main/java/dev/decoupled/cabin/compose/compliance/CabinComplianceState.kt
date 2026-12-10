@@ -44,6 +44,12 @@ data class CabinComplianceState(
 
     fun touchTargetMinDp(): Int = policy.touchTargetMinDp(vehicleState)
 
+    /** Longest text a widget may show or accept now, or null for no limit. */
+    fun maxStringLength(): Int? = policy.maxStringLength(vehicleState)
+
+    /** Most items a list may show now, or null for no limit. */
+    fun maxContentItems(): Int? = policy.maxContentItems(vehicleState)
+
     companion object {
         /**
          * Sentinel used when [LocalCabinComplianceState] is absent.
@@ -74,6 +80,11 @@ private object FailClosedCompliance : CabinCompliance {
 
     override fun touchTargetMinDp(state: VehicleUiState): Int =
         CabinRestrictionEngine.Default.touchTargetMinDp(state)
+
+    // Fail closed: with no host, the platform's default limits apply.
+    override fun maxStringLength(state: VehicleUiState): Int = VehicleUiState.DEFAULT_MAX_STRING_LENGTH
+
+    override fun maxContentItems(state: VehicleUiState): Int = VehicleUiState.DEFAULT_MAX_CONTENT_ITEMS
 }
 
 /**

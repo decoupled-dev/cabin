@@ -80,6 +80,7 @@ sealed class CabinEntryFieldView(
     private var interaction: CabinInteraction? = null
     private var onValueChange: ((String) -> Unit)? = null
     private var placeholder: CharSequence? = null
+    private var maxLength: Int? = null
 
     /** Shows a microphone while typing is blocked; set before [bindField]. */
     internal var onVoiceRequest: (() -> Unit)? = null
@@ -163,7 +164,7 @@ sealed class CabinEntryFieldView(
         labelView.text = label
         labelView.visibility = if (label == null) GONE else VISIBLE
         leadingIcon.visibility = if (search) VISIBLE else GONE
-        field.filters = if (maxLength != null) arrayOf(InputFilter.LengthFilter(maxLength)) else emptyArray()
+        this.maxLength = maxLength
         field.imeOptions = if (search) EditorInfo.IME_ACTION_SEARCH else EditorInfo.IME_ACTION_DONE
         val shown = if (maxLength != null && value.length > maxLength) value.subSequence(0, maxLength) else value
         if (field.text.toString() != shown.toString()) {
@@ -222,6 +223,9 @@ sealed class CabinEntryFieldView(
         field.hint = if (active) placeholder else hint
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) field.stateDescription = if (active) null else hint
         field.isEnabled = active
+        // The caller's cap, lowered by the engine's LIMIT_STRING_LENGTH; text already typed stays.
+        val cap = listOfNotNull(maxLength, gate.maxStringLength()).minOrNull()
+        field.filters = if (cap != null) arrayOf(InputFilter.LengthFilter(cap)) else emptyArray()
         if (!active && field.hasFocus()) {
             // Typing just became unavailable: take the keyboard away, not only the field.
             context.getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(field.windowToken, 0)

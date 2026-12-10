@@ -25,6 +25,7 @@ import android.widget.ArrayAdapter
 import android.widget.BaseAdapter
 import android.widget.FrameLayout
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.views.R
@@ -275,6 +276,39 @@ class CabinViewsKitTest {
         list.contentLimit = null
         assertFalse(list.isLimited)
         assertEquals(30, list.listView.adapter.count)
+    }
+
+    @Test
+    fun pagedList_engineLimitsContentUnderLimitContent() {
+        val host = CabinComplianceHost(initialState = VehicleUiState.parked())
+        val list = show(CabinPagedListView(themed), host).apply { adapter = rows(30) }
+        assertFalse(list.isLimited)
+        val limiting = VehicleUiState.restricted().copy(
+            uxRestrictions = setOf(UxRestriction.LimitContent),
+            maxContentItems = 9,
+        )
+        host.updateState(limiting)
+        assertTrue(list.isLimited)
+        assertEquals(10, list.listView.adapter.count)
+        // The smaller of the caller's limit and the engine's wins.
+        list.contentLimit = 4
+        assertEquals(5, list.listView.adapter.count)
+    }
+
+    @Test
+    fun listItem_cutsTextUnderLimitStringLength() {
+        val host = CabinComplianceHost(initialState = VehicleUiState.parked())
+        val item = show(CabinListItemView(themed), host)
+        item.bind("Bluetooth audio settings", supporting = "Connected to phone")
+        assertEquals("Bluetooth audio settings", item.headlineView.text.toString())
+        val limiting = VehicleUiState.restricted().copy(
+            uxRestrictions = setOf(UxRestriction.LimitStringLength),
+            maxStringLength = 10,
+        )
+        host.updateState(limiting)
+        assertEquals("Bluetooth\u2026", item.headlineView.text.toString())
+        host.updateState(VehicleUiState.parked())
+        assertEquals("Bluetooth audio settings", item.headlineView.text.toString())
     }
 
     @Test

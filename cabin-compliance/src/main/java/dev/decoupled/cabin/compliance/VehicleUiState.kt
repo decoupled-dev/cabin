@@ -27,6 +27,14 @@ package dev.decoupled.cabin.compliance
  * @property isDriving adapter hint that the vehicle is in purposeful motion
  * @property uxRestrictions active UX restriction flags from the platform profile
  * @property movingSpeedThresholdKph speeds at or above this count as moving
+ * @property maxStringLength the platform's limit on displayed and typed text
+ *   while [UxRestriction.LimitStringLength] is active
+ *   (`CarUxRestrictions.getMaxRestrictedStringLength()`); null uses
+ *   [DEFAULT_MAX_STRING_LENGTH]
+ * @property maxContentItems the platform's limit on list items while
+ *   [UxRestriction.LimitContent] is active
+ *   (`CarUxRestrictions.getMaxCumulativeContentItems()`); null uses
+ *   [DEFAULT_MAX_CONTENT_ITEMS]
  */
 data class VehicleUiState(
     val parkMode: Boolean? = null,
@@ -36,11 +44,19 @@ data class VehicleUiState(
     val movingSpeedThresholdKph: Float = DEFAULT_MOVING_SPEED_THRESHOLD_KPH,
     /** Optional fixture label for tests / debugging. */
     val label: String? = null,
+    val maxStringLength: Int? = null,
+    val maxContentItems: Int? = null,
 ) {
     override fun toString(): String = label ?: "VehicleUiState"
 
     companion object {
         const val DEFAULT_MOVING_SPEED_THRESHOLD_KPH: Float = 1.0f
+
+        /** AAOS default `maxRestrictedStringLength` in `car_ux_restrictions_map.xml`. */
+        const val DEFAULT_MAX_STRING_LENGTH: Int = 120
+
+        /** AAOS default `maxCumulativeContentItems` in `car_ux_restrictions_map.xml`. */
+        const val DEFAULT_MAX_CONTENT_ITEMS: Int = 21
 
         /** Test / demo helpers aligned with restriction-states fixtures. */
         fun parked(): VehicleUiState =

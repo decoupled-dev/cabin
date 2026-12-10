@@ -66,6 +66,12 @@ class CabinComplianceHost(
 
     fun touchTargetMinDp(): Int = policy.touchTargetMinDp(state)
 
+    /** Longest text a widget may show or accept now, or null for no limit. */
+    fun maxStringLength(): Int? = policy.maxStringLength(state)
+
+    /** Most items a list may show now, or null for no limit. */
+    fun maxContentItems(): Int? = policy.maxContentItems(state)
+
     fun addOnChangeListener(listener: () -> Unit) {
         listeners += listener
     }
