@@ -20,6 +20,7 @@ and dual UI component library (Jetpack Compose + legacy Views).
 | [Implementation plan](plan/README.md) | Accepted plan to 1.0: research basis, workstreams, phases, decisions |
 | [Component plan](plan/components.md) | Target catalog: every component, stack, gate, status and phase |
 | [Marketing site plan](plan/marketing-site.md) | What `apps/www` must show and when |
+| [Phase 2 plan: system chrome](plan/phase-2-chrome.md) | Order of work; element contract up for review |
 | [Contributing](contributing.md) | Contribution guide |
 
 ### Pre-implementation (before library code)

@@ -13,6 +13,7 @@ Companion documents:
 - [Component plan](components.md): every component, its stack, gate, current
   state and phase.
 - [Marketing site plan](marketing-site.md): what `apps/www` must show and when.
+- [Phase 2 plan: system chrome](phase-2-chrome.md): order of work and the element contract up for review.
 
 ## 1. Where Cabin is today
 
