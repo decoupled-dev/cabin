@@ -485,8 +485,9 @@ def collect_outputs(items: list[dict]) -> dict[Path, str]:
             foundation_models(family, family_items)
         )
         if family == "gauges" or family_items[0]["module"] == "gauges":
+            # Rows marked kit have a hand-written gauge of the same name.
             outputs[GAUGES_DIR / "CabinGauges.generated.kt"] = gauges_scaffolds(
-                family_items
+                [i for i in family_items if not i["kit"]]
             )
         else:
             compose_items = [i for i in family_items if not i["kit"]]

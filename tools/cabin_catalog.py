@@ -234,11 +234,11 @@ System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home,
 `CabinPowerMenu`|System chrome|V|ParkedOnly|5|||y||
 `CabinUpdateProgress`|System chrome|V C|Glance|5|||y||Update install, a plain "what changed" card, and settings carried over.
 `CabinPanelHost`|System chrome|V|n/a|2|||||Glue that lets Cabin chrome live in Scalable UI task and decor panels, plus a reference `window_states` configuration.
-`CabinArcGauge`, `CabinLinearGauge`, `CabinRadialGauge`|Cluster and gauges|C|Glance|5|||y||Canvas primitives with needle and tick scale.
-`CabinSpeedDisplay`|Cluster and gauges|C|Glance|5|||y||Digital and dial; unit from the display-units property.
-`CabinPowerMeter`|Cluster and gauges|C|Glance|5|||y||Power and regen; tachometer variant.
-`CabinGearIndicator`|Cluster and gauges|C|Glance|5|||y||
-`CabinSpeedLimitIndicator`|Cluster and gauges|C|Glance|5|||y||
+`CabinArcGauge`, `CabinLinearGauge`, `CabinRadialGauge`|Cluster and gauges|C|Glance|5|||||Canvas primitives with needle and tick scale.
+`CabinSpeedDisplay`|Cluster and gauges|C|Glance|5|||||Digital and dial; unit from the display-units property.
+`CabinPowerMeter`|Cluster and gauges|C|Glance|5|||||Power and regen; tachometer variant.
+`CabinGearIndicator`|Cluster and gauges|C|Glance|5|||||
+`CabinSpeedLimitIndicator`|Cluster and gauges|C|Glance|5|||||
 `CabinTelltaleStrip`|Cluster and gauges|C|Glance|5|||y||Secondary indicators only, ISO 2575 color meaning, minimum text height check.
 `CabinClusterNavCard`|Cluster and gauges|C|Glance|5|||y||
 `CabinClusterMediaCard`|Cluster and gauges|C|Glance|5|||y||

@@ -406,11 +406,11 @@ A 2024 recall of about 2.2 million cars was for warning text below the
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinArcGauge`, `CabinLinearGauge`, `CabinRadialGauge` | C | Glance | Scaffold | 5 | Canvas primitives with needle and tick scale. |
-| `CabinSpeedDisplay` | C | Glance | Scaffold | 5 | Digital and dial; unit from the display-units property. |
-| `CabinPowerMeter` | C | Glance | Scaffold | 5 | Power and regen; tachometer variant. |
-| `CabinGearIndicator` | C | Glance | Scaffold | 5 | |
-| `CabinSpeedLimitIndicator` | C | Glance | Scaffold | 5 | |
+| `CabinArcGauge`, `CabinLinearGauge`, `CabinRadialGauge` | C | Glance | Kit | 5 | Canvas primitives with needle and tick scale. |
+| `CabinSpeedDisplay` | C | Glance | Kit | 5 | Digital and dial; unit from the display-units property. |
+| `CabinPowerMeter` | C | Glance | Kit | 5 | Power and regen; tachometer variant. |
+| `CabinGearIndicator` | C | Glance | Kit | 5 | |
+| `CabinSpeedLimitIndicator` | C | Glance | Kit | 5 | |
 | `CabinTelltaleStrip` | C | Glance | Scaffold | 5 | Secondary indicators only, ISO 2575 color meaning, minimum text height check. |
 | `CabinClusterNavCard` | C | Glance | Scaffold | 5 | |
 | `CabinClusterMediaCard` | C | Glance | Scaffold | 5 | |

@@ -27,60 +27,6 @@ import dev.decoupled.cabin.foundation.components.gauges.*
 
 @dev.decoupled.cabin.foundation.CabinScaffold
 @Composable
-fun CabinRadialGauge(
-    state: CabinRadialGaugeState = CabinRadialGaugeState(),
-    onAction: (CabinRadialGaugeAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinGaugeHost(
-        title = state.label.ifBlank { "Radial gauge" },
-        testTag = "cabin_radial_gauge",
-        interaction = CabinRadialGaugeInteraction,
-        ui = state.ui,
-        onActivate = { onAction(CabinRadialGaugeAction.Activate) },
-        modifier = modifier,
-        family = "gauges",
-    )
-}
-
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinLinearGauge(
-    state: CabinLinearGaugeState = CabinLinearGaugeState(),
-    onAction: (CabinLinearGaugeAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinGaugeHost(
-        title = state.label.ifBlank { "Linear gauge" },
-        testTag = "cabin_linear_gauge",
-        interaction = CabinLinearGaugeInteraction,
-        ui = state.ui,
-        onActivate = { onAction(CabinLinearGaugeAction.Activate) },
-        modifier = modifier,
-        family = "gauges",
-    )
-}
-
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinArcGauge(
-    state: CabinArcGaugeState = CabinArcGaugeState(),
-    onAction: (CabinArcGaugeAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinGaugeHost(
-        title = state.label.ifBlank { "Arc gauge" },
-        testTag = "cabin_arc_gauge",
-        interaction = CabinArcGaugeInteraction,
-        ui = state.ui,
-        onActivate = { onAction(CabinArcGaugeAction.Activate) },
-        modifier = modifier,
-        family = "gauges",
-    )
-}
-
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
 fun CabinSegmentedGauge(
     state: CabinSegmentedGaugeState = CabinSegmentedGaugeState(),
     onAction: (CabinSegmentedGaugeAction) -> Unit = {},
@@ -128,24 +74,6 @@ fun CabinTachometer(
         interaction = CabinTachometerInteraction,
         ui = state.ui,
         onActivate = { onAction(CabinTachometerAction.Activate) },
-        modifier = modifier,
-        family = "gauges",
-    )
-}
-
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinPowerMeter(
-    state: CabinPowerMeterState = CabinPowerMeterState(),
-    onAction: (CabinPowerMeterAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinGaugeHost(
-        title = state.label.ifBlank { "Power meter" },
-        testTag = "cabin_power_meter",
-        interaction = CabinPowerMeterInteraction,
-        ui = state.ui,
-        onActivate = { onAction(CabinPowerMeterAction.Activate) },
         modifier = modifier,
         family = "gauges",
     )
@@ -207,24 +135,6 @@ fun CabinTickScale(
 
 @dev.decoupled.cabin.foundation.CabinScaffold
 @Composable
-fun CabinGearIndicator(
-    state: CabinGearIndicatorState = CabinGearIndicatorState(),
-    onAction: (CabinGearIndicatorAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinGaugeHost(
-        title = state.label.ifBlank { "Gear indicator" },
-        testTag = "cabin_gear_indicator",
-        interaction = CabinGearIndicatorInteraction,
-        ui = state.ui,
-        onActivate = { onAction(CabinGearIndicatorAction.Activate) },
-        modifier = modifier,
-        family = "gauges",
-    )
-}
-
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
 fun CabinDigitalSpeed(
     state: CabinDigitalSpeedState = CabinDigitalSpeedState(),
     onAction: (CabinDigitalSpeedAction) -> Unit = {},
@@ -236,24 +146,6 @@ fun CabinDigitalSpeed(
         interaction = CabinDigitalSpeedInteraction,
         ui = state.ui,
         onActivate = { onAction(CabinDigitalSpeedAction.Activate) },
-        modifier = modifier,
-        family = "gauges",
-    )
-}
-
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSpeedLimitIndicator(
-    state: CabinSpeedLimitIndicatorState = CabinSpeedLimitIndicatorState(),
-    onAction: (CabinSpeedLimitIndicatorAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinGaugeHost(
-        title = state.label.ifBlank { "Speed-limit indicator" },
-        testTag = "cabin_speed_limit_indicator",
-        interaction = CabinSpeedLimitIndicatorInteraction,
-        ui = state.ui,
-        onActivate = { onAction(CabinSpeedLimitIndicatorAction.Activate) },
         modifier = modifier,
         family = "gauges",
     )

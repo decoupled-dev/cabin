@@ -312,20 +312,14 @@ import dev.decoupled.cabin.foundation.components.feedback.CabinSnackbarState
 import dev.decoupled.cabin.foundation.components.feedback.CabinSplashScreenState
 import dev.decoupled.cabin.foundation.components.feedback.CabinTagState
 import dev.decoupled.cabin.foundation.components.feedback.CabinTooltipState
-import dev.decoupled.cabin.foundation.components.gauges.CabinArcGaugeState
 import dev.decoupled.cabin.foundation.components.gauges.CabinClusterInfoPanelState
 import dev.decoupled.cabin.foundation.components.gauges.CabinClusterModeSwitcherState
 import dev.decoupled.cabin.foundation.components.gauges.CabinClusterThemeSetState
 import dev.decoupled.cabin.foundation.components.gauges.CabinDigitalSpeedState
 import dev.decoupled.cabin.foundation.components.gauges.CabinGForceState
-import dev.decoupled.cabin.foundation.components.gauges.CabinGearIndicatorState
 import dev.decoupled.cabin.foundation.components.gauges.CabinHudPrimitiveState
-import dev.decoupled.cabin.foundation.components.gauges.CabinLinearGaugeState
 import dev.decoupled.cabin.foundation.components.gauges.CabinNeedleState
-import dev.decoupled.cabin.foundation.components.gauges.CabinPowerMeterState
-import dev.decoupled.cabin.foundation.components.gauges.CabinRadialGaugeState
 import dev.decoupled.cabin.foundation.components.gauges.CabinSegmentedGaugeState
-import dev.decoupled.cabin.foundation.components.gauges.CabinSpeedLimitIndicatorState
 import dev.decoupled.cabin.foundation.components.gauges.CabinSpeedometerState
 import dev.decoupled.cabin.foundation.components.gauges.CabinTachometerState
 import dev.decoupled.cabin.foundation.components.gauges.CabinTelltaleStripState
@@ -496,20 +490,14 @@ import dev.decoupled.cabin.foundation.components.voice.CabinSuggestionChipsState
 import dev.decoupled.cabin.foundation.components.voice.CabinVoiceConfirmCancelState
 import dev.decoupled.cabin.foundation.components.voice.CabinVoiceResultsCardState
 import dev.decoupled.cabin.foundation.components.voice.CabinYouCanSayBarState
-import dev.decoupled.cabin.gauges.CabinArcGauge
 import dev.decoupled.cabin.gauges.CabinClusterInfoPanel
 import dev.decoupled.cabin.gauges.CabinClusterModeSwitcher
 import dev.decoupled.cabin.gauges.CabinClusterThemeSet
 import dev.decoupled.cabin.gauges.CabinDigitalSpeed
 import dev.decoupled.cabin.gauges.CabinGForce
-import dev.decoupled.cabin.gauges.CabinGearIndicator
 import dev.decoupled.cabin.gauges.CabinHudPrimitive
-import dev.decoupled.cabin.gauges.CabinLinearGauge
 import dev.decoupled.cabin.gauges.CabinNeedle
-import dev.decoupled.cabin.gauges.CabinPowerMeter
-import dev.decoupled.cabin.gauges.CabinRadialGauge
 import dev.decoupled.cabin.gauges.CabinSegmentedGauge
-import dev.decoupled.cabin.gauges.CabinSpeedLimitIndicator
 import dev.decoupled.cabin.gauges.CabinSpeedometer
 import dev.decoupled.cabin.gauges.CabinTachometer
 import dev.decoupled.cabin.gauges.CabinTelltaleStrip
@@ -751,19 +739,13 @@ fun CatalogComponentDemo(
         "pane-divider" -> CabinPaneDivider(state = CabinPaneDividerState(variant = variant.ifBlank { CabinPaneDividerState().variant }, ui = ui), modifier = modifier)
         "collapsible-side-panel" -> CabinCollapsibleSidePanel(state = CabinCollapsibleSidePanelState(variant = variant.ifBlank { CabinCollapsibleSidePanelState().variant }, ui = ui), modifier = modifier)
         "adaptive-container" -> CabinAdaptiveContainer(state = CabinAdaptiveContainerState(variant = variant.ifBlank { CabinAdaptiveContainerState().variant }, ui = ui), modifier = modifier)
-        "radial-gauge" -> CabinRadialGauge(state = CabinRadialGaugeState(variant = variant.ifBlank { CabinRadialGaugeState().variant }, ui = ui), modifier = modifier)
-        "linear-gauge" -> CabinLinearGauge(state = CabinLinearGaugeState(variant = variant.ifBlank { CabinLinearGaugeState().variant }, ui = ui), modifier = modifier)
-        "arc-gauge" -> CabinArcGauge(state = CabinArcGaugeState(variant = variant.ifBlank { CabinArcGaugeState().variant }, ui = ui), modifier = modifier)
         "segmented-gauge" -> CabinSegmentedGauge(state = CabinSegmentedGaugeState(variant = variant.ifBlank { CabinSegmentedGaugeState().variant }, ui = ui), modifier = modifier)
         "speedometer" -> CabinSpeedometer(state = CabinSpeedometerState(variant = variant.ifBlank { CabinSpeedometerState().variant }, ui = ui), modifier = modifier)
         "tachometer" -> CabinTachometer(state = CabinTachometerState(variant = variant.ifBlank { CabinTachometerState().variant }, ui = ui), modifier = modifier)
-        "power-meter" -> CabinPowerMeter(state = CabinPowerMeterState(variant = variant.ifBlank { CabinPowerMeterState().variant }, ui = ui), modifier = modifier)
         "g-force" -> CabinGForce(state = CabinGForceState(variant = variant.ifBlank { CabinGForceState().variant }, ui = ui), modifier = modifier)
         "needle" -> CabinNeedle(state = CabinNeedleState(variant = variant.ifBlank { CabinNeedleState().variant }, ui = ui), modifier = modifier)
         "tick-scale" -> CabinTickScale(state = CabinTickScaleState(variant = variant.ifBlank { CabinTickScaleState().variant }, ui = ui), modifier = modifier)
-        "gear-indicator" -> CabinGearIndicator(state = CabinGearIndicatorState(variant = variant.ifBlank { CabinGearIndicatorState().variant }, ui = ui), modifier = modifier)
         "digital-speed" -> CabinDigitalSpeed(state = CabinDigitalSpeedState(variant = variant.ifBlank { CabinDigitalSpeedState().variant }, ui = ui), modifier = modifier)
-        "speed-limit-indicator" -> CabinSpeedLimitIndicator(state = CabinSpeedLimitIndicatorState(variant = variant.ifBlank { CabinSpeedLimitIndicatorState().variant }, ui = ui), modifier = modifier)
         "telltale-strip" -> CabinTelltaleStrip(state = CabinTelltaleStripState(variant = variant.ifBlank { CabinTelltaleStripState().variant }, ui = ui), modifier = modifier)
         "warning-overlay" -> CabinWarningOverlay(state = CabinWarningOverlayState(variant = variant.ifBlank { CabinWarningOverlayState().variant }, ui = ui), modifier = modifier)
         "cluster-info-panel" -> CabinClusterInfoPanel(state = CabinClusterInfoPanelState(variant = variant.ifBlank { CabinClusterInfoPanelState().variant }, ui = ui), modifier = modifier)

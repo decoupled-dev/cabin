@@ -341,19 +341,19 @@ recordings-list|RecordingsList|adas|Recordings list|ParkedOnly|compose||false|fa
 pane-divider|PaneDivider|layout|Pane divider|NavigateSimple|compose||false|false|compose
 collapsible-side-panel|CollapsibleSidePanel|layout|Collapsible side panel|NavigateSimple|compose||false|false|compose
 adaptive-container|AdaptiveContainer|layout|Adaptive container|Glance|compose||false|false|compose
-radial-gauge|RadialGauge|gauges|Radial gauge|Glance|compose||true|false|gauges
-linear-gauge|LinearGauge|gauges|Linear gauge|Glance|compose||true|false|gauges
-arc-gauge|ArcGauge|gauges|Arc gauge|Glance|compose||true|false|gauges
+radial-gauge|RadialGauge|gauges|Radial gauge|Glance|compose||true|kit|gauges
+linear-gauge|LinearGauge|gauges|Linear gauge|Glance|compose||true|kit|gauges
+arc-gauge|ArcGauge|gauges|Arc gauge|Glance|compose||true|kit|gauges
 segmented-gauge|SegmentedGauge|gauges|Segmented gauge|Glance|compose||true|false|gauges
 speedometer|Speedometer|gauges|Speedometer|Glance|compose||true|false|gauges
 tachometer|Tachometer|gauges|Tachometer|Glance|compose||true|false|gauges
-power-meter|PowerMeter|gauges|Power meter|Glance|compose||true|false|gauges
+power-meter|PowerMeter|gauges|Power meter|Glance|compose||true|kit|gauges
 g-force|GForce|gauges|G-force display|Glance|compose||true|false|gauges
 needle|Needle|gauges|Needle primitive|Glance|compose||false|false|gauges
 tick-scale|TickScale|gauges|Tick / scale primitive|Glance|compose||false|false|gauges
-gear-indicator|GearIndicator|gauges|Gear indicator|Glance|compose||false|false|gauges
+gear-indicator|GearIndicator|gauges|Gear indicator|Glance|compose||false|kit|gauges
 digital-speed|DigitalSpeed|gauges|Digital speed|Glance|compose||true|false|gauges
-speed-limit-indicator|SpeedLimitIndicator|gauges|Speed-limit indicator|Glance|compose||false|false|gauges
+speed-limit-indicator|SpeedLimitIndicator|gauges|Speed-limit indicator|Glance|compose||false|kit|gauges
 telltale-strip|TelltaleStrip|gauges|Telltale strip|Glance|compose||false|false|gauges
 warning-overlay|WarningOverlay|gauges|Warning overlay|Glance|compose||false|false|gauges
 cluster-info-panel|ClusterInfoPanel|gauges|Cluster info panel|Glance|compose||false|false|gauges

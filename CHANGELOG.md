@@ -11,6 +11,17 @@ Experimental APIs.
 
 ### Added
 
+- Cluster gauges in `cabin-gauges`: `CabinArcGauge`, `CabinRadialGauge`
+  (tick scale and needle) and `CabinLinearGauge`, all with warning and
+  critical bands; `CabinSpeedDisplay` (digits or dial), `CabinPowerMeter`
+  (power and regeneration around zero; tachometer with a 0-based scale),
+  `CabinGearIndicator` and `CabinSpeedLimitIndicator`. Foundation
+  `cluster` package: `CabinGaugeScale`, `CabinGear`, `CabinGearState`.
+  Replaces the generated `CabinRadialGauge`, `CabinLinearGauge`,
+  `CabinArcGauge`, `CabinPowerMeter`, `CabinGearIndicator` and
+  `CabinSpeedLimitIndicator` scaffolds; the component generator now skips
+  kit rows in the gauges family.
+
 - Docs: [compliance checklist](docs/compliance/checklist.md) with the
   full gate matrix for every interaction and a pre-ship checklist.
 

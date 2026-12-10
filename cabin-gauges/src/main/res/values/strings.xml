@@ -16,4 +16,26 @@
 -->
 <resources>
     <string name="cabin_gauges_module" translatable="false">CabinGauges</string>
+    <string name="cabin_gauges_value_a11y">%1$s: %2$s</string>
+    <string name="cabin_gauges_speed">Speed</string>
+    <string name="cabin_gauges_power">Power</string>
+    <string name="cabin_gauges_regen">Regenerating</string>
+    <string name="cabin_gauges_gear">Gear</string>
+    <string name="cabin_gauges_gear_park">P</string>
+    <string name="cabin_gauges_gear_reverse">R</string>
+    <string name="cabin_gauges_gear_neutral">N</string>
+    <string name="cabin_gauges_gear_drive">D</string>
+    <string name="cabin_gauges_gear_low">L</string>
+    <string name="cabin_gauges_gear_sport">S</string>
+    <string name="cabin_gauges_gear_manual">M%1$d</string>
+    <string name="cabin_gauges_gear_park_a11y">Park</string>
+    <string name="cabin_gauges_gear_reverse_a11y">Reverse</string>
+    <string name="cabin_gauges_gear_neutral_a11y">Neutral</string>
+    <string name="cabin_gauges_gear_drive_a11y">Drive</string>
+    <string name="cabin_gauges_gear_low_a11y">Low</string>
+    <string name="cabin_gauges_gear_sport_a11y">Sport</string>
+    <string name="cabin_gauges_gear_manual_short">M</string>
+    <string name="cabin_gauges_gear_manual_short_a11y">Manual</string>
+    <string name="cabin_gauges_gear_manual_a11y">Manual, gear %1$d</string>
+    <string name="cabin_gauges_speed_limit_none">No speed limit known</string>
 </resources>
