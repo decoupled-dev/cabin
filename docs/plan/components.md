@@ -319,7 +319,7 @@ criticized; moving learned controls in an update is resented.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinHomeScaffold` | C | Glance | Kit (H1 Split) | 3 | Pinned driving zone plus card area. Slots are stable across updates. |
+| `CabinHomeScaffold` | C | Glance | Kit | 3 | Pinned driving zone plus card area. Slots are stable across updates; positions follow the driver side, not text direction. |
 | `CabinDrivingZone` | C V | Glance | Kit | 3 | Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive (`CabinDriverSide`, physical, not text direction). Apps never cover it. Views: `CabinDrivingZoneView`. |
 | `CabinDock` | C V | NavigateSimple | Kit | 2 | Pinned plus recents; editable when parked. |
 | `CabinAppGrid` and `CabinAppIcon` | C V | NavigateSimple | Kit | 3 | Apps blocked by terms of service or restrictions show greyed and say why. An app that is not distraction-optimized opens as OpenComplexApp. Views: `CabinAppGridView`, `CabinAppIconView`. |

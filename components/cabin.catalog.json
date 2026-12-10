@@ -2495,7 +2495,7 @@
       "phase": "3",
       "compose": "Kit",
       "views": null,
-      "partial": "H1 Split"
+      "partial": null
     },
     {
       "label": "CabinDrivingZone",

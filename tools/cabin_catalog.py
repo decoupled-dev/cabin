@@ -190,7 +190,7 @@ _RAW = """
 `CabinCruiseStatus`|Driver assistance and cameras|C|Glance|4|||y||Set speed and following gap.
 `CabinCameraView`|Driver assistance and cameras|C V|Glance|4|||y||Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant.
 `CabinParkingSensorOverlay`|Driver assistance and cameras|C|Glance|4|||y||
-`CabinHomeScaffold`|Launcher|C|Glance|3|CabinHomeSplitScreen|||H1 Split|Pinned driving zone plus card area. Slots are stable across updates.
+`CabinHomeScaffold`|Launcher|C|Glance|3|CabinHomeSplitScreen||||Pinned driving zone plus card area. Slots are stable across updates; positions follow the driver side, not text direction.
 `CabinDrivingZone`|Launcher|C V|Glance|3|||||Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive (`CabinDriverSide`, physical, not text direction). Apps never cover it. Views: `CabinDrivingZoneView`.
 `CabinDock`|Launcher|C V|NavigateSimple|2|||||Pinned plus recents; editable when parked.
 `CabinAppGrid` and `CabinAppIcon`|Launcher|C V|NavigateSimple|3|||||Apps blocked by terms of service or restrictions show greyed and say why. An app that is not distraction-optimized opens as OpenComplexApp. Views: `CabinAppGridView`, `CabinAppIconView`.

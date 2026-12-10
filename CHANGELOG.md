@@ -11,6 +11,10 @@ Experimental APIs.
 
 ### Added
 
+- `CabinHomeScaffold`: H1 Split home layout with the driving zone pinned
+  on the driver's physical side, a primary area and a fixed column of
+  card slots that stay put when content comes and goes.
+
 - `CabinClimatePanelView`: the full climate panel for Views hosts (zone
   temperatures, fan, A/C, recirculation, sync, airflow presets, defrost,
   seat climate with steering-wheel heat), content only for an overlay the

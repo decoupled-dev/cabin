@@ -18,14 +18,18 @@ package dev.decoupled.cabin.compose.kit
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.unit.LayoutDirection
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.foundation.kit.CabinDriverSide
 import dev.decoupled.cabin.foundation.maps.CabinManeuver
 import dev.decoupled.cabin.foundation.maps.CabinNextTurnState
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -76,5 +80,26 @@ class CabinZoneKitTest {
         composeRule.onNodeWithText("14:05").assertExists()
         composeRule.onNodeWithText("Night Drive · Cabin Radio").assertExists()
         composeRule.onNodeWithText("300 m · Main St", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun homeScaffold_keepsZoneOnDriverSideAndSlotsStable() {
+        composeRule.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                CabinTheme(vehicleState = VehicleUiState.moving()) {
+                    CabinHomeScaffold(
+                        primary = { Text("Map") },
+                        card = { index -> if (index == 1) Text("Media") },
+                        driverSide = CabinDriverSide.Left,
+                        drivingZone = { Text("Zone") },
+                    )
+                }
+            }
+        }
+        val zone = composeRule.onNodeWithText("Zone").fetchSemanticsNode().boundsInRoot
+        val map = composeRule.onNodeWithText("Map").fetchSemanticsNode().boundsInRoot
+        val media = composeRule.onNodeWithText("Media").fetchSemanticsNode().boundsInRoot
+        assertTrue("zone left of map even in RTL", zone.right <= map.left)
+        assertTrue("empty first slot keeps media in the lower half", media.top > map.top + map.height / 3)
     }
 }

@@ -1130,6 +1130,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinZoneKitKt {
 	public static final fun CabinCalmMode (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ldev/decoupled/cabin/foundation/maps/CabinNextTurnState;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinDrivingZone (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/foundation/kit/CabinDriverSide;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinEntityHeader (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinHomeScaffold (Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;ILdev/decoupled/cabin/foundation/kit/CabinDriverSide;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinZoneMetrics {

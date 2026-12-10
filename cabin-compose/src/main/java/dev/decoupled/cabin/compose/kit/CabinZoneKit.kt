@@ -18,16 +18,19 @@ package dev.decoupled.cabin.compose.kit
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -194,3 +197,60 @@ object CabinZoneMetrics {
     val drivingZoneWidth: Dp = CabinKitDimens.DRIVING_ZONE_WIDTH.dp
     val entityIcon: Dp = CabinKitDimens.ENTITY_ICON.dp
 }
+
+/**
+ * Home layout (H1 Split): the driving zone pinned on the driver's
+ * physical side, a primary area (usually the map), and a fixed column of
+ * [cardSlots] card slots. Slots are stable across updates: a slot whose
+ * content is gone stays empty rather than letting the others move, so a
+ * glance finds things where they were. Positions follow the car, not the
+ * text direction; content inside keeps the locale's direction.
+ *
+ * @param card content for slot `index` (0 at the top); emit nothing to
+ *   leave it empty
+ */
+@Composable
+fun CabinHomeScaffold(
+    primary: @Composable BoxScope.() -> Unit,
+    card: @Composable BoxScope.(index: Int) -> Unit,
+    modifier: Modifier = Modifier,
+    cardSlots: Int = DefaultHomeCardSlots,
+    driverSide: CabinDriverSide = CabinDriverSide.Left,
+    drivingZone: (@Composable () -> Unit)? = null,
+) {
+    require(cardSlots >= 1) { "cardSlots must be at least 1" }
+    val direction = LocalLayoutDirection.current
+    val gap = CabinKitMetrics.gapMd
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                val zone: @Composable () -> Unit = { drivingZone?.invoke() }
+                if (driverSide == CabinDriverSide.Left) zone()
+                Box(
+                    Modifier
+                        .weight(HomePrimaryWeight)
+                        .fillMaxHeight(),
+                    content = primary,
+                )
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    verticalArrangement = Arrangement.spacedBy(gap),
+                ) {
+                    repeat(cardSlots) { index ->
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxWidth(),
+                        ) { card(index) }
+                    }
+                }
+                if (driverSide == CabinDriverSide.Right) zone()
+            }
+        }
+    }
+}
+
+private const val DefaultHomeCardSlots = 2
+private const val HomePrimaryWeight = 1.6f
