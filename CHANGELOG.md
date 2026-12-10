@@ -86,6 +86,10 @@ Experimental APIs.
   Before, Views filled them with solid primary in every look. New theme attr
   `cabin_activeStyle`, bound by every look overlay, and
   `CabinThemeResolver.resolveActiveStyle`.
+- `CabinHoldToConfirmButton` (Compose) timed the hold with an animation,
+  which the system animator scale shortens: with "Remove animations" on, a
+  touch confirmed at once. The hold is now timed on frame times, so it
+  always lasts `holdMillis`.
 - `CabinHoldToConfirmButton` (Compose) no longer prints debug lines to
   stdout, and now gives haptic feedback when the hold completes. New Cabin
   rule CR009 bans `println`, `printStackTrace` and `System.out` in library

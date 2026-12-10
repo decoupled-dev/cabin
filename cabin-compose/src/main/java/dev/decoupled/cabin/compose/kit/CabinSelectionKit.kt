@@ -16,9 +16,6 @@
 
 package dev.decoupled.cabin.compose.kit
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -46,10 +43,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -424,15 +423,23 @@ fun CabinHoldToConfirmButton(
     val currentOnConfirm by rememberUpdatedState(onConfirm)
     val haptics = LocalHapticFeedback.current
     var pressed by remember { mutableStateOf(false) }
-    val progress = remember { Animatable(0f) }
+    var progress by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(pressed, enabled, holdMillis) {
         if (pressed && enabled) {
-            progress.animateTo(1f, tween(holdMillis, easing = LinearEasing))
+            // Timed on frame times, not with an animation: animations are scaled by the
+            // system animator setting, and at "Remove animations" one would end at once
+            // and confirm on touch.
+            val start = withFrameMillis { it }
+            var elapsed = 0L
+            while (elapsed < holdMillis) {
+                elapsed = withFrameMillis { it } - start
+                progress = (elapsed.toFloat() / holdMillis).coerceAtMost(1f)
+            }
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
             currentOnConfirm()
             pressed = false
         } else {
-            progress.snapTo(0f)
+            progress = 0f
         }
     }
     val fill = look.colors.primary.copy(alpha = CabinInputMetrics.HoldFillAlpha)
@@ -451,7 +458,7 @@ fun CabinHoldToConfirmButton(
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 stateDescription = hint
-                progressBarRangeInfo = ProgressBarRangeInfo(progress.value, 0f..1f)
+                progressBarRangeInfo = ProgressBarRangeInfo(progress, 0f..1f)
                 if (enabled) {
                     onClick {
                         currentOnConfirm()
@@ -469,7 +476,7 @@ fun CabinHoldToConfirmButton(
         Box(
             modifier = Modifier
                 .drawBehind {
-                    val width = size.width * progress.value
+                    val width = size.width * progress
                     val start = if (layoutDirection == LayoutDirection.Rtl) size.width - width else 0f
                     drawRect(fill, topLeft = Offset(start, 0f), size = Size(width, size.height))
                 }
