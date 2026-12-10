@@ -10057,6 +10057,9 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field ICON_LG F
 	public static final field INSTANCE Ldev/decoupled/cabin/foundation/kit/CabinKitDimens;
 	public static final field LEVEL_DOT F
+	public static final field LISTENING_BAR F
+	public static final field LISTENING_HEIGHT F
+	public static final field LISTENING_WIDTH F
 	public static final field MENU_MAX_ITEMS I
 	public static final field MENU_MIN_WIDTH F
 	public static final field MINI_PLAYER F
@@ -10329,5 +10332,22 @@ public final class dev/decoupled/cabin/foundation/notification/CabinNotification
 
 public final class dev/decoupled/cabin/foundation/notification/CabinNotificationModelsKt {
 	public static final field CabinHeadsUpMaxButtons I
+}
+
+public final class dev/decoupled/cabin/foundation/voice/CabinVoiceModelsKt {
+	public static final field CabinListeningBars I
+	public static final fun cabinListeningBarHeights (FI)Ljava/util/List;
+	public static synthetic fun cabinListeningBarHeights$default (FIILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/decoupled/cabin/foundation/voice/CabinVoicePhase : java/lang/Enum {
+	public static final field Idle Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;
+	public static final field Listening Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;
+	public static final field Speaking Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;
+	public static final field Thinking Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;
+	public static final field Unavailable Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;
 }
 

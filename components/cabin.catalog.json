@@ -1777,8 +1777,8 @@
       ],
       "gate": "NavigateSimple",
       "phase": "2",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -1794,8 +1794,8 @@
       ],
       "gate": "Glance",
       "phase": "2",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {

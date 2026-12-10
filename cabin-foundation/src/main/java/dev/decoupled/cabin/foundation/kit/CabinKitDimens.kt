@@ -144,6 +144,11 @@ object CabinKitDimens {
     const val LEVEL_DOT: Float = 10f
     val levelDotGap: Float = gapXs + 1f
 
+    /** Listening indicator box and bar width. */
+    const val LISTENING_WIDTH: Float = 96f
+    const val LISTENING_HEIGHT: Float = 48f
+    const val LISTENING_BAR: Float = 8f
+
     /** Hard-key feedback width. */
     const val HARD_KEY_FEEDBACK_WIDTH: Float = 360f
 

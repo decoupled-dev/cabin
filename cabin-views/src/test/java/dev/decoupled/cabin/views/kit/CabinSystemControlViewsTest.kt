@@ -33,6 +33,7 @@ import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
+import dev.decoupled.cabin.foundation.voice.CabinVoicePhase
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
@@ -141,5 +142,28 @@ class CabinSystemControlViewsTest {
         button.dispatchTouchEvent(MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, 10f, 10f, 0))
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(3_000))
         assertEquals(1, unlocked)
+    }
+
+    @Test
+    fun voiceMic_filledWhileListeningAndInertWhenUnavailable() {
+        val mic = show(CabinVoiceMicButtonView(themed), host(VehicleUiState.moving()))
+        var taps = 0
+        mic.bind(CabinVoicePhase.Listening) { taps++ }
+        assertEquals(CabinButtonStyle.Filled, mic.buttonView.style)
+        mic.buttonView.performClick()
+        mic.bind(CabinVoicePhase.Unavailable) { taps++ }
+        assertEquals("Voice unavailable", mic.buttonView.contentDescription.toString())
+        mic.buttonView.performClick()
+        assertEquals(1, taps)
+    }
+
+    @Test
+    fun listening_followsTheLevelOnlyWhileListening() {
+        val indicator = show(CabinListeningIndicatorView(themed))
+        indicator.bind(CabinVoicePhase.Listening, level = 1f)
+        assertEquals(1f, indicator.heights[2], 0.0001f)
+        assertEquals("Listening", indicator.contentDescription.toString())
+        indicator.bind(CabinVoicePhase.Thinking, level = 1f)
+        assertTrue(indicator.heights.all { it < 0.5f })
     }
 }

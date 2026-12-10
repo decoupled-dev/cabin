@@ -28,6 +28,7 @@ import dev.decoupled.cabin.foundation.controls.CabinHardKeyFeedbackState
 import dev.decoupled.cabin.foundation.controls.CabinHardKeyKind
 import dev.decoupled.cabin.foundation.controls.CabinVolumeAction
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
+import dev.decoupled.cabin.foundation.voice.CabinVoicePhase
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -86,5 +87,19 @@ class CabinSystemControlsKitTest {
         composeRule.onNodeWithText("Screen locked for cleaning").assertExists()
         composeRule.onNodeWithText("Hold to unlock", useUnmergedTree = true).assertExists()
         assertEquals(0, unlocked)
+    }
+
+    @Test
+    fun voice_micAndIndicator() {
+        var taps = 0
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                CabinVoiceMicButton(CabinVoicePhase.Idle, { taps++ })
+                CabinListeningIndicator(CabinVoicePhase.Thinking)
+            }
+        }
+        composeRule.onNodeWithContentDescription("Voice assistant").performClick()
+        composeRule.onNodeWithContentDescription("Thinking").assertExists()
+        assertEquals(1, taps)
     }
 }

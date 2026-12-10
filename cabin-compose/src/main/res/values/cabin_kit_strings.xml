@@ -95,4 +95,9 @@
     <string name="cabin_kit_input_lock_title">Screen locked for cleaning</string>
     <string name="cabin_kit_input_lock_body">Touch is off so you can wipe the screen.</string>
     <string name="cabin_kit_input_lock_unlock">Hold to unlock</string>
+    <string name="cabin_kit_voice_assistant">Voice assistant</string>
+    <string name="cabin_kit_voice_listening">Listening</string>
+    <string name="cabin_kit_voice_thinking">Thinking</string>
+    <string name="cabin_kit_voice_speaking">Speaking</string>
+    <string name="cabin_kit_voice_unavailable">Voice unavailable</string>
 </resources>

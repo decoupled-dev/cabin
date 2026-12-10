@@ -146,8 +146,8 @@ _RAW = """
 `CabinDeviceList`|Communications|C|NavigateSimple|3|||y||
 `CabinProjectionCard`|Communications|C V|NavigateSimple|3|||y||Phone projection as a card with native climate and status staying visible. Projection connectivity is the largest quality complaint in the surveys.
 `CabinAssistantSurface`|Voice and assistant|C V|Glance|5|||y||Listening, thinking, speaking and result states. Never covers the dock, climate bar or driving zone.
-`CabinVoiceMicButton`|Voice and assistant|C V|NavigateSimple|2|||y||
-`CabinListeningIndicator`|Voice and assistant|C V|Glance|2|||y||
+`CabinVoiceMicButton`|Voice and assistant|C V|NavigateSimple|2|||||
+`CabinListeningIndicator`|Voice and assistant|C V|Glance|2|||||
 `CabinSuggestionChips`|Voice and assistant|C|NavigateSimple|5|||y||"You can say" prompts.
 `CabinVoiceResultCard`|Voice and assistant|C|NavigateSimple|5|||y||
 `CabinVoiceConfirm`|Voice and assistant|C|NavigateSimple|5|||y||Confirm or cancel before any vehicle action.

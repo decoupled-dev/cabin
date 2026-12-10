@@ -371,52 +371,6 @@ fun CabinOptionPicker(
 }
 
 /**
- * Experimental scaffold: Voice mic button.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinVoiceMicButton(
-    state: CabinVoiceMicButtonState = CabinVoiceMicButtonState(),
-    onAction: (CabinVoiceMicButtonAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Voice mic button" },
-        family = "input",
-        testTag = "cabin_voice_mic_button",
-        interaction = CabinVoiceMicButtonInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinVoiceMicButtonAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Listening indicator.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinListeningIndicator(
-    state: CabinListeningIndicatorState = CabinListeningIndicatorState(),
-    onAction: (CabinListeningIndicatorAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Listening indicator" },
-        family = "input",
-        testTag = "cabin_listening_indicator",
-        interaction = CabinListeningIndicatorInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinListeningIndicatorAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Transcription field.
  * Restriction-aware; token-driven host. Not a production visual.
  */

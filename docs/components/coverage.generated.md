@@ -113,8 +113,8 @@ Planning status lives in [the component plan](../plan/components.md).
 | `color-picker` | input | scaffold | — | OpenComplexApp | compose |  |
 | `wheel-picker` | input | scaffold | — | NavigateSimple | compose |  |
 | `option-picker` | input | scaffold | — | NavigateSimple | compose |  |
-| `voice-mic-button` | input | scaffold | — | NavigateSimple | compose |  |
-| `listening-indicator` | input | scaffold | — | Glance | compose |  |
+| `voice-mic-button` | input | kit | — | NavigateSimple | compose |  |
+| `listening-indicator` | input | kit | — | Glance | compose |  |
 | `transcription-field` | input | scaffold | — | OpenKeyboard | compose |  |
 | `rating-input` | input | scaffold | — | NavigateSimple | compose |  |
 | `gesture-pad` | input | scaffold | — | NavigateSimple | compose |  |

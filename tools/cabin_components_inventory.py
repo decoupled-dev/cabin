@@ -127,8 +127,8 @@ list-picker|ListPicker|input|List picker|OpenComplexApp|compose||false|false|com
 color-picker|ColorPicker|input|Color picker|OpenComplexApp|compose||false|false|compose
 wheel-picker|WheelPicker|input|Wheel picker|NavigateSimple|compose||false|false|compose
 option-picker|OptionPicker|input|Option picker|NavigateSimple|compose||false|false|compose
-voice-mic-button|VoiceMicButton|input|Voice mic button|NavigateSimple|compose||false|false|compose
-listening-indicator|ListeningIndicator|input|Listening indicator|Glance|compose||false|false|compose
+voice-mic-button|VoiceMicButton|input|Voice mic button|NavigateSimple|compose||false|kit|compose
+listening-indicator|ListeningIndicator|input|Listening indicator|Glance|compose||false|kit|compose
 transcription-field|TranscriptionField|input|Transcription field|OpenKeyboard|compose||false|false|compose
 rating-input|RatingInput|input|Rating input|NavigateSimple|compose||false|false|compose
 gesture-pad|GesturePad|input|Gesture pad|NavigateSimple|compose||false|false|compose

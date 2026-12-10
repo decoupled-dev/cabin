@@ -125,7 +125,6 @@ import dev.decoupled.cabin.compose.input.CabinDropdown
 import dev.decoupled.cabin.compose.input.CabinDurationPicker
 import dev.decoupled.cabin.compose.input.CabinGesturePad
 import dev.decoupled.cabin.compose.input.CabinListPicker
-import dev.decoupled.cabin.compose.input.CabinListeningIndicator
 import dev.decoupled.cabin.compose.input.CabinMaskedInput
 import dev.decoupled.cabin.compose.input.CabinMultilineText
 import dev.decoupled.cabin.compose.input.CabinNumberPicker
@@ -135,7 +134,6 @@ import dev.decoupled.cabin.compose.input.CabinRangeSlider
 import dev.decoupled.cabin.compose.input.CabinRatingInput
 import dev.decoupled.cabin.compose.input.CabinRotaryTextEntry
 import dev.decoupled.cabin.compose.input.CabinTranscriptionField
-import dev.decoupled.cabin.compose.input.CabinVoiceMicButton
 import dev.decoupled.cabin.compose.input.CabinWheelPicker
 import dev.decoupled.cabin.compose.launcher.CabinAppIcon
 import dev.decoupled.cabin.compose.launcher.CabinHomeTemplate
@@ -417,7 +415,6 @@ import dev.decoupled.cabin.foundation.components.input.CabinDropdownState
 import dev.decoupled.cabin.foundation.components.input.CabinDurationPickerState
 import dev.decoupled.cabin.foundation.components.input.CabinGesturePadState
 import dev.decoupled.cabin.foundation.components.input.CabinListPickerState
-import dev.decoupled.cabin.foundation.components.input.CabinListeningIndicatorState
 import dev.decoupled.cabin.foundation.components.input.CabinMaskedInputState
 import dev.decoupled.cabin.foundation.components.input.CabinMultilineTextState
 import dev.decoupled.cabin.foundation.components.input.CabinNumberPickerState
@@ -427,7 +424,6 @@ import dev.decoupled.cabin.foundation.components.input.CabinRangeSliderState
 import dev.decoupled.cabin.foundation.components.input.CabinRatingInputState
 import dev.decoupled.cabin.foundation.components.input.CabinRotaryTextEntryState
 import dev.decoupled.cabin.foundation.components.input.CabinTranscriptionFieldState
-import dev.decoupled.cabin.foundation.components.input.CabinVoiceMicButtonState
 import dev.decoupled.cabin.foundation.components.input.CabinWheelPickerState
 import dev.decoupled.cabin.foundation.components.launcher.CabinAppIconState
 import dev.decoupled.cabin.foundation.components.launcher.CabinHomeTemplateState
@@ -682,8 +678,6 @@ fun CatalogComponentDemo(
         "color-picker" -> CabinColorPicker(state = CabinColorPickerState(variant = variant.ifBlank { CabinColorPickerState().variant }, ui = ui), modifier = modifier)
         "wheel-picker" -> CabinWheelPicker(state = CabinWheelPickerState(variant = variant.ifBlank { CabinWheelPickerState().variant }, ui = ui), modifier = modifier)
         "option-picker" -> CabinOptionPicker(state = CabinOptionPickerState(variant = variant.ifBlank { CabinOptionPickerState().variant }, ui = ui), modifier = modifier)
-        "voice-mic-button" -> CabinVoiceMicButton(state = CabinVoiceMicButtonState(variant = variant.ifBlank { CabinVoiceMicButtonState().variant }, ui = ui), modifier = modifier)
-        "listening-indicator" -> CabinListeningIndicator(state = CabinListeningIndicatorState(variant = variant.ifBlank { CabinListeningIndicatorState().variant }, ui = ui), modifier = modifier)
         "transcription-field" -> CabinTranscriptionField(state = CabinTranscriptionFieldState(variant = variant.ifBlank { CabinTranscriptionFieldState().variant }, ui = ui), modifier = modifier)
         "rating-input" -> CabinRatingInput(state = CabinRatingInputState(variant = variant.ifBlank { CabinRatingInputState().variant }, ui = ui), modifier = modifier)
         "gesture-pad" -> CabinGesturePad(state = CabinGesturePadState(variant = variant.ifBlank { CabinGesturePadState().variant }, ui = ui), modifier = modifier)

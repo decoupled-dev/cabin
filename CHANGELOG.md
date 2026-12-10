@@ -11,6 +11,14 @@ Experimental APIs.
 
 ### Added
 
+- Voice on both stacks: `CabinVoiceMicButton` (filled while listening,
+  inert when unavailable, `NavigateSimple`) and `CabinListeningIndicator`
+  (bars sized from the host's input level, no animation of its own, polite
+  live region), with Views twins. Foundation `CabinVoicePhase` and
+  `cabinListeningBarHeights`. Replaces the generated `CabinVoiceMicButton`
+  and `CabinListeningIndicator` scaffolds; their generated foundation
+  models stay.
+
 - `CabinHardKeyFeedback` / `CabinHardKeyFeedbackView` (brief, read-only
   confirmation of a physical control change, polite live region; the host
   times it) and `CabinDisplayInputLock` / `CabinDisplayInputLockView`
