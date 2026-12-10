@@ -78,6 +78,27 @@ object CabinKitDimens {
     const val DIALOG_MAX_WIDTH: Float = 720f
     const val DIALOG_ACTION_MIN_WIDTH: Float = 160f
 
+    /** Widest a toast pill grows. */
+    const val TOAST_MAX_WIDTH: Float = 880f
+
+    /** How long a toast stays up before its host calls back. */
+    const val TOAST_DURATION_MILLIS: Long = 5_000L
+
+    /** Count badge minimum size. */
+    const val BADGE: Float = 24f
+
+    /** Dot badge diameter. */
+    const val BADGE_DOT: Float = 10f
+
+    /** Status pill height. */
+    const val STATUS_PILL: Float = 40f
+
+    /** Icon in a state message. */
+    const val STATE_ICON: Float = 64f
+
+    /** Widest a state message grows. */
+    const val STATE_MAX_WIDTH: Float = 560f
+
     /** Most icon actions an app bar shows. */
     const val APP_BAR_MAX_ACTIONS: Int = 3
 

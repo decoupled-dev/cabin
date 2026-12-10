@@ -31,6 +31,15 @@ Experimental APIs.
 - Views selection kit: `CabinCheckboxView`, `CabinRadioView`,
   `CabinRadioGroupView`, `CabinToggleButtonView`, `CabinSegmentedControlView`,
   `CabinSliderView` and `CabinStepperView`; `CabinKitDimens.controlInset`.
+- Views feedback kit: `CabinToastView` with `CabinToastHostView` (timeout
+  callback), `CabinBannerView`, `CabinStateMessageView`, `CabinBadgeView`
+  and `CabinStatusPillView`, taking one `CabinFeedbackAction`. Same
+  severity colors, live regions and spoken prefixes as Compose.
+  `CabinSeverity` and `CabinStateKind` move to
+  `dev.decoupled.cabin.foundation.kit` so both stacks share them; Compose
+  keeps typealiases, so source using `compose.kit.CabinSeverity` still
+  compiles. `CabinKitDimens` gains the toast, badge, pill and state message
+  sizes.
 - Views layout kit: `CabinPanelView`, `CabinCardView`, `CabinDividerView`,
   `CabinSectionHeaderView` (optional action; `CabinPreferenceCategoryView`
   now extends it), `CabinKeyValueRowView`, `CabinScrimView`, `CabinGridView`

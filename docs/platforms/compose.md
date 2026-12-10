@@ -102,7 +102,8 @@ Settings and detail building blocks in `compose.kit`: `CabinSwitch`,
 navigation kit (`CabinCard`, `CabinSheet`, `CabinPagedList`, `CabinAppBar`,
 `CabinTabs`, …); the selection and entry kit (`CabinCheckbox`, `CabinRadio`,
 `CabinTextField`, `CabinPicker`, …); and the feedback kit (`CabinBanner`,
-`CabinDialog`, `CabinToast`, `CabinStateMessage`, …) on one `CabinSeverity`; and
+`CabinDialog`, `CabinToast`, `CabinStateMessage`, …) on one `CabinSeverity`
+(shared with the Views kit from `cabin-foundation`); and
 the `CabinPreference` family for settings screens (switch, list, dropdown,
 edit text, seek bar, two-action, …). Activating ones take a required `interaction`; when the
 Restriction Engine holds them they dim in place and keep their values visible.

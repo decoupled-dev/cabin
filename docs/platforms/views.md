@@ -75,6 +75,10 @@ Restriction Engine contract. Planning status per component:
 | `CabinScrimView`, `CabinGridView`, `CabinGridCellView` | `CabinScrim`, `CabinGrid`, `CabinGridCell` | — |
 | `CabinTabsView` | `CabinTabs` | toolbar `Tab` |
 | `CabinFocusAreaView` | `CabinFocusArea` | `FocusArea` ([rotary](rotary.md)) |
+| `CabinToastView`, `CabinToastHostView` | `CabinToast`, `CabinToastHost` | — |
+| `CabinBannerView`, `CabinStateMessageView` | `CabinBanner`, `CabinStateMessage` | — |
+| `CabinBadgeView`, `CabinStatusPillView` | `CabinBadge`, `CabinStatusPill` | — |
+| `CabinIcons` (drawable IDs) | `CabinIcons` | — |
 | `CabinPreferenceView` and the other `Cabin*PreferenceView` classes | `CabinPreference` family | `CarUiPreference` family |
 
 Class-by-class mapping and a worked settings screen:

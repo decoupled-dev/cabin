@@ -28,4 +28,12 @@
     <string name="cabin_views_kit_preference_ok">OK</string>
     <string name="cabin_views_kit_preference_cancel">Cancel</string>
     <string name="cabin_views_kit_scrim_dismiss">Dismiss</string>
+    <string name="cabin_views_kit_dismiss">Dismiss</string>
+    <string name="cabin_views_kit_severity_success">Success</string>
+    <string name="cabin_views_kit_severity_warning">Warning</string>
+    <string name="cabin_views_kit_severity_error">Fault</string>
+    <string name="cabin_views_kit_severity_message">%1$s: %2$s</string>
+    <string name="cabin_views_kit_badge_count">%1$d new</string>
+    <string name="cabin_views_kit_badge_dot">New</string>
+    <string name="cabin_views_kit_badge_overflow">%1$d+</string>
 </resources>

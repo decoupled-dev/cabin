@@ -9759,6 +9759,8 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateZone {
 
 public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field APP_BAR_MAX_ACTIONS I
+	public static final field BADGE F
+	public static final field BADGE_DOT F
 	public static final field DIALOG_ACTION_MIN_WIDTH F
 	public static final field DIALOG_MAX_ACTIONS I
 	public static final field DIALOG_MAX_WIDTH F
@@ -9769,7 +9771,12 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field MENU_MAX_ITEMS I
 	public static final field PROGRESS_THIN F
 	public static final field SELECTION_MARK_STROKE F
+	public static final field STATE_ICON F
+	public static final field STATE_MAX_WIDTH F
+	public static final field STATUS_PILL F
 	public static final field TABS_MAX I
+	public static final field TOAST_DURATION_MILLIS J
+	public static final field TOAST_MAX_WIDTH F
 	public static final field TRACK_INSET F
 	public final fun getAppBar ()F
 	public final fun getAppBarProgress ()F
@@ -9789,6 +9796,29 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public final fun getSelectionMarkCorner ()F
 	public final fun getSelectionMarkDot ()F
 	public final fun getTouchMin ()F
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinSeverity : java/lang/Enum {
+	public static final field Error Ldev/decoupled/cabin/foundation/kit/CabinSeverity;
+	public static final field Info Ldev/decoupled/cabin/foundation/kit/CabinSeverity;
+	public static final field Success Ldev/decoupled/cabin/foundation/kit/CabinSeverity;
+	public static final field Warning Ldev/decoupled/cabin/foundation/kit/CabinSeverity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinSeverity;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/kit/CabinSeverity;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinStateKind : java/lang/Enum {
+	public static final field Empty Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
+	public static final field Error Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
+	public static final field NoPermission Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
+	public static final field Offline Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
+	public static final field PlanExpired Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
+	public static final field Restricted Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
+	public static final field SignedOut Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/kit/CabinStateKind;
 }
 
 public final class dev/decoupled/cabin/foundation/maps/CabinManeuver : java/lang/Enum {

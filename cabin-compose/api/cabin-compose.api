@@ -476,17 +476,17 @@ public final class dev/decoupled/cabin/compose/kit/CabinEntryKitKt {
 
 public final class dev/decoupled/cabin/compose/kit/CabinFeedbackKitKt {
 	public static final fun CabinBadge (IILandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinBanner (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compose/kit/CabinSeverity;Ljava/lang/String;Ldev/decoupled/cabin/compose/kit/CabinBannerAction;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinBanner (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/foundation/kit/CabinSeverity;Ljava/lang/String;Ldev/decoupled/cabin/compose/kit/CabinBannerAction;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinDialog (Lkotlin/jvm/functions/Function0;Ljava/lang/String;Ldev/decoupled/cabin/compose/kit/CabinDialogAction;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ldev/decoupled/cabin/compose/kit/CabinDialogAction;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinProgressRing-ujfASYQ (Landroidx/compose/ui/Modifier;Ljava/lang/Float;FFJJZLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSkeleton (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSkeletonLines (ILandroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
-	public static final fun CabinStateMessage (Ldev/decoupled/cabin/compose/kit/CabinStateKind;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ldev/decoupled/cabin/compose/kit/CabinStateAction;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinStatusPill (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compose/kit/CabinSeverity;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinStateMessage (Ldev/decoupled/cabin/foundation/kit/CabinStateKind;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ldev/decoupled/cabin/compose/kit/CabinStateAction;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinStatusPill (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/foundation/kit/CabinSeverity;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinStepProgress (IILandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinToast (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compose/kit/CabinSeverity;Ldev/decoupled/cabin/compose/kit/CabinToastAction;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinToast (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/foundation/kit/CabinSeverity;Ldev/decoupled/cabin/compose/kit/CabinToastAction;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinToastHost-WH-ejsw (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;JFLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
-	public static final fun icon (Ldev/decoupled/cabin/compose/kit/CabinStateKind;)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun icon (Ldev/decoupled/cabin/foundation/kit/CabinStateKind;)Landroidx/compose/ui/graphics/vector/ImageVector;
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinFocusKitKt {
@@ -865,16 +865,6 @@ public final class dev/decoupled/cabin/compose/kit/CabinSelectionKitKt {
 	public static final fun CabinRadioGroup (Ljava/util/List;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
-public final class dev/decoupled/cabin/compose/kit/CabinSeverity : java/lang/Enum {
-	public static final field Error Ldev/decoupled/cabin/compose/kit/CabinSeverity;
-	public static final field Info Ldev/decoupled/cabin/compose/kit/CabinSeverity;
-	public static final field Success Ldev/decoupled/cabin/compose/kit/CabinSeverity;
-	public static final field Warning Ldev/decoupled/cabin/compose/kit/CabinSeverity;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/compose/kit/CabinSeverity;
-	public static fun values ()[Ldev/decoupled/cabin/compose/kit/CabinSeverity;
-}
-
 public final class dev/decoupled/cabin/compose/kit/CabinSheetSide : java/lang/Enum {
 	public static final field Bottom Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
 	public static final field End Ldev/decoupled/cabin/compose/kit/CabinSheetSide;
@@ -933,19 +923,6 @@ public final class dev/decoupled/cabin/compose/kit/CabinStateAction {
 	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
-}
-
-public final class dev/decoupled/cabin/compose/kit/CabinStateKind : java/lang/Enum {
-	public static final field Empty Ldev/decoupled/cabin/compose/kit/CabinStateKind;
-	public static final field Error Ldev/decoupled/cabin/compose/kit/CabinStateKind;
-	public static final field NoPermission Ldev/decoupled/cabin/compose/kit/CabinStateKind;
-	public static final field Offline Ldev/decoupled/cabin/compose/kit/CabinStateKind;
-	public static final field PlanExpired Ldev/decoupled/cabin/compose/kit/CabinStateKind;
-	public static final field Restricted Ldev/decoupled/cabin/compose/kit/CabinStateKind;
-	public static final field SignedOut Ldev/decoupled/cabin/compose/kit/CabinStateKind;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/compose/kit/CabinStateKind;
-	public static fun values ()[Ldev/decoupled/cabin/compose/kit/CabinStateKind;
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinStatusIndicator {

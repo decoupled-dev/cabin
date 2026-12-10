@@ -131,15 +131,15 @@ SystemUI and car-ui-lib migrations need them.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinDialog` | C V | NavigateSimple | Kit | 1 | Alert, confirm and list-select. AlertDialogBuilder parity. Two actions at most while moving. Views: `CabinDialogView` panel and `CabinDialog.show`. |
-| `CabinToast` | C V | Glance | Kit (C), New (V) | 1 | Merges Snackbar. One line, one optional action. |
-| `CabinBanner` | C V | Glance | Kit (C), New (V) | 1 | Merges InlineMessage and Callout. Severity uses the locked safety tier. Compose kit: one CabinBanner on CabinSeverity (Info, Success, Warning, Error); CabinSeverity is shared by toast, pill and state message. |
+| `CabinToast` | C V | Glance | Kit | 1 | Merges Snackbar. One line, one optional action. |
+| `CabinBanner` | C V | Glance | Kit | 1 | Merges InlineMessage and Callout. Severity uses the locked safety tier. Compose kit: one CabinBanner on CabinSeverity (Info, Success, Warning, Error); CabinSeverity is shared by toast, pill and state message. |
 | `CabinProgressBar` | C V | Glance | Kit | 1 | |
 | `CabinProgressRing` | C | Glance | Kit | 1 | |
 | `CabinSkeleton` | C | Glance | Kit | 1 | Loading placeholder; absorbs LoadingCollection. |
-| `CabinStateMessage` | C V | Glance | Kit (C), New (V) | 1 | Empty, error, offline, signed-out, expired-plan and no-permission variants with one resolution action. Service failures are among the most reported problems on AAOS cars. |
+| `CabinStateMessage` | C V | Glance | Kit | 1 | Empty, error, offline, signed-out, expired-plan and no-permission variants with one resolution action. Service failures are among the most reported problems on AAOS cars. |
 | `CabinRestrictedHint` | C V | Glance | Kit | 1 | The single way to say "not while driving". |
-| `CabinBadge` | C V | Glance | Kit (C), New (V) | 1 | Merges Tag. |
-| `CabinStatusPill` | C V | Glance | Kit (C), New (V) | 1 | |
+| `CabinBadge` | C V | Glance | Kit | 1 | Merges Tag. |
+| `CabinStatusPill` | C V | Glance | Kit | 1 | |
 | `CabinStepProgress` | C | Glance | Kit | 3 | Setup and pairing flows. |
 | `CabinLabel` | C | Glance | Kit | done | |
 | `CabinSignalText` | C | Glance | Kit | done | Renders Value, Stale, Unavailable and Fault. |

@@ -132,9 +132,6 @@ internal object CabinFeedbackMetrics {
     /** Widest a state message grows. */
     val stateMaxWidth: Dp = 560.dp
 
-    /** Dot badge diameter. */
-    val badgeDot: Dp = 12.dp
-
     /** Status pill height. */
     val statusPill: Dp = 40.dp
 
@@ -164,24 +161,8 @@ internal fun cabinMotionEnabled(animated: Boolean): Boolean {
 
 // ---------------------------------------------------------------- severity
 
-/**
- * Meaning of a toast, banner, status pill or state message. Success, Warning
- * and Error use the locked safety colors; the brand primary never carries
- * severity.
- */
-enum class CabinSeverity {
-    /** Neutral information; raised surface and on-surface content. */
-    Info,
-
-    /** Completed or healthy; uses the charging (positive) safety role. */
-    Success,
-
-    /** Needs attention soon. */
-    Warning,
-
-    /** A fault to act on. Announced assertively. */
-    Error,
-}
+/** Meaning of a feedback message; shared with the Views kit through cabin-foundation. */
+typealias CabinSeverity = dev.decoupled.cabin.foundation.kit.CabinSeverity
 
 /** Container, content, accent and icon for [severity] in this look. */
 internal fun CabinLookTheme.severityColors(severity: CabinSeverity): CabinNoticeColors = when (severity) {
@@ -613,29 +594,8 @@ fun CabinSkeletonLines(
 
 // ---------------------------------------------------------------- state message
 
-/** What a [CabinStateMessage] explains; each kind has a default icon. */
-enum class CabinStateKind {
-    /** Nothing to show yet. */
-    Empty,
-
-    /** Something failed; the icon uses the error safety color. */
-    Error,
-
-    /** No connection. */
-    Offline,
-
-    /** No signed-in profile. */
-    SignedOut,
-
-    /** A plan or trial has ended. */
-    PlanExpired,
-
-    /** A permission has not been granted. */
-    NoPermission,
-
-    /** Not available in the current drive state. */
-    Restricted,
-}
+/** What a [CabinStateMessage] explains; shared with the Views kit through cabin-foundation. */
+typealias CabinStateKind = dev.decoupled.cabin.foundation.kit.CabinStateKind
 
 /** Default icon for a [CabinStateKind]. */
 fun CabinStateKind.icon(): ImageVector = when (this) {
