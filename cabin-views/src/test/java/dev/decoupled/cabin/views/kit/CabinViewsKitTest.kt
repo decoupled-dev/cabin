@@ -28,6 +28,7 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.foundation.kit.cabinAlphaBuckets
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
@@ -324,6 +325,39 @@ class CabinViewsKitTest {
         assertEquals("Bluetooth\u2026", item.headlineView.text.toString())
         host.updateState(VehicleUiState.parked())
         assertEquals("Bluetooth audio settings", item.headlineView.text.toString())
+    }
+
+    @Test
+    fun alphaJump_jumpsTheListToTheLettersFirstRow() {
+        val names = listOf("Adele", "Air", "Beck", "Blur", "Cher", "Coldplay", "Daft Punk") + List(30) { "Zaz $it" }
+        val list = show(CabinPagedListView(themed), parked).apply {
+            adapter = ArrayAdapter(themed, android.R.layout.simple_list_item_1, names)
+        }
+        val jump = CabinAlphaJumpView(themed).apply { setCompliance(parked) }
+        jump.bind(cabinAlphaBuckets(names), list::jumpTo)
+        assertEquals(listOf("A", "B", "C", "D", "Z"), jump.letters.map { it.text.toString() })
+        jump.letters[3].performClick()
+        relayout(list)
+        assertEquals(6, list.listView.firstVisiblePosition)
+    }
+
+    private fun relayout(view: View) {
+        val root = view.rootView
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, 1920, 720)
+    }
+
+    @Test
+    fun alphaJump_lettersAreGated() {
+        val jump = show(CabinAlphaJumpView(themed), CabinComplianceHost(initialState = VehicleUiState.moving()))
+        var jumped = -1
+        jump.bind(cabinAlphaBuckets(listOf("Alpha", "Beta")), { jumped = it }, CabinInteraction.ParkedOnly)
+        assertFalse(jump.letters[1].isEnabled)
+        jump.letters[1].performClick()
+        assertEquals(-1, jumped)
     }
 
     @Test

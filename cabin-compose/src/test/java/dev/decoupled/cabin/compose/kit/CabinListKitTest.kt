@@ -46,6 +46,7 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.theme.CabinTheme
+import dev.decoupled.cabin.foundation.kit.cabinAlphaBuckets
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -266,6 +267,37 @@ class CabinListKitTest {
             }
         }
         composeRule.onNodeWithText("Bluetooth\u2026").assertExists()
+    }
+
+    @Test
+    fun alphaJump_reportsTheLettersFirstRow() {
+        val names = listOf("Adele", "Beck", "Blur", "Cher")
+        var jumped = -1
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.parked()) {
+                CabinAlphaJump(buckets = cabinAlphaBuckets(names), onJump = { jumped = it })
+            }
+        }
+        composeRule.onNodeWithText("B").assertIsEnabled().performClick()
+        assertEquals(1, jumped)
+        composeRule.onNodeWithText("C").performClick()
+        assertEquals(3, jumped)
+    }
+
+    @Test
+    fun alphaJump_moving_parkedOnlyLettersBlocked() {
+        var jumped = -1
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                CabinAlphaJump(
+                    buckets = cabinAlphaBuckets(listOf("Alpha", "Beta")),
+                    onJump = { jumped = it },
+                    interaction = CabinInteraction.ParkedOnly,
+                )
+            }
+        }
+        composeRule.onNodeWithText("B").assertIsNotEnabled().performClick()
+        assertEquals(-1, jumped)
     }
 
     @Test

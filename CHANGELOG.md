@@ -11,6 +11,10 @@ Experimental APIs.
 
 ### Added
 
+- Alphabet jump on both stacks: `cabinAlphaBuckets(labels)` in
+  `cabin-foundation`, the `CabinAlphaJump` / `CabinAlphaJumpView` letter
+  grids (gated, `NavigateSimple` by default) and `CabinPagedListView.jumpTo`.
+
 - App bar search mode on both stacks: `CabinAppBar(search = { ... })` and
   `CabinAppBarView.setSearch(view)` put a search field in place of the
   title and tabs, keeping navigation and actions (car-ui-lib

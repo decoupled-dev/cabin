@@ -55,7 +55,12 @@ component is in the [component plan](../plan/components.md).
 | `FocusArea` | `CabinFocusArea` | `CabinFocusAreaView` | Views area is recognized by RotaryService; no nudge shortcuts |
 | `FocusParkingView` | — | — | Keep car-ui-lib's for now |
 
-Not covered yet: alphabet jump in long lists, grid
+Alphabet jump: bucket the sorted labels with `cabinAlphaBuckets`
+(`cabin-foundation`), show `CabinAlphaJump` or `CabinAlphaJumpView`, and
+scroll with `state.scrollToItem` (Compose) or `CabinPagedListView.jumpTo`
+(Views).
+
+Not covered yet: grid
 layout on `CarUiRecyclerView`, `CarUi.getInsets` and the IME wide-screen
 mode. Keep car-ui-lib for those screens.
 

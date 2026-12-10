@@ -519,7 +519,9 @@
       "symbols": [
         "CabinPagedList"
       ],
-      "parts": [],
+      "parts": [
+        "CabinAlphaJump"
+      ],
       "section": "Surfaces and layout",
       "stacks": [
         "C",

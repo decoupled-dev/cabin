@@ -149,6 +149,13 @@ class CabinPagedListView @JvmOverloads constructor(
     @get:VisibleForTesting
     internal val pageDownButton: CabinIconButtonView get() = pageDown
 
+    /** Moves the list so row [index] is at the top; clamped to the rows shown. */
+    fun jumpTo(index: Int) {
+        val last = listView.count - 1
+        if (last < 0) return
+        listView.setSelection(index.coerceIn(0, last))
+    }
+
     /** Scrolls one viewport up (-1) or down (1). */
     fun page(direction: Int) {
         val distance = direction.coerceIn(-1, 1) * listView.height

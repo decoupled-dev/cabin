@@ -140,6 +140,9 @@ object CabinKitDimens {
     /** Most tabs in one row, so each stays glanceable. */
     const val TABS_MAX: Int = 5
 
+    /** Letters per row in an alphabet-jump grid. */
+    const val ALPHA_JUMP_COLUMNS: Int = 7
+
     /** Content alpha for controls the Restriction Engine substitutes or blocks. */
     const val DISABLED_ALPHA: Float = 0.38f
 }

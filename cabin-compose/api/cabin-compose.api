@@ -716,6 +716,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinListKitKt {
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinListLayoutKitKt {
+	public static final fun CabinAlphaJump (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compliance/CabinInteraction;ILandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinGrid (IILandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinGridCell (Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinListHeader (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V

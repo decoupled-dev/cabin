@@ -239,6 +239,18 @@ public final class dev/decoupled/cabin/views/kit/CabinActionSlotView$Action {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinAlphaJumpView : android/widget/FrameLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+	public final fun bind (Ljava/util/List;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;)V
+	public final fun bind (Ljava/util/List;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;I)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinAlphaJumpView;Ljava/util/List;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;IILjava/lang/Object;)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinAppBarView : android/widget/FrameLayout {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -857,6 +869,7 @@ public final class dev/decoupled/cabin/views/kit/CabinPagedListView : android/wi
 	public final fun getLimitHint ()Ljava/lang/CharSequence;
 	public final fun getListView ()Landroid/widget/ListView;
 	public final fun isLimited ()Z
+	public final fun jumpTo (I)V
 	public final fun page (I)V
 	public final fun setAdapter (Landroid/widget/ListAdapter;)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V

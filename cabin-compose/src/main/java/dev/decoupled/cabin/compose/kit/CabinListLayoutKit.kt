@@ -23,6 +23,7 @@ import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -62,10 +63,13 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compose.R
 import dev.decoupled.cabin.compose.theme.CabinTheme
+import dev.decoupled.cabin.foundation.kit.CabinAlphaBucket
+import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.kit.cabinLimitText
 import kotlinx.coroutines.launch
 
@@ -529,6 +533,37 @@ private fun PositionIndicator(state: LazyListState, modifier: Modifier = Modifie
                 )
             },
     )
+}
+
+// ---------------------------------------------------------------- alphabet jump
+
+/**
+ * Alphabet jump for a long sorted list: a grid of the letters the list
+ * holds, from `cabinAlphaBuckets`. Choosing one calls [onJump] with the
+ * first row for that letter; scroll the list there, usually with
+ * `state.scrollToItem(index)` on the [CabinPagedList]'s state. car-ui-lib
+ * alpha jump parity. Gated by [interaction].
+ */
+@Composable
+fun CabinAlphaJump(
+    buckets: List<CabinAlphaBucket>,
+    onJump: (index: Int) -> Unit,
+    modifier: Modifier = Modifier,
+    interaction: CabinInteraction = CabinInteraction.NavigateSimple,
+    columns: Int = CabinKitDimens.ALPHA_JUMP_COLUMNS,
+) {
+    CabinGrid(itemCount = buckets.size, columns = columns, modifier = modifier) { index ->
+        val bucket = buckets[index]
+        CabinButton(
+            onClick = { onJump(bucket.firstIndex) },
+            interaction = interaction,
+            modifier = Modifier.fillMaxWidth(),
+            style = CabinButtonStyle.Plain,
+            contentPadding = PaddingValues(0.dp),
+        ) {
+            Text(bucket.label, style = CabinTheme.look.type.title)
+        }
+    }
 }
 
 // ---------------------------------------------------------------- grid
