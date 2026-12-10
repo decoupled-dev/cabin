@@ -121,19 +121,19 @@ _RAW = """
 `CabinAudioSettingsPanel`|Media|C|VehicleAdjust|4|||y||Fade, balance, equalizer; per-user persistence.
 `CabinMediaErrorState`|Media|C|NavigateSimple|3|||||Sign-in or error with a resolution action (CDD 3.14).
 `CabinVideoPlayerChrome`|Media|C|ParkedOnly|5|||y||Honors NO_VIDEO.
-`CabinMapContainer`|Navigation chrome|C|Glance|3|||y||Slot with safe insets for bars and cards; map as backdrop with floating, dockable cards (screens track).
+`CabinMapContainer`|Navigation chrome|C|Glance|3|||||Slot with safe insets for bars and cards; map as backdrop with floating, dockable cards (screens track). The host passes the bar insets as `contentPadding`; four corner slots.
 `CabinNextTurnCard`|Navigation chrome|C|Glance|done|||||
 `CabinEtaChip`|Navigation chrome|C|Glance|done|||||
-`CabinLaneGuidance`|Navigation chrome|C|Glance|3|||y||
-`CabinSpeedLimitBadge`|Navigation chrome|C|Glance|3|||y||Visual first; no beep by default.
-`CabinRouteCard`|Navigation chrome|C|NavigateSimple|3|||y||Route options, at most three.
-`CabinTripSummary`|Navigation chrome|C|Glance|3|||y||ETA, distance, arrival charge.
-`CabinPlaceCard`|Navigation chrome|C|NavigateSimple|3|||y||
-`CabinPoiChips`|Navigation chrome|C|FilterOrSort|3|||y||
+`CabinLaneGuidance`|Navigation chrome|C|Glance|3|||||
+`CabinSpeedLimitBadge`|Navigation chrome|C|Glance|3|||||Visual first; no beep by default.
+`CabinRouteCard`|Navigation chrome|C|NavigateSimple|3|||||Route options, at most three.
+`CabinTripSummary`|Navigation chrome|C|Glance|3|||||ETA, distance, arrival charge.
+`CabinPlaceCard`|Navigation chrome|C|NavigateSimple|3|||||
+`CabinPoiChips`|Navigation chrome|C|FilterOrSort|3|||||
 `CabinNavSearch`|Navigation chrome|C|OpenKeyboard|3|||y||Voice is the default path; destination entry is the worst touch task in the studies.
 `CabinWaypointList`|Navigation chrome|C|MediaComplex|4|||y||
 `CabinChargingStopCard`|Navigation chrome|C|Glance|4|||y||Charging stops inside a route.
-`CabinNavWidget`|Navigation chrome|C|NavigateSimple|3|||y||Home card.
+`CabinNavWidget`|Navigation chrome|C|NavigateSimple|3|||||Home card.
 `CabinDialer`|Communications|C|OpenComplexApp|3|||y||Recents, contacts and dial pad tabs.
 `CabinIncomingCallAlert`|Communications|C V|NavigateSimple|2|||||Heads-up form; answer and decline only.
 `CabinInCallCard`|Communications|C|NavigateSimple|3|||y||Mute, keypad, end; call timer chip.

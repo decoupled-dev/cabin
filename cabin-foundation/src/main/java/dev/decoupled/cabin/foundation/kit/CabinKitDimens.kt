@@ -148,6 +148,12 @@ object CabinKitDimens {
     const val AVATAR: Float = 56f
     const val AVATAR_LARGE: Float = 96f
 
+    /** Speed-limit badge edge. */
+    const val SPEED_LIMIT: Float = 64f
+
+    /** Speed-limit ring width; doubled while over the limit. */
+    const val SPEED_LIMIT_RING: Float = 6f
+
     /** Listening indicator box and bar width. */
     const val LISTENING_WIDTH: Float = 96f
     const val LISTENING_HEIGHT: Float = 48f

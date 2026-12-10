@@ -120,4 +120,16 @@
     <string name="cabin_kit_radio_bands">Band</string>
     <string name="cabin_kit_media_now_playing">Now playing</string>
     <string name="cabin_kit_media_source_unavailable">%1$s, not connected</string>
+    <string name="cabin_kit_nav_route_start">Start</string>
+    <string name="cabin_kit_nav_place_go">Go</string>
+    <string name="cabin_kit_nav_place_call">Call</string>
+    <string name="cabin_kit_nav_trip_arrival">Arrival</string>
+    <string name="cabin_kit_nav_trip_remaining">Remaining</string>
+    <string name="cabin_kit_nav_trip_distance">Distance</string>
+    <string name="cabin_kit_nav_trip_charge">Battery at arrival</string>
+    <string name="cabin_kit_nav_speed_limit">Speed limit %1$d %2$s</string>
+    <string name="cabin_kit_nav_speed_limit_exceeded">Speed limit %1$d %2$s, over the limit</string>
+    <string name="cabin_kit_nav_lanes">Recommended lanes: %1$s of %2$d</string>
+    <string name="cabin_kit_nav_where_to">Where to?</string>
+    <string name="cabin_kit_nav_search">Search</string>
 </resources>

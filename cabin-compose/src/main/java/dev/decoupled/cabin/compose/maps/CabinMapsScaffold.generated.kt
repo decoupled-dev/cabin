@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.maps.*
 
 /**
- * Experimental scaffold: Map container.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinMapContainer(
-    state: CabinMapContainerState = CabinMapContainerState(),
-    onAction: (CabinMapContainerAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Map container" },
-        family = "nav",
-        testTag = "cabin_map_container",
-        interaction = CabinMapContainerInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinMapContainerAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Map controls.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -67,29 +44,6 @@ fun CabinMapControls(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinMapControlsAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Route card.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinRouteCard(
-    state: CabinRouteCardState = CabinRouteCardState(),
-    onAction: (CabinRouteCardAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Route card" },
-        family = "nav",
-        testTag = "cabin_route_card",
-        interaction = CabinRouteCardInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinRouteCardAction.Activate) },
         modifier = modifier,
     )
 }
@@ -136,29 +90,6 @@ fun CabinTurnInstruction(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinTurnInstructionAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Lane guidance.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinLaneGuidance(
-    state: CabinLaneGuidanceState = CabinLaneGuidanceState(),
-    onAction: (CabinLaneGuidanceAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Lane guidance" },
-        family = "nav",
-        testTag = "cabin_lane_guidance",
-        interaction = CabinLaneGuidanceInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinLaneGuidanceAction.Activate) },
         modifier = modifier,
     )
 }
@@ -233,29 +164,6 @@ fun CabinNavSearchBar(
 }
 
 /**
- * Experimental scaffold: Place card.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinPlaceCard(
-    state: CabinPlaceCardState = CabinPlaceCardState(),
-    onAction: (CabinPlaceCardAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Place card" },
-        family = "nav",
-        testTag = "cabin_place_card",
-        interaction = CabinPlaceCardInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinPlaceCardAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Favorites / recents.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -274,29 +182,6 @@ fun CabinFavoritesList(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinFavoritesListAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: POI category chips.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinPoiChips(
-    state: CabinPoiChipsState = CabinPoiChipsState(),
-    onAction: (CabinPoiChipsAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "POI category chips" },
-        family = "nav",
-        testTag = "cabin_poi_chips",
-        interaction = CabinPoiChipsInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinPoiChipsAction.Activate) },
         modifier = modifier,
     )
 }
@@ -394,29 +279,6 @@ fun CabinWaypointList(
 }
 
 /**
- * Experimental scaffold: Trip summary.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinTripSummary(
-    state: CabinTripSummaryState = CabinTripSummaryState(),
-    onAction: (CabinTripSummaryAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Trip summary" },
-        family = "nav",
-        testTag = "cabin_trip_summary",
-        interaction = CabinTripSummaryInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinTripSummaryAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Parking availability.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -435,29 +297,6 @@ fun CabinParkingAvailability(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinParkingAvailabilityAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Nav widget.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinNavWidget(
-    state: CabinNavWidgetState = CabinNavWidgetState(),
-    onAction: (CabinNavWidgetAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Nav widget" },
-        family = "nav",
-        testTag = "cabin_nav_widget",
-        interaction = CabinNavWidgetInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinNavWidgetAction.Activate) },
         modifier = modifier,
     )
 }

@@ -241,25 +241,25 @@ trip-charge-planner|TripChargePlanner|ev|Trip charge planner|ParkedOnly|compose|
 v2x-controls|V2xControls|ev|V2L / V2H controls|VehicleAdjust|compose||false|false|compose
 fuel-level|FuelLevel|ev|Fuel level|Glance|compose||true|false|compose
 hybrid-range-breakdown|HybridRangeBreakdown|ev|Hybrid range breakdown|Glance|compose||true|false|compose
-map-container|MapContainer|nav|Map container|Glance|compose||false|false|compose
+map-container|MapContainer|nav|Map container|Glance|compose||false|kit|compose
 map-controls|MapControls|nav|Map controls|NavigateSimple|compose||false|false|compose
-route-card|RouteCard|nav|Route card|Glance|compose||false|false|compose
+route-card|RouteCard|nav|Route card|Glance|compose||false|kit|compose
 eta-panel|EtaPanel|nav|ETA panel|Glance|compose||false|false|compose
 turn-instruction|TurnInstruction|nav|Turn instruction|Glance|compose||false|false|compose
-lane-guidance|LaneGuidance|nav|Lane guidance|Glance|compose||false|false|compose
+lane-guidance|LaneGuidance|nav|Lane guidance|Glance|compose||false|kit|compose
 junction-view|JunctionView|nav|Junction view|Glance|compose||false|false|compose
 speed-limit|NavSpeedLimit|nav|Speed-limit indicator|Glance|compose||false|false|compose
 nav-search-bar|NavSearchBar|nav|Navigation search|OpenKeyboard|compose||false|false|compose
-place-card|PlaceCard|nav|Place card|Glance|compose||false|false|compose
+place-card|PlaceCard|nav|Place card|Glance|compose||false|kit|compose
 favorites-list|FavoritesList|nav|Favorites / recents|NavigateSimple|compose||false|false|compose
-poi-chips|PoiChips|nav|POI category chips|FilterOrSort|compose||false|false|compose
+poi-chips|PoiChips|nav|POI category chips|FilterOrSort|compose||false|kit|compose
 arrival-panel|ArrivalPanel|nav|Arrival panel|Glance|compose||false|false|compose
 route-options|RouteOptions|nav|Route options|OpenComplexApp|compose||false|false|compose
 traffic-indicator|TrafficIndicator|nav|Traffic indicator|Glance|compose||false|false|compose
 waypoint-list|WaypointList|nav|Waypoint list|OpenComplexApp|compose||false|false|compose
-trip-summary|TripSummary|nav|Trip summary|OpenComplexApp|compose||false|false|compose
+trip-summary|TripSummary|nav|Trip summary|OpenComplexApp|compose||false|kit|compose
 parking-availability|ParkingAvailability|nav|Parking availability|Glance|compose||false|false|compose
-nav-widget|NavWidget|nav|Nav widget|Glance|compose||false|false|compose
+nav-widget|NavWidget|nav|Nav widget|Glance|compose||false|kit|compose
 dialer|Dialer|comms|Dialer|OpenKeyboard|compose||false|false|compose
 in-call-screen|InCallScreen|comms|In-call screen|NavigateSimple|compose||false|false|compose
 incoming-call-hud|IncomingCallHud|comms|Incoming-call HUD|Glance|compose||false|false|compose

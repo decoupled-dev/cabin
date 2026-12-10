@@ -199,19 +199,19 @@ Cabin does not render maps. It provides the chrome around a map surface.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinMapContainer` | C | Glance | Scaffold | 3 | Slot with safe insets for bars and cards; map as backdrop with floating, dockable cards (screens track). |
+| `CabinMapContainer` | C | Glance | Kit | 3 | Slot with safe insets for bars and cards; map as backdrop with floating, dockable cards (screens track). The host passes the bar insets as `contentPadding`; four corner slots. |
 | `CabinNextTurnCard` | C | Glance | Kit | done | |
 | `CabinEtaChip` | C | Glance | Kit | done | |
-| `CabinLaneGuidance` | C | Glance | Scaffold | 3 | |
-| `CabinSpeedLimitBadge` | C | Glance | Scaffold | 3 | Visual first; no beep by default. |
-| `CabinRouteCard` | C | NavigateSimple | Scaffold | 3 | Route options, at most three. |
-| `CabinTripSummary` | C | Glance | Scaffold | 3 | ETA, distance, arrival charge. |
-| `CabinPlaceCard` | C | NavigateSimple | Scaffold | 3 | |
-| `CabinPoiChips` | C | FilterOrSort | Scaffold | 3 | |
+| `CabinLaneGuidance` | C | Glance | Kit | 3 | |
+| `CabinSpeedLimitBadge` | C | Glance | Kit | 3 | Visual first; no beep by default. |
+| `CabinRouteCard` | C | NavigateSimple | Kit | 3 | Route options, at most three. |
+| `CabinTripSummary` | C | Glance | Kit | 3 | ETA, distance, arrival charge. |
+| `CabinPlaceCard` | C | NavigateSimple | Kit | 3 | |
+| `CabinPoiChips` | C | FilterOrSort | Kit | 3 | |
 | `CabinNavSearch` | C | OpenKeyboard | Scaffold | 3 | Voice is the default path; destination entry is the worst touch task in the studies. |
 | `CabinWaypointList` | C | MediaComplex | Scaffold | 4 | |
 | `CabinChargingStopCard` | C | Glance | Scaffold | 4 | Charging stops inside a route. |
-| `CabinNavWidget` | C | NavigateSimple | Scaffold | 3 | Home card. |
+| `CabinNavWidget` | C | NavigateSimple | Kit | 3 | Home card. |
 
 ### Communications
 

@@ -10168,6 +10168,8 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field SELECTION_MARK_STROKE F
 	public static final field SHEET_HEIGHT F
 	public static final field SHEET_WIDTH F
+	public static final field SPEED_LIMIT F
+	public static final field SPEED_LIMIT_RING F
 	public static final field STATE_ICON F
 	public static final field STATE_MAX_WIDTH F
 	public static final field STATUS_PILL F
@@ -10229,6 +10231,29 @@ public final class dev/decoupled/cabin/foundation/kit/CabinTextLimitKt {
 	public static final fun cabinLimitText (Ljava/lang/CharSequence;Ljava/lang/Integer;)Ljava/lang/CharSequence;
 }
 
+public final class dev/decoupled/cabin/foundation/maps/CabinLane {
+	public fun <init> (Ljava/util/Set;Z)V
+	public synthetic fun <init> (Ljava/util/Set;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/util/Set;Z)Ldev/decoupled/cabin/foundation/maps/CabinLane;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinLane;Ljava/util/Set;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinLane;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirections ()Ljava/util/Set;
+	public final fun getRecommended ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinLaneDirection : java/lang/Enum {
+	public static final field Left Ldev/decoupled/cabin/foundation/maps/CabinLaneDirection;
+	public static final field Right Ldev/decoupled/cabin/foundation/maps/CabinLaneDirection;
+	public static final field Straight Ldev/decoupled/cabin/foundation/maps/CabinLaneDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinLaneDirection;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/maps/CabinLaneDirection;
+}
+
 public final class dev/decoupled/cabin/foundation/maps/CabinManeuver : java/lang/Enum {
 	public static final field Arrive Ldev/decoupled/cabin/foundation/maps/CabinManeuver;
 	public static final field Straight Ldev/decoupled/cabin/foundation/maps/CabinManeuver;
@@ -10237,6 +10262,10 @@ public final class dev/decoupled/cabin/foundation/maps/CabinManeuver : java/lang
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinManeuver;
 	public static fun values ()[Ldev/decoupled/cabin/foundation/maps/CabinManeuver;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinNavModelsKt {
+	public static final field CabinMaxRouteOptions I
 }
 
 public final class dev/decoupled/cabin/foundation/maps/CabinNextTurnState {
@@ -10255,6 +10284,147 @@ public final class dev/decoupled/cabin/foundation/maps/CabinNextTurnState {
 	public final fun getInstruction ()Ljava/lang/String;
 	public final fun getManeuver ()Ldev/decoupled/cabin/foundation/maps/CabinManeuver;
 	public final fun getTripText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinPlace {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinPlace;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinPlace;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinPlace;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getDistanceText ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPhone ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/maps/CabinPlaceAction {
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinPlaceAction$Call : dev/decoupled/cabin/foundation/maps/CabinPlaceAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinPlaceAction$Call;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinPlaceAction$Call;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinPlaceAction$Call;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinPlaceAction$Navigate : dev/decoupled/cabin/foundation/maps/CabinPlaceAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinPlaceAction$Navigate;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinPlaceAction$Navigate;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinPlaceAction$Navigate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinPoiCategory {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinPoiCategory;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinPoiCategory;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinPoiCategory;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/maps/CabinRouteAction {
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinRouteAction$Select : dev/decoupled/cabin/foundation/maps/CabinRouteAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinRouteAction$Select;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinRouteAction$Select;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinRouteAction$Select;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinRouteAction$Start : dev/decoupled/cabin/foundation/maps/CabinRouteAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/maps/CabinRouteAction$Start;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinRouteOption {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinRouteOption;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinRouteOption;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinRouteOption;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDistanceText ()Ljava/lang/String;
+	public final fun getDurationText ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinSpeedLimit {
+	public fun <init> (ILjava/lang/String;Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;Z)V
+	public synthetic fun <init> (ILjava/lang/String;Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;
+	public final fun component4 ()Z
+	public final fun copy (ILjava/lang/String;Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;Z)Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimit;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimit;ILjava/lang/String;Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimit;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExceeded ()Z
+	public final fun getStyle ()Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;
+	public final fun getUnitLabel ()Ljava/lang/String;
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle : java/lang/Enum {
+	public static final field Rectangle Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;
+	public static final field Ring Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/maps/CabinSpeedLimitStyle;
+}
+
+public final class dev/decoupled/cabin/foundation/maps/CabinTripSummaryState {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/maps/CabinTripSummaryState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/maps/CabinTripSummaryState;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/maps/CabinTripSummaryState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArrivalChargeText ()Ljava/lang/String;
+	public final fun getArrivalText ()Ljava/lang/String;
+	public final fun getDistanceText ()Ljava/lang/String;
+	public final fun getRemainingText ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

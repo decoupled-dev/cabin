@@ -154,19 +154,12 @@ import dev.decoupled.cabin.compose.maps.CabinArrivalPanel
 import dev.decoupled.cabin.compose.maps.CabinEtaPanel
 import dev.decoupled.cabin.compose.maps.CabinFavoritesList
 import dev.decoupled.cabin.compose.maps.CabinJunctionView
-import dev.decoupled.cabin.compose.maps.CabinLaneGuidance
-import dev.decoupled.cabin.compose.maps.CabinMapContainer
 import dev.decoupled.cabin.compose.maps.CabinMapControls
 import dev.decoupled.cabin.compose.maps.CabinNavSearchBar
 import dev.decoupled.cabin.compose.maps.CabinNavSpeedLimit
-import dev.decoupled.cabin.compose.maps.CabinNavWidget
 import dev.decoupled.cabin.compose.maps.CabinParkingAvailability
-import dev.decoupled.cabin.compose.maps.CabinPlaceCard
-import dev.decoupled.cabin.compose.maps.CabinPoiChips
-import dev.decoupled.cabin.compose.maps.CabinRouteCard
 import dev.decoupled.cabin.compose.maps.CabinRouteOptions
 import dev.decoupled.cabin.compose.maps.CabinTrafficIndicator
-import dev.decoupled.cabin.compose.maps.CabinTripSummary
 import dev.decoupled.cabin.compose.maps.CabinTurnInstruction
 import dev.decoupled.cabin.compose.maps.CabinWaypointList
 import dev.decoupled.cabin.compose.media.CabinAlbumArt
@@ -439,19 +432,12 @@ import dev.decoupled.cabin.foundation.components.maps.CabinArrivalPanelState
 import dev.decoupled.cabin.foundation.components.maps.CabinEtaPanelState
 import dev.decoupled.cabin.foundation.components.maps.CabinFavoritesListState
 import dev.decoupled.cabin.foundation.components.maps.CabinJunctionViewState
-import dev.decoupled.cabin.foundation.components.maps.CabinLaneGuidanceState
-import dev.decoupled.cabin.foundation.components.maps.CabinMapContainerState
 import dev.decoupled.cabin.foundation.components.maps.CabinMapControlsState
 import dev.decoupled.cabin.foundation.components.maps.CabinNavSearchBarState
 import dev.decoupled.cabin.foundation.components.maps.CabinNavSpeedLimitState
-import dev.decoupled.cabin.foundation.components.maps.CabinNavWidgetState
 import dev.decoupled.cabin.foundation.components.maps.CabinParkingAvailabilityState
-import dev.decoupled.cabin.foundation.components.maps.CabinPlaceCardState
-import dev.decoupled.cabin.foundation.components.maps.CabinPoiChipsState
-import dev.decoupled.cabin.foundation.components.maps.CabinRouteCardState
 import dev.decoupled.cabin.foundation.components.maps.CabinRouteOptionsState
 import dev.decoupled.cabin.foundation.components.maps.CabinTrafficIndicatorState
-import dev.decoupled.cabin.foundation.components.maps.CabinTripSummaryState
 import dev.decoupled.cabin.foundation.components.maps.CabinTurnInstructionState
 import dev.decoupled.cabin.foundation.components.maps.CabinWaypointListState
 import dev.decoupled.cabin.foundation.components.media.CabinAlbumArtState
@@ -769,25 +755,18 @@ fun CatalogComponentDemo(
         "v2x-controls" -> CabinV2xControls(state = CabinV2xControlsState(variant = variant.ifBlank { CabinV2xControlsState().variant }, ui = ui), modifier = modifier)
         "fuel-level" -> CabinFuelLevel(state = CabinFuelLevelState(variant = variant.ifBlank { CabinFuelLevelState().variant }, ui = ui), modifier = modifier)
         "hybrid-range-breakdown" -> CabinHybridRangeBreakdown(state = CabinHybridRangeBreakdownState(variant = variant.ifBlank { CabinHybridRangeBreakdownState().variant }, ui = ui), modifier = modifier)
-        "map-container" -> CabinMapContainer(state = CabinMapContainerState(variant = variant.ifBlank { CabinMapContainerState().variant }, ui = ui), modifier = modifier)
         "map-controls" -> CabinMapControls(state = CabinMapControlsState(variant = variant.ifBlank { CabinMapControlsState().variant }, ui = ui), modifier = modifier)
-        "route-card" -> CabinRouteCard(state = CabinRouteCardState(variant = variant.ifBlank { CabinRouteCardState().variant }, ui = ui), modifier = modifier)
         "eta-panel" -> CabinEtaPanel(state = CabinEtaPanelState(variant = variant.ifBlank { CabinEtaPanelState().variant }, ui = ui), modifier = modifier)
         "turn-instruction" -> CabinTurnInstruction(state = CabinTurnInstructionState(variant = variant.ifBlank { CabinTurnInstructionState().variant }, ui = ui), modifier = modifier)
-        "lane-guidance" -> CabinLaneGuidance(state = CabinLaneGuidanceState(variant = variant.ifBlank { CabinLaneGuidanceState().variant }, ui = ui), modifier = modifier)
         "junction-view" -> CabinJunctionView(state = CabinJunctionViewState(variant = variant.ifBlank { CabinJunctionViewState().variant }, ui = ui), modifier = modifier)
         "speed-limit" -> CabinNavSpeedLimit(state = CabinNavSpeedLimitState(variant = variant.ifBlank { CabinNavSpeedLimitState().variant }, ui = ui), modifier = modifier)
         "nav-search-bar" -> CabinNavSearchBar(state = CabinNavSearchBarState(variant = variant.ifBlank { CabinNavSearchBarState().variant }, ui = ui), modifier = modifier)
-        "place-card" -> CabinPlaceCard(state = CabinPlaceCardState(variant = variant.ifBlank { CabinPlaceCardState().variant }, ui = ui), modifier = modifier)
         "favorites-list" -> CabinFavoritesList(state = CabinFavoritesListState(variant = variant.ifBlank { CabinFavoritesListState().variant }, ui = ui), modifier = modifier)
-        "poi-chips" -> CabinPoiChips(state = CabinPoiChipsState(variant = variant.ifBlank { CabinPoiChipsState().variant }, ui = ui), modifier = modifier)
         "arrival-panel" -> CabinArrivalPanel(state = CabinArrivalPanelState(variant = variant.ifBlank { CabinArrivalPanelState().variant }, ui = ui), modifier = modifier)
         "route-options" -> CabinRouteOptions(state = CabinRouteOptionsState(variant = variant.ifBlank { CabinRouteOptionsState().variant }, ui = ui), modifier = modifier)
         "traffic-indicator" -> CabinTrafficIndicator(state = CabinTrafficIndicatorState(variant = variant.ifBlank { CabinTrafficIndicatorState().variant }, ui = ui), modifier = modifier)
         "waypoint-list" -> CabinWaypointList(state = CabinWaypointListState(variant = variant.ifBlank { CabinWaypointListState().variant }, ui = ui), modifier = modifier)
-        "trip-summary" -> CabinTripSummary(state = CabinTripSummaryState(variant = variant.ifBlank { CabinTripSummaryState().variant }, ui = ui), modifier = modifier)
         "parking-availability" -> CabinParkingAvailability(state = CabinParkingAvailabilityState(variant = variant.ifBlank { CabinParkingAvailabilityState().variant }, ui = ui), modifier = modifier)
-        "nav-widget" -> CabinNavWidget(state = CabinNavWidgetState(variant = variant.ifBlank { CabinNavWidgetState().variant }, ui = ui), modifier = modifier)
         "dialer" -> CabinDialer(state = CabinDialerState(variant = variant.ifBlank { CabinDialerState().variant }, ui = ui), modifier = modifier)
         "in-call-screen" -> CabinInCallScreen(state = CabinInCallScreenState(variant = variant.ifBlank { CabinInCallScreenState().variant }, ui = ui), modifier = modifier)
         "incoming-call-hud" -> CabinIncomingCallHud(state = CabinIncomingCallHudState(variant = variant.ifBlank { CabinIncomingCallHudState().variant }, ui = ui), modifier = modifier)

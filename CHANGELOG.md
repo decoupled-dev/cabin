@@ -11,6 +11,18 @@ Experimental APIs.
 
 ### Added
 
+- Navigation chrome (Compose): `CabinMapContainer` (OEM map backdrop and
+  four corner slots inside the bars' insets), `CabinLaneGuidance`,
+  `CabinSpeedLimitBadge` (ring or rectangle sign; over the limit is
+  visual only), `CabinRouteCard` (three options at most, then Start),
+  `CabinTripSummary`, `CabinPlaceCard` (Go, and Call with a phone
+  number), `CabinPoiChips` and `CabinNavWidget` (next turn during
+  guidance, otherwise "Where to?" with two saved places). Foundation
+  `maps` models carry provider-formatted strings; Cabin never computes
+  routes. Replaces the generated `CabinMapContainer`, `CabinRouteCard`,
+  `CabinLaneGuidance`, `CabinPlaceCard`, `CabinPoiChips`,
+  `CabinTripSummary` and `CabinNavWidget` scaffolds.
+
 - Media library pieces: `CabinQueueList` (current item marked, capped
   under `LIMIT_CONTENT`), `CabinSourceSwitcher` with a Views twin
   `CabinSourceSwitcherView` (unavailable sources greyed), `CabinRadioCard`
