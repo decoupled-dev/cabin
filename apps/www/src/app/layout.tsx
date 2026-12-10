@@ -88,6 +88,7 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: { card: "summary", title: TITLE },
+  verification: { other: { "msvalidate.01": "716A66458028747222512A52C4B34D75" } },
 };
 
 /* Applies the stored scheme before first paint, so night visitors don't see a day flash. */
