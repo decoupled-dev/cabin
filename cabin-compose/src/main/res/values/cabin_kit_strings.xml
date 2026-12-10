@@ -194,4 +194,5 @@
     <string name="cabin_kit_widget_edit_available">Add widgets</string>
     <string name="cabin_kit_widget_edit_done">Done</string>
     <string name="cabin_kit_widget_edit_parked">Edit widgets when parked</string>
+    <string name="cabin_kit_media_browse_empty">Nothing here yet</string>
 </resources>

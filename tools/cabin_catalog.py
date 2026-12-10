@@ -113,7 +113,7 @@ _RAW = """
 `CabinMediaTransport`|Media|C|MediaTransport|3|||||Add custom-action slots (replaces RatingLike, PodcastControls, ShuffleRepeat).
 `CabinMediaProgress`|Media|C|MediaTransport|done|||||Seek is tap-to-set while moving.
 `CabinTrackInfo` and `CabinArtwork`|Media|C|Glance|done|||||
-`CabinMediaBrowse`|Media|C|MediaComplex|3|CabinMediaBrowseEntry|||entry only|Browse tree honoring browsable and playable content-style hints.
+`CabinMediaBrowse`|Media|C|MediaComplex|3|CabinMediaBrowseEntry||||Browse tree honoring browsable and playable content-style hints (`CabinContentStyle`). Folders are MediaComplex; playing is MediaTransport.
 `CabinQueueList`|Media|C|MediaComplex|3|||||Current item marked "Now playing"; LIMIT_CONTENT caps the rows.
 `CabinSourceSwitcher`|Media|C V|NavigateSimple|3|||||Unavailable sources stay listed, greyed. Views: `CabinSourceSwitcherView`.
 `CabinRadioCard`|Media|C|MediaTransport|3|||||Tuner, band, metadata; seek and presets stay usable while driving.

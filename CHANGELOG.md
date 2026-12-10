@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- `CabinMediaBrowse`: one level of a media browse tree; folders and
+  playable items follow the app's content-style hints (`CabinContentStyle`
+  list or grid), back through the path, loading and empty states, and a
+  hint while the engine holds browsing. Foundation `CabinMediaItem`,
+  `CabinMediaBrowseState` and `CabinMediaBrowseAction`.
+
 - Launcher widgets: `CabinWidgetHost` (cards on a column grid, spans,
   unavailable notice), `CabinWidgetPicker` and `CabinWidgetEditMode`
   (remove, move earlier, add, done; `ParkedOnly`, held with a hint while

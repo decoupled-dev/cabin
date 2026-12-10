@@ -762,6 +762,10 @@ public final class dev/decoupled/cabin/compose/kit/CabinListLayoutKitKt {
 	public static final fun CabinPagedList (ILandroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinMediaBrowseKitKt {
+	public static final fun CabinMediaBrowse (Ldev/decoupled/cabin/foundation/media/CabinMediaBrowseState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ILkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinMediaKitKt {
 	public static final fun CabinArtworkPlaceholder (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinMediaBrowseEntry (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V

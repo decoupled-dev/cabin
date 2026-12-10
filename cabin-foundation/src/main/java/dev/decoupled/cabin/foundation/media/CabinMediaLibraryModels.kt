@@ -94,3 +94,45 @@ sealed interface CabinRadioAction {
 
 /** Most presets one row shows; more belong in a station list. */
 const val CabinRadioMaxPresets: Int = 6
+
+/**
+ * How a media app asks for its items to be shown: the content-style hints
+ * (`CONTENT_STYLE_BROWSABLE_HINT`, `CONTENT_STYLE_PLAYABLE_HINT`).
+ */
+enum class CabinContentStyle { List, Grid }
+
+/** One item in a media browse level: a folder, a playable item, or both. */
+data class CabinMediaItem(
+    val id: String,
+    val title: String,
+    val subtitle: String? = null,
+    val browsable: Boolean = false,
+    val playable: Boolean = true,
+)
+
+/**
+ * One level of a media app's browse tree.
+ *
+ * @param path titles from the root to this level; empty at the root
+ * @param browsableStyle how folders show, from the app's hint
+ * @param playableStyle how playable items show, from the app's hint
+ */
+data class CabinMediaBrowseState(
+    val path: List<String>,
+    val items: List<CabinMediaItem>,
+    val browsableStyle: CabinContentStyle = CabinContentStyle.List,
+    val playableStyle: CabinContentStyle = CabinContentStyle.List,
+    val loading: Boolean = false,
+)
+
+/** What the driver did while browsing. */
+sealed interface CabinMediaBrowseAction {
+    /** Open a folder. */
+    data class Open(val id: String) : CabinMediaBrowseAction
+
+    /** Play an item. */
+    data class Play(val id: String) : CabinMediaBrowseAction
+
+    /** Up one level. */
+    data object Back : CabinMediaBrowseAction
+}

@@ -184,7 +184,7 @@ between the system bars; missing steering-wheel track skip drew criticism.
 | `CabinMediaTransport` | C | MediaTransport | Kit | 3 | Add custom-action slots (replaces RatingLike, PodcastControls, ShuffleRepeat). |
 | `CabinMediaProgress` | C | MediaTransport | Kit | done | Seek is tap-to-set while moving. |
 | `CabinTrackInfo` and `CabinArtwork` | C | Glance | Kit | done | |
-| `CabinMediaBrowse` | C | MediaComplex | Kit (entry only) | 3 | Browse tree honoring browsable and playable content-style hints. |
+| `CabinMediaBrowse` | C | MediaComplex | Kit | 3 | Browse tree honoring browsable and playable content-style hints (`CabinContentStyle`). Folders are MediaComplex; playing is MediaTransport. |
 | `CabinQueueList` | C | MediaComplex | Kit | 3 | Current item marked "Now playing"; LIMIT_CONTENT caps the rows. |
 | `CabinSourceSwitcher` | C V | NavigateSimple | Kit | 3 | Unavailable sources stay listed, greyed. Views: `CabinSourceSwitcherView`. |
 | `CabinRadioCard` | C | MediaTransport | Kit | 3 | Tuner, band, metadata; seek and presets stay usable while driving. |

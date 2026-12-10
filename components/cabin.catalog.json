@@ -1244,7 +1244,7 @@
       "phase": "3",
       "compose": "Kit",
       "views": null,
-      "partial": "entry only"
+      "partial": null
     },
     {
       "label": "CabinQueueList",
