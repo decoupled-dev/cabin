@@ -10106,3 +10106,101 @@ public final class dev/decoupled/cabin/foundation/media/CabinMediaNowPlayingStat
 	public final fun empty ()Ldev/decoupled/cabin/foundation/media/CabinMediaNowPlayingState;
 }
 
+public final class dev/decoupled/cabin/foundation/notification/CabinNotification {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Z)Ldev/decoupled/cabin/foundation/notification/CabinNotification;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/notification/CabinNotification;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/notification/CabinNotification;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAppName ()Ljava/lang/String;
+	public final fun getButtons ()Ljava/util/List;
+	public final fun getDismissible ()Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isMessage ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/notification/CabinNotificationAction {
+}
+
+public final class dev/decoupled/cabin/foundation/notification/CabinNotificationAction$Button : dev/decoupled/cabin/foundation/notification/CabinNotificationAction {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$Button;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$Button;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$Button;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getButtonId ()Ljava/lang/String;
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/notification/CabinNotificationAction$ClearAll : dev/decoupled/cabin/foundation/notification/CabinNotificationAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$ClearAll;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/notification/CabinNotificationAction$Dismiss : dev/decoupled/cabin/foundation/notification/CabinNotificationAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$Dismiss;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$Dismiss;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$Dismiss;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/notification/CabinNotificationAction$Open : dev/decoupled/cabin/foundation/notification/CabinNotificationAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$Open;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$Open;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/notification/CabinNotificationAction$Open;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/notification/CabinNotificationButton {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;)Ldev/decoupled/cabin/foundation/notification/CabinNotificationButton;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/notification/CabinNotificationButton;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/notification/CabinNotificationButton;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKind ()Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind : java/lang/Enum {
+	public static final field Default Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;
+	public static final field Mute Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;
+	public static final field Play Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/notification/CabinNotificationButtonKind;
+}
+
+public final class dev/decoupled/cabin/foundation/notification/CabinNotificationModelsKt {
+	public static final field CabinHeadsUpMaxButtons I
+}
+

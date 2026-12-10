@@ -239,9 +239,7 @@ import dev.decoupled.cabin.compose.systemui.CabinBrightnessUi
 import dev.decoupled.cabin.compose.systemui.CabinCleanModeOverlay
 import dev.decoupled.cabin.compose.systemui.CabinDisplayModeSwitcher
 import dev.decoupled.cabin.compose.systemui.CabinEcallUi
-import dev.decoupled.cabin.compose.systemui.CabinHeadsUpNotification
 import dev.decoupled.cabin.compose.systemui.CabinImmersiveIndicator
-import dev.decoupled.cabin.compose.systemui.CabinNotificationCenter
 import dev.decoupled.cabin.compose.systemui.CabinPrivacyIndicators
 import dev.decoupled.cabin.compose.systemui.CabinQuickSettings
 import dev.decoupled.cabin.compose.systemui.CabinShutdownUi
@@ -533,9 +531,7 @@ import dev.decoupled.cabin.foundation.components.systemui.CabinBrightnessUiState
 import dev.decoupled.cabin.foundation.components.systemui.CabinCleanModeOverlayState
 import dev.decoupled.cabin.foundation.components.systemui.CabinDisplayModeSwitcherState
 import dev.decoupled.cabin.foundation.components.systemui.CabinEcallUiState
-import dev.decoupled.cabin.foundation.components.systemui.CabinHeadsUpNotificationState
 import dev.decoupled.cabin.foundation.components.systemui.CabinImmersiveIndicatorState
-import dev.decoupled.cabin.foundation.components.systemui.CabinNotificationCenterState
 import dev.decoupled.cabin.foundation.components.systemui.CabinPrivacyIndicatorsState
 import dev.decoupled.cabin.foundation.components.systemui.CabinQuickSettingsState
 import dev.decoupled.cabin.foundation.components.systemui.CabinShutdownUiState
@@ -847,8 +843,6 @@ fun CatalogComponentDemo(
         "welcome-screen" -> CabinWelcomeScreen(state = CabinWelcomeScreenState(variant = variant.ifBlank { CabinWelcomeScreenState().variant }, ui = ui), modifier = modifier)
         "wallpaper-picker" -> CabinWallpaperPicker(state = CabinWallpaperPickerState(variant = variant.ifBlank { CabinWallpaperPickerState().variant }, ui = ui), modifier = modifier)
         "quick-settings" -> CabinQuickSettings(state = CabinQuickSettingsState(variant = variant.ifBlank { CabinQuickSettingsState().variant }, ui = ui), modifier = modifier)
-        "notification-center" -> CabinNotificationCenter(state = CabinNotificationCenterState(variant = variant.ifBlank { CabinNotificationCenterState().variant }, ui = ui), modifier = modifier)
-        "heads-up-notification" -> CabinHeadsUpNotification(state = CabinHeadsUpNotificationState(variant = variant.ifBlank { CabinHeadsUpNotificationState().variant }, ui = ui), modifier = modifier)
         "volume-ui" -> CabinVolumeUi(state = CabinVolumeUiState(variant = variant.ifBlank { CabinVolumeUiState().variant }, ui = ui), modifier = modifier)
         "brightness-ui" -> CabinBrightnessUi(state = CabinBrightnessUiState(variant = variant.ifBlank { CabinBrightnessUiState().variant }, ui = ui), modifier = modifier)
         "clean-mode-overlay" -> CabinCleanModeOverlay(state = CabinCleanModeOverlayState(variant = variant.ifBlank { CabinCleanModeOverlayState().variant }, ui = ui), modifier = modifier)

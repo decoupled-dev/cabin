@@ -282,8 +282,8 @@ Planning status lives in [the component plan](../plan/components.md).
 | `welcome-screen` | launcher | scaffold | — | Glance | compose |  |
 | `wallpaper-picker` | launcher | scaffold | — | ParkedOnly | compose |  |
 | `quick-settings` | systemui | scaffold | scaffold | StatusDeepLinkSettings | compose |  |
-| `notification-center` | systemui | scaffold | — | OpenComplexApp | compose |  |
-| `heads-up-notification` | systemui | scaffold | — | Glance | compose |  |
+| `notification-center` | systemui | kit | — | OpenComplexApp | compose |  |
+| `heads-up-notification` | systemui | kit | — | Glance | compose |  |
 | `volume-ui` | systemui | scaffold | — | MediaTransport | compose |  |
 | `brightness-ui` | systemui | scaffold | — | NavigateSimple | compose |  |
 | `clean-mode-overlay` | systemui | scaffold | — | NavigateSimple | compose |  |

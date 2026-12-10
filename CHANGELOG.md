@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- Notifications on both stacks: `CabinNotificationCard`,
+  `CabinHeadsUpNotification` (two buttons at most) and
+  `CabinNotificationCenter` (clear all, `LIMIT_CONTENT`, empty state), with
+  Views twins. Message text follows `allowsMessageText`; play and mute
+  buttons get icons (CDD 3.8.3). Foundation models `CabinNotification`,
+  `CabinNotificationButton` and `CabinNotificationAction`. Replaces the
+  generated `CabinNotificationCenter` and `CabinHeadsUpNotification`
+  scaffolds; their generated foundation models stay.
+
 - Call and message alerts on both stacks: `CabinIncomingCallAlert`,
   `CabinMinimizedCall` (panel-hostable, call time, mute, end) and
   `CabinMessageAlert` (read aloud and reply by voice, two actions at most),

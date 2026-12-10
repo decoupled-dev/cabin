@@ -296,8 +296,8 @@ screensaver|Screensaver|launcher|Screensaver / idle|Glance|compose||false|false|
 welcome-screen|WelcomeScreen|launcher|Welcome screen|Glance|compose||false|false|compose
 wallpaper-picker|WallpaperPicker|launcher|Wallpaper picker|ParkedOnly|compose||false|false|compose
 quick-settings|QuickSettings|systemui|Quick settings|StatusDeepLinkSettings|compose,views||false|false|compose
-notification-center|NotificationCenter|systemui|Notification center|OpenComplexApp|compose||false|false|compose
-heads-up-notification|HeadsUpNotification|systemui|Heads-up notification|Glance|compose||false|false|compose
+notification-center|NotificationCenter|systemui|Notification center|OpenComplexApp|compose||false|kit|compose
+heads-up-notification|HeadsUpNotification|systemui|Heads-up notification|Glance|compose||false|kit|compose
 volume-ui|VolumeUi|systemui|Volume UI|MediaTransport|compose||false|false|compose
 brightness-ui|BrightnessUi|systemui|Brightness UI|NavigateSimple|compose||false|false|compose
 clean-mode-overlay|CleanModeOverlay|systemui|Clean-mode overlay|NavigateSimple|compose||false|false|compose

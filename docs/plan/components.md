@@ -378,9 +378,9 @@ disabled).
 | `CabinStatusBar` | V C | StatusDeepLink | Spec | done | |
 | `CabinStatusIcons` | V C | Glance | Spec (some icons) | 2 | Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi. |
 | `CabinPrivacyChip` | V C | StatusDeepLinkInformational | Scaffold | 2 | Microphone and camera. |
-| `CabinHeadsUpNotification` | V C | NavigateSimple | Scaffold | 2 | Two actions at most. |
-| `CabinNotificationCenter` | V C | NavigateSimple | Scaffold | 2 | |
-| `CabinNotificationCard` | V C | NavigateSimple | New | 2 | Play and mute actions for car-extended notifications (CDD 3.8.3). |
+| `CabinHeadsUpNotification` | V C | NavigateSimple | Kit | 2 | Two actions at most. |
+| `CabinNotificationCenter` | V C | NavigateSimple | Kit | 2 | |
+| `CabinNotificationCard` | V C | NavigateSimple | Kit | 2 | Play and mute actions for car-extended notifications (CDD 3.8.3). |
 | `CabinQuickControls` | V C | per row | Scaffold | 2 | Quick control rows in the style of car-qc-lib. |
 | `CabinVolumeDialog` | V C | MediaTransport | Scaffold | 2 | One row per volume group. |
 | `CabinBrightnessControl` | V C | VehicleQuick | Scaffold | 2 | |

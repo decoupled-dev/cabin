@@ -49,52 +49,6 @@ fun CabinQuickSettings(
 }
 
 /**
- * Experimental scaffold: Notification center.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinNotificationCenter(
-    state: CabinNotificationCenterState = CabinNotificationCenterState(),
-    onAction: (CabinNotificationCenterAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Notification center" },
-        family = "systemui",
-        testTag = "cabin_notification_center",
-        interaction = CabinNotificationCenterInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinNotificationCenterAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Heads-up notification.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinHeadsUpNotification(
-    state: CabinHeadsUpNotificationState = CabinHeadsUpNotificationState(),
-    onAction: (CabinHeadsUpNotificationAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Heads-up notification" },
-        family = "systemui",
-        testTag = "cabin_heads_up_notification",
-        interaction = CabinHeadsUpNotificationInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinHeadsUpNotificationAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Volume UI.
  * Restriction-aware; token-driven host. Not a production visual.
  */

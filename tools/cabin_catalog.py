@@ -219,8 +219,8 @@ System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home,
 `CabinStatusBar`|System chrome|V C|StatusDeepLink|done||CabinStatusRow|||
 `CabinStatusIcons`|System chrome|V C|Glance|2|CabinStatusBar|||some icons|Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi.
 `CabinPrivacyChip`|System chrome|V C|StatusDeepLinkInformational|2|||y||Microphone and camera.
-`CabinHeadsUpNotification`|System chrome|V C|NavigateSimple|2|||y||Two actions at most.
-`CabinNotificationCenter`|System chrome|V C|NavigateSimple|2|||y||
+`CabinHeadsUpNotification`|System chrome|V C|NavigateSimple|2|||||Two actions at most.
+`CabinNotificationCenter`|System chrome|V C|NavigateSimple|2|||||
 `CabinNotificationCard`|System chrome|V C|NavigateSimple|2|||||Play and mute actions for car-extended notifications (CDD 3.8.3).
 `CabinQuickControls`|System chrome|V C|per row|2|||y||Quick control rows in the style of car-qc-lib.
 `CabinVolumeDialog`|System chrome|V C|MediaTransport|2|||y||One row per volume group.

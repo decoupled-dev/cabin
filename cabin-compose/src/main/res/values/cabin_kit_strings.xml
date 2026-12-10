@@ -83,4 +83,8 @@
     <string name="cabin_kit_message_read_aloud">Read aloud</string>
     <string name="cabin_kit_message_reply">Reply</string>
     <string name="cabin_kit_message_dismiss">Dismiss</string>
+    <string name="cabin_kit_notification_dismiss">Dismiss notification</string>
+    <string name="cabin_kit_notification_center">Notifications</string>
+    <string name="cabin_kit_notification_clear_all">Clear all</string>
+    <string name="cabin_kit_notification_empty">No notifications</string>
 </resources>

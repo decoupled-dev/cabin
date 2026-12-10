@@ -635,6 +635,13 @@ public final class dev/decoupled/cabin/views/kit/CabinGridView : android/widget/
 	public final fun bind (IILkotlin/jvm/functions/Function1;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinHeadsUpNotificationView : dev/decoupled/cabin/views/kit/CabinNotificationCardView {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinHoldToConfirmButtonView : android/widget/TextView {
 	public static final field FrameMillis J
 	public fun <init> (Landroid/content/Context;)V
@@ -962,6 +969,28 @@ public final class dev/decoupled/cabin/views/kit/CabinMultiSelectListPreferenceV
 	public final fun bind (Ljava/lang/CharSequence;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;I)V
 	public final fun bind (Ljava/lang/CharSequence;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;ILjava/lang/CharSequence;)V
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinMultiSelectListPreferenceView;Ljava/lang/CharSequence;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;ILjava/lang/CharSequence;ILjava/lang/Object;)V
+}
+
+public class dev/decoupled/cabin/views/kit/CabinNotificationCardView : android/widget/FrameLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/notification/CabinNotification;Lkotlin/jvm/functions/Function1;)V
+	public final fun getMaxButtons ()I
+	protected fun onAttachedToWindow ()V
+	protected fun onDetachedFromWindow ()V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+	public final fun setMaxButtons (I)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinNotificationCenterView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinNumericKeypadView : dev/decoupled/cabin/views/kit/KeyGridView {
