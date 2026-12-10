@@ -352,4 +352,9 @@
     <string name="cabin_kit_air_poor">Poor</string>
     <string name="cabin_kit_air_pm25">PM2.5 %1$s</string>
     <string name="cabin_kit_air_recirculate">Recirculate</string>
+    <string name="cabin_kit_assistant_close">Close assistant</string>
+    <string name="cabin_kit_voice_you_can_say">You can say</string>
+    <string name="cabin_kit_voice_result_number">%1$d. %2$s</string>
+    <string name="cabin_kit_voice_confirm">Confirm</string>
+    <string name="cabin_kit_voice_cancel">Cancel</string>
 </resources>

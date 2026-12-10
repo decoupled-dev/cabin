@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.voice.*
 
 /**
- * Experimental scaffold: Assistant surface.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinAssistantSurface(
-    state: CabinAssistantSurfaceState = CabinAssistantSurfaceState(),
-    onAction: (CabinAssistantSurfaceAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Assistant surface" },
-        family = "voice",
-        testTag = "cabin_assistant_surface",
-        interaction = CabinAssistantSurfaceInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinAssistantSurfaceAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Invocation button.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -90,29 +67,6 @@ fun CabinMicPrivacyIndicator(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinMicPrivacyIndicatorAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Voice suggestion chips.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSuggestionChips(
-    state: CabinSuggestionChipsState = CabinSuggestionChipsState(),
-    onAction: (CabinSuggestionChipsAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Voice suggestion chips" },
-        family = "voice",
-        testTag = "cabin_suggestion_chips",
-        interaction = CabinSuggestionChipsInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinSuggestionChipsAction.Activate) },
         modifier = modifier,
     )
 }

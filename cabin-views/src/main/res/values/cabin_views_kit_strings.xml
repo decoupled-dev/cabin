@@ -285,4 +285,5 @@
     <string name="cabin_views_kit_parking_front">Front</string>
     <string name="cabin_views_kit_parking_rear">Rear</string>
     <string name="cabin_views_kit_parking_clear">All clear</string>
+    <string name="cabin_views_kit_assistant_close">Close assistant</string>
 </resources>

@@ -145,12 +145,12 @@ _RAW = """
 `CabinBluetoothPairingFlow`|Communications|C|ParkedOnly|3|||||Honors NO_SETUP.
 `CabinDeviceList`|Communications|C|NavigateSimple|3|||||
 `CabinProjectionCard`|Communications|C V|NavigateSimple|3|||||Views: `CabinProjectionCardView`. Phone projection as a card with native climate and status staying visible. Projection connectivity is the largest quality complaint in the surveys.
-`CabinAssistantSurface`|Voice and assistant|C V|Glance|5|||y||Listening, thinking, speaking and result states. Never covers the dock, climate bar or driving zone.
+`CabinAssistantSurface`|Voice and assistant|C V|Glance|5|||||Listening, thinking, speaking and result states. Never covers the dock, climate bar or driving zone. Views: `CabinAssistantSurfaceView`.
 `CabinVoiceMicButton`|Voice and assistant|C V|NavigateSimple|2|||||
 `CabinListeningIndicator`|Voice and assistant|C V|Glance|2|||||
-`CabinSuggestionChips`|Voice and assistant|C|NavigateSimple|5|||y||"You can say" prompts.
-`CabinVoiceResultCard`|Voice and assistant|C|NavigateSimple|5|||y||
-`CabinVoiceConfirm`|Voice and assistant|C|NavigateSimple|5|||y||Confirm or cancel before any vehicle action.
+`CabinSuggestionChips`|Voice and assistant|C|NavigateSimple|5|||||"You can say" prompts.
+`CabinVoiceResultCard`|Voice and assistant|C|NavigateSimple|5|||||
+`CabinVoiceConfirm`|Voice and assistant|C|NavigateSimple|5|||||Confirm or cancel before any vehicle action.
 `CabinQuickControlTile`|Vehicle controls|C|VehicleQuick|done|||||
 `CabinPositionControl`|Vehicle controls|C|VehicleAdjust|4|||||Generic position plus jog control for the `_POS` and `_MOVE` property pairs.
 `CabinDoorLockControl`|Vehicle controls|C V|VehicleQuick|4|||||Never guesses: an unavailable lock signal shows a dash and does nothing. Views: `CabinDoorLockControlView`.

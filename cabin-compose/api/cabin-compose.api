@@ -1170,8 +1170,12 @@ public final class dev/decoupled/cabin/compose/kit/CabinVehicleStatusKitKt {
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinVoiceKitKt {
+	public static final fun CabinAssistantSurface (Ldev/decoupled/cabin/foundation/voice/CabinAssistantState;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinListeningIndicator (Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSuggestionChips (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinVoiceConfirm (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVoiceMicButton (Ldev/decoupled/cabin/foundation/voice/CabinVoicePhase;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinVoiceResultCard (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinVoiceMetrics {
@@ -1349,6 +1353,17 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVeh
 	public fun <init> ()V
 	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVoiceKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVoiceKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public static field lambda-2 Lkotlin/jvm/functions/Function3;
+	public static field lambda-3 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda-3$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinWidgetKitKt {
@@ -1828,12 +1843,10 @@ public final class dev/decoupled/cabin/compose/vehicle/CabinVehicleScaffold_gene
 }
 
 public final class dev/decoupled/cabin/compose/voice/CabinVoiceScaffold_generatedKt {
-	public static final fun CabinAssistantSurface (Ldev/decoupled/cabin/foundation/components/voice/CabinAssistantSurfaceState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinBargeInIndicator (Ldev/decoupled/cabin/foundation/components/voice/CabinBargeInIndicatorState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinInvocationButton (Ldev/decoupled/cabin/foundation/components/voice/CabinInvocationButtonState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinMicPrivacyIndicator (Ldev/decoupled/cabin/foundation/components/voice/CabinMicPrivacyIndicatorState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinMultiZoneVoice (Ldev/decoupled/cabin/foundation/components/voice/CabinMultiZoneVoiceState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinSuggestionChips (Ldev/decoupled/cabin/foundation/components/voice/CabinSuggestionChipsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVoiceConfirmCancel (Ldev/decoupled/cabin/foundation/components/voice/CabinVoiceConfirmCancelState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVoiceResultsCard (Ldev/decoupled/cabin/foundation/components/voice/CabinVoiceResultsCardState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinYouCanSayBar (Ldev/decoupled/cabin/foundation/components/voice/CabinYouCanSayBarState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V

@@ -46,3 +46,20 @@ fun cabinListeningBarHeights(level: Float, bars: Int = CabinListeningBars): List
 }
 
 private const val BarFloor = 0.2f
+
+/**
+ * What the assistant surface shows.
+ *
+ * @param transcript what the assistant heard so far
+ * @param response what it says back
+ * @param level mic input level, 0..1, while listening
+ */
+data class CabinAssistantState(
+    val phase: CabinVoicePhase,
+    val transcript: String? = null,
+    val response: String? = null,
+    val level: Float = 0f,
+)
+
+/** One result the assistant offers ("Call Alex Kim, mobile"). */
+data class CabinVoiceResult(val id: String, val title: String, val detail: String? = null)

@@ -260,10 +260,10 @@ Planning status lives in [the component plan](../plan/components.md).
 | `device-list` | comms | kit | — | OpenComplexApp | compose |  |
 | `projection-status` | comms | scaffold | — | Glance | compose |  |
 | `voicemail` | comms | scaffold | — | ParkedOnly | compose |  |
-| `assistant-surface` | voice | scaffold | — | NavigateSimple | compose |  |
+| `assistant-surface` | voice | kit | — | NavigateSimple | compose |  |
 | `invocation-button` | voice | scaffold | — | NavigateSimple | compose |  |
 | `mic-privacy-indicator` | voice | scaffold | — | Glance | compose |  |
-| `suggestion-chips` | voice | scaffold | — | NavigateSimple | compose |  |
+| `suggestion-chips` | voice | kit | — | NavigateSimple | compose |  |
 | `you-can-say-bar` | voice | scaffold | — | Glance | compose |  |
 | `voice-results-card` | voice | scaffold | — | Glance | compose |  |
 | `confirm-cancel` | voice | scaffold | — | NavigateSimple | compose |  |

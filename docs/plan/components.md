@@ -237,12 +237,12 @@ over trust. So: visible confirmation, never the only path.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinAssistantSurface` | C V | Glance | Scaffold | 5 | Listening, thinking, speaking and result states. Never covers the dock, climate bar or driving zone. |
+| `CabinAssistantSurface` | C V | Glance | Kit | 5 | Listening, thinking, speaking and result states. Never covers the dock, climate bar or driving zone. Views: `CabinAssistantSurfaceView`. |
 | `CabinVoiceMicButton` | C V | NavigateSimple | Kit | 2 | |
 | `CabinListeningIndicator` | C V | Glance | Kit | 2 | |
-| `CabinSuggestionChips` | C | NavigateSimple | Scaffold | 5 | "You can say" prompts. |
-| `CabinVoiceResultCard` | C | NavigateSimple | Scaffold | 5 | |
-| `CabinVoiceConfirm` | C | NavigateSimple | Scaffold | 5 | Confirm or cancel before any vehicle action. |
+| `CabinSuggestionChips` | C | NavigateSimple | Kit | 5 | "You can say" prompts. |
+| `CabinVoiceResultCard` | C | NavigateSimple | Kit | 5 | |
+| `CabinVoiceConfirm` | C | NavigateSimple | Kit | 5 | Confirm or cancel before any vehicle action. |
 
 ### Vehicle controls
 

@@ -240,12 +240,10 @@ import dev.decoupled.cabin.compose.vehicle.CabinValetMode
 import dev.decoupled.cabin.compose.vehicle.CabinVehicleModelView
 import dev.decoupled.cabin.compose.vehicle.CabinVehicleOpenMap
 import dev.decoupled.cabin.compose.vehicle.CabinWiperControl
-import dev.decoupled.cabin.compose.voice.CabinAssistantSurface
 import dev.decoupled.cabin.compose.voice.CabinBargeInIndicator
 import dev.decoupled.cabin.compose.voice.CabinInvocationButton
 import dev.decoupled.cabin.compose.voice.CabinMicPrivacyIndicator
 import dev.decoupled.cabin.compose.voice.CabinMultiZoneVoice
-import dev.decoupled.cabin.compose.voice.CabinSuggestionChips
 import dev.decoupled.cabin.compose.voice.CabinVoiceConfirmCancel
 import dev.decoupled.cabin.compose.voice.CabinVoiceResultsCard
 import dev.decoupled.cabin.compose.voice.CabinYouCanSayBar
@@ -479,12 +477,10 @@ import dev.decoupled.cabin.foundation.components.vehicle.CabinValetModeState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinVehicleModelViewState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinVehicleOpenMapState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinWiperControlState
-import dev.decoupled.cabin.foundation.components.voice.CabinAssistantSurfaceState
 import dev.decoupled.cabin.foundation.components.voice.CabinBargeInIndicatorState
 import dev.decoupled.cabin.foundation.components.voice.CabinInvocationButtonState
 import dev.decoupled.cabin.foundation.components.voice.CabinMicPrivacyIndicatorState
 import dev.decoupled.cabin.foundation.components.voice.CabinMultiZoneVoiceState
-import dev.decoupled.cabin.foundation.components.voice.CabinSuggestionChipsState
 import dev.decoupled.cabin.foundation.components.voice.CabinVoiceConfirmCancelState
 import dev.decoupled.cabin.foundation.components.voice.CabinVoiceResultsCardState
 import dev.decoupled.cabin.foundation.components.voice.CabinYouCanSayBarState
@@ -680,10 +676,8 @@ fun CatalogComponentDemo(
         "bluetooth-pairing" -> CabinBluetoothPairing(state = CabinBluetoothPairingState(variant = variant.ifBlank { CabinBluetoothPairingState().variant }, ui = ui), modifier = modifier)
         "projection-status" -> CabinProjectionStatus(state = CabinProjectionStatusState(variant = variant.ifBlank { CabinProjectionStatusState().variant }, ui = ui), modifier = modifier)
         "voicemail" -> CabinVoicemail(state = CabinVoicemailState(variant = variant.ifBlank { CabinVoicemailState().variant }, ui = ui), modifier = modifier)
-        "assistant-surface" -> CabinAssistantSurface(state = CabinAssistantSurfaceState(variant = variant.ifBlank { CabinAssistantSurfaceState().variant }, ui = ui), modifier = modifier)
         "invocation-button" -> CabinInvocationButton(state = CabinInvocationButtonState(variant = variant.ifBlank { CabinInvocationButtonState().variant }, ui = ui), modifier = modifier)
         "mic-privacy-indicator" -> CabinMicPrivacyIndicator(state = CabinMicPrivacyIndicatorState(variant = variant.ifBlank { CabinMicPrivacyIndicatorState().variant }, ui = ui), modifier = modifier)
-        "suggestion-chips" -> CabinSuggestionChips(state = CabinSuggestionChipsState(variant = variant.ifBlank { CabinSuggestionChipsState().variant }, ui = ui), modifier = modifier)
         "you-can-say-bar" -> CabinYouCanSayBar(state = CabinYouCanSayBarState(variant = variant.ifBlank { CabinYouCanSayBarState().variant }, ui = ui), modifier = modifier)
         "voice-results-card" -> CabinVoiceResultsCard(state = CabinVoiceResultsCardState(variant = variant.ifBlank { CabinVoiceResultsCardState().variant }, ui = ui), modifier = modifier)
         "confirm-cancel" -> CabinVoiceConfirmCancel(state = CabinVoiceConfirmCancelState(variant = variant.ifBlank { CabinVoiceConfirmCancelState().variant }, ui = ui), modifier = modifier)

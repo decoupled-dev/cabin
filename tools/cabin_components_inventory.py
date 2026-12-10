@@ -274,10 +274,10 @@ bluetooth-pairing|BluetoothPairing|comms|Bluetooth pairing|ParkedOnly|compose||f
 device-list|DeviceList|comms|Device list|OpenComplexApp|compose||false|kit|compose
 projection-status|ProjectionStatus|comms|Projection status|Glance|compose||false|false|compose
 voicemail|Voicemail|comms|Voicemail|ParkedOnly|compose||false|false|compose
-assistant-surface|AssistantSurface|voice|Assistant surface|NavigateSimple|compose||false|false|compose
+assistant-surface|AssistantSurface|voice|Assistant surface|NavigateSimple|compose||false|kit|compose
 invocation-button|InvocationButton|voice|Invocation button|NavigateSimple|compose||false|false|compose
 mic-privacy-indicator|MicPrivacyIndicator|voice|Mic privacy indicator|Glance|compose||false|false|compose
-suggestion-chips|SuggestionChips|voice|Voice suggestion chips|NavigateSimple|compose||false|false|compose
+suggestion-chips|SuggestionChips|voice|Voice suggestion chips|NavigateSimple|compose||false|kit|compose
 you-can-say-bar|YouCanSayBar|voice|You-can-say bar|Glance|compose||false|false|compose
 voice-results-card|VoiceResultsCard|voice|Voice results card|Glance|compose||false|false|compose
 confirm-cancel|VoiceConfirmCancel|voice|Voice confirm / cancel|NavigateSimple|compose||false|false|compose

@@ -17,9 +17,16 @@
 package dev.decoupled.cabin.compose.kit
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -29,14 +36,17 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compose.R
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.foundation.voice.CabinAssistantState
 import dev.decoupled.cabin.foundation.voice.CabinListeningBars
 import dev.decoupled.cabin.foundation.voice.CabinVoicePhase
+import dev.decoupled.cabin.foundation.voice.CabinVoiceResult
 import dev.decoupled.cabin.foundation.voice.cabinListeningBarHeights
 
 /**
@@ -114,4 +124,115 @@ object CabinVoiceMetrics {
     val indicatorWidth: Dp = CabinKitDimens.LISTENING_WIDTH.dp
     val indicatorHeight: Dp = CabinKitDimens.LISTENING_HEIGHT.dp
     val bar: Dp = CabinKitDimens.LISTENING_BAR.dp
+}
+
+/**
+ * The assistant's panel: listening indicator, what it heard and what it
+ * says, with close. Size and place it so it never covers the dock, the
+ * climate bar or the driving zone; the host owns the window. What changes
+ * is announced politely. Close is `NavigateSimple`.
+ *
+ * @param content results, suggestions or a confirmation under the text
+ */
+@Composable
+fun CabinAssistantSurface(
+    state: CabinAssistantState,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit = {},
+) {
+    val look = CabinTheme.look
+    CabinCard(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            CabinListeningIndicator(state.phase, level = state.level)
+            Spacer(Modifier.weight(1f))
+            CabinIconButton(
+                CabinIcons.Close,
+                stringResource(R.string.cabin_kit_assistant_close),
+                onClose,
+                CabinInteraction.NavigateSimple,
+            )
+        }
+        Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+            state.transcript?.let { Text(it, style = look.type.body, color = look.colors.onSurfaceVariant) }
+            state.response?.let { Text(it, style = look.type.titleSmall) }
+        }
+        content()
+    }
+}
+
+/**
+ * "You can say" prompts as chips; tapping one runs it as if spoken
+ * (`NavigateSimple`). Cut to the content limit while moving.
+ */
+@Composable
+fun CabinSuggestionChips(
+    suggestions: List<String>,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val look = CabinTheme.look
+    val limit = CabinTheme.compliance.maxContentItems()
+    val shown = if (limit != null) suggestions.take(limit) else suggestions
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapXs)) {
+        val header = stringResource(R.string.cabin_kit_voice_you_can_say)
+        Text(header, style = look.type.label, color = look.colors.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm)) {
+            shown.forEach { phrase ->
+                CabinButton({ onSelect(phrase) }, CabinInteraction.NavigateSimple) { CabinLabel(phrase) }
+            }
+        }
+    }
+}
+
+/**
+ * Assistant results, numbered so the driver can say the number; tapping
+ * a row picks it too (`NavigateSimple`). Cut to the content limit while
+ * moving.
+ */
+@Composable
+fun CabinVoiceResultCard(
+    results: List<CabinVoiceResult>,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val limit = CabinTheme.compliance.maxContentItems()
+    val shown = if (limit != null) results.take(limit) else results
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapXs)) {
+        shown.forEachIndexed { index, result ->
+            CabinListItem(
+                headline = stringResource(R.string.cabin_kit_voice_result_number, index + 1, result.title),
+                onClick = { onSelect(result.id) },
+                interaction = CabinInteraction.NavigateSimple,
+                supporting = result.detail,
+                showChevron = false,
+            )
+        }
+    }
+}
+
+/**
+ * Confirm or cancel before the assistant acts on the vehicle: the
+ * [prompt] and two buttons, both `NavigateSimple` so the driver can
+ * answer by touch or voice in any drive state.
+ */
+@Composable
+fun CabinVoiceConfirm(
+    prompt: String,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val look = CabinTheme.look
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm)) {
+        Text(prompt, style = look.type.titleSmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm)) {
+            CabinButton(onConfirm, CabinInteraction.NavigateSimple, style = CabinButtonStyle.Filled) {
+                CabinLabel(stringResource(R.string.cabin_kit_voice_confirm))
+            }
+            CabinButton(onCancel, CabinInteraction.NavigateSimple) {
+                CabinLabel(stringResource(R.string.cabin_kit_voice_cancel))
+            }
+        }
+    }
 }

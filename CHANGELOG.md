@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- Voice: `CabinAssistantSurface` / `CabinAssistantSurfaceView`
+  (indicator, transcript, response, close and a content slot; changes
+  announced politely), `CabinSuggestionChips` ("You can say"),
+  `CabinVoiceResultCard` (numbered so the driver can say the number) and
+  `CabinVoiceConfirm` (confirm or cancel before a vehicle action). All
+  `NavigateSimple`: voice stays usable while moving. Foundation
+  `CabinAssistantState` and `CabinVoiceResult`. Replaces the generated
+  `CabinAssistantSurface` and `CabinSuggestionChips` scaffolds.
+
 - Cluster in `cabin-gauges`: `CabinTelltaleStrip` (secondary indicators,
   ISO 2575 color meaning from tokens, unknown state shown muted, labels
   never below the label role), `CabinClusterNavCard`,

@@ -55,6 +55,8 @@ import dev.decoupled.cabin.foundation.user.CabinProfileAction
 import dev.decoupled.cabin.foundation.user.CabinProfileSwitcherState
 import dev.decoupled.cabin.foundation.vehicle.CabinDriveMode
 import dev.decoupled.cabin.foundation.vehicle.CabinDriveModeState
+import dev.decoupled.cabin.foundation.voice.CabinAssistantState
+import dev.decoupled.cabin.foundation.voice.CabinVoicePhase
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import dev.decoupled.cabin.views.theme.CabinThemes
@@ -425,5 +427,15 @@ class CabinSystemViewsTest {
         assertEquals(false, chrome.selectorShown)
         chrome.bind(CabinCameraState(listOf(CabinCamera("rear", "Rear"), CabinCamera("top", "Top")), "rear")) {}
         assertEquals(true, chrome.selectorShown)
+    }
+
+    @Test
+    fun assistantSurface_showsTheResponseAndCloses() {
+        var closed = false
+        val surface = show(CabinAssistantSurfaceView(themed))
+        surface.bind(CabinAssistantState(CabinVoicePhase.Speaking, response = "Which number?")) { closed = true }
+        assertEquals("Which number?", surface.responseText.toString())
+        surface.closeButton.performClick()
+        assertEquals(true, closed)
     }
 }
