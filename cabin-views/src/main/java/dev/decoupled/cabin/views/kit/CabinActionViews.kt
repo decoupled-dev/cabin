@@ -48,7 +48,6 @@ import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import kotlin.math.abs
 import kotlin.math.roundToInt
-import dev.decoupled.cabin.tokens.R as TokensR
 
 // Action pieces for the Views kit, the twins of the Compose
 // CabinHoldToConfirmButton, CabinMultiPositionSelector and CabinActionSlot.
@@ -85,8 +84,7 @@ class CabinHoldToConfirmButtonView @JvmOverloads constructor(
 
     init {
         gravity = Gravity.CENTER
-        typeface = MediumTypeface
-        textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        labelStyle()
         maxLines = 1
         ellipsize = TextUtils.TruncateAt.END
         val gapXl = px(CabinKitDimens.gapXl)
@@ -369,8 +367,7 @@ class CabinMultiPositionSelectorView @JvmOverloads constructor(
     private class PositionView(context: Context) : TextView(context) {
         init {
             gravity = Gravity.CENTER
-            typeface = MediumTypeface
-            textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+            labelStyle()
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             isClickable = true
@@ -450,8 +447,7 @@ class CabinActionSlotView @JvmOverloads constructor(
             labelView,
             badge,
         ).forEach { it.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
-        labelView.typeface = MediumTypeface
-        labelView.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        labelView.labelStyle()
         labelView.maxLines = 1
         labelView.ellipsize = TextUtils.TruncateAt.END
         dashPaint.style = Paint.Style.STROKE

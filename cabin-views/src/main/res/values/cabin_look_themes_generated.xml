@@ -52,6 +52,8 @@
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_quiet_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_quiet_corner_control</item>
         <item name="cabin_activeStyle">@integer/cabin_look_quiet_active_style</item>
+        <item name="cabin_labelAllCaps">@bool/cabin_look_quiet_label_all_caps</item>
+        <item name="cabin_labelTracking">@dimen/cabin_look_quiet_label_tracking</item>
     </style>
 
     <!-- Precision -->
@@ -83,6 +85,8 @@
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_precision_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_precision_corner_control</item>
         <item name="cabin_activeStyle">@integer/cabin_look_precision_active_style</item>
+        <item name="cabin_labelAllCaps">@bool/cabin_look_precision_label_all_caps</item>
+        <item name="cabin_labelTracking">@dimen/cabin_look_precision_label_tracking</item>
     </style>
 
     <!-- Warm -->
@@ -114,6 +118,8 @@
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_warm_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_warm_corner_control</item>
         <item name="cabin_activeStyle">@integer/cabin_look_warm_active_style</item>
+        <item name="cabin_labelAllCaps">@bool/cabin_look_warm_label_all_caps</item>
+        <item name="cabin_labelTracking">@dimen/cabin_look_warm_label_tracking</item>
     </style>
 
     <!-- Glass -->
@@ -145,6 +151,8 @@
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_glass_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_glass_corner_control</item>
         <item name="cabin_activeStyle">@integer/cabin_look_glass_active_style</item>
+        <item name="cabin_labelAllCaps">@bool/cabin_look_glass_label_all_caps</item>
+        <item name="cabin_labelTracking">@dimen/cabin_look_glass_label_tracking</item>
     </style>
 
     <!-- Graphic -->
@@ -176,6 +184,8 @@
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_graphic_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_graphic_corner_control</item>
         <item name="cabin_activeStyle">@integer/cabin_look_graphic_active_style</item>
+        <item name="cabin_labelAllCaps">@bool/cabin_look_graphic_label_all_caps</item>
+        <item name="cabin_labelTracking">@dimen/cabin_look_graphic_label_tracking</item>
     </style>
 
     <!-- Mono -->
@@ -207,5 +217,7 @@
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_mono_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_mono_corner_control</item>
         <item name="cabin_activeStyle">@integer/cabin_look_mono_active_style</item>
+        <item name="cabin_labelAllCaps">@bool/cabin_look_mono_label_all_caps</item>
+        <item name="cabin_labelTracking">@dimen/cabin_look_mono_label_tracking</item>
     </style>
 </resources>

@@ -114,8 +114,7 @@ sealed class CabinEntryFieldView(
         )
         leadingIcon.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         leadingIcon.visibility = GONE
-        labelView.typeface = MediumTypeface
-        labelView.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        labelView.labelStyle()
         labelView.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         labelView.visibility = GONE
         field.id = generateViewId()

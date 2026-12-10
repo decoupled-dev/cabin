@@ -47,6 +47,8 @@ The look column mirrors Compose's `CabinLookTheme.toCabinColors()`.
 | `cabin_colorSuccess` / `Climate` / `MediaAccent` / `Scrim` / `Critical` / `AdasActive` / `Privacy` | `cabin_color_semantic_*` | Looks don't define these |
 | `cabin_shapeCornerLarge` / `Medium` / `Control` | look `shape.*` (dp) | New; control >= 999dp means pill |
 | `cabin_activeStyle` | look `style.activeStyle` | Integer: 0 tonal, 1 underline, 2 solid, 3 invert. Read with `CabinThemeResolver.resolveActiveStyle`; unset means tonal |
+| `cabin_labelAllCaps` | look `type.labelAllCaps` | Boolean. Buttons, tabs, segments, section headers and field labels set their text in capitals (display only; `getText()` is unchanged). Read with `CabinThemeResolver.resolveLabelAllCaps`; unset means false |
+| `cabin_labelTracking` | look `type.labelTracking` | Float, letter spacing in em for the same labels. Read with `CabinThemeResolver.resolveLabelTracking`; unset means 0 |
 
 Styles:
 

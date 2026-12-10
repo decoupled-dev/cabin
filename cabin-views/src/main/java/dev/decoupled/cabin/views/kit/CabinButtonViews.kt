@@ -35,7 +35,6 @@ import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /** Visual weight of a Views kit button; same meaning as the Compose `CabinButtonStyle`. */
 enum class CabinButtonStyle {
@@ -98,8 +97,7 @@ class CabinButtonView @JvmOverloads constructor(
         isAllCaps = false
         stateListAnimator = null
         gravity = Gravity.CENTER
-        typeface = MediumTypeface
-        textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        labelStyle()
         val gapXl = px(CabinKitDimens.gapXl)
         setPadding(gapXl, 0, gapXl, 0)
         CabinFocus.installRing(this)

@@ -154,6 +154,20 @@ object CabinThemeResolver {
         }
     }
 
+    /** True when the theme's look sets labels in capitals (`cabin_labelAllCaps`); false when unset. */
+    fun resolveLabelAllCaps(context: Context): Boolean {
+        val typedValue = TypedValue()
+        val found = context.theme.resolveAttribute(CabinThemes.Attr.labelAllCaps, typedValue, true)
+        return found && typedValue.type == TypedValue.TYPE_INT_BOOLEAN && typedValue.data != 0
+    }
+
+    /** The look's label letter tracking in em (`cabin_labelTracking`); 0 when unset. */
+    fun resolveLabelTracking(context: Context): Float {
+        val typedValue = TypedValue()
+        val found = context.theme.resolveAttribute(CabinThemes.Attr.labelTracking, typedValue, true)
+        return if (found && typedValue.type == TypedValue.TYPE_FLOAT) typedValue.float else 0f
+    }
+
     // cabin_activeStyle values, as tools/cabin_looks.py writes them.
     private const val ActiveUnderline = 1
     private const val ActiveSolid = 2

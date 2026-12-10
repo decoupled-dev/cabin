@@ -138,6 +138,10 @@ object CabinThemes {
         @AttrRes val shapeCornerControl: Int = TokensR.attr.cabin_shapeCornerControl
 
         @AttrRes val activeStyle: Int = TokensR.attr.cabin_activeStyle
+
+        @AttrRes val labelAllCaps: Int = TokensR.attr.cabin_labelAllCaps
+
+        @AttrRes val labelTracking: Int = TokensR.attr.cabin_labelTracking
     }
 }
 

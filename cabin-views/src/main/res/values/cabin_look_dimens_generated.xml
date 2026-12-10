@@ -14,7 +14,7 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 -->
-<!-- GENERATED from tokens/cabin.tokens.json by tools/generate_cabin_tokens.py. Look corner radii and active style. Do not edit. -->
+<!-- GENERATED from tokens/cabin.tokens.json by tools/generate_cabin_tokens.py. Look corner radii, active style and label casing. Do not edit. -->
 <resources>
     <!-- Corner radii per look; >= 999dp means fully rounded (pill). -->
     <dimen name="cabin_look_quiet_corner_large">28dp</dimen>
@@ -49,4 +49,20 @@
     <integer name="cabin_look_graphic_active_style">2</integer>
     <integer name="cabin_look_mono_active_style">3</integer>
     <integer name="cabin_look_default_active_style">@integer/cabin_look_quiet_active_style</integer>
+
+    <!-- Label casing and tracking (em) per look. -->
+    <bool name="cabin_look_quiet_label_all_caps">false</bool>
+    <item name="cabin_look_quiet_label_tracking" type="dimen" format="float">0.0</item>
+    <bool name="cabin_look_precision_label_all_caps">true</bool>
+    <item name="cabin_look_precision_label_tracking" type="dimen" format="float">0.04</item>
+    <bool name="cabin_look_warm_label_all_caps">false</bool>
+    <item name="cabin_look_warm_label_tracking" type="dimen" format="float">0.0</item>
+    <bool name="cabin_look_glass_label_all_caps">false</bool>
+    <item name="cabin_look_glass_label_tracking" type="dimen" format="float">0.0</item>
+    <bool name="cabin_look_graphic_label_all_caps">true</bool>
+    <item name="cabin_look_graphic_label_tracking" type="dimen" format="float">0.02</item>
+    <bool name="cabin_look_mono_label_all_caps">false</bool>
+    <item name="cabin_look_mono_label_tracking" type="dimen" format="float">0.0</item>
+    <bool name="cabin_look_default_label_all_caps">@bool/cabin_look_quiet_label_all_caps</bool>
+    <item name="cabin_look_default_label_tracking" type="dimen" format="float">@dimen/cabin_look_quiet_label_tracking</item>
 </resources>

@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- Views labels follow the look's casing and tracking, as Compose `CabinLabel`
+  does: new theme attrs `cabin_labelAllCaps` and `cabin_labelTracking`, bound
+  by every look, apply to buttons, hold-to-confirm, multi-position selectors,
+  action slots, field labels, section headers, tabs, toggle buttons and
+  segmented controls. Precision and Graphic set labels in capitals.
+
 - LIMIT_STRING_LENGTH and LIMIT_CONTENT reach the widgets. `VehicleUiState`
   gains `maxStringLength` and `maxContentItems` (filled by
   `CarUxRestrictionsSource` from `CarUxRestrictions`), `UxRestriction` gains

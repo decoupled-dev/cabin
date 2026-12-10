@@ -553,7 +553,25 @@ def build_views_dimens(doc: dict) -> str:
         f'    <integer name="{look_integer_res("default", "active_style")}">'
         f'@integer/{look_integer_res(default, "active_style")}</integer>'
     )
-    return _xml_doc("Look corner radii and active style.", body)
+    body.append("")
+    body.append("    <!-- Label casing and tracking (em) per look. -->")
+    for name in LOOK_ORDER:
+        t = looks[name]["type"]
+        caps = "true" if _val(t["labelAllCaps"]) else "false"
+        body.append(f'    <bool name="{look_integer_res(name, "label_all_caps")}">{caps}</bool>')
+        body.append(
+            f'    <item name="{look_integer_res(name, "label_tracking")}" type="dimen" format="float">'
+            f'{float(_val(t["labelTracking"]))}</item>'
+        )
+    body.append(
+        f'    <bool name="{look_integer_res("default", "label_all_caps")}">'
+        f'@bool/{look_integer_res(default, "label_all_caps")}</bool>'
+    )
+    body.append(
+        f'    <item name="{look_integer_res("default", "label_tracking")}" type="dimen" format="float">'
+        f'@dimen/{look_integer_res(default, "label_tracking")}</item>'
+    )
+    return _xml_doc("Look corner radii, active style and label casing.", body)
 
 
 def views_look_items(look: str) -> list[tuple[str, str]]:
@@ -566,6 +584,8 @@ def views_look_items(look: str) -> list[tuple[str, str]]:
     for suffix, key in VIEWS_SHAPE_ATTRS:
         items.append((f"cabin_shapeCorner{suffix}", f"@dimen/{look_dimen_res(look, key)}"))
     items.append(("cabin_activeStyle", f"@integer/{look_integer_res(look, 'active_style')}"))
+    items.append(("cabin_labelAllCaps", f"@bool/{look_integer_res(look, 'label_all_caps')}"))
+    items.append(("cabin_labelTracking", f"@dimen/{look_integer_res(look, 'label_tracking')}"))
     return items
 
 

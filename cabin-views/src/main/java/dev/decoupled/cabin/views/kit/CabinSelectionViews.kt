@@ -287,8 +287,7 @@ class CabinToggleButtonView @JvmOverloads constructor(
         isAllCaps = false
         stateListAnimator = null
         gravity = Gravity.CENTER
-        typeface = MediumTypeface
-        textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        labelStyle()
         val gapLg = px(CabinKitDimens.gapLg)
         setPadding(gapLg, 0, gapLg, 0)
         compoundDrawablePadding = px(CabinKitDimens.gapSm)
@@ -466,8 +465,7 @@ class CabinSegmentedControlView @JvmOverloads constructor(
     private class Segment(context: Context) : TextView(context) {
         init {
             gravity = Gravity.CENTER
-            typeface = MediumTypeface
-            textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+            labelStyle()
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             isClickable = true

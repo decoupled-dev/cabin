@@ -214,8 +214,7 @@ open class CabinSectionHeaderView @JvmOverloads constructor(
         val gapLg = px(CabinKitDimens.gapLg)
         setPadding(gapLg, 0, gapLg, 0)
         minimumHeight = px(CabinKitDimens.touchMin)
-        titleView.typeface = MediumTypeface
-        titleView.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        titleView.labelStyle()
         titleView.setTextColor(KitPalette(context).look.onSurfaceVariant)
         titleView.maxLines = 1
         titleView.ellipsize = TextUtils.TruncateAt.END
@@ -574,8 +573,7 @@ class CabinTabsView @JvmOverloads constructor(
     private class Tab(context: Context) : TextView(context) {
         init {
             gravity = Gravity.CENTER
-            typeface = MediumTypeface
-            textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+            labelStyle()
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             val gapLg = px(CabinKitDimens.gapLg)

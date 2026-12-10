@@ -212,4 +212,18 @@ class CabinSelectionViewsTest {
         assertTrue(segmented.segments[1].clipToOutline)
         assertFalse(segmented.segments[0].clipToOutline)
     }
+
+    @Test
+    fun labels_followTheLooksCasingAndTracking() {
+        val caps = CabinThemeResolver.wrap(activity, CabinLook.Precision)
+        val plain = CabinThemeResolver.wrap(activity, CabinLook.Quiet)
+        val capsButton = CabinButtonView(caps).apply { text = "Defrost" }
+        assertTrue(capsButton.isAllCaps)
+        assertTrue(capsButton.letterSpacing > 0f)
+        assertEquals("Defrost", capsButton.text.toString()) // casing is display only
+        assertFalse(CabinButtonView(plain).isAllCaps)
+        val segmented = CabinSegmentedControlView(caps)
+        segmented.bind(listOf("Off", "Auto"), 0, {}, CabinInteraction.HvacQuick)
+        assertTrue(segmented.segments.all { it.isAllCaps })
+    }
 }

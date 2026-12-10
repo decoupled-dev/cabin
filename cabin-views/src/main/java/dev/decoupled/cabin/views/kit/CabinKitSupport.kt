@@ -43,6 +43,7 @@ import dev.decoupled.cabin.views.theme.CabinResolvedLookColors
 import dev.decoupled.cabin.views.theme.CabinResolvedShape
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import kotlin.math.roundToInt
+import dev.decoupled.cabin.tokens.R as TokensR
 
 /** Shared plumbing for the Views kit. Not public API. */
 
@@ -164,6 +165,17 @@ internal fun Context.kitIcon(@DrawableRes res: Int, @ColorInt tint: Int): Drawab
 /** Text size from a token dimen. */
 internal fun TextView.textSizeFrom(@DimenRes dimen: Int) {
     setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(dimen))
+}
+
+/**
+ * The look's label style: medium weight, label size, and the look's casing
+ * and tracking (the Views twin of Compose `CabinLabel`).
+ */
+internal fun TextView.labelStyle() {
+    typeface = MediumTypeface
+    textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+    isAllCaps = CabinThemeResolver.resolveLabelAllCaps(context)
+    letterSpacing = CabinThemeResolver.resolveLabelTracking(context)
 }
 
 /** Medium weight for titles and labels. */

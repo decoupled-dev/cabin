@@ -1408,6 +1408,8 @@ public final class dev/decoupled/cabin/views/theme/CabinThemeResolver {
 	public final fun dimension (Landroid/content/Context;I)F
 	public final fun resolveActiveStyle (Landroid/content/Context;)Ldev/decoupled/cabin/tokens/CabinActiveStyle;
 	public final fun resolveColors (Landroid/content/Context;)Ldev/decoupled/cabin/views/theme/CabinResolvedColors;
+	public final fun resolveLabelAllCaps (Landroid/content/Context;)Z
+	public final fun resolveLabelTracking (Landroid/content/Context;)F
 	public final fun resolveLookColors (Landroid/content/Context;)Ldev/decoupled/cabin/views/theme/CabinResolvedLookColors;
 	public final fun resolveShape (Landroid/content/Context;)Ldev/decoupled/cabin/views/theme/CabinResolvedShape;
 	public final fun wrap (Landroid/content/Context;I)Landroid/content/Context;
@@ -1456,6 +1458,8 @@ public final class dev/decoupled/cabin/views/theme/CabinThemes$Attr {
 	public final fun getColorSurfaceVariant ()I
 	public final fun getColorWarning ()I
 	public final fun getColorWarningContainer ()I
+	public final fun getLabelAllCaps ()I
+	public final fun getLabelTracking ()I
 	public final fun getShapeCornerControl ()I
 	public final fun getShapeCornerLarge ()I
 	public final fun getShapeCornerMedium ()I
