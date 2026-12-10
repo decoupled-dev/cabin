@@ -3092,7 +3092,7 @@
       "gate": "NavigateSimple",
       "phase": "2",
       "compose": null,
-      "views": "Scaffold",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -3108,7 +3108,7 @@
       "gate": "NavigateSimple",
       "phase": "2",
       "compose": null,
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -3124,7 +3124,7 @@
       "gate": "Glance",
       "phase": "2",
       "compose": null,
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {

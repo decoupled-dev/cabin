@@ -225,9 +225,9 @@ System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home,
 `CabinQuickControls`|System chrome|V C|per row|2|||||Quick control rows in the style of car-qc-lib.
 `CabinVolumeDialog`|System chrome|V C|MediaTransport|2|||||One row per volume group.
 `CabinBrightnessControl`|System chrome|V C|VehicleQuick|2|||||
-`CabinUserSwitcher`|System chrome|V|NavigateSimple|2|||y||Full-screen grid and transition.
-`CabinSystemDialog`|System chrome|V|NavigateSimple|2|||||
-`CabinSystemToast`|System chrome|V|Glance|2|||||
+`CabinUserSwitcher`|System chrome|V|NavigateSimple|2|||||Full-screen grid and transition; content only, SystemUI owns the window.
+`CabinSystemDialog`|System chrome|V|NavigateSimple|2|||||Scrim plus `CabinDialogView` panel; scrim tap and Back ask to dismiss. Content only, SystemUI owns the window.
+`CabinSystemToast`|System chrome|V|Glance|2|||||App icon and two lines for the platform `Toast`; no actions. Content only, SystemUI owns the window and timing.
 `CabinBlockingScreen`|System chrome|V C|Glance|2|||||Shown over a non-optimized activity while driving; keeps media and call controls reachable.
 `CabinHardKeyFeedback`|System chrome|V C|Glance|2|||||Brief on-screen confirmation when a physical control changes volume, temperature or drive mode, so hardware and screen never disagree.
 `CabinDisplayInputLock`|System chrome|V C|NavigateSimple|2|||||Screen-cleaning mode.

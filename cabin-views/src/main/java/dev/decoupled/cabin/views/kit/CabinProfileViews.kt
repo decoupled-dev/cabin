@@ -166,22 +166,10 @@ class CabinProfileSwitcherView @JvmOverloads constructor(
     fun bind(state: CabinProfileSwitcherState, onAction: (CabinProfileAction) -> Unit) {
         last = { bind(state, onAction) }
         row.removeAllViews()
-        val guest = state.profiles.firstOrNull { it.isGuest }
-        state.profiles.filterNot { it.isGuest }.forEach { profile ->
-            addTile(profile.name, profile.id == state.currentId, CabinInteraction.NavigateSimple, profile) {
-                onAction(CabinProfileAction.Switch(profile.id))
-            }
-        }
-        addTile(
-            context.getString(R.string.cabin_views_kit_profile_guest),
-            guest != null && guest.id == state.currentId,
-            CabinInteraction.NavigateSimple,
-            guest ?: CabinProfile("", "", isGuest = true),
-        ) { onAction(guest?.let { CabinProfileAction.Switch(it.id) } ?: CabinProfileAction.StartGuest) }
-        if (state.canAddProfile) {
-            addTile(context.getString(R.string.cabin_views_kit_profile_add), false, CabinInteraction.ParkedOnly, null) {
-                onAction(CabinProfileAction.AddProfile)
-            }
+        profileTiles(context, state, host, onAction).forEach { tile ->
+            val params = LinearLayout.LayoutParams(px(TileWidth), LinearLayout.LayoutParams.WRAP_CONTENT)
+            if (row.childCount > 0) params.marginStart = px(CabinKitDimens.gapLg)
+            row.addView(tile, params)
         }
     }
 
@@ -194,16 +182,7 @@ class CabinProfileSwitcherView @JvmOverloads constructor(
     @get:VisibleForTesting
     internal val tiles: List<View> get() = (0 until row.childCount).map { row.getChildAt(it) }
 
-    private fun addTile(label: String, selected: Boolean, interaction: CabinInteraction, profile: CabinProfile?, onClick: () -> Unit) {
-        val tile = ProfileTile(context, label, selected, interaction, profile)
-        tile.gate.setExplicit(host)
-        tile.setOnClickListener { if (tile.isActive) onClick() }
-        val params = LinearLayout.LayoutParams(px(TileWidth), LinearLayout.LayoutParams.WRAP_CONTENT)
-        if (row.childCount > 0) params.marginStart = px(CabinKitDimens.gapLg)
-        row.addView(tile, params)
-    }
-
-    private class ProfileTile(
+    internal class ProfileTile(
         context: Context,
         label: String,
         private val chosen: Boolean,
@@ -290,6 +269,50 @@ class CabinProfileSwitcherView @JvmOverloads constructor(
             isEnabled = isActive
         }
     }
+}
+
+/**
+ * One tile per profile with the current one marked, then the guest entry,
+ * then "Add profile" when allowed; shared by the switcher and the
+ * full-screen user switcher.
+ */
+internal fun profileTiles(
+    context: Context,
+    state: CabinProfileSwitcherState,
+    host: CabinComplianceHost?,
+    onAction: (CabinProfileAction) -> Unit,
+): List<View> {
+    val tiles = mutableListOf<View>()
+    fun add(
+        label: String,
+        selected: Boolean,
+        interaction: CabinInteraction,
+        profile: CabinProfile?,
+        onClick: () -> Unit,
+    ) {
+        val tile = CabinProfileSwitcherView.ProfileTile(context, label, selected, interaction, profile)
+        tile.gate.setExplicit(host)
+        tile.setOnClickListener { if (tile.isActive) onClick() }
+        tiles += tile
+    }
+    val guest = state.profiles.firstOrNull { it.isGuest }
+    state.profiles.filterNot { it.isGuest }.forEach { profile ->
+        add(profile.name, profile.id == state.currentId, CabinInteraction.NavigateSimple, profile) {
+            onAction(CabinProfileAction.Switch(profile.id))
+        }
+    }
+    add(
+        context.getString(R.string.cabin_views_kit_profile_guest),
+        guest != null && guest.id == state.currentId,
+        CabinInteraction.NavigateSimple,
+        guest ?: CabinProfile("", "", isGuest = true),
+    ) { onAction(guest?.let { CabinProfileAction.Switch(it.id) } ?: CabinProfileAction.StartGuest) }
+    if (state.canAddProfile) {
+        add(context.getString(R.string.cabin_views_kit_profile_add), false, CabinInteraction.ParkedOnly, null) {
+            onAction(CabinProfileAction.AddProfile)
+        }
+    }
+    return tiles
 }
 
 /** Switcher tile width: the large avatar plus padding, as in the Compose kit. */

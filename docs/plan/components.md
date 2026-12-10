@@ -384,9 +384,9 @@ disabled).
 | `CabinQuickControls` | V C | per row | Kit | 2 | Quick control rows in the style of car-qc-lib. |
 | `CabinVolumeDialog` | V C | MediaTransport | Kit | 2 | One row per volume group. |
 | `CabinBrightnessControl` | V C | VehicleQuick | Kit | 2 | |
-| `CabinUserSwitcher` | V | NavigateSimple | Scaffold | 2 | Full-screen grid and transition. |
-| `CabinSystemDialog` | V | NavigateSimple | New | 2 | |
-| `CabinSystemToast` | V | Glance | New | 2 | |
+| `CabinUserSwitcher` | V | NavigateSimple | Kit | 2 | Full-screen grid and transition; content only, SystemUI owns the window. |
+| `CabinSystemDialog` | V | NavigateSimple | Kit | 2 | Scrim plus `CabinDialogView` panel; scrim tap and Back ask to dismiss. Content only, SystemUI owns the window. |
+| `CabinSystemToast` | V | Glance | Kit | 2 | App icon and two lines for the platform `Toast`; no actions. Content only, SystemUI owns the window and timing. |
 | `CabinBlockingScreen` | V C | Glance | Kit | 2 | Shown over a non-optimized activity while driving; keeps media and call controls reachable. |
 | `CabinHardKeyFeedback` | V C | Glance | Kit | 2 | Brief on-screen confirmation when a physical control changes volume, temperature or drive mode, so hardware and screen never disagree. |
 | `CabinDisplayInputLock` | V C | NavigateSimple | Kit | 2 | Screen-cleaning mode. |

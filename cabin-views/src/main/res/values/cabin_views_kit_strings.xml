@@ -114,4 +114,6 @@
     <string name="cabin_views_kit_blocking_body_app">For your safety, %1$s is available when parked.</string>
     <string name="cabin_views_kit_blocking_body">For your safety, this app is available when parked.</string>
     <string name="cabin_views_kit_blocking_exit">Exit</string>
+    <string name="cabin_views_kit_user_switcher_title">Profiles</string>
+    <string name="cabin_views_kit_user_switching">Switching to %1$s…</string>
 </resources>

@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- Views platform surfaces, content only (SystemUI owns their windows):
+  `CabinSystemDialogView` (scrim plus dialog panel; the scrim tap and Back
+  ask to dismiss), `CabinSystemToastView` (app icon and two lines, no
+  actions) and `CabinUserSwitcherView` (full-screen profile grid with the
+  guest entry, plus the "Switching to…" transition).
+
 - `CabinBlockingScreen` / `CabinBlockingScreenView`: shown over an app that
   is not distraction-optimized while driving; names the app, offers an
   optional exit, and keeps a bottom slot for the mini player or minimized
