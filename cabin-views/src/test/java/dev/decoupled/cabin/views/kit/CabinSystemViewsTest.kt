@@ -32,6 +32,8 @@ import dev.decoupled.cabin.foundation.adas.CabinAdasFeature
 import dev.decoupled.cabin.foundation.adas.CabinAdasState
 import dev.decoupled.cabin.foundation.adas.CabinAttentionStage
 import dev.decoupled.cabin.foundation.adas.CabinAutomationState
+import dev.decoupled.cabin.foundation.adas.CabinCamera
+import dev.decoupled.cabin.foundation.adas.CabinCameraState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionAction
 import dev.decoupled.cabin.foundation.comms.CabinProjectionState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionStatus
@@ -414,5 +416,14 @@ class CabinSystemViewsTest {
         assertEquals(View.VISIBLE, alert.visibility)
         alert.bind(CabinAttentionStage.None, "")
         assertEquals(View.GONE, alert.visibility)
+    }
+
+    @Test
+    fun cameraChrome_hidesTheSelectorForOneCamera() {
+        val chrome = show(CabinCameraChromeView(themed))
+        chrome.bind(CabinCameraState(listOf(CabinCamera("rear", "Rear")), "rear")) {}
+        assertEquals(false, chrome.selectorShown)
+        chrome.bind(CabinCameraState(listOf(CabinCamera("rear", "Rear"), CabinCamera("top", "Top")), "rear")) {}
+        assertEquals(true, chrome.selectorShown)
     }
 }

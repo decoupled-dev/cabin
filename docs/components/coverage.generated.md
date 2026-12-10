@@ -313,7 +313,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `display-lock` | rse | scaffold | — | VehicleAdjust | compose |  |
 | `shared-content-pattern` | rse | scaffold | — | Glance | compose |  |
 | `cluster-center-handoff` | rse | scaffold | — | NavigateSimple | compose |  |
-| `camera-view` | adas | scaffold | — | Glance | compose |  |
+| `camera-view` | adas | kit | — | Glance | compose |  |
 | `view-selector` | adas | scaffold | — | NavigateSimple | compose |  |
 | `hitch-view` | adas | scaffold | — | Glance | compose |  |
 | `parking-sensor` | adas | scaffold | — | Glance | compose |  |

@@ -11,6 +11,13 @@ Experimental APIs.
 
 ### Added
 
+- Cameras: `CabinCameraView` / `CabinCameraChromeView` (selector, Camera2
+  surface slot and guidelines slot, hitch variant; switching is
+  `VehicleQuick`) and `CabinParkingSensorOverlay` (front and rear zones,
+  nearest distance spoken). Foundation `CabinCamera`, `CabinCameraState`
+  and `CabinParkingSensorState`. Replaces the generated `CabinCameraView`
+  scaffold.
+
 - Driver assistance: `CabinAdasStatusChip` / `CabinAdasStatusChipView`
   with one state vocabulary (`CabinAdasState`), `CabinAutomationStateBar`
   / `CabinAutomationStateBarView`, `CabinAdasSettingsList` (one shallow

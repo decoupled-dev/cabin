@@ -25,10 +25,12 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
+import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.adas.CabinAdasFeature
 import dev.decoupled.cabin.foundation.adas.CabinAdasState
 import dev.decoupled.cabin.foundation.adas.CabinAttentionStage
 import dev.decoupled.cabin.foundation.adas.CabinAutomationState
+import dev.decoupled.cabin.foundation.adas.CabinCameraState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.kit.CabinSeverity
 import dev.decoupled.cabin.views.R
@@ -166,4 +168,62 @@ private fun CabinAdasState.labelRes(): Int = when (this) {
     CabinAdasState.DriverOverride -> R.string.cabin_views_kit_adas_override
     CabinAdasState.Error -> R.string.cabin_views_kit_adas_error
     CabinAdasState.Unavailable -> R.string.cabin_views_kit_adas_unavailable
+}
+
+/**
+ * Chrome around a camera picture: a view selector when there is more than
+ * one camera, [surfaceSlot] for the host's Camera2 `SurfaceView` or
+ * `TextureView`, and [guidelinesSlot] drawn over it (centered for a hitch
+ * view). Switching cameras is single-tap (`VehicleQuick`). The Views twin
+ * of the Compose `CabinCameraView`.
+ */
+class CabinCameraChromeView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : LinearLayout(context, attrs, defStyleAttr) {
+
+    private val selector = CabinSegmentedControlView(context)
+    private val picture = FrameLayout(context)
+
+    /** Put the camera surface here. */
+    val surfaceSlot = FrameLayout(context)
+
+    /** Put guideline drawing here; it sits over the surface. */
+    val guidelinesSlot = FrameLayout(context)
+
+    init {
+        orientation = VERTICAL
+        val gap = px(CabinKitDimens.gapSm)
+        addView(
+            selector,
+            LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply { bottomMargin = gap },
+        )
+        picture.addView(
+            surfaceSlot,
+            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT),
+        )
+        picture.addView(
+            guidelinesSlot,
+            FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT),
+        )
+        addView(picture, LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f))
+    }
+
+    fun bind(state: CabinCameraState, onSelect: (String) -> Unit) {
+        selector.visibility = if (state.cameras.size > 1) VISIBLE else GONE
+        selector.bind(
+            state.cameras.map { it.label },
+            state.cameras.indexOfFirst { it.id == state.selectedId },
+            { onSelect(state.cameras[it].id) },
+            CabinInteraction.VehicleQuick,
+        )
+        (guidelinesSlot.layoutParams as FrameLayout.LayoutParams).gravity =
+            if (state.hitch) Gravity.CENTER else Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+        guidelinesSlot.requestLayout()
+    }
+
+    /** Whether the camera selector is shown. */
+    @get:VisibleForTesting
+    internal val selectorShown: Boolean get() = selector.visibility == VISIBLE
 }

@@ -17,10 +17,13 @@
 package dev.decoupled.cabin.compose.kit
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.theme.CabinTheme
@@ -29,7 +32,11 @@ import dev.decoupled.cabin.foundation.adas.CabinAdasSetting
 import dev.decoupled.cabin.foundation.adas.CabinAdasState
 import dev.decoupled.cabin.foundation.adas.CabinAttentionStage
 import dev.decoupled.cabin.foundation.adas.CabinAutomationState
+import dev.decoupled.cabin.foundation.adas.CabinCamera
+import dev.decoupled.cabin.foundation.adas.CabinCameraState
 import dev.decoupled.cabin.foundation.adas.CabinCruiseState
+import dev.decoupled.cabin.foundation.adas.CabinParkingSensorState
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -97,5 +104,27 @@ class CabinAdasKitTest {
         composeRule.onNodeWithText("Lane keeping", useUnmergedTree = true).assertExists()
         composeRule.onNodeWithText("Fault · Camera blocked", useUnmergedTree = true).assertExists()
         composeRule.onNodeWithText("Apply my assistance settings").assertIsNotEnabled()
+    }
+
+    @Test
+    fun camera_switchesWhileMovingAndSensorsSpeakTheNearest() {
+        val picked = mutableListOf<String>()
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                Column {
+                    CabinCameraView(
+                        CabinCameraState(listOf(CabinCamera("rear", "Rear"), CabinCamera("top", "Top")), "rear"),
+                        { picked += it },
+                        Modifier.height(CabinKitMetrics.control * 4),
+                    ) {}
+                    CabinParkingSensorOverlay(
+                        CabinParkingSensorState(listOf(0, 1), listOf(3, null), Signal.Value("30 cm", 0L)),
+                    )
+                }
+            }
+        }
+        composeRule.onNodeWithText("Top").performClick()
+        assertEquals(listOf("top"), picked)
+        composeRule.onNodeWithContentDescription("Nearest obstacle 30 cm").assertExists()
     }
 }

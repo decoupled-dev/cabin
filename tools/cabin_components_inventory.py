@@ -327,7 +327,7 @@ occupant-zone-indicator|OccupantZoneIndicator|rse|Occupant-zone indicator|Glance
 display-lock|DisplayLock|rse|Display lock|VehicleAdjust|compose||false|false|compose
 shared-content-pattern|SharedContentPattern|rse|Shared vs personal content|Glance|compose||false|false|compose
 cluster-center-handoff|ClusterCenterHandoff|rse|Cluster-to-center handoff|NavigateSimple|compose||false|false|compose
-camera-view|CameraView|adas|Camera view|Glance|compose||false|false|compose
+camera-view|CameraView|adas|Camera view|Glance|compose||false|kit|compose
 view-selector|ViewSelector|adas|Camera view selector|NavigateSimple|compose||false|false|compose
 hitch-view|HitchView|adas|Hitch / trailer view|Glance|compose||false|false|compose
 parking-sensor|ParkingSensor|adas|Parking sensor|Glance|compose||false|false|compose

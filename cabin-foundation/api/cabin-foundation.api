@@ -220,6 +220,35 @@ public final class dev/decoupled/cabin/foundation/adas/CabinAutomationState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/adas/CabinCamera {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/adas/CabinCamera;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/adas/CabinCamera;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/adas/CabinCamera;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/adas/CabinCameraState {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/util/List;Ljava/lang/String;Z)Ldev/decoupled/cabin/foundation/adas/CabinCameraState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/adas/CabinCameraState;Ljava/util/List;Ljava/lang/String;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/adas/CabinCameraState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCameras ()Ljava/util/List;
+	public final fun getHitch ()Z
+	public final fun getSelectedId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/adas/CabinCruiseState {
 	public fun <init> (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;I)V
 	public synthetic fun <init> (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -234,6 +263,24 @@ public final class dev/decoupled/cabin/foundation/adas/CabinCruiseState {
 	public final fun getGapMax ()I
 	public final fun getSetSpeedText ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun getState ()Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/adas/CabinParkingSensorState {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;I)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component4 ()I
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;I)Ldev/decoupled/cabin/foundation/adas/CabinParkingSensorState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/adas/CabinParkingSensorState;Ljava/util/List;Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/adas/CabinParkingSensorState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFront ()Ljava/util/List;
+	public final fun getLevelMax ()I
+	public final fun getNearestText ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getRear ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

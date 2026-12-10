@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.adas.*
 
 /**
- * Experimental scaffold: Camera view.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinCameraView(
-    state: CabinCameraViewState = CabinCameraViewState(),
-    onAction: (CabinCameraViewAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Camera view" },
-        family = "adas",
-        testTag = "cabin_camera_view",
-        interaction = CabinCameraViewInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinCameraViewAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Camera view selector.
  * Restriction-aware; token-driven host. Not a production visual.
  */

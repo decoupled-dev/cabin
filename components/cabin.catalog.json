@@ -2460,8 +2460,8 @@
       ],
       "gate": "Glance",
       "phase": "4",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "New",
       "partial": null
     },
     {
@@ -2476,7 +2476,7 @@
       ],
       "gate": "Glance",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

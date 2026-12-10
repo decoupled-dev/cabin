@@ -74,3 +74,35 @@ data class CabinCruiseState(
 )
 
 private const val DefaultGapMax = 4
+
+/** One camera the host can show (rear, front, surround, hitch …). */
+data class CabinCamera(val id: String, val label: String)
+
+/**
+ * Camera chrome state. The picture itself is a Camera2 surface the host
+ * owns; Cabin draws the selector and slots around it.
+ *
+ * @param hitch the selected camera is a hitch / trailer view; the chrome
+ *   centers its guidelines slot on the coupling
+ */
+data class CabinCameraState(
+    val cameras: List<CabinCamera>,
+    val selectedId: String?,
+    val hitch: Boolean = false,
+)
+
+/**
+ * Parking sensor proximity per zone, front and rear, read left to right.
+ * Each level runs 0 (clear) to [levelMax] (closest); null when the zone
+ * has no sensor or reports nothing.
+ *
+ * @param nearestText the nearest distance, formatted by the host, for speech
+ */
+data class CabinParkingSensorState(
+    val front: List<Int?>,
+    val rear: List<Int?>,
+    val nearestText: Signal<String>,
+    val levelMax: Int = DefaultSensorLevelMax,
+)
+
+private const val DefaultSensorLevelMax = 3

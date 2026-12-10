@@ -308,8 +308,8 @@ are the design answer.
 | `CabinAdasSettingsList` | C | VehicleAdjust | Kit | 4 | All assistance and alert settings in one shallow list that shows what is on and off, generated from the enabled, state and warning property triples, with a one-action personal profile. |
 | `CabinDriverAttentionAlert` | C V | Glance | Kit | 4 | Escalates visual, then haptic, then audible. The stage comes from the host for now (`CabinAttentionStage`); the alert policy in `cabin-compliance` is a contract change awaiting review. Views: `CabinDriverAttentionAlertView`. |
 | `CabinCruiseStatus` | C | Glance | Kit | 4 | Set speed and following gap. |
-| `CabinCameraView` | C V | Glance | Scaffold | 4 | Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant. |
-| `CabinParkingSensorOverlay` | C | Glance | Scaffold | 4 | |
+| `CabinCameraView` | C V | Glance | Kit (C), New (V) | 4 | Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant. Views: `CabinCameraChromeView`. |
+| `CabinParkingSensorOverlay` | C | Glance | Kit | 4 | |
 
 ### Launcher
 
