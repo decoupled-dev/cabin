@@ -154,15 +154,15 @@ _RAW = """
 `CabinQuickControlTile`|Vehicle controls|C|VehicleQuick|done|||||
 `CabinPositionControl`|Vehicle controls|C|VehicleAdjust|4|||||Generic position plus jog control for the `_POS` and `_MOVE` property pairs.
 `CabinDoorLockControl`|Vehicle controls|C V|VehicleQuick|4|||||Never guesses: an unavailable lock signal shows a dash and does nothing. Views: `CabinDoorLockControlView`.
-`CabinWindowControl`|Vehicle controls|C|VehicleAdjust|4|||y||Includes window lock.
-`CabinMirrorControl`|Vehicle controls|C|VehicleAdjust|4|||y||Fold, tilt, adjust in one place.
-`CabinTrunkControl`|Vehicle controls|C|VehicleAdjust|4|||y||Hold to confirm.
+`CabinWindowControl`|Vehicle controls|C|VehicleAdjust|4|||||Includes window lock.
+`CabinMirrorControl`|Vehicle controls|C|VehicleAdjust|4|||||Fold, tilt, adjust in one place.
+`CabinTrunkControl`|Vehicle controls|C|VehicleAdjust|4|||||Hold to confirm.
 `CabinLightControl`|Vehicle controls|C|VehicleQuick|4|||||Shows actual state separately from the requested switch.
-`CabinWiperSettings`|Vehicle controls|C|VehicleAdjust|4|||y||Settings only. Wipers, indicators, hazards and horn stay physical (Euro NCAP 2026).
+`CabinWiperSettings`|Vehicle controls|C|VehicleAdjust|4|||||Settings only. Wipers, indicators, hazards and horn stay physical (Euro NCAP 2026).
 `CabinDriveModeSelector`|Vehicle controls|C V|VehicleQuick|4|||||One screen, one tap per mode. Views: `CabinDriveModeSelectorView`.
 `CabinRegenSelector`|Vehicle controls|C|VehicleQuick|4|||||
-`CabinSeatAdjust` and `CabinSeatMemory`|Vehicle controls|C|VehicleAdjust|4|||y||
-`CabinSteeringAdjust`|Vehicle controls|C|ParkedOnly|4|||y||
+`CabinSeatAdjust` and `CabinSeatMemory`|Vehicle controls|C|VehicleAdjust|4|||||Recall is VehicleAdjust; saving a preset is ParkedOnly.
+`CabinSteeringAdjust`|Vehicle controls|C|ParkedOnly|4|||||Jog pad on `CabinPositionControl`.
 `CabinAmbientLightCard`|Vehicle controls|C|VehicleAdjust|4|||y||Can follow the active look. Vendor property; ships with an adapter interface.
 `CabinTirePressureCard`|Vehicle controls|C|Glance|4|||y||Unit from the display-units property.
 `CabinVehicleStatusCard`|Vehicle controls|C|Glance|4|||y||Doors, windows, trunk open map.

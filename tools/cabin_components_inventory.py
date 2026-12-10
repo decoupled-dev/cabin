@@ -197,11 +197,11 @@ sunroof-control|SunroofControl|hvac|Sunroof / sunshade|VehicleAdjust|compose||fa
 hvac-overlay|HvacOverlay|hvac|HVAC overlay|HvacPeek|compose||false|false|compose
 persistent-hvac-bar|PersistentHvacBar|hvac|Persistent HVAC bar|HvacPeek|compose||false|false|compose
 door-control|DoorControl|vehicle|Door control|VehicleAdjust|compose||false|false|compose
-window-control|WindowControl|vehicle|Window control|VehicleAdjust|compose||false|false|compose
-trunk-control|TrunkControl|vehicle|Trunk / frunk|VehicleAdjust|compose||false|false|compose
+window-control|WindowControl|vehicle|Window control|VehicleAdjust|compose||false|kit|compose
+trunk-control|TrunkControl|vehicle|Trunk / frunk|VehicleAdjust|compose||false|kit|compose
 lock-control|LockControl|vehicle|Lock control|VehicleAdjust|compose||false|false|compose
-mirror-control|MirrorControl|vehicle|Mirror control|VehicleAdjust|compose||false|false|compose
-seat-memory|SeatMemory|vehicle|Seat memory|VehicleAdjust|compose||false|false|compose
+mirror-control|MirrorControl|vehicle|Mirror control|VehicleAdjust|compose||false|kit|compose
+seat-memory|SeatMemory|vehicle|Seat memory|VehicleAdjust|compose||false|kit|compose
 charge-port-door|ChargePortDoor|vehicle|Charge-port door|VehicleAdjust|compose||false|false|compose
 wiper-control|WiperControl|vehicle|Wiper control|VehicleAdjust|compose||false|false|compose
 light-control|LightControl|vehicle|Light control|VehicleAdjust|compose||false|kit|compose

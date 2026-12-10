@@ -11,6 +11,16 @@ Experimental APIs.
 
 ### Added
 
+- Adjust controls: `CabinPositionControl` (press-and-hold jog for
+  `_POS`/`_MOVE` pairs; every Start is paired with a Stop, including
+  when the gate closes mid-press), `CabinWindowControl` (with rear window
+  lock), `CabinMirrorControl`, `CabinSeatAdjust`, `CabinSeatMemory`
+  (recall `VehicleAdjust`, save `ParkedOnly`), `CabinSteeringAdjust`
+  (`ParkedOnly`), `CabinTrunkControl` (hold to confirm) and
+  `CabinWiperSettings` (settings only). Replaces the generated
+  `CabinWindowControl`, `CabinMirrorControl`, `CabinTrunkControl` and
+  `CabinSeatMemory` scaffolds.
+
 - Quick vehicle controls (`VehicleQuick`, usable while moving):
   `CabinDoorLockControl` / `CabinDoorLockControlView`, `CabinLightControl`
   (requested switch plus actual lamp state), `CabinDriveModeSelector` /

@@ -49,52 +49,6 @@ fun CabinDoorControl(
 }
 
 /**
- * Experimental scaffold: Window control.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinWindowControl(
-    state: CabinWindowControlState = CabinWindowControlState(),
-    onAction: (CabinWindowControlAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Window control" },
-        family = "vehicle",
-        testTag = "cabin_window_control",
-        interaction = CabinWindowControlInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinWindowControlAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Trunk / frunk.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinTrunkControl(
-    state: CabinTrunkControlState = CabinTrunkControlState(),
-    onAction: (CabinTrunkControlAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Trunk / frunk" },
-        family = "vehicle",
-        testTag = "cabin_trunk_control",
-        interaction = CabinTrunkControlInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinTrunkControlAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Lock control.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -113,52 +67,6 @@ fun CabinLockControl(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinLockControlAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Mirror control.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinMirrorControl(
-    state: CabinMirrorControlState = CabinMirrorControlState(),
-    onAction: (CabinMirrorControlAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Mirror control" },
-        family = "vehicle",
-        testTag = "cabin_mirror_control",
-        interaction = CabinMirrorControlInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinMirrorControlAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Seat memory.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSeatMemory(
-    state: CabinSeatMemoryState = CabinSeatMemoryState(),
-    onAction: (CabinSeatMemoryAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Seat memory" },
-        family = "vehicle",
-        testTag = "cabin_seat_memory",
-        interaction = CabinSeatMemoryInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinSeatMemoryAction.Activate) },
         modifier = modifier,
     )
 }

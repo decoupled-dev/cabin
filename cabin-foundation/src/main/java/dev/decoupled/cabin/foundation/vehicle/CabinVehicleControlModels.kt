@@ -55,3 +55,89 @@ data class CabinRegenState(
         require(selected == null || selected in levels.indices) { "selected out of range" }
     }
 }
+
+/**
+ * One adjustable axis backed by a `_POS` and `_MOVE` property pair (seat
+ * fore-aft, window, mirror tilt …).
+ *
+ * @param position current position in percent of travel, or null when the
+ *   vehicle reports none
+ * @param decreaseDescription spoken name of the decrease button
+ * @param increaseDescription spoken name of the increase button
+ */
+data class CabinPositionAxis(
+    val id: String,
+    val label: String,
+    val decreaseDescription: String,
+    val increaseDescription: String,
+    val position: Signal<Int>? = null,
+)
+
+/**
+ * Jog actions. The host writes the `_MOVE` property on [Start] and clears
+ * it on [Stop]; the kit always pairs them, including when the gate closes
+ * mid-press.
+ */
+sealed interface CabinPositionAction {
+    val axisId: String
+
+    data class Start(override val axisId: String, val increase: Boolean) : CabinPositionAction
+
+    data class Stop(override val axisId: String) : CabinPositionAction
+}
+
+/** One window and how far it is open, in percent. */
+data class CabinWindow(val id: String, val label: String, val openPercent: Signal<Int>)
+
+/** Which side mirror the jog pad moves. */
+enum class CabinMirrorSide { Left, Right }
+
+/** Side mirror state. */
+data class CabinMirrorState(
+    val selected: CabinMirrorSide,
+    val folded: Signal<Boolean>,
+)
+
+/** What the driver did on the mirror control. */
+sealed interface CabinMirrorAction {
+    data class Select(val side: CabinMirrorSide) : CabinMirrorAction
+
+    data object ToggleFold : CabinMirrorAction
+
+    /** Tilt or turn the selected mirror; axis ids are "tilt" and "turn". */
+    data class Move(val action: CabinPositionAction) : CabinMirrorAction
+}
+
+/** Seat memory presets: [slots] buttons, [active] the last recalled one. */
+data class CabinSeatMemoryState(val slots: Int = 3, val active: Int? = null) {
+    init {
+        require(slots >= 1) { "slots must be at least 1" }
+    }
+}
+
+/** Seat memory actions; slots count from 1. */
+sealed interface CabinSeatMemoryAction {
+    data class Recall(val slot: Int) : CabinSeatMemoryAction
+
+    data class Save(val slot: Int) : CabinSeatMemoryAction
+}
+
+/**
+ * Wiper settings; null hides a setting the vehicle lacks. Wiping itself
+ * stays on the stalk.
+ */
+data class CabinWiperSettingsState(
+    val autoWipers: Boolean? = null,
+    val rearWithReverse: Boolean? = null,
+    val serviceMode: Boolean? = null,
+)
+
+/** Wiper setting changes. */
+sealed interface CabinWiperSettingsAction {
+    data class SetAuto(val on: Boolean) : CabinWiperSettingsAction
+
+    data class SetRearWithReverse(val on: Boolean) : CabinWiperSettingsAction
+
+    /** Parks the wipers up for blade changes; parked only. */
+    data class SetServiceMode(val on: Boolean) : CabinWiperSettingsAction
+}

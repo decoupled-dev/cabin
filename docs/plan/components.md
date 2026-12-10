@@ -254,17 +254,17 @@ state plus warning.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinQuickControlTile` | C | VehicleQuick | Kit | done | |
-| `CabinPositionControl` | C | VehicleAdjust | New | 4 | Generic position plus jog control for the `_POS` and `_MOVE` property pairs. |
+| `CabinPositionControl` | C | VehicleAdjust | Kit | 4 | Generic position plus jog control for the `_POS` and `_MOVE` property pairs. |
 | `CabinDoorLockControl` | C V | VehicleQuick | Kit | 4 | Never guesses: an unavailable lock signal shows a dash and does nothing. Views: `CabinDoorLockControlView`. |
-| `CabinWindowControl` | C | VehicleAdjust | Scaffold | 4 | Includes window lock. |
-| `CabinMirrorControl` | C | VehicleAdjust | Scaffold | 4 | Fold, tilt, adjust in one place. |
-| `CabinTrunkControl` | C | VehicleAdjust | Scaffold | 4 | Hold to confirm. |
+| `CabinWindowControl` | C | VehicleAdjust | Kit | 4 | Includes window lock. |
+| `CabinMirrorControl` | C | VehicleAdjust | Kit | 4 | Fold, tilt, adjust in one place. |
+| `CabinTrunkControl` | C | VehicleAdjust | Kit | 4 | Hold to confirm. |
 | `CabinLightControl` | C | VehicleQuick | Kit | 4 | Shows actual state separately from the requested switch. |
-| `CabinWiperSettings` | C | VehicleAdjust | Scaffold | 4 | Settings only. Wipers, indicators, hazards and horn stay physical (Euro NCAP 2026). |
+| `CabinWiperSettings` | C | VehicleAdjust | Kit | 4 | Settings only. Wipers, indicators, hazards and horn stay physical (Euro NCAP 2026). |
 | `CabinDriveModeSelector` | C V | VehicleQuick | Kit | 4 | One screen, one tap per mode. Views: `CabinDriveModeSelectorView`. |
 | `CabinRegenSelector` | C | VehicleQuick | Kit | 4 | |
-| `CabinSeatAdjust` and `CabinSeatMemory` | C | VehicleAdjust | Scaffold | 4 | |
-| `CabinSteeringAdjust` | C | ParkedOnly | Scaffold | 4 | |
+| `CabinSeatAdjust` and `CabinSeatMemory` | C | VehicleAdjust | Kit | 4 | Recall is VehicleAdjust; saving a preset is ParkedOnly. |
+| `CabinSteeringAdjust` | C | ParkedOnly | Kit | 4 | Jog pad on `CabinPositionControl`. |
 | `CabinAmbientLightCard` | C | VehicleAdjust | Scaffold | 4 | Can follow the active look. Vendor property; ships with an adapter interface. |
 | `CabinTirePressureCard` | C | Glance | Scaffold | 4 | Unit from the display-units property. |
 | `CabinVehicleStatusCard` | C | Glance | Scaffold | 4 | Doors, windows, trunk open map. |

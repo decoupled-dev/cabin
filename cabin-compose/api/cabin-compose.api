@@ -1107,6 +1107,17 @@ public final class dev/decoupled/cabin/compose/kit/CabinToastAction {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinVehicleAdjustKitKt {
+	public static final fun CabinMirrorControl (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinPositionControl (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSeatAdjust (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSeatMemory (Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSteeringAdjust (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinTrunkControl (Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinWindowControl (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinWiperSettings (Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinVehicleKitKt {
 	public static final fun CabinDoorLockControl (Ldev/decoupled/cabin/compliance/Signal;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinDriveModeSelector (Ldev/decoupled/cabin/foundation/vehicle/CabinDriveModeState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -1234,6 +1245,13 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSys
 	public fun <init> ()V
 	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleAdjustKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleAdjustKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinWidgetKitKt {
@@ -1700,8 +1718,6 @@ public final class dev/decoupled/cabin/compose/vehicle/CabinVehicleScaffold_gene
 	public static final fun CabinFluidLevels (Ldev/decoupled/cabin/foundation/components/vehicle/CabinFluidLevelsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinGuestMode (Ldev/decoupled/cabin/foundation/components/vehicle/CabinGuestModeState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinLockControl (Ldev/decoupled/cabin/foundation/components/vehicle/CabinLockControlState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinMirrorControl (Ldev/decoupled/cabin/foundation/components/vehicle/CabinMirrorControlState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinSeatMemory (Ldev/decoupled/cabin/foundation/components/vehicle/CabinSeatMemoryState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinServiceReminder (Ldev/decoupled/cabin/foundation/components/vehicle/CabinServiceReminderState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSteeringFeel (Ldev/decoupled/cabin/foundation/components/vehicle/CabinSteeringFeelState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSuspensionControl (Ldev/decoupled/cabin/foundation/components/vehicle/CabinSuspensionControlState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -1709,12 +1725,10 @@ public final class dev/decoupled/cabin/compose/vehicle/CabinVehicleScaffold_gene
 	public static final fun CabinTirePressure (Ldev/decoupled/cabin/foundation/components/vehicle/CabinTirePressureState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinTractionControl (Ldev/decoupled/cabin/foundation/components/vehicle/CabinTractionControlState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinTripComputer (Ldev/decoupled/cabin/foundation/components/vehicle/CabinTripComputerState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinTrunkControl (Ldev/decoupled/cabin/foundation/components/vehicle/CabinTrunkControlState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinValetMode (Ldev/decoupled/cabin/foundation/components/vehicle/CabinValetModeState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVehicleModelView (Ldev/decoupled/cabin/foundation/components/vehicle/CabinVehicleModelViewState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVehicleOpenMap (Ldev/decoupled/cabin/foundation/components/vehicle/CabinVehicleOpenMapState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinWarningList (Ldev/decoupled/cabin/foundation/components/vehicle/CabinWarningListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinWindowControl (Ldev/decoupled/cabin/foundation/components/vehicle/CabinWindowControlState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinWiperControl (Ldev/decoupled/cabin/foundation/components/vehicle/CabinWiperControlState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 

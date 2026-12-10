@@ -239,8 +239,6 @@ import dev.decoupled.cabin.compose.vehicle.CabinEcoScore
 import dev.decoupled.cabin.compose.vehicle.CabinFluidLevels
 import dev.decoupled.cabin.compose.vehicle.CabinGuestMode
 import dev.decoupled.cabin.compose.vehicle.CabinLockControl
-import dev.decoupled.cabin.compose.vehicle.CabinMirrorControl
-import dev.decoupled.cabin.compose.vehicle.CabinSeatMemory
 import dev.decoupled.cabin.compose.vehicle.CabinServiceReminder
 import dev.decoupled.cabin.compose.vehicle.CabinSteeringFeel
 import dev.decoupled.cabin.compose.vehicle.CabinSuspensionControl
@@ -248,12 +246,10 @@ import dev.decoupled.cabin.compose.vehicle.CabinTelltaleSet
 import dev.decoupled.cabin.compose.vehicle.CabinTirePressure
 import dev.decoupled.cabin.compose.vehicle.CabinTractionControl
 import dev.decoupled.cabin.compose.vehicle.CabinTripComputer
-import dev.decoupled.cabin.compose.vehicle.CabinTrunkControl
 import dev.decoupled.cabin.compose.vehicle.CabinValetMode
 import dev.decoupled.cabin.compose.vehicle.CabinVehicleModelView
 import dev.decoupled.cabin.compose.vehicle.CabinVehicleOpenMap
 import dev.decoupled.cabin.compose.vehicle.CabinWarningList
-import dev.decoupled.cabin.compose.vehicle.CabinWindowControl
 import dev.decoupled.cabin.compose.vehicle.CabinWiperControl
 import dev.decoupled.cabin.compose.voice.CabinAssistantSurface
 import dev.decoupled.cabin.compose.voice.CabinBargeInIndicator
@@ -501,8 +497,6 @@ import dev.decoupled.cabin.foundation.components.vehicle.CabinEcoScoreState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinFluidLevelsState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinGuestModeState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinLockControlState
-import dev.decoupled.cabin.foundation.components.vehicle.CabinMirrorControlState
-import dev.decoupled.cabin.foundation.components.vehicle.CabinSeatMemoryState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinServiceReminderState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinSteeringFeelState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinSuspensionControlState
@@ -510,12 +504,10 @@ import dev.decoupled.cabin.foundation.components.vehicle.CabinTelltaleSetState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinTirePressureState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinTractionControlState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinTripComputerState
-import dev.decoupled.cabin.foundation.components.vehicle.CabinTrunkControlState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinValetModeState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinVehicleModelViewState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinVehicleOpenMapState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinWarningListState
-import dev.decoupled.cabin.foundation.components.vehicle.CabinWindowControlState
 import dev.decoupled.cabin.foundation.components.vehicle.CabinWiperControlState
 import dev.decoupled.cabin.foundation.components.voice.CabinAssistantSurfaceState
 import dev.decoupled.cabin.foundation.components.voice.CabinBargeInIndicatorState
@@ -677,11 +669,7 @@ fun CatalogComponentDemo(
         "hvac-overlay" -> CabinHvacOverlay(state = CabinHvacOverlayState(variant = variant.ifBlank { CabinHvacOverlayState().variant }, ui = ui), modifier = modifier)
         "persistent-hvac-bar" -> CabinPersistentHvacBar(state = CabinPersistentHvacBarState(variant = variant.ifBlank { CabinPersistentHvacBarState().variant }, ui = ui), modifier = modifier)
         "door-control" -> CabinDoorControl(state = CabinDoorControlState(variant = variant.ifBlank { CabinDoorControlState().variant }, ui = ui), modifier = modifier)
-        "window-control" -> CabinWindowControl(state = CabinWindowControlState(variant = variant.ifBlank { CabinWindowControlState().variant }, ui = ui), modifier = modifier)
-        "trunk-control" -> CabinTrunkControl(state = CabinTrunkControlState(variant = variant.ifBlank { CabinTrunkControlState().variant }, ui = ui), modifier = modifier)
         "lock-control" -> CabinLockControl(state = CabinLockControlState(variant = variant.ifBlank { CabinLockControlState().variant }, ui = ui), modifier = modifier)
-        "mirror-control" -> CabinMirrorControl(state = CabinMirrorControlState(variant = variant.ifBlank { CabinMirrorControlState().variant }, ui = ui), modifier = modifier)
-        "seat-memory" -> CabinSeatMemory(state = CabinSeatMemoryState(variant = variant.ifBlank { CabinSeatMemoryState().variant }, ui = ui), modifier = modifier)
         "charge-port-door" -> CabinChargePortDoor(state = CabinChargePortDoorState(variant = variant.ifBlank { CabinChargePortDoorState().variant }, ui = ui), modifier = modifier)
         "wiper-control" -> CabinWiperControl(state = CabinWiperControlState(variant = variant.ifBlank { CabinWiperControlState().variant }, ui = ui), modifier = modifier)
         "suspension-control" -> CabinSuspensionControl(state = CabinSuspensionControlState(variant = variant.ifBlank { CabinSuspensionControlState().variant }, ui = ui), modifier = modifier)

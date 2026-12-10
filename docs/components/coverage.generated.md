@@ -183,11 +183,11 @@ Planning status lives in [the component plan](../plan/components.md).
 | `hvac-overlay` | hvac | scaffold | — | HvacPeek | compose |  |
 | `persistent-hvac-bar` | hvac | scaffold | — | HvacPeek | compose |  |
 | `door-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
-| `window-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
-| `trunk-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
+| `window-control` | vehicle | kit | — | VehicleAdjust | compose |  |
+| `trunk-control` | vehicle | kit | — | VehicleAdjust | compose |  |
 | `lock-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
-| `mirror-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
-| `seat-memory` | vehicle | scaffold | — | VehicleAdjust | compose |  |
+| `mirror-control` | vehicle | kit | — | VehicleAdjust | compose |  |
+| `seat-memory` | vehicle | kit | — | VehicleAdjust | compose |  |
 | `charge-port-door` | vehicle | scaffold | — | VehicleAdjust | compose |  |
 | `wiper-control` | vehicle | scaffold | — | VehicleAdjust | compose |  |
 | `light-control` | vehicle | kit | — | VehicleAdjust | compose |  |

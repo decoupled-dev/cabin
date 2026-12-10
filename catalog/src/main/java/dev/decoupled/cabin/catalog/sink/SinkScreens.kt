@@ -35,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compose.CabinClimateTile
 import dev.decoupled.cabin.compose.CabinMediaNowPlaying
 import dev.decoupled.cabin.compose.CabinStatusBar
@@ -49,14 +50,15 @@ import dev.decoupled.cabin.compose.kit.CabinPreference
 import dev.decoupled.cabin.compose.kit.CabinRadioCard
 import dev.decoupled.cabin.compose.kit.CabinSettingsSearch
 import dev.decoupled.cabin.compose.kit.CabinSourceSwitcher
+import dev.decoupled.cabin.compose.kit.CabinWindowControl
 import dev.decoupled.cabin.compose.layout.CabinAdaptiveScaffold
 import dev.decoupled.cabin.compose.theme.LocalCabinColors
 import dev.decoupled.cabin.compose.vehicle.CabinDoorControl
 import dev.decoupled.cabin.compose.vehicle.CabinLockControl
-import dev.decoupled.cabin.compose.vehicle.CabinWindowControl
 import dev.decoupled.cabin.foundation.CabinDisplayProfile
 import dev.decoupled.cabin.foundation.CabinScaffold
 import dev.decoupled.cabin.foundation.CabinWindowSizeClass
+import dev.decoupled.cabin.foundation.vehicle.CabinWindow
 
 @Composable
 internal fun SinkScreenIndex(onRoute: (SinkRoute) -> Unit) {
@@ -223,5 +225,10 @@ private fun SettingsScreen(onAction: (String) -> Unit) {
 private fun VehicleScreen(onAction: (String) -> Unit) {
     CabinLockControl(onAction = { onAction("Lock") })
     CabinDoorControl(onAction = { onAction("Door") })
-    CabinWindowControl(onAction = { onAction("Window") })
+    CabinWindowControl(
+        listOf(CabinWindow("driver", "Driver", Signal.Value(SinkWindowOpen, 0L))),
+        onMove = { onAction("Window") },
+    )
 }
+
+private const val SinkWindowOpen = 40

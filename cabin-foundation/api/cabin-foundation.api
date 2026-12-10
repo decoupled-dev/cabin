@@ -11634,6 +11634,107 @@ public final class dev/decoupled/cabin/foundation/vehicle/CabinLightState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class dev/decoupled/cabin/foundation/vehicle/CabinMirrorAction {
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$Move : dev/decoupled/cabin/foundation/vehicle/CabinMirrorAction {
+	public fun <init> (Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction;
+	public final fun copy (Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction;)Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$Move;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$Move;Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$Move;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAction ()Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$Select : dev/decoupled/cabin/foundation/vehicle/CabinMirrorAction {
+	public fun <init> (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;
+	public final fun copy (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;)Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$Select;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$Select;Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$Select;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSide ()Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$ToggleFold : dev/decoupled/cabin/foundation/vehicle/CabinMirrorAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorAction$ToggleFold;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinMirrorSide : java/lang/Enum {
+	public static final field Left Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;
+	public static final field Right Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinMirrorState {
+	public fun <init> (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;Ldev/decoupled/cabin/compliance/Signal;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;
+	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun copy (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorState;Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;Ldev/decoupled/cabin/compliance/Signal;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFolded ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getSelected ()Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorSide;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/vehicle/CabinPositionAction {
+	public abstract fun getAxisId ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinPositionAction$Start : dev/decoupled/cabin/foundation/vehicle/CabinPositionAction {
+	public fun <init> (Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction$Start;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction$Start;Ljava/lang/String;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction$Start;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAxisId ()Ljava/lang/String;
+	public final fun getIncrease ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinPositionAction$Stop : dev/decoupled/cabin/foundation/vehicle/CabinPositionAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction$Stop;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction$Stop;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAction$Stop;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAxisId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinPositionAxis {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAxis;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAxis;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinPositionAxis;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDecreaseDescription ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getIncreaseDescription ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getPosition ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/vehicle/CabinRegenState {
 	public fun <init> (Ljava/util/List;Ljava/lang/Integer;)V
 	public final fun component1 ()Ljava/util/List;
@@ -11643,6 +11744,114 @@ public final class dev/decoupled/cabin/foundation/vehicle/CabinRegenState {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getLevels ()Ljava/util/List;
 	public final fun getSelected ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction {
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction$Recall : dev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction$Recall;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction$Recall;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction$Recall;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSlot ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction$Save : dev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction$Save;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction$Save;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryAction$Save;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSlot ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryState {
+	public fun <init> ()V
+	public fun <init> (ILjava/lang/Integer;)V
+	public synthetic fun <init> (ILjava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun copy (ILjava/lang/Integer;)Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryState;ILjava/lang/Integer;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinSeatMemoryState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActive ()Ljava/lang/Integer;
+	public final fun getSlots ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinWindow {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/foundation/vehicle/CabinWindow;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinWindow;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinWindow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOpenPercent ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction {
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetAuto : dev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetAuto;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetAuto;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetAuto;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOn ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetRearWithReverse : dev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetRearWithReverse;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetRearWithReverse;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetRearWithReverse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOn ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetServiceMode : dev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetServiceMode;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetServiceMode;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsAction$SetServiceMode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOn ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsState {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Boolean;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsState;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinWiperSettingsState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAutoWipers ()Ljava/lang/Boolean;
+	public final fun getRearWithReverse ()Ljava/lang/Boolean;
+	public final fun getServiceMode ()Ljava/lang/Boolean;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
