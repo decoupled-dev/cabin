@@ -37,7 +37,7 @@ import dev.decoupled.cabin.tokens.R as TokensR
  * and up to [CabinKitDimens.APP_BAR_MAX_ACTIONS] icon actions, with an
  * optional progress line along the bottom. The Views twin of the Compose
  * `CabinAppBar`; car-ui-lib `ToolbarController` parity for navigation modes,
- * title, tabs, menu items and progress. Search mode is planned.
+ * title, tabs, menu items, progress and search mode ([setSearch]).
  *
  * Draws no container; it sits on the screen's backdrop or panel.
  */
@@ -72,6 +72,8 @@ class CabinAppBarView @JvmOverloads constructor(
     private val close = CabinIconButtonView(context)
     private val titleView = TextView(context)
     private val tabsSlot = FrameLayout(context)
+    private val searchSlot = FrameLayout(context)
+    private var hasTabs = false
     private val actionsRow = LinearLayout(context)
     private val progressView = CabinProgressBarView(context)
     private var host: CabinComplianceHost? = null
@@ -117,6 +119,7 @@ class CabinAppBarView @JvmOverloads constructor(
         row.addView(close, gapped())
         row.addView(titleView, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         row.addView(tabsSlot, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        row.addView(searchSlot, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         row.addView(
             actionsRow,
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT),
@@ -128,6 +131,7 @@ class CabinAppBarView @JvmOverloads constructor(
 
         setNavigation(Nav.None)
         setTabs(null)
+        setSearch(null)
         setProgress(null)
     }
 
@@ -184,7 +188,8 @@ class CabinAppBarView @JvmOverloads constructor(
                 LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER),
             )
         }
-        tabsSlot.visibility = if (tabs == null) GONE else VISIBLE
+        hasTabs = tabs != null
+        tabsSlot.visibility = if (hasTabs && !isSearching) VISIBLE else GONE
         // With tabs the title shares the row; without, it takes the free space.
         (titleView.layoutParams as LinearLayout.LayoutParams).apply {
             width = if (tabs == null) 0 else LinearLayout.LayoutParams.WRAP_CONTENT
@@ -192,6 +197,27 @@ class CabinAppBarView @JvmOverloads constructor(
         }
         titleView.requestLayout()
     }
+
+    /**
+     * Search mode: [search] (usually a [CabinSearchFieldView]) takes the
+     * place of the title and tabs; the navigation control and actions stay.
+     * Null leaves search mode. car-ui-lib `Toolbar.State.SEARCH` parity.
+     */
+    fun setSearch(search: View?) {
+        searchSlot.removeAllViews()
+        if (search != null) {
+            searchSlot.addView(
+                search,
+                LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL),
+            )
+        }
+        searchSlot.visibility = if (search == null) GONE else VISIBLE
+        titleView.visibility = if (search == null) VISIBLE else GONE
+        tabsSlot.visibility = if (hasTabs && search == null) VISIBLE else GONE
+    }
+
+    /** True while [setSearch] holds a search view. */
+    val isSearching: Boolean get() = searchSlot.childCount > 0
 
     /** 0..1 to show a thin progress line along the bottom, or null to hide it. */
     fun setProgress(progress: Float?) {

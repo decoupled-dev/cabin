@@ -247,11 +247,13 @@ public final class dev/decoupled/cabin/views/kit/CabinAppBarView : android/widge
 	public final fun getHandleSystemBack ()Z
 	public final fun getNavigation ()Ldev/decoupled/cabin/views/kit/CabinAppBarView$Nav;
 	public final fun getTitle ()Ljava/lang/CharSequence;
+	public final fun isSearching ()Z
 	public final fun setActions (Ljava/util/List;)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 	public final fun setHandleSystemBack (Z)V
 	public final fun setNavigation (Ldev/decoupled/cabin/views/kit/CabinAppBarView$Nav;)V
 	public final fun setProgress (Ljava/lang/Float;)V
+	public final fun setSearch (Landroid/view/View;)V
 	public final fun setTabs (Landroid/view/View;)V
 	public final fun setTitle (Ljava/lang/CharSequence;)V
 }

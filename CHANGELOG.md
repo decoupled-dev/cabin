@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- App bar search mode on both stacks: `CabinAppBar(search = { ... })` and
+  `CabinAppBarView.setSearch(view)` put a search field in place of the
+  title and tabs, keeping navigation and actions (car-ui-lib
+  `Toolbar.State.SEARCH` parity).
+- `CabinBackButton(handleSystemBack = true)` takes the system back action
+  while the Restriction Engine allows it, like the Views button.
+  `cabin-compose` now declares `androidx.activity:activity-compose` 1.8.2,
+  which Material 3 already brought in.
+
 - `CabinButtonStyle.Outline` on both stacks: no fill, a 2 dp edge in the
   look's outline color (`CabinKitDimens.OUTLINE_STROKE`).
 

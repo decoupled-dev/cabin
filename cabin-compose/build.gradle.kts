@@ -60,6 +60,8 @@ dependencies {
     // Material 3 is part of the public theme API (ADR 0006).
     api(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.runtime)
+    // BackHandler for CabinBackButton; already transitive through material3.
+    implementation(libs.androidx.activity.compose.lib)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.annotation)
 

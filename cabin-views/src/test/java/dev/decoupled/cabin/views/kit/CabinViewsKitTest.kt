@@ -376,6 +376,23 @@ class CabinViewsKitTest {
         assertEquals(1, closes)
     }
 
+    @Test
+    fun appBar_searchModeReplacesTitleAndTabs() {
+        val bar = show(CabinAppBarView(themed), parked)
+        bar.title = "Contacts"
+        bar.setNavigation(CabinAppBarView.Nav.Back {})
+        bar.setTabs(View(themed))
+        val search = CabinSearchFieldView(themed)
+        bar.setSearch(search)
+        assertTrue(bar.isSearching)
+        assertEquals(View.VISIBLE, search.visibility)
+        assertTrue(search.isShown)
+        assertEquals(View.VISIBLE, bar.backButton.visibility)
+        bar.setSearch(null)
+        assertFalse(bar.isSearching)
+        assertFalse(search.isAttachedToWindow)
+    }
+
     // ------------------------------------------------------------ dialog
 
     @Test

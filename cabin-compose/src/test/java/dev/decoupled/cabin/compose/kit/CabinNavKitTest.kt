@@ -16,6 +16,8 @@
 
 package dev.decoupled.cabin.compose.kit
 
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material3.Text
@@ -72,6 +74,53 @@ class CabinNavKitTest {
         }
         composeRule.onNodeWithText("Sound").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
         composeRule.onNodeWithContentDescription("Back").assertIsEnabled().performClick()
+        assertEquals(1, backs)
+    }
+
+    @Test
+    fun appBar_searchModeReplacesTitleAndKeepsNavigation() {
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.parked()) {
+                CabinAppBar(
+                    title = "Contacts",
+                    navigation = CabinAppBarNav.Back {},
+                    search = {
+                        CabinSearchField(
+                            query = "",
+                            onQueryChange = {},
+                            onSearch = {},
+                            interaction = CabinInteraction.OpenKeyboard,
+                            placeholder = "Search contacts",
+                        )
+                    },
+                )
+            }
+        }
+        composeRule.onNodeWithText("Contacts").assertDoesNotExist()
+        composeRule.onNodeWithText("Search contacts").assertExists()
+        composeRule.onNodeWithContentDescription("Back").assertExists()
+    }
+
+    @Test
+    fun backButton_handlesSystemBackOnlyWhenAllowed() {
+        var backs = 0
+        var state by mutableStateOf(VehicleUiState.parked())
+        lateinit var dispatcher: OnBackPressedDispatcher
+        composeRule.setContent {
+            dispatcher = requireNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
+            CabinTheme(vehicleState = state) {
+                CabinBackButton(
+                    onBack = { backs++ },
+                    interaction = CabinInteraction.ParkedOnly,
+                    handleSystemBack = true,
+                )
+            }
+        }
+        composeRule.runOnUiThread { dispatcher.onBackPressed() }
+        assertEquals(1, backs)
+        state = VehicleUiState.moving()
+        composeRule.waitForIdle()
+        composeRule.runOnUiThread { dispatcher.onBackPressed() }
         assertEquals(1, backs)
     }
 

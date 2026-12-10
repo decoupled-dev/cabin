@@ -16,6 +16,7 @@
 
 package dev.decoupled.cabin.compose.kit
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -89,6 +90,9 @@ data class CabinAppBarAction(
  * @param actions icon actions at the end edge; only the first three are shown
  * @param tabs slot between the title and the actions, usually [CabinTabs]
  * @param progress 0..1 to show a thin progress line along the bottom, or null
+ * @param search search mode: this slot, usually a [CabinSearchField], takes
+ *   the place of the title and tabs while the navigation and actions stay
+ *   (car-ui-lib `Toolbar.State.SEARCH` parity); null for the normal header
  */
 @Composable
 fun CabinAppBar(
@@ -98,6 +102,7 @@ fun CabinAppBar(
     actions: List<CabinAppBarAction> = emptyList(),
     tabs: (@Composable () -> Unit)? = null,
     progress: Float? = null,
+    search: (@Composable () -> Unit)? = null,
 ) {
     val look = CabinTheme.look
     Box(
@@ -122,17 +127,21 @@ fun CabinAppBar(
                     interaction = CabinInteraction.NavigateSimple,
                 )
             }
-            Text(
-                title,
-                modifier = Modifier
-                    .then(if (tabs == null) Modifier.weight(1f) else Modifier.weight(1f, fill = false))
-                    .semantics { heading() },
-                style = look.type.title,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (tabs != null) {
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { tabs() }
+            if (search != null) {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { search() }
+            } else {
+                Text(
+                    title,
+                    modifier = Modifier
+                        .then(if (tabs == null) Modifier.weight(1f) else Modifier.weight(1f, fill = false))
+                        .semantics { heading() },
+                    style = look.type.title,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (tabs != null) {
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { tabs() }
+                }
             }
             actions.take(CabinAppBarMaxActions).forEach { action ->
                 CabinIconButton(
@@ -163,16 +172,20 @@ const val CabinAppBarMaxActions: Int = 3
 /**
  * Back arrow that mirrors in right-to-left layouts.
  *
- * Planned: handling the system back action (hardware button, gesture). That
- * needs `androidx.activity:activity-compose`, which this module does not
- * depend on yet; until then the host routes system back to [onBack].
+ * With [handleSystemBack] on, the button also takes the system back action
+ * (hardware key, gesture) while it is in the composition and the Restriction
+ * Engine allows [interaction]. When the engine blocks it, system back falls
+ * through to the next handler. The Views twin is
+ * `CabinBackButtonView.handleSystemBack`.
  */
 @Composable
 fun CabinBackButton(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     interaction: CabinInteraction = CabinInteraction.NavigateSimple,
+    handleSystemBack: Boolean = false,
 ) {
+    BackHandler(enabled = handleSystemBack && cabinGate(interaction) == GateDisposition.Allow, onBack = onBack)
     CabinIconButton(
         icon = CabinIcons.ArrowBack,
         contentDescription = stringResource(R.string.cabin_kit_bar_back),

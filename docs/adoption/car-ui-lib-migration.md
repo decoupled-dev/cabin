@@ -24,8 +24,8 @@ component is in the [component plan](../plan/components.md).
 
 | car-ui-lib | Compose (`compose.kit`) | Views (`views.kit`) | Notes |
 | --- | --- | --- | --- |
-| `ToolbarController` (`CarUi.requireToolbar`) | `CabinAppBar` | `CabinAppBarView` | Title, back or close, up to three actions, tabs slot, progress. Search mode not yet |
-| `NavButtonMode.BACK` / `CLOSE` | `CabinAppBarNav.Back` / `Close` | `CabinAppBarView.Nav.Back` / `Close` | Views can also take system back (`handleSystemBack`) |
+| `ToolbarController` (`CarUi.requireToolbar`) | `CabinAppBar` | `CabinAppBarView` | Title, back or close, up to three actions, tabs slot, progress, search mode (`search` slot / `setSearch`) |
+| `NavButtonMode.BACK` / `CLOSE` | `CabinAppBarNav.Back` / `Close` | `CabinAppBarView.Nav.Back` / `Close` | Both kits can take system back (`handleSystemBack`) |
 | `MenuItem` | `CabinAppBarAction` | `CabinAppBarView.Action` | Each action has its own interaction |
 | `ProgressBarController` | `CabinAppBar(progress = …)` | `CabinAppBarView.setProgress` | |
 | `Tab` | `CabinTabs` | `CabinTabsView` in the `setTabs(view)` slot | At most five tabs |
@@ -55,7 +55,7 @@ component is in the [component plan](../plan/components.md).
 | `FocusArea` | `CabinFocusArea` | `CabinFocusAreaView` | Views area is recognized by RotaryService; no nudge shortcuts |
 | `FocusParkingView` | — | — | Keep car-ui-lib's for now |
 
-Not covered yet: toolbar search mode, alphabet jump in long lists, grid
+Not covered yet: alphabet jump in long lists, grid
 layout on `CarUiRecyclerView`, `CarUi.getInsets` and the IME wide-screen
 mode. Keep car-ui-lib for those screens.
 

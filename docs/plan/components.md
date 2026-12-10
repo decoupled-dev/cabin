@@ -119,7 +119,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinListItem` | C V | NavigateSimple | Kit | 1 | Content, header, checkbox, radio, switch and two-action variants. Views kit draws selected rows on the primary container; the look's active style (underline, outline) is Compose only so far. |
 | `CabinGrid` | C V | NavigateSimple | Kit | 1 | Adaptive columns; app and media grids. |
 | `CabinKeyValueRow` | C V | Glance | Kit | 1 | Merges InfoRow and DescriptionList. |
-| `CabinAppBar` | C V | NavigateSimple | Kit | 1 | Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Both kits have nav modes, title, actions, tabs and progress; search mode pending. |
+| `CabinAppBar` | C V | NavigateSimple | Kit | 1 | Nav button modes, title, tabs, menu items, search mode, progress. car-ui-lib Toolbar parity. Both kits have nav modes, title, actions, tabs, progress and search mode (a slot that replaces the title and tabs); both back buttons can take system back. |
 | `CabinTabs` | C V | NavigateSimple | Kit | 1 | |
 | `CabinBackButton` | C V | NavigateSimple | Kit | 1 | Includes the hardware back handler. Views kit handles system back through the platform OnBackInvokedDispatcher (Android 13+), gated; Compose kit lacks it (needs activity-compose). |
 | `CabinPager` and `CabinPageIndicator` | C | NavigateSimple | Kit | 3 | Absorbs Carousel. |

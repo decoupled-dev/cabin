@@ -39,5 +39,7 @@ android_library {
         "androidx.compose.ui_ui",
         "androidx.compose.foundation_foundation",
         "androidx.compose.material3_material3",
+        // BackHandler; already a dependency of material3.
+        "androidx.activity_activity-compose",
     ],
 }

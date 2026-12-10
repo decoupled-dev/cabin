@@ -752,8 +752,8 @@ public final class dev/decoupled/cabin/compose/kit/CabinMenuItem {
 public final class dev/decoupled/cabin/compose/kit/CabinNavKitKt {
 	public static final field CabinAppBarMaxActions I
 	public static final field CabinTabsMax I
-	public static final fun CabinAppBar (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compose/kit/CabinAppBarNav;Ljava/util/List;Lkotlin/jvm/functions/Function2;Ljava/lang/Float;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinBackButton (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinAppBar (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compose/kit/CabinAppBarNav;Ljava/util/List;Lkotlin/jvm/functions/Function2;Ljava/lang/Float;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinBackButton (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compliance/CabinInteraction;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinNavigationRail (Ljava/util/List;ILkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinPageIndicator (IILandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinPager (Landroidx/compose/foundation/pager/PagerState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
