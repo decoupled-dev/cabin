@@ -376,8 +376,8 @@ disabled).
 | `CabinSystemBar` | V C | NavigateSimple | Spec | 2 | Refactor from one view into a host plus the elements below. |
 | System bar elements | V C | NavigateSimple | New | 2 | Home, passenger home, app grid, assistant, control center, notification chip, dock slot, split control, user name panel, volume, OEM extension slot. |
 | `CabinStatusBar` | V C | StatusDeepLink | Spec | done | |
-| `CabinStatusIcons` | V C | Glance | Spec (some icons) | 2 | Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi. |
-| `CabinPrivacyChip` | V C | StatusDeepLinkInformational | Scaffold | 2 | Microphone and camera. |
+| `CabinStatusIcons` | V C | Glance | Spec | 2 | Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi: `CabinIcons` Bluetooth, Signal, Wifi, Location, Volume and Phone in `CabinStatusGlyph`. |
+| `CabinPrivacyChip` | V C | StatusDeepLinkInformational | Kit | 2 | Microphone and camera; stays visible while moving, the panel opens when parked. |
 | `CabinHeadsUpNotification` | V C | NavigateSimple | Kit | 2 | Two actions at most. |
 | `CabinNotificationCenter` | V C | NavigateSimple | Kit | 2 | |
 | `CabinNotificationCard` | V C | NavigateSimple | Kit | 2 | Play and mute actions for car-extended notifications (CDD 3.8.3). |

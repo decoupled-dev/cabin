@@ -166,4 +166,24 @@ class CabinSystemControlViewsTest {
         indicator.bind(CabinVoicePhase.Thinking, level = 1f)
         assertTrue(indicator.heights.all { it < 0.5f })
     }
+
+    @Test
+    fun privacyChip_onlyWhileInUseAndOpensThePanelWhenParked() {
+        val host = host(VehicleUiState.moving())
+        val chip = show(CabinPrivacyChipView(themed), host)
+        var opened = 0
+        assertEquals(View.GONE, chip.visibility)
+        chip.bind(microphone = true, camera = false) { opened++ }
+        assertEquals(View.VISIBLE, chip.visibility)
+        assertTrue(chip.showsMic)
+        assertFalse(chip.showsCamera)
+        assertEquals("Microphone in use", chip.contentDescription.toString())
+        // The chip stays visible while moving; the panel waits for parked.
+        assertFalse(chip.performClick())
+        host.updateState(VehicleUiState.parked())
+        chip.performClick()
+        assertEquals(1, opened)
+        chip.bind(microphone = true, camera = true) { opened++ }
+        assertEquals("Microphone and camera in use", chip.contentDescription.toString())
+    }
 }

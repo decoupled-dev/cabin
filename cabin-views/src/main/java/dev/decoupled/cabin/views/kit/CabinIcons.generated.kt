@@ -67,6 +67,11 @@ object CabinIcons {
     @DrawableRes
     val CallEnd: Int = R.drawable.cabin_ic_call_end
 
+    /** `CabinIcons.Camera` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val Camera: Int = R.drawable.cabin_ic_camera
+
     /** `CabinIcons.Car` from the Compose kit. */
     @JvmField
     @DrawableRes
@@ -146,6 +151,11 @@ object CabinIcons {
     @JvmField
     @DrawableRes
     val Lights: Int = R.drawable.cabin_ic_lights
+
+    /** `CabinIcons.Location` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val Location: Int = R.drawable.cabin_ic_location
 
     /** `CabinIcons.Lock` from the Compose kit. */
     @JvmField
@@ -321,4 +331,9 @@ object CabinIcons {
     @JvmField
     @DrawableRes
     val Warning: Int = R.drawable.cabin_ic_warning
+
+    /** `CabinIcons.Wifi` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val Wifi: Int = R.drawable.cabin_ic_wifi
 }

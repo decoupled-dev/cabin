@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- `CabinPrivacyChip` / `CabinPrivacyChipView`: microphone and camera
+  in-use chip for the status bar, hidden when idle, small pill with a full
+  touch target; the privacy panel follows `StatusDeepLinkInformational`
+  (held while moving, the chip stays visible). New `Wifi`, `Location` and
+  `Camera` icons complete the CDD status icon set.
+
 - Voice on both stacks: `CabinVoiceMicButton` (filled while listening,
   inert when unavailable, `NavigateSimple`) and `CabinListeningIndicator`
   (bars sized from the host's input level, no animation of its own, polite

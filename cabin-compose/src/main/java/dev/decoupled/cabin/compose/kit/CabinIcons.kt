@@ -82,6 +82,21 @@ object CabinIcons {
     val Signal: ImageVector by lazy { line("Signal", "M4 20v-3M9 20v-7M14 20v-11M19 20V4", width = 2.4f) }
     val Bolt: ImageVector by lazy { line("Bolt", "M13 2L4 14h7l-1 8 9-12h-7z") }
     val Mic: ImageVector by lazy { line("Mic", "M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3") }
+    val Wifi: ImageVector by lazy {
+        line("Wifi", "M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5v.5")
+    }
+    val Location: ImageVector by lazy {
+        line(
+            "Location",
+            "M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 6.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+        )
+    }
+    val Camera: ImageVector by lazy {
+        line(
+            "Camera",
+            "M3 7h4l2-3h6l2 3h4v13H3zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z",
+        )
+    }
     val Thermometer: ImageVector by lazy { line("Thermometer", "M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0zM12 9v7") }
     val MicOff: ImageVector by lazy { line("MicOff", "M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18") }
     val CallEnd: ImageVector by lazy {

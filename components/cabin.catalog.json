@@ -2956,7 +2956,7 @@
       "phase": "2",
       "compose": "Spec",
       "views": "Spec",
-      "partial": "some icons"
+      "partial": null
     },
     {
       "label": "CabinPrivacyChip",
@@ -2971,8 +2971,8 @@
       ],
       "gate": "StatusDeepLinkInformational",
       "phase": "2",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {

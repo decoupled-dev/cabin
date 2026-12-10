@@ -217,8 +217,8 @@ _RAW = """
 `CabinSystemBar`|System chrome|V C|NavigateSimple|2|||||Refactor from one view into a host plus the elements below.
 System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home, app grid, assistant, control center, notification chip, dock slot, split control, user name panel, volume, OEM extension slot.
 `CabinStatusBar`|System chrome|V C|StatusDeepLink|done||CabinStatusRow|||
-`CabinStatusIcons`|System chrome|V C|Glance|2|CabinStatusBar|||some icons|Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi.
-`CabinPrivacyChip`|System chrome|V C|StatusDeepLinkInformational|2|||y||Microphone and camera.
+`CabinStatusIcons`|System chrome|V C|Glance|2|CabinStatusBar||||Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi: `CabinIcons` Bluetooth, Signal, Wifi, Location, Volume and Phone in `CabinStatusGlyph`.
+`CabinPrivacyChip`|System chrome|V C|StatusDeepLinkInformational|2|||||Microphone and camera; stays visible while moving, the panel opens when parked.
 `CabinHeadsUpNotification`|System chrome|V C|NavigateSimple|2|||||Two actions at most.
 `CabinNotificationCenter`|System chrome|V C|NavigateSimple|2|||||
 `CabinNotificationCard`|System chrome|V C|NavigateSimple|2|||||Play and mute actions for car-extended notifications (CDD 3.8.3).

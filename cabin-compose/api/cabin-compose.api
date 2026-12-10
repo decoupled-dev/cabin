@@ -526,6 +526,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getBluetooth ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getBolt ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getCallEnd ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getCamera ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getCar ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getCheck ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getChevronRight ()Landroidx/compose/ui/graphics/vector/ImageVector;
@@ -536,6 +537,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getHome ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getInfo ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getLights ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getLocation ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getLock ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getMessage ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getMic ()Landroidx/compose/ui/graphics/vector/ImageVector;
@@ -565,6 +567,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getTurnRight ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getVolume ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getWarning ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getWifi ()Landroidx/compose/ui/graphics/vector/ImageVector;
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinIconsFeedbackKt {
@@ -876,6 +879,10 @@ public final class dev/decoupled/cabin/compose/kit/CabinPrimitivesKt {
 	public static final fun cabinActiveColors-1wkBAMs (ZJJLandroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compose/kit/CabinActiveColors;
 	public static final fun cabinGate (Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compliance/GateDisposition;
 	public static final fun edgeBorder (Ldev/decoupled/cabin/compose/theme/CabinLookTheme;)Landroidx/compose/foundation/BorderStroke;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinPrivacyKitKt {
+	public static final fun CabinPrivacyChip (ZZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinRailItem {

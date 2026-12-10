@@ -103,4 +103,7 @@
     <string name="cabin_views_kit_voice_thinking">Thinking</string>
     <string name="cabin_views_kit_voice_speaking">Speaking</string>
     <string name="cabin_views_kit_voice_unavailable">Voice unavailable</string>
+    <string name="cabin_views_kit_privacy_mic">Microphone in use</string>
+    <string name="cabin_views_kit_privacy_camera">Camera in use</string>
+    <string name="cabin_views_kit_privacy_both">Microphone and camera in use</string>
 </resources>

@@ -16,6 +16,7 @@
 
 package dev.decoupled.cabin.compose.kit
 
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -101,5 +102,30 @@ class CabinSystemControlsKitTest {
         composeRule.onNodeWithContentDescription("Voice assistant").performClick()
         composeRule.onNodeWithContentDescription("Thinking").assertExists()
         assertEquals(1, taps)
+    }
+
+    @Test
+    fun privacyChip_onlyWhileInUse() {
+        var opened = 0
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.parked()) {
+                CabinPrivacyChip(microphone = false, camera = false, onClick = {})
+                CabinPrivacyChip(microphone = false, camera = true, onClick = { opened++ })
+            }
+        }
+        composeRule.onNodeWithContentDescription("Camera in use").performClick()
+        assertEquals(1, opened)
+    }
+
+    @Test
+    fun privacyChip_staysVisibleButHeldWhileMoving() {
+        var opened = 0
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.moving()) {
+                CabinPrivacyChip(microphone = true, camera = false, onClick = { opened++ })
+            }
+        }
+        composeRule.onNodeWithContentDescription("Microphone in use").assertIsNotEnabled().performClick()
+        assertEquals(0, opened)
     }
 }
