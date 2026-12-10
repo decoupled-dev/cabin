@@ -76,7 +76,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `sectioned-list` | collection | scaffold | — | NavigateSimple | compose |  |
 | `grouped-list` | collection | scaffold | — | NavigateSimple | compose |  |
 | `jump-list` | collection | scaffold | — | FilterOrSort | compose |  |
-| `app-grid` | collection | scaffold | — | OpenComplexApp | compose |  |
+| `app-grid` | collection | kit | — | OpenComplexApp | compose |  |
 | `media-grid` | collection | scaffold | — | MediaComplex | compose |  |
 | `adaptive-grid` | collection | scaffold | — | NavigateSimple | compose |  |
 | `data-table` | collection | scaffold | — | OpenComplexApp | compose |  |
@@ -270,12 +270,12 @@ Planning status lives in [the component plan](../plan/components.md).
 | `barge-in-indicator` | voice | scaffold | — | Glance | compose |  |
 | `multi-zone-voice` | voice | scaffold | — | Glance | compose |  |
 | `launcher-scaffold` | launcher | scaffold | — | OpenComplexApp | compose |  |
-| `app-icon` | launcher | scaffold | — | OpenComplexApp | compose |  |
-| `recents-switcher` | launcher | scaffold | — | OpenComplexApp | compose |  |
+| `app-icon` | launcher | kit | — | OpenComplexApp | compose |  |
+| `recents-switcher` | launcher | kit | — | OpenComplexApp | compose |  |
 | `widget-host` | launcher | scaffold | — | NavigateSimple | compose |  |
 | `widget-picker` | launcher | scaffold | — | ParkedOnly | compose |  |
 | `widget-edit-mode` | launcher | scaffold | — | ParkedOnly | compose |  |
-| `suggestion-card` | launcher | scaffold | — | Glance | compose |  |
+| `suggestion-card` | launcher | kit | — | Glance | compose |  |
 | `shortcut-tile` | launcher | scaffold | — | NavigateSimple | compose |  |
 | `home-template` | launcher | scaffold | — | Glance | compose |  |
 | `screensaver` | launcher | scaffold | — | Glance | compose |  |

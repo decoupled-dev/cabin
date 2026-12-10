@@ -1,0 +1,48 @@
+/*
+ * Copyright (C) 2026 The Cabin Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.decoupled.cabin.foundation.kit
+
+import dev.decoupled.cabin.compliance.CabinInteraction
+
+/**
+ * An app on the launcher.
+ *
+ * @param distractionOptimized the app is safe to use while driving; other
+ *   apps open as `OpenComplexApp`, so the Restriction Engine greys them out
+ *   while moving
+ * @param available false greys the app out at all times, for example when
+ *   its terms of service are not accepted or it is disabled
+ */
+data class CabinLauncherApp(
+    val id: String,
+    val label: String,
+    val distractionOptimized: Boolean = true,
+    val available: Boolean = true,
+) {
+    /** The gate opening this app goes through. */
+    val interaction: CabinInteraction
+        get() = if (distractionOptimized) CabinInteraction.NavigateSimple else CabinInteraction.OpenComplexApp
+}
+
+/** A recent task in the switcher. */
+data class CabinRecentTask(val id: String, val label: String)
+
+/** What the driver did in the recents switcher. */
+sealed interface CabinRecentTaskAction {
+    data class Open(val id: String) : CabinRecentTaskAction
+    data class Dismiss(val id: String) : CabinRecentTaskAction
+}

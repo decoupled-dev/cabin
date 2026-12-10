@@ -49,52 +49,6 @@ fun CabinLauncherScaffold(
 }
 
 /**
- * Experimental scaffold: App icon.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinAppIcon(
-    state: CabinAppIconState = CabinAppIconState(),
-    onAction: (CabinAppIconAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "App icon" },
-        family = "launcher",
-        testTag = "cabin_app_icon",
-        interaction = CabinAppIconInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinAppIconAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Recents / task switcher.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinRecentsSwitcher(
-    state: CabinRecentsSwitcherState = CabinRecentsSwitcherState(),
-    onAction: (CabinRecentsSwitcherAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Recents / task switcher" },
-        family = "launcher",
-        testTag = "cabin_recents_switcher",
-        interaction = CabinRecentsSwitcherInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinRecentsSwitcherAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Widget host.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -159,29 +113,6 @@ fun CabinWidgetEditMode(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinWidgetEditModeAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Suggestion card.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSuggestionCard(
-    state: CabinSuggestionCardState = CabinSuggestionCardState(),
-    onAction: (CabinSuggestionCardAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Suggestion card" },
-        family = "launcher",
-        testTag = "cabin_suggestion_card",
-        interaction = CabinSuggestionCardInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinSuggestionCardAction.Activate) },
         modifier = modifier,
     )
 }

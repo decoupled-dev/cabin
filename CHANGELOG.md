@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- Launcher: `CabinAppGrid` and `CabinAppIcon` with Views twins
+  `CabinAppGridView` and `CabinAppIconView` (an app that is not
+  distraction-optimized opens as `OpenComplexApp`, so the engine greys it
+  while moving; unavailable apps stay greyed; both say why),
+  `CabinRecentsSwitcher` and `CabinSuggestionCard`. Foundation
+  `CabinLauncherApp` and `CabinRecentTask`. Replaces the generated
+  `CabinAppGrid`, `CabinAppIcon`, `CabinRecentsSwitcher` and
+  `CabinSuggestionCard` scaffolds.
+
 - Communications (Compose): `CabinDialer` (Recents, Contacts and Keypad
   tabs), `CabinInCallCard` (mute, keypad in place, end),
   `CabinContactList` and `CabinContactRow`, `CabinConversationList`

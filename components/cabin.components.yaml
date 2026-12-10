@@ -1012,7 +1012,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
-      "kit": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -3941,7 +3941,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
-      "kit": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -3956,7 +3956,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
-      "kit": false,
+      "kit": true,
       "module": "compose"
     },
     {
@@ -4016,7 +4016,7 @@
       "variants": [],
       "telemetry": false,
       "handwritten": false,
-      "kit": false,
+      "kit": true,
       "module": "compose"
     },
     {

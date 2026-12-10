@@ -77,6 +77,7 @@ HELPERS: dict[str, str] = {
     "CabinVoiceMetrics": "voice kit dimension constants",
     "CabinProfileMetrics": "profile kit dimension constants",
     "CabinNavMetrics": "navigation chrome dimension constants",
+    "CabinLauncherMetrics": "launcher dimension constants",
     "CabinMediaScreen": "Tier 3 reference screen (table kept by hand)",
     "CabinScreenFrame": "frame shared by the reference screens",
     "CabinDestinations": "dock destinations for the reference screens",

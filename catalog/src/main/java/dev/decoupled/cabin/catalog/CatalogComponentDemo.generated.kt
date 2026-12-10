@@ -42,7 +42,6 @@ import dev.decoupled.cabin.compose.adas.CabinParkingSensor
 import dev.decoupled.cabin.compose.adas.CabinRecordingsList
 import dev.decoupled.cabin.compose.adas.CabinViewSelector
 import dev.decoupled.cabin.compose.collection.CabinAdaptiveGrid
-import dev.decoupled.cabin.compose.collection.CabinAppGrid
 import dev.decoupled.cabin.compose.collection.CabinDataTable
 import dev.decoupled.cabin.compose.collection.CabinDescriptionList
 import dev.decoupled.cabin.compose.collection.CabinEmptyState
@@ -130,13 +129,10 @@ import dev.decoupled.cabin.compose.input.CabinRatingInput
 import dev.decoupled.cabin.compose.input.CabinRotaryTextEntry
 import dev.decoupled.cabin.compose.input.CabinTranscriptionField
 import dev.decoupled.cabin.compose.input.CabinWheelPicker
-import dev.decoupled.cabin.compose.launcher.CabinAppIcon
 import dev.decoupled.cabin.compose.launcher.CabinHomeTemplate
 import dev.decoupled.cabin.compose.launcher.CabinLauncherScaffold
-import dev.decoupled.cabin.compose.launcher.CabinRecentsSwitcher
 import dev.decoupled.cabin.compose.launcher.CabinScreensaver
 import dev.decoupled.cabin.compose.launcher.CabinShortcutTile
-import dev.decoupled.cabin.compose.launcher.CabinSuggestionCard
 import dev.decoupled.cabin.compose.launcher.CabinWallpaperPicker
 import dev.decoupled.cabin.compose.launcher.CabinWelcomeScreen
 import dev.decoupled.cabin.compose.launcher.CabinWidgetEditMode
@@ -296,7 +292,6 @@ import dev.decoupled.cabin.foundation.components.adas.CabinParkingSensorState
 import dev.decoupled.cabin.foundation.components.adas.CabinRecordingsListState
 import dev.decoupled.cabin.foundation.components.adas.CabinViewSelectorState
 import dev.decoupled.cabin.foundation.components.collection.CabinAdaptiveGridState
-import dev.decoupled.cabin.foundation.components.collection.CabinAppGridState
 import dev.decoupled.cabin.foundation.components.collection.CabinDataTableState
 import dev.decoupled.cabin.foundation.components.collection.CabinDescriptionListState
 import dev.decoupled.cabin.foundation.components.collection.CabinEmptyStateState
@@ -403,13 +398,10 @@ import dev.decoupled.cabin.foundation.components.input.CabinRatingInputState
 import dev.decoupled.cabin.foundation.components.input.CabinRotaryTextEntryState
 import dev.decoupled.cabin.foundation.components.input.CabinTranscriptionFieldState
 import dev.decoupled.cabin.foundation.components.input.CabinWheelPickerState
-import dev.decoupled.cabin.foundation.components.launcher.CabinAppIconState
 import dev.decoupled.cabin.foundation.components.launcher.CabinHomeTemplateState
 import dev.decoupled.cabin.foundation.components.launcher.CabinLauncherScaffoldState
-import dev.decoupled.cabin.foundation.components.launcher.CabinRecentsSwitcherState
 import dev.decoupled.cabin.foundation.components.launcher.CabinScreensaverState
 import dev.decoupled.cabin.foundation.components.launcher.CabinShortcutTileState
-import dev.decoupled.cabin.foundation.components.launcher.CabinSuggestionCardState
 import dev.decoupled.cabin.foundation.components.launcher.CabinWallpaperPickerState
 import dev.decoupled.cabin.foundation.components.launcher.CabinWelcomeScreenState
 import dev.decoupled.cabin.foundation.components.launcher.CabinWidgetEditModeState
@@ -616,7 +608,6 @@ fun CatalogComponentDemo(
         "sectioned-list" -> CabinSectionedList(state = CabinSectionedListState(variant = variant.ifBlank { CabinSectionedListState().variant }, ui = ui), modifier = modifier)
         "grouped-list" -> CabinGroupedList(state = CabinGroupedListState(variant = variant.ifBlank { CabinGroupedListState().variant }, ui = ui), modifier = modifier)
         "jump-list" -> CabinJumpList(state = CabinJumpListState(variant = variant.ifBlank { CabinJumpListState().variant }, ui = ui), modifier = modifier)
-        "app-grid" -> CabinAppGrid(state = CabinAppGridState(variant = variant.ifBlank { CabinAppGridState().variant }, ui = ui), modifier = modifier)
         "media-grid" -> CabinMediaGrid(state = CabinMediaGridState(variant = variant.ifBlank { CabinMediaGridState().variant }, ui = ui), modifier = modifier)
         "adaptive-grid" -> CabinAdaptiveGrid(state = CabinAdaptiveGridState(variant = variant.ifBlank { CabinAdaptiveGridState().variant }, ui = ui), modifier = modifier)
         "data-table" -> CabinDataTable(state = CabinDataTableState(variant = variant.ifBlank { CabinDataTableState().variant }, ui = ui), modifier = modifier)
@@ -776,12 +767,9 @@ fun CatalogComponentDemo(
         "barge-in-indicator" -> CabinBargeInIndicator(state = CabinBargeInIndicatorState(variant = variant.ifBlank { CabinBargeInIndicatorState().variant }, ui = ui), modifier = modifier)
         "multi-zone-voice" -> CabinMultiZoneVoice(state = CabinMultiZoneVoiceState(variant = variant.ifBlank { CabinMultiZoneVoiceState().variant }, ui = ui), modifier = modifier)
         "launcher-scaffold" -> CabinLauncherScaffold(state = CabinLauncherScaffoldState(variant = variant.ifBlank { CabinLauncherScaffoldState().variant }, ui = ui), modifier = modifier)
-        "app-icon" -> CabinAppIcon(state = CabinAppIconState(variant = variant.ifBlank { CabinAppIconState().variant }, ui = ui), modifier = modifier)
-        "recents-switcher" -> CabinRecentsSwitcher(state = CabinRecentsSwitcherState(variant = variant.ifBlank { CabinRecentsSwitcherState().variant }, ui = ui), modifier = modifier)
         "widget-host" -> CabinWidgetHost(state = CabinWidgetHostState(variant = variant.ifBlank { CabinWidgetHostState().variant }, ui = ui), modifier = modifier)
         "widget-picker" -> CabinWidgetPicker(state = CabinWidgetPickerState(variant = variant.ifBlank { CabinWidgetPickerState().variant }, ui = ui), modifier = modifier)
         "widget-edit-mode" -> CabinWidgetEditMode(state = CabinWidgetEditModeState(variant = variant.ifBlank { CabinWidgetEditModeState().variant }, ui = ui), modifier = modifier)
-        "suggestion-card" -> CabinSuggestionCard(state = CabinSuggestionCardState(variant = variant.ifBlank { CabinSuggestionCardState().variant }, ui = ui), modifier = modifier)
         "shortcut-tile" -> CabinShortcutTile(state = CabinShortcutTileState(variant = variant.ifBlank { CabinShortcutTileState().variant }, ui = ui), modifier = modifier)
         "home-template" -> CabinHomeTemplate(state = CabinHomeTemplateState(variant = variant.ifBlank { CabinHomeTemplateState().variant }, ui = ui), modifier = modifier)
         "screensaver" -> CabinScreensaver(state = CabinScreensaverState(variant = variant.ifBlank { CabinScreensaverState().variant }, ui = ui), modifier = modifier)

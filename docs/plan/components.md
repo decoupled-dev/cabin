@@ -322,13 +322,13 @@ criticized; moving learned controls in an update is resented.
 | `CabinHomeScaffold` | C | Glance | Kit (H1 Split) | 3 | Pinned driving zone plus card area. Slots are stable across updates. |
 | `CabinDrivingZone` | C V | Glance | New | 3 | Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive. Apps never cover it. |
 | `CabinDock` | C V | NavigateSimple | Kit | 2 | Pinned plus recents; editable when parked. |
-| `CabinAppGrid` and `CabinAppIcon` | C V | NavigateSimple | Scaffold | 3 | Apps blocked by terms of service or restrictions show greyed. |
+| `CabinAppGrid` and `CabinAppIcon` | C V | NavigateSimple | Kit | 3 | Apps blocked by terms of service or restrictions show greyed and say why. An app that is not distraction-optimized opens as OpenComplexApp. Views: `CabinAppGridView`, `CabinAppIconView`. |
 | `CabinWidgetHost` | C | NavigateSimple | Scaffold | 3 | Hosts app widgets as cards. |
 | `CabinWidgetEditMode` | C | ParkedOnly | Scaffold | 3 | Includes the picker. |
-| `CabinRecentsSwitcher` | C | NavigateSimple | Scaffold | 3 | |
+| `CabinRecentsSwitcher` | C | NavigateSimple | Kit | 3 | |
 | `CabinControlCenter` | C V | NavigateSimple | Kit | 2 | Pull-down quick controls; editable when parked. |
 | `CabinCalmMode` | C | Glance | New | 3 | Reduced screen: time, media line, next turn. |
-| `CabinSuggestionCard` | C | NavigateSimple | Scaffold | 3 | |
+| `CabinSuggestionCard` | C | NavigateSimple | Kit | 3 | What to do and why, with an optional dismiss. |
 | `CabinWallpaperPicker` | C | ParkedOnly | Scaffold | 5 | |
 
 ### Settings

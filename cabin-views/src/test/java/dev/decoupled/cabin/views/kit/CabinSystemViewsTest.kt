@@ -27,6 +27,7 @@ import android.widget.FrameLayout
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.UxRestriction
 import dev.decoupled.cabin.compliance.VehicleUiState
+import dev.decoupled.cabin.foundation.kit.CabinLauncherApp
 import dev.decoupled.cabin.foundation.media.CabinMediaSource
 import dev.decoupled.cabin.foundation.user.CabinKeyguardAction
 import dev.decoupled.cabin.foundation.user.CabinKeyguardMethod
@@ -229,5 +230,23 @@ class CabinSystemViewsTest {
         host.updateState(VehicleUiState.parked())
         pad.keys[0].performClick()
         assertEquals(listOf('1'), keys)
+    }
+
+    @Test
+    fun appGrid_greysHeldAppsAndSaysWhy() {
+        val host = host(VehicleUiState.moving())
+        val grid = show(CabinAppGridView(themed), host)
+        val opened = mutableListOf<String>()
+        grid.bind(
+            listOf(CabinLauncherApp("maps", "Maps"), CabinLauncherApp("video", "Video", distractionOptimized = false)),
+            { opened += it },
+        )
+        val video = grid.appIcons[1] as CabinAppIconView
+        assertEquals("Available when parked", video.why().toString())
+        video.performClick()
+        grid.appIcons[0].performClick()
+        host.updateState(VehicleUiState.parked())
+        video.performClick()
+        assertEquals(listOf("maps", "video"), opened)
     }
 }

@@ -2544,8 +2544,8 @@
       ],
       "gate": "NavigateSimple",
       "phase": "3",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -2592,7 +2592,7 @@
       ],
       "gate": "NavigateSimple",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2641,7 +2641,7 @@
       ],
       "gate": "NavigateSimple",
       "phase": "3",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

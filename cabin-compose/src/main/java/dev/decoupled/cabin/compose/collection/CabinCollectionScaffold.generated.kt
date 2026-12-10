@@ -95,29 +95,6 @@ fun CabinJumpList(
 }
 
 /**
- * Experimental scaffold: App grid.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinAppGrid(
-    state: CabinAppGridState = CabinAppGridState(),
-    onAction: (CabinAppGridAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "App grid" },
-        family = "collection",
-        testTag = "cabin_app_grid",
-        interaction = CabinAppGridInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinAppGridAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Media grid.
  * Restriction-aware; token-driven host. Not a production visual.
  */

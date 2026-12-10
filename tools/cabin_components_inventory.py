@@ -90,7 +90,7 @@ paged-list|PagedList|collection|Paged list|NavigateSimple|compose,views||false|k
 sectioned-list|SectionedList|collection|Sectioned list|NavigateSimple|compose||false|false|compose
 grouped-list|GroupedList|collection|Grouped list|NavigateSimple|compose||false|false|compose
 jump-list|JumpList|collection|Jump list|FilterOrSort|compose||false|false|compose
-app-grid|AppGrid|collection|App grid|OpenComplexApp|compose||false|false|compose
+app-grid|AppGrid|collection|App grid|OpenComplexApp|compose||false|kit|compose
 media-grid|MediaGrid|collection|Media grid|MediaComplex|compose||false|false|compose
 adaptive-grid|AdaptiveGrid|collection|Adaptive grid|NavigateSimple|compose||false|false|compose
 data-table|DataTable|collection|Data table|OpenComplexApp|compose||false|false|compose
@@ -284,12 +284,12 @@ confirm-cancel|VoiceConfirmCancel|voice|Voice confirm / cancel|NavigateSimple|co
 barge-in-indicator|BargeInIndicator|voice|Barge-in indicator|Glance|compose||false|false|compose
 multi-zone-voice|MultiZoneVoice|voice|Multi-zone voice|Glance|compose||false|false|compose
 launcher-scaffold|LauncherScaffold|launcher|Launcher scaffold|OpenComplexApp|compose||false|false|compose
-app-icon|AppIcon|launcher|App icon|OpenComplexApp|compose||false|false|compose
-recents-switcher|RecentsSwitcher|launcher|Recents / task switcher|OpenComplexApp|compose||false|false|compose
+app-icon|AppIcon|launcher|App icon|OpenComplexApp|compose||false|kit|compose
+recents-switcher|RecentsSwitcher|launcher|Recents / task switcher|OpenComplexApp|compose||false|kit|compose
 widget-host|WidgetHost|launcher|Widget host|NavigateSimple|compose||false|false|compose
 widget-picker|WidgetPicker|launcher|Widget picker|ParkedOnly|compose||false|false|compose
 widget-edit-mode|WidgetEditMode|launcher|Widget edit mode|ParkedOnly|compose||false|false|compose
-suggestion-card|SuggestionCard|launcher|Suggestion card|Glance|compose||false|false|compose
+suggestion-card|SuggestionCard|launcher|Suggestion card|Glance|compose||false|kit|compose
 shortcut-tile|ShortcutTile|launcher|Shortcut tile|NavigateSimple|compose||false|false|compose
 home-template|HomeTemplate|launcher|Home template|Glance|compose||false|false|compose
 screensaver|Screensaver|launcher|Screensaver / idle|Glance|compose||false|false|compose

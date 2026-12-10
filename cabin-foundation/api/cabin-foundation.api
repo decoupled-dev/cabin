@@ -10466,6 +10466,7 @@ public final class dev/decoupled/cabin/foundation/kit/CabinAlphaJumpKt {
 public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field ALPHA_JUMP_COLUMNS I
 	public static final field APP_BAR_MAX_ACTIONS I
+	public static final field APP_ICON F
 	public static final field AVATAR F
 	public static final field AVATAR_LARGE F
 	public static final field BADGE F
@@ -10500,6 +10501,7 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field PIN_CELL_WIDTH F
 	public static final field PIN_DOT F
 	public static final field PROGRESS_THIN F
+	public static final field RECENT_TASK_WIDTH F
 	public static final field SELECTION_MARK_STROKE F
 	public static final field SHEET_HEIGHT F
 	public static final field SHEET_WIDTH F
@@ -10537,6 +10539,63 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public final fun getSelectionMarkDot ()F
 	public final fun getSelectorTrack ()F
 	public final fun getTouchMin ()F
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinLauncherApp {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZZ)Ldev/decoupled/cabin/foundation/kit/CabinLauncherApp;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinLauncherApp;Ljava/lang/String;Ljava/lang/String;ZZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinLauncherApp;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailable ()Z
+	public final fun getDistractionOptimized ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinRecentTask {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinRecentTask;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinRecentTask;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinRecentTask;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/kit/CabinRecentTaskAction {
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Dismiss : dev/decoupled/cabin/foundation/kit/CabinRecentTaskAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Dismiss;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Dismiss;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Dismiss;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Open : dev/decoupled/cabin/foundation/kit/CabinRecentTaskAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Open;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Open;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinRecentTaskAction$Open;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class dev/decoupled/cabin/foundation/kit/CabinSeverity : java/lang/Enum {

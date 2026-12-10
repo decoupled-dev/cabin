@@ -193,13 +193,13 @@ _RAW = """
 `CabinHomeScaffold`|Launcher|C|Glance|3|CabinHomeSplitScreen|||H1 Split|Pinned driving zone plus card area. Slots are stable across updates.
 `CabinDrivingZone`|Launcher|C V|Glance|3|||||Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive. Apps never cover it.
 `CabinDock`|Launcher|C V|NavigateSimple|2|||||Pinned plus recents; editable when parked.
-`CabinAppGrid` and `CabinAppIcon`|Launcher|C V|NavigateSimple|3|||y||Apps blocked by terms of service or restrictions show greyed.
+`CabinAppGrid` and `CabinAppIcon`|Launcher|C V|NavigateSimple|3|||||Apps blocked by terms of service or restrictions show greyed and say why. An app that is not distraction-optimized opens as OpenComplexApp. Views: `CabinAppGridView`, `CabinAppIconView`.
 `CabinWidgetHost`|Launcher|C|NavigateSimple|3|||y||Hosts app widgets as cards.
 `CabinWidgetEditMode`|Launcher|C|ParkedOnly|3|||y||Includes the picker.
-`CabinRecentsSwitcher`|Launcher|C|NavigateSimple|3|||y||
+`CabinRecentsSwitcher`|Launcher|C|NavigateSimple|3|||||
 `CabinControlCenter`|Launcher|C V|NavigateSimple|2|||||Pull-down quick controls; editable when parked.
 `CabinCalmMode`|Launcher|C|Glance|3|||||Reduced screen: time, media line, next turn.
-`CabinSuggestionCard`|Launcher|C|NavigateSimple|3|||y||
+`CabinSuggestionCard`|Launcher|C|NavigateSimple|3|||||What to do and why, with an optional dismiss.
 `CabinWallpaperPicker`|Launcher|C|ParkedOnly|5|||y||
 `CabinPreference` family|Settings|C V|StatusDeepLinkSettings|1||CabinPreferenceCategory,CabinSwitchPreference,CabinPrimarySwitchPreference,CabinRadioPreference,CabinListPreference,CabinMultiSelectListPreference,CabinDropDownPreference,CabinEditTextPreference,CabinSeekBarPreference,CabinFooterPreference,CabinTwoActionPreference|||Parity with the car-ui-lib set: basic, category, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text). Every row takes an interaction, so each is UX-restrictable: blocked rows dim and show a lock with "Available when parked" (no restricted toast). Views: `Cabin*PreferenceView` classes in `views.kit`; the Views seek bar is the platform SeekBar tinted from the look.
 `CabinSettingsScaffold`|Settings|C V|NavigateSimple|3|||y||Two-pane menu and detail.

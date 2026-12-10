@@ -134,4 +134,7 @@
     <string name="cabin_views_kit_radio_bands">Band</string>
     <string name="cabin_views_kit_media_now_playing">Now playing</string>
     <string name="cabin_views_kit_media_source_unavailable">%1$s, not connected</string>
+    <string name="cabin_views_kit_app_unavailable">Not available</string>
+    <string name="cabin_views_kit_recents_dismiss">Close %1$s</string>
+    <string name="cabin_views_kit_suggestion_dismiss">Dismiss suggestion</string>
 </resources>

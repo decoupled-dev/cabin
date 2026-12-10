@@ -161,4 +161,7 @@
     <string name="cabin_kit_pairing_retry">Try again</string>
     <string name="cabin_kit_pairing_done">Done</string>
     <string name="cabin_kit_pairing_when_parked">Pairing available when parked</string>
+    <string name="cabin_kit_app_unavailable">Not available</string>
+    <string name="cabin_kit_recents_dismiss">Close %1$s</string>
+    <string name="cabin_kit_suggestion_dismiss">Dismiss suggestion</string>
 </resources>

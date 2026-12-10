@@ -154,6 +154,12 @@ object CabinKitDimens {
     /** Speed-limit ring width; doubled while over the limit. */
     const val SPEED_LIMIT_RING: Float = 6f
 
+    /** Launcher app icon edge. */
+    const val APP_ICON: Float = 64f
+
+    /** Recents switcher card width. */
+    const val RECENT_TASK_WIDTH: Float = 280f
+
     /** Listening indicator box and bar width. */
     const val LISTENING_WIDTH: Float = 96f
     const val LISTENING_HEIGHT: Float = 48f
