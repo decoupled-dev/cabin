@@ -320,4 +320,16 @@
     <string name="cabin_kit_waypoint_move_down">Move %1$s down</string>
     <string name="cabin_kit_waypoint_remove">Remove %1$s</string>
     <string name="cabin_kit_waypoint_charging">Charging stop</string>
+    <string name="cabin_kit_datetime_day_previous">Previous day</string>
+    <string name="cabin_kit_datetime_day_next">Next day</string>
+    <string name="cabin_kit_datetime_today">Today</string>
+    <string name="cabin_kit_schedule_window">%1$s · %2$s–%3$s</string>
+    <string name="cabin_kit_schedule_until_full">%1$s · from %2$s until full</string>
+    <string name="cabin_kit_schedule_add">Add schedule</string>
+    <string name="cabin_kit_schedule_every_day">Every day</string>
+    <string name="cabin_kit_schedule_edit">Edit %1$s</string>
+    <string name="cabin_kit_precondition_title">Precondition</string>
+    <string name="cabin_kit_precondition_ready_by">Ready by</string>
+    <string name="cabin_kit_precondition_target">Target %1$s</string>
+    <string name="cabin_kit_precondition_days">Repeat</string>
 </resources>

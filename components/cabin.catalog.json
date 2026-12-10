@@ -358,7 +358,7 @@
       ],
       "gate": "ParkedOnly",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -1126,7 +1126,7 @@
       ],
       "gate": "ParkedOnly",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2247,7 +2247,7 @@
       ],
       "gate": "ParkedOnly",
       "phase": "4",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

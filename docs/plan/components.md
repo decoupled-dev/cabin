@@ -100,7 +100,7 @@ SystemUI and car-ui-lib migrations need them.
 | `CabinNumericKeypad` | C V | ParkedOnly | Kit | 2 | |
 | `CabinDialPad` | C V | OpenKeyboard | Kit | 3 | Honors NO_DIALPAD through `CabinCompliance.allowsDialpad`: Compose shows a restricted hint, Views turns the keys off. |
 | `CabinPicker` | C | ParkedOnly | Kit | 3 | One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. Compose kit is the stepped list picker plus CabinTimePicker; no wheel, no date. |
-| `CabinDateTimePicker` | C | ParkedOnly | Scaffold | 4 | Charging and preconditioning schedules. |
+| `CabinDateTimePicker` | C | ParkedOnly | Kit | 4 | Charging and preconditioning schedules. |
 
 ### Surfaces and layout
 
@@ -169,7 +169,7 @@ out vent aiming and temperature buried in menus.
 | `CabinAirflowSelector` | C | HvacAdjust | Kit | 3 | Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming. |
 | `CabinClimatePanel` | C V | HvacAdjust | Kit | 3 | Full panel as an overlay over any app. Views: `CabinClimatePanelView` (content only; the host owns the window). |
 | `CabinAirQualityCard` | C | Glance | Scaffold | 4 | |
-| `CabinPreconditionScheduler` | C | ParkedOnly | Scaffold | 4 | |
+| `CabinPreconditionScheduler` | C | ParkedOnly | Kit | 4 | |
 
 ### Media
 
@@ -285,7 +285,7 @@ showpieces in the J.D. Power China data.
 | `CabinRangeDisplay` | C V | Glance | Kit | 4 | Percent and distance together, both as Signals. Views: `CabinRangeDisplayView`. |
 | `CabinChargeSessionCard` | C | Glance | Kit | 4 | Rate, time remaining, limit. |
 | `CabinChargeLimitControl` | C | VehicleAdjust | Kit | 4 | Stepped. |
-| `CabinChargingSchedule` | C | ParkedOnly | Scaffold | 4 | |
+| `CabinChargingSchedule` | C | ParkedOnly | Kit | 4 | |
 | `CabinChargePortControl` | C | VehicleAdjust | Kit | 4 | |
 | `CabinChargingStationCard` | C | NavigateSimple | Scaffold | 4 | With connector chips. |
 | `CabinEnergyFlowDiagram` | C | Glance | Kit | 4 | |

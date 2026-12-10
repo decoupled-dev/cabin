@@ -215,7 +215,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `range-on-map` | ev | scaffold | — | Glance | compose |  |
 | `charge-session-card` | ev | kit | — | Glance | compose |  |
 | `charge-limit-slider` | ev | scaffold | — | VehicleAdjust | compose |  |
-| `charging-schedule` | ev | scaffold | — | ParkedOnly | compose |  |
+| `charging-schedule` | ev | kit | — | ParkedOnly | compose |  |
 | `charge-port-status` | ev | scaffold | — | Glance | compose |  |
 | `charging-station-card` | ev | scaffold | — | Glance | compose |  |
 | `connector-type-chip` | ev | scaffold | — | Glance | compose |  |

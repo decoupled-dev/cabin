@@ -17,6 +17,7 @@
 package dev.decoupled.cabin.foundation.ev
 
 import dev.decoupled.cabin.compliance.Signal
+import java.time.DayOfWeek
 
 /**
  * A charging session in progress or paused.
@@ -78,3 +79,24 @@ enum class CabinEnergyFlow { Idle, Driving, Regenerating, Charging }
 
 private val DefaultChargeLimitSteps = listOf(50, 60, 70, 80, 90, 100)
 private const val DefaultLowFuelPercent = 15
+
+/**
+ * One repeating schedule window, such as off-peak charging.
+ *
+ * @param startMinute minute of the day, 0 until 1440
+ * @param endMinute minute of the day, or null for "until full"
+ */
+data class CabinScheduleWindow(
+    val id: String,
+    val days: Set<DayOfWeek>,
+    val startMinute: Int,
+    val endMinute: Int?,
+    val enabled: Boolean,
+)
+
+/** What a schedule list asks the host to do. Editing a window is the host's screen. */
+sealed interface CabinScheduleAction {
+    data object Add : CabinScheduleAction
+    data class Edit(val id: String) : CabinScheduleAction
+    data class SetEnabled(val id: String, val enabled: Boolean) : CabinScheduleAction
+}

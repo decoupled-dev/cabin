@@ -11,6 +11,15 @@ Experimental APIs.
 
 ### Added
 
+- Schedules: `CabinDateTimePicker` (day picker over the coming days, then
+  `CabinTimePicker`), `CabinChargingSchedule` (switch rows such as
+  "Mon–Fri · 11:00 PM–6:00 AM", host editor on tap, Add) and
+  `CabinPreconditionScheduler` (on/off, ready-by time, repeat days in the
+  locale's week order). All `ParkedOnly`. Foundation `CabinScheduleWindow`,
+  `CabinScheduleAction`, `CabinPreconditionState` and
+  `CabinPreconditionAction`. Replaces the generated `CabinChargingSchedule`
+  scaffold.
+
 - `CabinUnitsSettings` (the seven display-unit properties, one segmented
   choice each), `CabinAudioSettingsPanel` (fade, balance, equalizer and
   reset; `VehicleAdjust`; the host persists per user) and

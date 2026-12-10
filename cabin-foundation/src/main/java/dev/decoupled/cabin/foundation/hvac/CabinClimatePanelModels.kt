@@ -17,6 +17,7 @@
 package dev.decoupled.cabin.foundation.hvac
 
 import dev.decoupled.cabin.compliance.Signal
+import java.time.DayOfWeek
 
 /** One climate zone (driver, passenger, rear …). */
 data class CabinClimateZone(
@@ -86,4 +87,25 @@ sealed interface CabinClimateAction {
     data class SeatVentCycle(val zoneId: String) : CabinClimateAction
     data object ToggleSteeringHeat : CabinClimateAction
     data class SetAirflow(val airflow: CabinAirflow) : CabinClimateAction
+}
+
+/**
+ * Preconditioning: have the cabin (and battery) ready by a time on the
+ * chosen days.
+ *
+ * @param readyByMinute minute of the day, 0 until 1440
+ * @param targetText the target temperature, formatted by the host
+ */
+data class CabinPreconditionState(
+    val enabled: Boolean,
+    val readyByMinute: Int,
+    val days: Set<DayOfWeek>,
+    val targetText: String? = null,
+)
+
+/** What the preconditioning scheduler asks the host to do. */
+sealed interface CabinPreconditionAction {
+    data class SetEnabled(val enabled: Boolean) : CabinPreconditionAction
+    data class SetReadyBy(val minute: Int) : CabinPreconditionAction
+    data class ToggleDay(val day: DayOfWeek) : CabinPreconditionAction
 }

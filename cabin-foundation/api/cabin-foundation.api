@@ -10509,6 +10509,59 @@ public final class dev/decoupled/cabin/foundation/ev/CabinFuelState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class dev/decoupled/cabin/foundation/ev/CabinScheduleAction {
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinScheduleAction$Add : dev/decoupled/cabin/foundation/ev/CabinScheduleAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/ev/CabinScheduleAction$Add;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinScheduleAction$Edit : dev/decoupled/cabin/foundation/ev/CabinScheduleAction {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/ev/CabinScheduleAction$Edit;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/ev/CabinScheduleAction$Edit;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinScheduleAction$Edit;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinScheduleAction$SetEnabled : dev/decoupled/cabin/foundation/ev/CabinScheduleAction {
+	public fun <init> (Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Ldev/decoupled/cabin/foundation/ev/CabinScheduleAction$SetEnabled;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/ev/CabinScheduleAction$SetEnabled;Ljava/lang/String;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinScheduleAction$SetEnabled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/ev/CabinScheduleWindow {
+	public fun <init> (Ljava/lang/String;Ljava/util/Set;ILjava/lang/Integer;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/util/Set;ILjava/lang/Integer;Z)Ldev/decoupled/cabin/foundation/ev/CabinScheduleWindow;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/ev/CabinScheduleWindow;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Integer;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinScheduleWindow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDays ()Ljava/util/Set;
+	public final fun getEnabled ()Z
+	public final fun getEndMinute ()Ljava/lang/Integer;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getStartMinute ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/hvac/CabinAirflow : java/lang/Enum {
 	public static final field Face Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
 	public static final field FaceAndFloor Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
@@ -10781,6 +10834,60 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateZone {
 	public final fun getSeatVentLevel ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun getSeatVentMax ()I
 	public final fun getTemperatureC ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/hvac/CabinPreconditionAction {
+}
+
+public final class dev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$SetEnabled : dev/decoupled/cabin/foundation/hvac/CabinPreconditionAction {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$SetEnabled;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$SetEnabled;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$SetEnabled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$SetReadyBy : dev/decoupled/cabin/foundation/hvac/CabinPreconditionAction {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$SetReadyBy;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$SetReadyBy;IILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$SetReadyBy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMinute ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$ToggleDay : dev/decoupled/cabin/foundation/hvac/CabinPreconditionAction {
+	public fun <init> (Ljava/time/DayOfWeek;)V
+	public final fun component1 ()Ljava/time/DayOfWeek;
+	public final fun copy (Ljava/time/DayOfWeek;)Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$ToggleDay;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$ToggleDay;Ljava/time/DayOfWeek;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionAction$ToggleDay;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDay ()Ljava/time/DayOfWeek;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/hvac/CabinPreconditionState {
+	public fun <init> (ZILjava/util/Set;Ljava/lang/String;)V
+	public synthetic fun <init> (ZILjava/util/Set;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (ZILjava/util/Set;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionState;ZILjava/util/Set;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinPreconditionState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDays ()Ljava/util/Set;
+	public final fun getEnabled ()Z
+	public final fun getReadyByMinute ()I
+	public final fun getTargetText ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

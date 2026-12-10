@@ -95,29 +95,6 @@ fun CabinChargeLimitSlider(
 }
 
 /**
- * Experimental scaffold: Charging schedule.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinChargingSchedule(
-    state: CabinChargingScheduleState = CabinChargingScheduleState(),
-    onAction: (CabinChargingScheduleAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Charging schedule" },
-        family = "ev",
-        testTag = "cabin_charging_schedule",
-        interaction = CabinChargingScheduleInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinChargingScheduleAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Charge-port status.
  * Restriction-aware; token-driven host. Not a production visual.
  */

@@ -229,7 +229,7 @@ range-estimator|RangeEstimator|ev|Range estimator|Glance|compose||true|false|com
 range-on-map|RangeOnMap|ev|Range on map|Glance|compose||false|false|compose
 charge-session-card|ChargeSessionCard|ev|Charge session card|Glance|compose||true|kit|compose
 charge-limit-slider|ChargeLimitSlider|ev|Charge limit slider|VehicleAdjust|compose||false|false|compose
-charging-schedule|ChargingSchedule|ev|Charging schedule|ParkedOnly|compose||false|false|compose
+charging-schedule|ChargingSchedule|ev|Charging schedule|ParkedOnly|compose||false|kit|compose
 charge-port-status|ChargePortStatus|ev|Charge-port status|Glance|compose||true|false|compose
 charging-station-card|ChargingStationCard|ev|Charging-station card|Glance|compose||false|false|compose
 connector-type-chip|ConnectorTypeChip|ev|Connector-type chip|Glance|compose||false|false|compose

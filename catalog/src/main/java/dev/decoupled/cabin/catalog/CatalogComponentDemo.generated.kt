@@ -66,7 +66,6 @@ import dev.decoupled.cabin.compose.comms.CabinVoicemail
 import dev.decoupled.cabin.compose.ev.CabinChargeLimitSlider
 import dev.decoupled.cabin.compose.ev.CabinChargePortStatus
 import dev.decoupled.cabin.compose.ev.CabinChargePrecondition
-import dev.decoupled.cabin.compose.ev.CabinChargingSchedule
 import dev.decoupled.cabin.compose.ev.CabinChargingStationCard
 import dev.decoupled.cabin.compose.ev.CabinConnectorTypeChip
 import dev.decoupled.cabin.compose.ev.CabinHybridRangeBreakdown
@@ -297,7 +296,6 @@ import dev.decoupled.cabin.foundation.components.comms.CabinVoicemailState
 import dev.decoupled.cabin.foundation.components.ev.CabinChargeLimitSliderState
 import dev.decoupled.cabin.foundation.components.ev.CabinChargePortStatusState
 import dev.decoupled.cabin.foundation.components.ev.CabinChargePreconditionState
-import dev.decoupled.cabin.foundation.components.ev.CabinChargingScheduleState
 import dev.decoupled.cabin.foundation.components.ev.CabinChargingStationCardState
 import dev.decoupled.cabin.foundation.components.ev.CabinConnectorTypeChipState
 import dev.decoupled.cabin.foundation.components.ev.CabinHybridRangeBreakdownState
@@ -676,7 +674,6 @@ fun CatalogComponentDemo(
         "range-estimator" -> CabinRangeEstimator(state = CabinRangeEstimatorState(variant = variant.ifBlank { CabinRangeEstimatorState().variant }, ui = ui), modifier = modifier)
         "range-on-map" -> CabinRangeOnMap(state = CabinRangeOnMapState(variant = variant.ifBlank { CabinRangeOnMapState().variant }, ui = ui), modifier = modifier)
         "charge-limit-slider" -> CabinChargeLimitSlider(state = CabinChargeLimitSliderState(variant = variant.ifBlank { CabinChargeLimitSliderState().variant }, ui = ui), modifier = modifier)
-        "charging-schedule" -> CabinChargingSchedule(state = CabinChargingScheduleState(variant = variant.ifBlank { CabinChargingScheduleState().variant }, ui = ui), modifier = modifier)
         "charge-port-status" -> CabinChargePortStatus(state = CabinChargePortStatusState(variant = variant.ifBlank { CabinChargePortStatusState().variant }, ui = ui), modifier = modifier)
         "charging-station-card" -> CabinChargingStationCard(state = CabinChargingStationCardState(variant = variant.ifBlank { CabinChargingStationCardState().variant }, ui = ui), modifier = modifier)
         "connector-type-chip" -> CabinConnectorTypeChip(state = CabinConnectorTypeChipState(variant = variant.ifBlank { CabinConnectorTypeChipState().variant }, ui = ui), modifier = modifier)

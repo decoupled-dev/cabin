@@ -61,7 +61,7 @@ _RAW = """
 `CabinNumericKeypad`|Input|C V|ParkedOnly|2|||||
 `CabinDialPad`|Input|C V|OpenKeyboard|3|||||Honors NO_DIALPAD through `CabinCompliance.allowsDialpad`: Compose shows a restricted hint, Views turns the keys off.
 `CabinPicker`|Input|C|ParkedOnly|3||CabinTimePicker|||One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. Compose kit is the stepped list picker plus CabinTimePicker; no wheel, no date.
-`CabinDateTimePicker`|Input|C|ParkedOnly|4|||y||Charging and preconditioning schedules.
+`CabinDateTimePicker`|Input|C|ParkedOnly|4|||||Charging and preconditioning schedules.
 `CabinBackdrop`|Surfaces and layout|C|Glance|done|||||
 `CabinPanel`|Surfaces and layout|C V|Glance|1|||||Edge style from the look (none, line, glass). Resolve scaffold name clash.
 `CabinCard`|Surfaces and layout|C V|NavigateSimple|1|||||Clickable container; absorbs Tile and SelectionCard.
@@ -106,7 +106,7 @@ _RAW = """
 `CabinAirflowSelector`|Climate|C|HvacAdjust|3|||||Preset directions from `HVAC_FAN_DIRECTION_AVAILABLE`. No free-drag vent aiming.
 `CabinClimatePanel`|Climate|C V|HvacAdjust|3|CabinClimateScreen||||Full panel as an overlay over any app. Views: `CabinClimatePanelView` (content only; the host owns the window).
 `CabinAirQualityCard`|Climate|C|Glance|4|||y||
-`CabinPreconditionScheduler`|Climate|C|ParkedOnly|4|||y||
+`CabinPreconditionScheduler`|Climate|C|ParkedOnly|4|||||
 `CabinMediaNowPlaying`|Media|C V|MediaTransport|done|||||
 `CabinNowPlayingCard`|Media|C|MediaTransport|done|||||
 `CabinMiniPlayer`|Media|C V|MediaTransport|2|||y||Minimized control bar; hostable between system bars per 26Q4. Absorbs DockPlayer.
@@ -175,7 +175,7 @@ _RAW = """
 `CabinRangeDisplay`|Energy and charging|C V|Glance|4|||||Percent and distance together, both as Signals. Views: `CabinRangeDisplayView`.
 `CabinChargeSessionCard`|Energy and charging|C|Glance|4|||||Rate, time remaining, limit.
 `CabinChargeLimitControl`|Energy and charging|C|VehicleAdjust|4|||||Stepped.
-`CabinChargingSchedule`|Energy and charging|C|ParkedOnly|4|||y||
+`CabinChargingSchedule`|Energy and charging|C|ParkedOnly|4|||||
 `CabinChargePortControl`|Energy and charging|C|VehicleAdjust|4|||||
 `CabinChargingStationCard`|Energy and charging|C|NavigateSimple|4|||y||With connector chips.
 `CabinEnergyFlowDiagram`|Energy and charging|C|Glance|4|||||
