@@ -79,3 +79,6 @@ sealed interface CabinWidgetEditAction {
     data class MoveEarlier(val id: String) : CabinWidgetEditAction
     data object Done : CabinWidgetEditAction
 }
+
+/** One wallpaper choice; the host draws its thumbnail. */
+data class CabinWallpaper(val id: String, val label: String)

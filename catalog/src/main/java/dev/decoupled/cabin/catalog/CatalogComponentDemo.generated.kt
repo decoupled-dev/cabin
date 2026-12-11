@@ -124,7 +124,6 @@ import dev.decoupled.cabin.compose.launcher.CabinHomeTemplate
 import dev.decoupled.cabin.compose.launcher.CabinLauncherScaffold
 import dev.decoupled.cabin.compose.launcher.CabinScreensaver
 import dev.decoupled.cabin.compose.launcher.CabinShortcutTile
-import dev.decoupled.cabin.compose.launcher.CabinWallpaperPicker
 import dev.decoupled.cabin.compose.launcher.CabinWelcomeScreen
 import dev.decoupled.cabin.compose.layout.CabinAdaptiveContainer
 import dev.decoupled.cabin.compose.layout.CabinCollapsibleSidePanel
@@ -157,7 +156,6 @@ import dev.decoupled.cabin.compose.media.CabinRearSeatMediaControls
 import dev.decoupled.cabin.compose.media.CabinShuffleRepeat
 import dev.decoupled.cabin.compose.media.CabinStationList
 import dev.decoupled.cabin.compose.media.CabinTransportControls
-import dev.decoupled.cabin.compose.media.CabinVideoPlayerChrome
 import dev.decoupled.cabin.compose.media.CabinVolumePanel
 import dev.decoupled.cabin.compose.navigation.CabinBackAffordance
 import dev.decoupled.cabin.compose.navigation.CabinBottomBar
@@ -358,7 +356,6 @@ import dev.decoupled.cabin.foundation.components.launcher.CabinHomeTemplateState
 import dev.decoupled.cabin.foundation.components.launcher.CabinLauncherScaffoldState
 import dev.decoupled.cabin.foundation.components.launcher.CabinScreensaverState
 import dev.decoupled.cabin.foundation.components.launcher.CabinShortcutTileState
-import dev.decoupled.cabin.foundation.components.launcher.CabinWallpaperPickerState
 import dev.decoupled.cabin.foundation.components.launcher.CabinWelcomeScreenState
 import dev.decoupled.cabin.foundation.components.layout.CabinAdaptiveContainerState
 import dev.decoupled.cabin.foundation.components.layout.CabinCollapsibleSidePanelState
@@ -391,7 +388,6 @@ import dev.decoupled.cabin.foundation.components.media.CabinRearSeatMediaControl
 import dev.decoupled.cabin.foundation.components.media.CabinShuffleRepeatState
 import dev.decoupled.cabin.foundation.components.media.CabinStationListState
 import dev.decoupled.cabin.foundation.components.media.CabinTransportControlsState
-import dev.decoupled.cabin.foundation.components.media.CabinVideoPlayerChromeState
 import dev.decoupled.cabin.foundation.components.media.CabinVolumePanelState
 import dev.decoupled.cabin.foundation.components.navigation.CabinBackAffordanceState
 import dev.decoupled.cabin.foundation.components.navigation.CabinBottomBarState
@@ -600,7 +596,6 @@ fun CatalogComponentDemo(
         "hd-metadata-card" -> CabinHdMetadataCard(state = CabinHdMetadataCardState(variant = variant.ifBlank { CabinHdMetadataCardState().variant }, ui = ui), modifier = modifier)
         "podcast-controls" -> CabinPodcastControls(state = CabinPodcastControlsState(variant = variant.ifBlank { CabinPodcastControlsState().variant }, ui = ui), modifier = modifier)
         "lyrics-view" -> CabinLyricsView(state = CabinLyricsViewState(variant = variant.ifBlank { CabinLyricsViewState().variant }, ui = ui), modifier = modifier)
-        "video-player-chrome" -> CabinVideoPlayerChrome(state = CabinVideoPlayerChromeState(variant = variant.ifBlank { CabinVideoPlayerChromeState().variant }, ui = ui), modifier = modifier)
         "rear-seat-media-controls" -> CabinRearSeatMediaControls(state = CabinRearSeatMediaControlsState(variant = variant.ifBlank { CabinRearSeatMediaControlsState().variant }, ui = ui), modifier = modifier)
         "temperature-control" -> CabinTemperatureControl(state = CabinTemperatureControlState(variant = variant.ifBlank { CabinTemperatureControlState().variant }, ui = ui), modifier = modifier)
         "fan-speed" -> CabinFanSpeed(state = CabinFanSpeedState(variant = variant.ifBlank { CabinFanSpeedState().variant }, ui = ui), modifier = modifier)
@@ -682,7 +677,6 @@ fun CatalogComponentDemo(
         "home-template" -> CabinHomeTemplate(state = CabinHomeTemplateState(variant = variant.ifBlank { CabinHomeTemplateState().variant }, ui = ui), modifier = modifier)
         "screensaver" -> CabinScreensaver(state = CabinScreensaverState(variant = variant.ifBlank { CabinScreensaverState().variant }, ui = ui), modifier = modifier)
         "welcome-screen" -> CabinWelcomeScreen(state = CabinWelcomeScreenState(variant = variant.ifBlank { CabinWelcomeScreenState().variant }, ui = ui), modifier = modifier)
-        "wallpaper-picker" -> CabinWallpaperPicker(state = CabinWallpaperPickerState(variant = variant.ifBlank { CabinWallpaperPickerState().variant }, ui = ui), modifier = modifier)
         "quick-settings" -> CabinQuickSettings(state = CabinQuickSettingsState(variant = variant.ifBlank { CabinQuickSettingsState().variant }, ui = ui), modifier = modifier)
         "volume-ui" -> CabinVolumeUi(state = CabinVolumeUiState(variant = variant.ifBlank { CabinVolumeUiState().variant }, ui = ui), modifier = modifier)
         "brightness-ui" -> CabinBrightnessUi(state = CabinBrightnessUiState(variant = variant.ifBlank { CabinBrightnessUiState().variant }, ui = ui), modifier = modifier)

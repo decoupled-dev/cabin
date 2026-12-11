@@ -139,26 +139,3 @@ fun CabinWelcomeScreen(
         modifier = modifier,
     )
 }
-
-/**
- * Experimental scaffold: Wallpaper picker.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinWallpaperPicker(
-    state: CabinWallpaperPickerState = CabinWallpaperPickerState(),
-    onAction: (CabinWallpaperPickerAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Wallpaper picker" },
-        family = "launcher",
-        testTag = "cabin_wallpaper_picker",
-        interaction = CabinWallpaperPickerInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinWallpaperPickerAction.Activate) },
-        modifier = modifier,
-    )
-}

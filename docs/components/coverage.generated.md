@@ -162,7 +162,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `hd-metadata-card` | media | scaffold | — | Glance | compose |  |
 | `podcast-controls` | media | scaffold | — | MediaComplex | compose |  |
 | `lyrics-view` | media | scaffold | — | ParkedOnly | compose |  |
-| `video-player-chrome` | media | scaffold | — | ParkedOnly | compose |  |
+| `video-player-chrome` | media | kit | — | ParkedOnly | compose |  |
 | `rear-seat-media-controls` | media | scaffold | — | MediaTransport | compose |  |
 | `temperature-control` | hvac | scaffold | — | HvacAdjust | compose |  |
 | `fan-speed` | hvac | scaffold | — | HvacAdjust | compose |  |
@@ -280,7 +280,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `home-template` | launcher | scaffold | — | Glance | compose |  |
 | `screensaver` | launcher | scaffold | — | Glance | compose |  |
 | `welcome-screen` | launcher | scaffold | — | Glance | compose |  |
-| `wallpaper-picker` | launcher | scaffold | — | ParkedOnly | compose |  |
+| `wallpaper-picker` | launcher | kit | — | ParkedOnly | compose |  |
 | `quick-settings` | systemui | scaffold | scaffold | StatusDeepLinkSettings | compose |  |
 | `notification-center` | systemui | kit | — | OpenComplexApp | compose |  |
 | `heads-up-notification` | systemui | kit | — | Glance | compose |  |

@@ -120,7 +120,7 @@ _RAW = """
 `CabinRadioPresets`|Media|C|MediaTransport|3|||||At most six in a row (`CabinRadioMaxPresets`).
 `CabinAudioSettingsPanel`|Media|C|VehicleAdjust|4|||||Fade, balance, equalizer; per-user persistence.
 `CabinMediaErrorState`|Media|C|NavigateSimple|3|||||Sign-in or error with a resolution action (CDD 3.14).
-`CabinVideoPlayerChrome`|Media|C|ParkedOnly|5|||y||Honors NO_VIDEO.
+`CabinVideoPlayerChrome`|Media|C|ParkedOnly|5|||||Honors NO_VIDEO through the `ParkedOnly` gate: the picture is removed unless parked. A dedicated video check in `cabin-compliance` is a contract change awaiting review.
 `CabinMapContainer`|Navigation chrome|C|Glance|3|||||Slot with safe insets for bars and cards; map as backdrop with floating, dockable cards (screens track). The host passes the bar insets as `contentPadding`; four corner slots.
 `CabinNextTurnCard`|Navigation chrome|C|Glance|done|||||
 `CabinEtaChip`|Navigation chrome|C|Glance|done|||||
@@ -168,7 +168,7 @@ _RAW = """
 `CabinVehicleStatusCard`|Vehicle controls|C|Glance|4|||||Doors, windows, trunk open map.
 `CabinWarningList`|Vehicle controls|C|Glance|4|||||Includes service reminders.
 `CabinTripComputerCard`|Vehicle controls|C|Glance|4|||||
-`CabinValetModeFlow`|Vehicle controls|C|ParkedOnly|5|||y||
+`CabinValetModeFlow`|Vehicle controls|C|ParkedOnly|5|||||
 `CabinVehicleModelSlot`|Vehicle controls|C|Glance|4|||||Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine and no real car model; a neutral silhouette only.
 `CabinVehicleHotspots`|Vehicle controls|C|per action|4|||||Tap points over the vehicle view (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine (screens track).
 `CabinEnergyCard`|Energy and charging|C|Glance|done|||||
@@ -200,7 +200,7 @@ _RAW = """
 `CabinControlCenter`|Launcher|C V|NavigateSimple|2|||||Pull-down quick controls; editable when parked.
 `CabinCalmMode`|Launcher|C|Glance|3|||||Reduced screen: time, media line, next turn.
 `CabinSuggestionCard`|Launcher|C|NavigateSimple|3|||||What to do and why, with an optional dismiss.
-`CabinWallpaperPicker`|Launcher|C|ParkedOnly|5|||y||
+`CabinWallpaperPicker`|Launcher|C|ParkedOnly|5|||||
 `CabinPreference` family|Settings|C V|StatusDeepLinkSettings|1||CabinPreferenceCategory,CabinSwitchPreference,CabinPrimarySwitchPreference,CabinRadioPreference,CabinListPreference,CabinMultiSelectListPreference,CabinDropDownPreference,CabinEditTextPreference,CabinSeekBarPreference,CabinFooterPreference,CabinTwoActionPreference|||Parity with the car-ui-lib set: basic, category, switch, primary switch, dropdown, edit text, list, multi-select, radio, seek bar, footer, two-action (plain, icon, switch, text). Every row takes an interaction, so each is UX-restrictable: blocked rows dim and show a lock with "Available when parked" (no restricted toast). Views: `Cabin*PreferenceView` classes in `views.kit`; the Views seek bar is the platform SeekBar tinted from the look.
 `CabinSettingsScaffold`|Settings|C V|NavigateSimple|3|||||Two-pane menu and detail; one pane with back below 840 dp. Views: `CabinSettingsScaffoldView`.
 `CabinSettingsSearch`|Settings|C|OpenKeyboard|3|||||Hits show their path; voice while moving.

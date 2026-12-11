@@ -11,6 +11,13 @@ Experimental APIs.
 
 ### Added
 
+- `CabinVideoPlayerChrome` (the picture is removed, not covered, unless
+  the engine allows `ParkedOnly`; audio controls stay),
+  `CabinValetModeFlow` (limits, turn on, turn off through the host's PIN
+  check) and `CabinWallpaperPicker` (selectable cards, host thumbnails).
+  Foundation `CabinValetState`/`Action` and `CabinWallpaper`. Replaces the
+  generated `CabinVideoPlayerChrome` and `CabinWallpaperPicker` scaffolds.
+
 - System chrome: `CabinPowerMenuView` (turn off screen, restart, power
   off; `ParkedOnly`) and `CabinUpdateProgress` / `CabinUpdateProgressView`
   (download and install progress, Install when parked, Try again, and a

@@ -141,3 +141,16 @@ sealed interface CabinWiperSettingsAction {
     /** Parks the wipers up for blade changes; parked only. */
     data class SetServiceMode(val on: Boolean) : CabinWiperSettingsAction
 }
+
+/**
+ * Valet mode: what it limits and whether it is on.
+ *
+ * @param limits plain-language limits the host applies ("Glovebox locked")
+ */
+data class CabinValetState(val active: Boolean, val limits: List<String>)
+
+/** What the valet flow asks the host to do. Turning it off is the host's PIN check. */
+sealed interface CabinValetAction {
+    data object Enable : CabinValetAction
+    data object RequestDisable : CabinValetAction
+}

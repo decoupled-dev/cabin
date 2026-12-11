@@ -191,7 +191,7 @@ between the system bars; missing steering-wheel track skip drew criticism.
 | `CabinRadioPresets` | C | MediaTransport | Kit | 3 | At most six in a row (`CabinRadioMaxPresets`). |
 | `CabinAudioSettingsPanel` | C | VehicleAdjust | Kit | 4 | Fade, balance, equalizer; per-user persistence. |
 | `CabinMediaErrorState` | C | NavigateSimple | Kit | 3 | Sign-in or error with a resolution action (CDD 3.14). |
-| `CabinVideoPlayerChrome` | C | ParkedOnly | Scaffold | 5 | Honors NO_VIDEO. |
+| `CabinVideoPlayerChrome` | C | ParkedOnly | Kit | 5 | Honors NO_VIDEO through the `ParkedOnly` gate: the picture is removed unless parked. A dedicated video check in `cabin-compliance` is a contract change awaiting review. |
 
 ### Navigation chrome
 
@@ -270,7 +270,7 @@ state plus warning.
 | `CabinVehicleStatusCard` | C | Glance | Kit | 4 | Doors, windows, trunk open map. |
 | `CabinWarningList` | C | Glance | Kit | 4 | Includes service reminders. |
 | `CabinTripComputerCard` | C | Glance | Kit | 4 | |
-| `CabinValetModeFlow` | C | ParkedOnly | Scaffold | 5 | |
+| `CabinValetModeFlow` | C | ParkedOnly | Kit | 5 | |
 | `CabinVehicleModelSlot` | C | Glance | Kit | 4 | Slot for an OEM 2D or 3D vehicle view. Cabin ships no 3D engine and no real car model; a neutral silhouette only. |
 | `CabinVehicleHotspots` | C | per action | Kit | 4 | Tap points over the vehicle view (doors, trunk, frunk, charge port, lights), each gated through the Restriction Engine (screens track). |
 
@@ -329,7 +329,7 @@ criticized; moving learned controls in an update is resented.
 | `CabinControlCenter` | C V | NavigateSimple | Kit | 2 | Pull-down quick controls; editable when parked. |
 | `CabinCalmMode` | C | Glance | Kit | 3 | Reduced screen: time, media line, next turn. |
 | `CabinSuggestionCard` | C | NavigateSimple | Kit | 3 | What to do and why, with an optional dismiss. |
-| `CabinWallpaperPicker` | C | ParkedOnly | Scaffold | 5 | |
+| `CabinWallpaperPicker` | C | ParkedOnly | Kit | 5 | |
 
 ### Settings
 

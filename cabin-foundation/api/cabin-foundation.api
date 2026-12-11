@@ -11388,6 +11388,19 @@ public final class dev/decoupled/cabin/foundation/kit/CabinUnitSetting {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/kit/CabinWallpaper {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/kit/CabinWallpaper;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/kit/CabinWallpaper;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/kit/CabinWallpaper;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/kit/CabinWidget {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;IZ)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;IZILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -12744,6 +12757,36 @@ public final class dev/decoupled/cabin/foundation/vehicle/CabinTripStat {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getLabel ()Ljava/lang/String;
 	public final fun getValue ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/foundation/vehicle/CabinValetAction {
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinValetAction$Enable : dev/decoupled/cabin/foundation/vehicle/CabinValetAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/vehicle/CabinValetAction$Enable;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinValetAction$RequestDisable : dev/decoupled/cabin/foundation/vehicle/CabinValetAction {
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/vehicle/CabinValetAction$RequestDisable;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/vehicle/CabinValetState {
+	public fun <init> (ZLjava/util/List;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ZLjava/util/List;)Ldev/decoupled/cabin/foundation/vehicle/CabinValetState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/vehicle/CabinValetState;ZLjava/util/List;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/vehicle/CabinValetState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActive ()Z
+	public final fun getLimits ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

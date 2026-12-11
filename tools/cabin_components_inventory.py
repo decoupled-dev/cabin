@@ -176,7 +176,7 @@ station-list|StationList|media|Station list|MediaComplex|compose||false|false|co
 hd-metadata-card|HdMetadataCard|media|HD / DAB metadata|Glance|compose||false|false|compose
 podcast-controls|PodcastControls|media|Podcast controls|MediaComplex|compose||false|false|compose
 lyrics-view|LyricsView|media|Lyrics view|ParkedOnly|compose||false|false|compose
-video-player-chrome|VideoPlayerChrome|media|Video player chrome|ParkedOnly|compose||false|false|compose
+video-player-chrome|VideoPlayerChrome|media|Video player chrome|ParkedOnly|compose||false|kit|compose
 rear-seat-media-controls|RearSeatMediaControls|media|Rear-seat media controls|MediaTransport|compose||false|false|compose
 temperature-control|TemperatureControl|hvac|Temperature control|HvacAdjust|compose||false|false|compose
 fan-speed|FanSpeed|hvac|Fan speed|HvacAdjust|compose||false|false|compose
@@ -294,7 +294,7 @@ shortcut-tile|ShortcutTile|launcher|Shortcut tile|NavigateSimple|compose||false|
 home-template|HomeTemplate|launcher|Home template|Glance|compose||false|false|compose
 screensaver|Screensaver|launcher|Screensaver / idle|Glance|compose||false|false|compose
 welcome-screen|WelcomeScreen|launcher|Welcome screen|Glance|compose||false|false|compose
-wallpaper-picker|WallpaperPicker|launcher|Wallpaper picker|ParkedOnly|compose||false|false|compose
+wallpaper-picker|WallpaperPicker|launcher|Wallpaper picker|ParkedOnly|compose||false|kit|compose
 quick-settings|QuickSettings|systemui|Quick settings|StatusDeepLinkSettings|compose,views||false|false|compose
 notification-center|NotificationCenter|systemui|Notification center|OpenComplexApp|compose||false|kit|compose
 heads-up-notification|HeadsUpNotification|systemui|Heads-up notification|Glance|compose||false|kit|compose

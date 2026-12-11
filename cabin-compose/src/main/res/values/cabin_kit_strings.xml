@@ -373,4 +373,11 @@
     <string name="cabin_kit_update_changes">What changed</string>
     <string name="cabin_kit_update_carried_over">Settings carried over</string>
     <string name="cabin_kit_update_install_note">The car stays parked while it installs</string>
+    <string name="cabin_kit_video_parked_only">Video is available when parked</string>
+    <string name="cabin_kit_valet_title">Valet mode</string>
+    <string name="cabin_kit_valet_on">Valet mode is on</string>
+    <string name="cabin_kit_valet_enable">Turn on valet mode</string>
+    <string name="cabin_kit_valet_disable">Turn off</string>
+    <string name="cabin_kit_valet_limits">While on</string>
+    <string name="cabin_kit_wallpaper_title">Wallpaper</string>
 </resources>

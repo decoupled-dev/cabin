@@ -417,29 +417,6 @@ fun CabinLyricsView(
 }
 
 /**
- * Experimental scaffold: Video player chrome.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinVideoPlayerChrome(
-    state: CabinVideoPlayerChromeState = CabinVideoPlayerChromeState(),
-    onAction: (CabinVideoPlayerChromeAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Video player chrome" },
-        family = "media",
-        testTag = "cabin_video_player_chrome",
-        interaction = CabinVideoPlayerChromeInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinVideoPlayerChromeAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Rear-seat media controls.
  * Restriction-aware; token-driven host. Not a production visual.
  */
