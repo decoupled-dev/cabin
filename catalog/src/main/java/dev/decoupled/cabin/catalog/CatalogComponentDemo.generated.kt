@@ -206,7 +206,6 @@ import dev.decoupled.cabin.compose.systemui.CabinImmersiveIndicator
 import dev.decoupled.cabin.compose.systemui.CabinPrivacyIndicators
 import dev.decoupled.cabin.compose.systemui.CabinQuickSettings
 import dev.decoupled.cabin.compose.systemui.CabinShutdownUi
-import dev.decoupled.cabin.compose.systemui.CabinUpdateProgress
 import dev.decoupled.cabin.compose.systemui.CabinVolumeUi
 import dev.decoupled.cabin.compose.user.CabinAccountLinking
 import dev.decoupled.cabin.compose.user.CabinBiometricPrompt
@@ -441,7 +440,6 @@ import dev.decoupled.cabin.foundation.components.systemui.CabinImmersiveIndicato
 import dev.decoupled.cabin.foundation.components.systemui.CabinPrivacyIndicatorsState
 import dev.decoupled.cabin.foundation.components.systemui.CabinQuickSettingsState
 import dev.decoupled.cabin.foundation.components.systemui.CabinShutdownUiState
-import dev.decoupled.cabin.foundation.components.systemui.CabinUpdateProgressState
 import dev.decoupled.cabin.foundation.components.systemui.CabinVolumeUiState
 import dev.decoupled.cabin.foundation.components.user.CabinAccountLinkingState
 import dev.decoupled.cabin.foundation.components.user.CabinBiometricPromptState
@@ -690,7 +688,6 @@ fun CatalogComponentDemo(
         "brightness-ui" -> CabinBrightnessUi(state = CabinBrightnessUiState(variant = variant.ifBlank { CabinBrightnessUiState().variant }, ui = ui), modifier = modifier)
         "clean-mode-overlay" -> CabinCleanModeOverlay(state = CabinCleanModeOverlayState(variant = variant.ifBlank { CabinCleanModeOverlayState().variant }, ui = ui), modifier = modifier)
         "shutdown-ui" -> CabinShutdownUi(state = CabinShutdownUiState(variant = variant.ifBlank { CabinShutdownUiState().variant }, ui = ui), modifier = modifier)
-        "update-progress" -> CabinUpdateProgress(state = CabinUpdateProgressState(variant = variant.ifBlank { CabinUpdateProgressState().variant }, ui = ui), modifier = modifier)
         "display-mode-switcher" -> CabinDisplayModeSwitcher(state = CabinDisplayModeSwitcherState(variant = variant.ifBlank { CabinDisplayModeSwitcherState().variant }, ui = ui), modifier = modifier)
         "immersive-indicator" -> CabinImmersiveIndicator(state = CabinImmersiveIndicatorState(variant = variant.ifBlank { CabinImmersiveIndicatorState().variant }, ui = ui), modifier = modifier)
         "privacy-indicators" -> CabinPrivacyIndicators(state = CabinPrivacyIndicatorsState(variant = variant.ifBlank { CabinPrivacyIndicatorsState().variant }, ui = ui), modifier = modifier)

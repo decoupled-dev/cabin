@@ -302,7 +302,7 @@ volume-ui|VolumeUi|systemui|Volume UI|MediaTransport|compose||false|false|compos
 brightness-ui|BrightnessUi|systemui|Brightness UI|NavigateSimple|compose||false|false|compose
 clean-mode-overlay|CleanModeOverlay|systemui|Clean-mode overlay|NavigateSimple|compose||false|false|compose
 shutdown-ui|ShutdownUi|systemui|Power / shutdown UI|ParkedOnly|compose||false|false|compose
-update-progress|UpdateProgress|systemui|Update in progress|Glance|compose||false|false|compose
+update-progress|UpdateProgress|systemui|Update in progress|Glance|compose||false|kit|compose
 display-mode-switcher|DisplayModeSwitcher|systemui|Display-mode switcher|NavigateSimple|compose||false|false|compose
 immersive-indicator|ImmersiveIndicator|systemui|Immersive-mode indicator|Glance|compose||false|false|compose
 privacy-indicators|PrivacyIndicators|systemui|Privacy indicators|Glance|compose||false|false|compose

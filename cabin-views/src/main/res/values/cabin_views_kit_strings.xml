@@ -290,4 +290,18 @@
     <string name="cabin_views_kit_display_lock_title">Passenger screens</string>
     <string name="cabin_views_kit_display_lock_state_locked">Locked</string>
     <string name="cabin_views_kit_display_lock_state_unlocked">Unlocked</string>
+    <string name="cabin_views_kit_update_downloading">Downloading update %1$s</string>
+    <string name="cabin_views_kit_update_ready">Update %1$s is ready</string>
+    <string name="cabin_views_kit_update_installing">Installing update %1$s</string>
+    <string name="cabin_views_kit_update_done">Updated to %1$s</string>
+    <string name="cabin_views_kit_update_failed">Update %1$s did not install</string>
+    <string name="cabin_views_kit_update_install">Install</string>
+    <string name="cabin_views_kit_update_retry">Try again</string>
+    <string name="cabin_views_kit_update_changes">What changed</string>
+    <string name="cabin_views_kit_update_carried_over">Settings carried over</string>
+    <string name="cabin_views_kit_update_install_note">The car stays parked while it installs</string>
+    <string name="cabin_views_kit_power_title">Power</string>
+    <string name="cabin_views_kit_power_screen_off">Turn off screen</string>
+    <string name="cabin_views_kit_power_restart">Restart</string>
+    <string name="cabin_views_kit_power_off">Power off</string>
 </resources>

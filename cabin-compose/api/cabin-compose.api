@@ -1148,6 +1148,10 @@ public final class dev/decoupled/cabin/compose/kit/CabinTripKitKt {
 	public static final fun CabinTripChargePlanner (Ldev/decoupled/cabin/foundation/ev/CabinTripChargePlan;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinUpdateKitKt {
+	public static final fun CabinUpdateProgress (Ldev/decoupled/cabin/foundation/controls/CabinUpdateState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinVehicleAdjustKitKt {
 	public static final fun CabinMirrorControl (Ldev/decoupled/cabin/foundation/vehicle/CabinMirrorState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinPositionControl (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/runtime/Composer;II)V
@@ -1346,6 +1350,15 @@ public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinTri
 	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
+public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinUpdateKitKt {
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinUpdateKitKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public static field lambda-2 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleAdjustKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleAdjustKitKt;
 	public static field lambda-1 Lkotlin/jvm/functions/Function3;
@@ -1510,7 +1523,6 @@ public final class dev/decoupled/cabin/compose/systemui/CabinSystemuiScaffold_ge
 	public static final fun CabinPrivacyIndicators (Ldev/decoupled/cabin/foundation/components/systemui/CabinPrivacyIndicatorsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinQuickSettings (Ldev/decoupled/cabin/foundation/components/systemui/CabinQuickSettingsState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinShutdownUi (Ldev/decoupled/cabin/foundation/components/systemui/CabinShutdownUiState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinUpdateProgress (Ldev/decoupled/cabin/foundation/components/systemui/CabinUpdateProgressState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinVolumeUi (Ldev/decoupled/cabin/foundation/components/systemui/CabinVolumeUiState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 

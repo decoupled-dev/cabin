@@ -1300,6 +1300,14 @@ public final class dev/decoupled/cabin/views/kit/CabinPinFieldView : android/wid
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinPinFieldView;IIZILjava/lang/Object;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinPowerMenuView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinPreferenceCategoryView : dev/decoupled/cabin/views/kit/CabinSectionHeaderView {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -1845,6 +1853,15 @@ public final class dev/decoupled/cabin/views/kit/CabinTwoActionPreferenceView$Se
 	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinUpdateProgressView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/controls/CabinUpdateState;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinUpdateProgressView;Ldev/decoupled/cabin/foundation/controls/CabinUpdateState;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinUserSwitcherView : android/widget/FrameLayout {

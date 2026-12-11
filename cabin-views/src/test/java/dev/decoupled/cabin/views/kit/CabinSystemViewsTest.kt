@@ -37,6 +37,9 @@ import dev.decoupled.cabin.foundation.adas.CabinCameraState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionAction
 import dev.decoupled.cabin.foundation.comms.CabinProjectionState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionStatus
+import dev.decoupled.cabin.foundation.controls.CabinPowerOption
+import dev.decoupled.cabin.foundation.controls.CabinUpdatePhase
+import dev.decoupled.cabin.foundation.controls.CabinUpdateState
 import dev.decoupled.cabin.foundation.ev.CabinEnergyState
 import dev.decoupled.cabin.foundation.ev.CabinFuelState
 import dev.decoupled.cabin.foundation.hvac.CabinAirflow
@@ -449,5 +452,19 @@ class CabinSystemViewsTest {
         assertEquals(false, scaffold.lockShown)
         scaffold.bind("Rear left", CabinComplianceHost(initialState = VehicleUiState.parked()), locked = true)
         assertEquals(true, scaffold.lockShown)
+    }
+
+    @Test
+    fun powerMenuAndUpdate_bindAndGate() {
+        val picked = mutableListOf<CabinPowerOption>()
+        val menu = show(CabinPowerMenuView(themed), host(VehicleUiState.parked()))
+        menu.bind(listOf(CabinPowerOption.ScreenOff, CabinPowerOption.Restart)) { picked += it }
+        assertEquals(2, menu.rows.size)
+        menu.rows[1].performClick()
+        assertEquals(listOf(CabinPowerOption.Restart), picked)
+        val update = show(CabinUpdateProgressView(themed), host(VehicleUiState.moving()))
+        update.bind(CabinUpdateState(CabinUpdatePhase.ReadyToInstall, "2.4"))
+        assertEquals("Update 2.4 is ready", update.titleText.toString())
+        assertEquals(false, update.actionButton.isEnabled)
     }
 }

@@ -390,8 +390,8 @@ disabled).
 | `CabinBlockingScreen` | V C | Glance | Kit | 2 | Shown over a non-optimized activity while driving; keeps media and call controls reachable. |
 | `CabinHardKeyFeedback` | V C | Glance | Kit | 2 | Brief on-screen confirmation when a physical control changes volume, temperature or drive mode, so hardware and screen never disagree. |
 | `CabinDisplayInputLock` | V C | NavigateSimple | Kit | 2 | Screen-cleaning mode. |
-| `CabinPowerMenu` | V | ParkedOnly | Scaffold | 5 | |
-| `CabinUpdateProgress` | V C | Glance | Scaffold | 5 | Update install, a plain "what changed" card, and settings carried over. |
+| `CabinPowerMenu` | V | ParkedOnly | Kit | 5 | Views: `CabinPowerMenuView`, content for the host's window. |
+| `CabinUpdateProgress` | V C | Glance | Kit | 5 | Update install, a plain "what changed" card, and settings carried over. Views: `CabinUpdateProgressView`. |
 | `CabinPanelHost` | V | n/a | New | 2 | Glue that lets Cabin chrome live in Scalable UI task and decor panels, plus a reference `window_states` configuration. |
 
 ## Cluster and gauges

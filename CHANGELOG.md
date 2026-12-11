@@ -11,6 +11,13 @@ Experimental APIs.
 
 ### Added
 
+- System chrome: `CabinPowerMenuView` (turn off screen, restart, power
+  off; `ParkedOnly`) and `CabinUpdateProgress` / `CabinUpdateProgressView`
+  (download and install progress, Install when parked, Try again, and a
+  plain "what changed" card with the settings carried over). Foundation
+  `CabinPowerOption`, `CabinUpdatePhase` and `CabinUpdateState`. Replaces
+  the generated `CabinUpdateProgress` scaffold.
+
 - Passenger displays: `CabinPassengerScaffold` / `CabinPassengerScaffoldView`
   (content gated by the Restriction Engine against the display's own
   occupant-zone state; lock panel while the driver has it locked),

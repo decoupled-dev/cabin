@@ -120,3 +120,25 @@ sealed interface CabinQuickControlAction {
     data class Activate(val id: String) : CabinQuickControlAction
     data class SetLevel(val id: String, val level: Int) : CabinQuickControlAction
 }
+
+/** What the power menu offers. The host performs each and asks no more. */
+enum class CabinPowerOption { ScreenOff, Restart, PowerOff }
+
+/** Where a software update is. */
+enum class CabinUpdatePhase { Downloading, ReadyToInstall, Installing, Done, Failed }
+
+/**
+ * A software update, from download to the "what changed" card.
+ *
+ * @param percent progress in [CabinUpdatePhase.Downloading] and
+ *   [CabinUpdatePhase.Installing]
+ * @param changes plain-language "what changed" lines for [CabinUpdatePhase.Done]
+ * @param carriedOver settings kept across the update, for [CabinUpdatePhase.Done]
+ */
+data class CabinUpdateState(
+    val phase: CabinUpdatePhase,
+    val versionText: String,
+    val percent: Int? = null,
+    val changes: List<String> = emptyList(),
+    val carriedOver: List<String> = emptyList(),
+)

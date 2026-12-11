@@ -288,7 +288,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `brightness-ui` | systemui | scaffold | — | NavigateSimple | compose |  |
 | `clean-mode-overlay` | systemui | scaffold | — | NavigateSimple | compose |  |
 | `shutdown-ui` | systemui | scaffold | — | ParkedOnly | compose |  |
-| `update-progress` | systemui | scaffold | — | Glance | compose |  |
+| `update-progress` | systemui | kit | — | Glance | compose |  |
 | `display-mode-switcher` | systemui | scaffold | — | NavigateSimple | compose |  |
 | `immersive-indicator` | systemui | scaffold | — | Glance | compose |  |
 | `privacy-indicators` | systemui | scaffold | — | Glance | compose |  |

@@ -141,29 +141,6 @@ fun CabinShutdownUi(
 }
 
 /**
- * Experimental scaffold: Update in progress.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinUpdateProgress(
-    state: CabinUpdateProgressState = CabinUpdateProgressState(),
-    onAction: (CabinUpdateProgressAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Update in progress" },
-        family = "systemui",
-        testTag = "cabin_update_progress",
-        interaction = CabinUpdateProgressInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinUpdateProgressAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Display-mode switcher.
  * Restriction-aware; token-driven host. Not a production visual.
  */

@@ -231,8 +231,8 @@ System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home,
 `CabinBlockingScreen`|System chrome|V C|Glance|2|||||Shown over a non-optimized activity while driving; keeps media and call controls reachable.
 `CabinHardKeyFeedback`|System chrome|V C|Glance|2|||||Brief on-screen confirmation when a physical control changes volume, temperature or drive mode, so hardware and screen never disagree.
 `CabinDisplayInputLock`|System chrome|V C|NavigateSimple|2|||||Screen-cleaning mode.
-`CabinPowerMenu`|System chrome|V|ParkedOnly|5|||y||
-`CabinUpdateProgress`|System chrome|V C|Glance|5|||y||Update install, a plain "what changed" card, and settings carried over.
+`CabinPowerMenu`|System chrome|V|ParkedOnly|5|||||Views: `CabinPowerMenuView`, content for the host's window.
+`CabinUpdateProgress`|System chrome|V C|Glance|5|||||Update install, a plain "what changed" card, and settings carried over. Views: `CabinUpdateProgressView`.
 `CabinPanelHost`|System chrome|V|n/a|2|||||Glue that lets Cabin chrome live in Scalable UI task and decor panels, plus a reference `window_states` configuration.
 `CabinArcGauge`, `CabinLinearGauge`, `CabinRadialGauge`|Cluster and gauges|C|Glance|5|||||Canvas primitives with needle and tick scale.
 `CabinSpeedDisplay`|Cluster and gauges|C|Glance|5|||||Digital and dial; unit from the display-units property.
