@@ -358,10 +358,10 @@ requires correct multi-display behavior.
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinPassengerScaffold` | C V | Glance | Scaffold | 5 | Chrome for a passenger display; own occupant zone. |
-| `CabinZoneMediaControl` | C | MediaTransport | Scaffold | 5 | Zone media and volume. |
-| `CabinDisplayLock` | C V | NavigateSimple | Scaffold | 5 | Driver locks a rear display. |
-| `CabinHandoffAction` | C | NavigateSimple | Scaffold | 5 | Send content to another display. |
+| `CabinPassengerScaffold` | C V | Glance | Kit | 5 | Chrome for a passenger display; own occupant zone: content is gated against the zone's own state. Views: `CabinPassengerScaffoldView` (installs the zone's compliance host). |
+| `CabinZoneMediaControl` | C | MediaTransport | Kit | 5 | Zone media and volume. |
+| `CabinDisplayLock` | C V | NavigateSimple | Kit | 5 | Driver locks a rear display. Views: `CabinDisplayLockView`. |
+| `CabinHandoffAction` | C | NavigateSimple | Kit | 5 | Send content to another display. |
 
 ## System chrome
 

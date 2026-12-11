@@ -318,13 +318,13 @@ account-linking|AccountLinking|user|Account linking|ParkedOnly|compose||false|fa
 privacy-notice|PrivacyNotice|user|Privacy notice|ParkedOnly|compose||false|false|compose
 child-lock-notice|ChildLockNotice|user|Child-lock notice|Glance|compose||false|false|compose
 factory-reset-confirm|FactoryResetConfirm|user|Factory reset confirm|ParkedOnly|compose||false|false|compose
-passenger-scaffold|PassengerScaffold|rse|Passenger scaffold|OpenComplexApp|compose||false|false|compose
+passenger-scaffold|PassengerScaffold|rse|Passenger scaffold|OpenComplexApp|compose||false|kit|compose
 rse-home|RseHome|rse|Rear-seat home|OpenComplexApp|compose||false|false|compose
 zone-media|ZoneMedia|rse|Per-zone media|MediaTransport|compose||false|false|compose
 zone-volume|ZoneVolume|rse|Per-zone volume|MediaTransport|compose||false|false|compose
 cross-display-handoff|CrossDisplayHandoff|rse|Cross-display handoff|NavigateSimple|compose||false|false|compose
 occupant-zone-indicator|OccupantZoneIndicator|rse|Occupant-zone indicator|Glance|compose||false|false|compose
-display-lock|DisplayLock|rse|Display lock|VehicleAdjust|compose||false|false|compose
+display-lock|DisplayLock|rse|Display lock|VehicleAdjust|compose||false|kit|compose
 shared-content-pattern|SharedContentPattern|rse|Shared vs personal content|Glance|compose||false|false|compose
 cluster-center-handoff|ClusterCenterHandoff|rse|Cluster-to-center handoff|NavigateSimple|compose||false|false|compose
 camera-view|CameraView|adas|Camera view|Glance|compose||false|kit|compose

@@ -438,4 +438,16 @@ class CabinSystemViewsTest {
         surface.closeButton.performClick()
         assertEquals(true, closed)
     }
+
+    @Test
+    fun passengerScaffold_usesTheZoneHostAndLocks() {
+        val scaffold = show(CabinPassengerScaffoldView(themed))
+        val button = CabinButtonView(themed).apply { interaction = CabinInteraction.ParkedOnly }
+        scaffold.contentSlot.addView(button)
+        scaffold.bind("Rear left", CabinComplianceHost(initialState = VehicleUiState.parked()), locked = false)
+        assertEquals(true, button.isEnabled)
+        assertEquals(false, scaffold.lockShown)
+        scaffold.bind("Rear left", CabinComplianceHost(initialState = VehicleUiState.parked()), locked = true)
+        assertEquals(true, scaffold.lockShown)
+    }
 }

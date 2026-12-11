@@ -2840,8 +2840,8 @@
       ],
       "gate": "Glance",
       "phase": "5",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -2856,7 +2856,7 @@
       ],
       "gate": "MediaTransport",
       "phase": "5",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },
@@ -2873,8 +2873,8 @@
       ],
       "gate": "NavigateSimple",
       "phase": "5",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -2889,7 +2889,7 @@
       ],
       "gate": "NavigateSimple",
       "phase": "5",
-      "compose": "Scaffold",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

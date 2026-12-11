@@ -171,9 +171,7 @@ import dev.decoupled.cabin.compose.navigation.CabinTopBar
 import dev.decoupled.cabin.compose.navigation.CabinWizardStepper
 import dev.decoupled.cabin.compose.rse.CabinClusterCenterHandoff
 import dev.decoupled.cabin.compose.rse.CabinCrossDisplayHandoff
-import dev.decoupled.cabin.compose.rse.CabinDisplayLock
 import dev.decoupled.cabin.compose.rse.CabinOccupantZoneIndicator
-import dev.decoupled.cabin.compose.rse.CabinPassengerScaffold
 import dev.decoupled.cabin.compose.rse.CabinRseHome
 import dev.decoupled.cabin.compose.rse.CabinSharedContentPattern
 import dev.decoupled.cabin.compose.rse.CabinZoneMedia
@@ -408,9 +406,7 @@ import dev.decoupled.cabin.foundation.components.navigation.CabinTopBarState
 import dev.decoupled.cabin.foundation.components.navigation.CabinWizardStepperState
 import dev.decoupled.cabin.foundation.components.rse.CabinClusterCenterHandoffState
 import dev.decoupled.cabin.foundation.components.rse.CabinCrossDisplayHandoffState
-import dev.decoupled.cabin.foundation.components.rse.CabinDisplayLockState
 import dev.decoupled.cabin.foundation.components.rse.CabinOccupantZoneIndicatorState
-import dev.decoupled.cabin.foundation.components.rse.CabinPassengerScaffoldState
 import dev.decoupled.cabin.foundation.components.rse.CabinRseHomeState
 import dev.decoupled.cabin.foundation.components.rse.CabinSharedContentPatternState
 import dev.decoupled.cabin.foundation.components.rse.CabinZoneMediaState
@@ -708,13 +704,11 @@ fun CatalogComponentDemo(
         "privacy-notice" -> CabinPrivacyNotice(state = CabinPrivacyNoticeState(variant = variant.ifBlank { CabinPrivacyNoticeState().variant }, ui = ui), modifier = modifier)
         "child-lock-notice" -> CabinChildLockNotice(state = CabinChildLockNoticeState(variant = variant.ifBlank { CabinChildLockNoticeState().variant }, ui = ui), modifier = modifier)
         "factory-reset-confirm" -> CabinFactoryResetConfirm(state = CabinFactoryResetConfirmState(variant = variant.ifBlank { CabinFactoryResetConfirmState().variant }, ui = ui), modifier = modifier)
-        "passenger-scaffold" -> CabinPassengerScaffold(state = CabinPassengerScaffoldState(variant = variant.ifBlank { CabinPassengerScaffoldState().variant }, ui = ui), modifier = modifier)
         "rse-home" -> CabinRseHome(state = CabinRseHomeState(variant = variant.ifBlank { CabinRseHomeState().variant }, ui = ui), modifier = modifier)
         "zone-media" -> CabinZoneMedia(state = CabinZoneMediaState(variant = variant.ifBlank { CabinZoneMediaState().variant }, ui = ui), modifier = modifier)
         "zone-volume" -> CabinZoneVolume(state = CabinZoneVolumeState(variant = variant.ifBlank { CabinZoneVolumeState().variant }, ui = ui), modifier = modifier)
         "cross-display-handoff" -> CabinCrossDisplayHandoff(state = CabinCrossDisplayHandoffState(variant = variant.ifBlank { CabinCrossDisplayHandoffState().variant }, ui = ui), modifier = modifier)
         "occupant-zone-indicator" -> CabinOccupantZoneIndicator(state = CabinOccupantZoneIndicatorState(variant = variant.ifBlank { CabinOccupantZoneIndicatorState().variant }, ui = ui), modifier = modifier)
-        "display-lock" -> CabinDisplayLock(state = CabinDisplayLockState(variant = variant.ifBlank { CabinDisplayLockState().variant }, ui = ui), modifier = modifier)
         "shared-content-pattern" -> CabinSharedContentPattern(state = CabinSharedContentPatternState(variant = variant.ifBlank { CabinSharedContentPatternState().variant }, ui = ui), modifier = modifier)
         "cluster-center-handoff" -> CabinClusterCenterHandoff(state = CabinClusterCenterHandoffState(variant = variant.ifBlank { CabinClusterCenterHandoffState().variant }, ui = ui), modifier = modifier)
         "view-selector" -> CabinViewSelector(state = CabinViewSelectorState(variant = variant.ifBlank { CabinViewSelectorState().variant }, ui = ui), modifier = modifier)

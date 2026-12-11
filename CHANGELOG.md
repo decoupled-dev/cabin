@@ -11,6 +11,14 @@ Experimental APIs.
 
 ### Added
 
+- Passenger displays: `CabinPassengerScaffold` / `CabinPassengerScaffoldView`
+  (content gated by the Restriction Engine against the display's own
+  occupant-zone state; lock panel while the driver has it locked),
+  `CabinZoneMediaControl` (mini player and zone volume),
+  `CabinDisplayLock` / `CabinDisplayLockView` and `CabinHandoffAction`.
+  Foundation `CabinZoneDisplay` and `CabinHandoffTarget`. Replaces the
+  generated `CabinPassengerScaffold` and `CabinDisplayLock` scaffolds.
+
 - Voice: `CabinAssistantSurface` / `CabinAssistantSurfaceView`
   (indicator, transcript, response, close and a content slot; changes
   announced politely), `CabinSuggestionChips` ("You can say"),

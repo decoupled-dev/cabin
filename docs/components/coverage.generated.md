@@ -304,13 +304,13 @@ Planning status lives in [the component plan](../plan/components.md).
 | `privacy-notice` | user | scaffold | — | ParkedOnly | compose |  |
 | `child-lock-notice` | user | scaffold | — | Glance | compose |  |
 | `factory-reset-confirm` | user | scaffold | — | ParkedOnly | compose |  |
-| `passenger-scaffold` | rse | scaffold | — | OpenComplexApp | compose |  |
+| `passenger-scaffold` | rse | kit | — | OpenComplexApp | compose |  |
 | `rse-home` | rse | scaffold | — | OpenComplexApp | compose |  |
 | `zone-media` | rse | scaffold | — | MediaTransport | compose |  |
 | `zone-volume` | rse | scaffold | — | MediaTransport | compose |  |
 | `cross-display-handoff` | rse | scaffold | — | NavigateSimple | compose |  |
 | `occupant-zone-indicator` | rse | scaffold | — | Glance | compose |  |
-| `display-lock` | rse | scaffold | — | VehicleAdjust | compose |  |
+| `display-lock` | rse | kit | — | VehicleAdjust | compose |  |
 | `shared-content-pattern` | rse | scaffold | — | Glance | compose |  |
 | `cluster-center-handoff` | rse | scaffold | — | NavigateSimple | compose |  |
 | `camera-view` | adas | kit | — | Glance | compose |  |

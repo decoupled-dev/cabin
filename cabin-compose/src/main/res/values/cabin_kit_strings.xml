@@ -357,4 +357,10 @@
     <string name="cabin_kit_voice_result_number">%1$d. %2$s</string>
     <string name="cabin_kit_voice_confirm">Confirm</string>
     <string name="cabin_kit_voice_cancel">Cancel</string>
+    <string name="cabin_kit_passenger_locked">Locked by the driver</string>
+    <string name="cabin_kit_display_lock_title">Passenger screens</string>
+    <string name="cabin_kit_display_lock_state_locked">Locked</string>
+    <string name="cabin_kit_display_lock_state_unlocked">Unlocked</string>
+    <string name="cabin_kit_handoff_send">Send to %1$s</string>
+    <string name="cabin_kit_zone_volume">%1$s volume</string>
 </resources>

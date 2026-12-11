@@ -624,6 +624,14 @@ public final class dev/decoupled/cabin/views/kit/CabinDisplayInputLockView : and
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 }
 
+public final class dev/decoupled/cabin/views/kit/CabinDisplayLockView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/util/List;Lkotlin/jvm/functions/Function2;)V
+}
+
 public final class dev/decoupled/cabin/views/kit/CabinDividerView : android/view/View {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -1251,6 +1259,15 @@ public class dev/decoupled/cabin/views/kit/CabinPanelView : android/widget/Linea
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinPassengerScaffoldView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bind (Ljava/lang/CharSequence;Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;Z)V
+	public final fun getContentSlot ()Landroid/widget/FrameLayout;
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinPatternView : android/view/View {

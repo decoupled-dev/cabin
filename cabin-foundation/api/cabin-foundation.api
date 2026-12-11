@@ -12149,6 +12149,38 @@ public final class dev/decoupled/cabin/foundation/notification/CabinNotification
 	public static final field CabinHeadsUpMaxButtons I
 }
 
+public final class dev/decoupled/cabin/foundation/passenger/CabinHandoffTarget {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/CabinOccupantZone;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/decoupled/cabin/foundation/CabinOccupantZone;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/CabinOccupantZone;)Ldev/decoupled/cabin/foundation/passenger/CabinHandoffTarget;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/passenger/CabinHandoffTarget;Ljava/lang/String;Ljava/lang/String;Ldev/decoupled/cabin/foundation/CabinOccupantZone;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/passenger/CabinHandoffTarget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getZone ()Ldev/decoupled/cabin/foundation/CabinOccupantZone;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/passenger/CabinZoneDisplay {
+	public fun <init> (Ljava/lang/String;Ldev/decoupled/cabin/foundation/CabinOccupantZone;Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/decoupled/cabin/foundation/CabinOccupantZone;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ldev/decoupled/cabin/foundation/CabinOccupantZone;Ljava/lang/String;Z)Ldev/decoupled/cabin/foundation/passenger/CabinZoneDisplay;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/passenger/CabinZoneDisplay;Ljava/lang/String;Ldev/decoupled/cabin/foundation/CabinOccupantZone;Ljava/lang/String;ZILjava/lang/Object;)Ldev/decoupled/cabin/foundation/passenger/CabinZoneDisplay;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getLocked ()Z
+	public final fun getZone ()Ldev/decoupled/cabin/foundation/CabinOccupantZone;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface class dev/decoupled/cabin/foundation/user/CabinKeyguardAction {
 }
 

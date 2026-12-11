@@ -286,4 +286,8 @@
     <string name="cabin_views_kit_parking_rear">Rear</string>
     <string name="cabin_views_kit_parking_clear">All clear</string>
     <string name="cabin_views_kit_assistant_close">Close assistant</string>
+    <string name="cabin_views_kit_passenger_locked">Locked by the driver</string>
+    <string name="cabin_views_kit_display_lock_title">Passenger screens</string>
+    <string name="cabin_views_kit_display_lock_state_locked">Locked</string>
+    <string name="cabin_views_kit_display_lock_state_unlocked">Unlocked</string>
 </resources>

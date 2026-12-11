@@ -210,10 +210,10 @@ _RAW = """
 `CabinProfileCard`|Users and setup|C V|Glance|2||CabinProfileAvatar|||
 `CabinKeyguard`|Users and setup|V|ParkedOnly|2|||||PIN and pattern (`CabinPatternView`), with the passenger-display variant (pass the zone's interaction). The host keeps and checks the credential; lockout disables entry. Content only, SystemUI owns the window.
 `CabinSetupScaffold`|Users and setup|C V|ParkedOnly|5|||y||Onboarding, terms, account linking, privacy notice.
-`CabinPassengerScaffold`|Passenger and rear displays|C V|Glance|5|||y||Chrome for a passenger display; own occupant zone.
-`CabinZoneMediaControl`|Passenger and rear displays|C|MediaTransport|5|||y||Zone media and volume.
-`CabinDisplayLock`|Passenger and rear displays|C V|NavigateSimple|5|||y||Driver locks a rear display.
-`CabinHandoffAction`|Passenger and rear displays|C|NavigateSimple|5|||y||Send content to another display.
+`CabinPassengerScaffold`|Passenger and rear displays|C V|Glance|5|||||Chrome for a passenger display; own occupant zone: content is gated against the zone's own state. Views: `CabinPassengerScaffoldView` (installs the zone's compliance host).
+`CabinZoneMediaControl`|Passenger and rear displays|C|MediaTransport|5|||||Zone media and volume.
+`CabinDisplayLock`|Passenger and rear displays|C V|NavigateSimple|5|||||Driver locks a rear display. Views: `CabinDisplayLockView`.
+`CabinHandoffAction`|Passenger and rear displays|C|NavigateSimple|5|||||Send content to another display.
 `CabinSystemBar`|System chrome|V C|NavigateSimple|2|||||Refactor from one view into a host plus the elements below.
 System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home, app grid, assistant, control center, notification chip, dock slot, split control, user name panel, volume, OEM extension slot.
 `CabinStatusBar`|System chrome|V C|StatusDeepLink|done||CabinStatusRow|||

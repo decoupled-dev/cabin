@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.rse.*
 
 /**
- * Experimental scaffold: Passenger scaffold.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinPassengerScaffold(
-    state: CabinPassengerScaffoldState = CabinPassengerScaffoldState(),
-    onAction: (CabinPassengerScaffoldAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Passenger scaffold" },
-        family = "rse",
-        testTag = "cabin_passenger_scaffold",
-        interaction = CabinPassengerScaffoldInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinPassengerScaffoldAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Rear-seat home.
  * Restriction-aware; token-driven host. Not a production visual.
  */
@@ -159,29 +136,6 @@ fun CabinOccupantZoneIndicator(
         ui = state.ui,
         variant = state.variant,
         onActivate = { onAction(CabinOccupantZoneIndicatorAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
- * Experimental scaffold: Display lock.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinDisplayLock(
-    state: CabinDisplayLockState = CabinDisplayLockState(),
-    onAction: (CabinDisplayLockAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Display lock" },
-        family = "rse",
-        testTag = "cabin_display_lock",
-        interaction = CabinDisplayLockInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinDisplayLockAction.Activate) },
         modifier = modifier,
     )
 }
