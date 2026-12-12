@@ -9,8 +9,8 @@ androidxComposeBom = "2024.10.01"
 androidCompileSdk = "34"
 androidMinSdk = "29"
 androidTargetSdk = "34"
-detekt = "1.23.7"
-binaryCompatibilityValidator = "0.16.3"
+detekt = "1.23.8"
+binaryCompatibilityValidator = "0.18.2"
 # Test-only golden screenshots (cabin-screens). Pinned to the release built for Kotlin 1.9 / Robolectric 4.13.
 roborazzi = "1.36.0"
 
