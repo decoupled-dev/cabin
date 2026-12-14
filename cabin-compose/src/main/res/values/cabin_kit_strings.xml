@@ -380,4 +380,10 @@
     <string name="cabin_kit_valet_disable">Turn off</string>
     <string name="cabin_kit_valet_limits">While on</string>
     <string name="cabin_kit_wallpaper_title">Wallpaper</string>
+    <string name="cabin_kit_setup_step">Step %1$d of %2$d</string>
+    <string name="cabin_kit_setup_back">Back</string>
+    <string name="cabin_kit_setup_next">Next</string>
+    <string name="cabin_kit_setup_skip">Skip</string>
+    <string name="cabin_kit_setup_finish">Finish</string>
+    <string name="cabin_kit_setup_parked">Finish setup when parked</string>
 </resources>

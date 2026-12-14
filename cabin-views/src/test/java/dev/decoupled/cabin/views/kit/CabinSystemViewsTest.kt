@@ -56,6 +56,8 @@ import dev.decoupled.cabin.foundation.user.CabinKeyguardState
 import dev.decoupled.cabin.foundation.user.CabinProfile
 import dev.decoupled.cabin.foundation.user.CabinProfileAction
 import dev.decoupled.cabin.foundation.user.CabinProfileSwitcherState
+import dev.decoupled.cabin.foundation.user.CabinSetupAction
+import dev.decoupled.cabin.foundation.user.CabinSetupStep
 import dev.decoupled.cabin.foundation.vehicle.CabinDriveMode
 import dev.decoupled.cabin.foundation.vehicle.CabinDriveModeState
 import dev.decoupled.cabin.foundation.voice.CabinAssistantState
@@ -466,5 +468,20 @@ class CabinSystemViewsTest {
         update.bind(CabinUpdateState(CabinUpdatePhase.ReadyToInstall, "2.4"))
         assertEquals("Update 2.4 is ready", update.titleText.toString())
         assertEquals(false, update.actionButton.isEnabled)
+    }
+
+    @Test
+    fun setupScaffold_labelsTheStepAndHoldsWhileMoving() {
+        val events = mutableListOf<CabinSetupAction>()
+        val steps = listOf(CabinSetupStep("welcome", "Welcome"), CabinSetupStep("terms", "Terms", nextLabel = "Agree"))
+        val parked = show(CabinSetupScaffoldView(themed), host(VehicleUiState.parked()))
+        parked.bind(steps, 1) { events += it }
+        assertEquals("Step 2 of 2", parked.countText.toString())
+        assertEquals("Agree", parked.nextButton.text.toString())
+        parked.nextButton.performClick()
+        assertEquals(listOf(CabinSetupAction.Next), events)
+        val moving = show(CabinSetupScaffoldView(themed), host(VehicleUiState.moving()))
+        moving.bind(steps, 0) {}
+        assertEquals(false, moving.nextButton.isEnabled)
     }
 }

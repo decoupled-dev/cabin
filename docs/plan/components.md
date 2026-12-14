@@ -348,7 +348,7 @@ criticized; moving learned controls in an update is resented.
 | `CabinProfileSwitcher` | C V | NavigateSimple | Kit | 2 | Includes the guest entry required by the CDD; "Add profile" is ParkedOnly (NO_SETUP). |
 | `CabinProfileCard` | C V | Glance | Kit | 2 | |
 | `CabinKeyguard` | V | ParkedOnly | Kit | 2 | PIN and pattern (`CabinPatternView`), with the passenger-display variant (pass the zone's interaction). The host keeps and checks the credential; lockout disables entry. Content only, SystemUI owns the window. |
-| `CabinSetupScaffold` | C V | ParkedOnly | Scaffold | 5 | Onboarding, terms, account linking, privacy notice. |
+| `CabinSetupScaffold` | C V | ParkedOnly | Kit | 5 | Onboarding, terms, account linking, privacy notice. Views: `CabinSetupScaffoldView`. |
 
 ### Passenger and rear displays
 

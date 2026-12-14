@@ -209,7 +209,7 @@ _RAW = """
 `CabinProfileSwitcher`|Users and setup|C V|NavigateSimple|2|||||Includes the guest entry required by the CDD; "Add profile" is ParkedOnly (NO_SETUP).
 `CabinProfileCard`|Users and setup|C V|Glance|2||CabinProfileAvatar|||
 `CabinKeyguard`|Users and setup|V|ParkedOnly|2|||||PIN and pattern (`CabinPatternView`), with the passenger-display variant (pass the zone's interaction). The host keeps and checks the credential; lockout disables entry. Content only, SystemUI owns the window.
-`CabinSetupScaffold`|Users and setup|C V|ParkedOnly|5|||y||Onboarding, terms, account linking, privacy notice.
+`CabinSetupScaffold`|Users and setup|C V|ParkedOnly|5|||||Onboarding, terms, account linking, privacy notice. Views: `CabinSetupScaffoldView`.
 `CabinPassengerScaffold`|Passenger and rear displays|C V|Glance|5|||||Chrome for a passenger display; own occupant zone: content is gated against the zone's own state. Views: `CabinPassengerScaffoldView` (installs the zone's compliance host).
 `CabinZoneMediaControl`|Passenger and rear displays|C|MediaTransport|5|||||Zone media and volume.
 `CabinDisplayLock`|Passenger and rear displays|C V|NavigateSimple|5|||||Driver locks a rear display. Views: `CabinDisplayLockView`.

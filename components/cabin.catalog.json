@@ -2823,8 +2823,8 @@
       ],
       "gate": "ParkedOnly",
       "phase": "5",
-      "compose": "Scaffold",
-      "views": "Scaffold",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {

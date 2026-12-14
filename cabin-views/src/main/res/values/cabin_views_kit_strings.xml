@@ -304,4 +304,9 @@
     <string name="cabin_views_kit_power_screen_off">Turn off screen</string>
     <string name="cabin_views_kit_power_restart">Restart</string>
     <string name="cabin_views_kit_power_off">Power off</string>
+    <string name="cabin_views_kit_setup_step">Step %1$d of %2$d</string>
+    <string name="cabin_views_kit_setup_back">Back</string>
+    <string name="cabin_views_kit_setup_next">Next</string>
+    <string name="cabin_views_kit_setup_skip">Skip</string>
+    <string name="cabin_views_kit_setup_finish">Finish</string>
 </resources>

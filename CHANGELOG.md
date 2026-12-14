@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- `CabinSetupScaffold` / `CabinSetupScaffoldView`: setup steps
+  (onboarding, terms, account linking, privacy notice) with step count,
+  progress, a content slot, and Back, Skip and Next or a per-step label
+  such as "Agree"; every action is `ParkedOnly` (NO_SETUP). Foundation
+  `CabinSetupStep` and `CabinSetupAction`.
+
 - `CabinVideoPlayerChrome` (the picture is removed, not covered, unless
   the engine allows `ParkedOnly`; audio controls stay),
   `CabinValetModeFlow` (limits, turn on, turn off through the host's PIN
