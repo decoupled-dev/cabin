@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- `cabin-compliance`: driver attention alert policy. `AttentionPolicy` and
+  `CabinCompliance.attentionStage` map the drive state and how long the
+  driver has been inattentive to a stage, using OEM `AttentionThresholds`.
+  Parked and idling never alert; an unknown drive state counts as moving.
+  `CabinAttentionStage` in foundation is now an alias of `AttentionStage`.
+
 - New opt-in module `cabin-car` / Soong `CabinCar` (Experimental,
   ADR 0008): adapters from Car APIs to kit state. `CarPropertySource`
   reads `CarPropertyManager` as `Signal`s (unavailable, error and missing

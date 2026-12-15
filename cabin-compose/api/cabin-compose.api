@@ -196,6 +196,8 @@ public final class dev/decoupled/cabin/compose/compliance/CabinComplianceState {
 	public final fun allows (Ldev/decoupled/cabin/compliance/CabinInteraction;)Z
 	public final fun allowsDialpad ()Z
 	public final fun allowsMessageText ()Z
+	public final fun attentionStage (Ljava/lang/Long;Ldev/decoupled/cabin/compliance/AttentionThresholds;)Ldev/decoupled/cabin/compliance/AttentionStage;
+	public static synthetic fun attentionStage$default (Ldev/decoupled/cabin/compose/compliance/CabinComplianceState;Ljava/lang/Long;Ldev/decoupled/cabin/compliance/AttentionThresholds;ILjava/lang/Object;)Ldev/decoupled/cabin/compliance/AttentionStage;
 	public final fun component1 ()Ldev/decoupled/cabin/compliance/CabinCompliance;
 	public final fun component2 ()Ldev/decoupled/cabin/compliance/VehicleUiState;
 	public final fun copy (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compose/compliance/CabinComplianceState;
@@ -310,7 +312,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinAdasKitKt {
 	public static final fun CabinAdasStatusChip (Ldev/decoupled/cabin/foundation/adas/CabinAdasFeature;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinAutomationStateBar (Ldev/decoupled/cabin/foundation/adas/CabinAutomationState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinCruiseStatus (Ldev/decoupled/cabin/foundation/adas/CabinCruiseState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinDriverAttentionAlert (Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinDriverAttentionAlert (Ldev/decoupled/cabin/compliance/AttentionStage;Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinAppBarAction {

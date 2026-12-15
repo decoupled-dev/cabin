@@ -79,4 +79,16 @@ interface CabinCompliance {
         } else {
             null
         }
+
+    /**
+     * Driver attention escalation stage now ([AttentionPolicy]): none while
+     * parked or idling, and in an unknown drive state treated as moving.
+     *
+     * @param inattentiveForMillis from the host's driver monitoring; null when it has no reading
+     */
+    fun attentionStage(
+        state: VehicleUiState,
+        inattentiveForMillis: Long?,
+        thresholds: AttentionThresholds = AttentionThresholds.Default,
+    ): AttentionStage = AttentionPolicy.stage(uiMode(state), inattentiveForMillis, thresholds)
 }

@@ -187,7 +187,7 @@ _RAW = """
 `CabinAdasStatusChip`|Driver assistance and cameras|C V|Glance|4|||||One state vocabulary: off, enabled, active, driver override, error, unavailable (`CabinAdasState`). Views: `CabinAdasStatusChipView`.
 `CabinAutomationStateBar`|Driver assistance and cameras|C V|Glance|4|||||Persistent, identical on every screen. Views: `CabinAutomationStateBarView`.
 `CabinAdasSettingsList`|Driver assistance and cameras|C|VehicleAdjust|4|||||All assistance and alert settings in one shallow list that shows what is on and off, generated from the enabled, state and warning property triples, with a one-action personal profile.
-`CabinDriverAttentionAlert`|Driver assistance and cameras|C V|Glance|4|||||Escalates visual, then haptic, then audible. The stage comes from the host for now (`CabinAttentionStage`); the alert policy in `cabin-compliance` is a contract change awaiting review. Views: `CabinDriverAttentionAlertView`.
+`CabinDriverAttentionAlert`|Driver assistance and cameras|C V|Glance|4|||||Escalates visual, then haptic, then audible. The stage comes from the compliance policy (`CabinCompliance.attentionStage`, OEM thresholds; parked and idling never alert, unknown counts as moving). Views: `CabinDriverAttentionAlertView`.
 `CabinCruiseStatus`|Driver assistance and cameras|C|Glance|4|||||Set speed and following gap.
 `CabinCameraView`|Driver assistance and cameras|C V|Glance|4|CabinCameraChromeView||||Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant. Views: `CabinCameraChromeView`.
 `CabinParkingSensorOverlay`|Driver assistance and cameras|C|Glance|4|||||

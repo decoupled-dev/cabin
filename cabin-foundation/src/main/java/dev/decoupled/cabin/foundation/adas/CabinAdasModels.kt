@@ -54,11 +54,12 @@ data class CabinAdasSetting(
 )
 
 /**
- * Driver attention escalation stage. The host decides the stage; the kit
- * shows it and, at [Haptic] and above, pulses haptics. Sound is the
- * host's: Cabin ships no audio.
+ * Driver attention escalation stage, decided by the compliance policy
+ * (`CabinCompliance.attentionStage`, thresholds the OEM sets). The kit
+ * shows it and, at Haptic and above, pulses haptics. Sound is the host's:
+ * Cabin ships no audio.
  */
-enum class CabinAttentionStage { None, Visual, Haptic, Audible }
+typealias CabinAttentionStage = dev.decoupled.cabin.compliance.AttentionStage
 
 /**
  * Cruise control readout.

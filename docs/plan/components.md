@@ -306,7 +306,7 @@ are the design answer.
 | `CabinAdasStatusChip` | C V | Glance | Kit | 4 | One state vocabulary: off, enabled, active, driver override, error, unavailable (`CabinAdasState`). Views: `CabinAdasStatusChipView`. |
 | `CabinAutomationStateBar` | C V | Glance | Kit | 4 | Persistent, identical on every screen. Views: `CabinAutomationStateBarView`. |
 | `CabinAdasSettingsList` | C | VehicleAdjust | Kit | 4 | All assistance and alert settings in one shallow list that shows what is on and off, generated from the enabled, state and warning property triples, with a one-action personal profile. |
-| `CabinDriverAttentionAlert` | C V | Glance | Kit | 4 | Escalates visual, then haptic, then audible. The stage comes from the host for now (`CabinAttentionStage`); the alert policy in `cabin-compliance` is a contract change awaiting review. Views: `CabinDriverAttentionAlertView`. |
+| `CabinDriverAttentionAlert` | C V | Glance | Kit | 4 | Escalates visual, then haptic, then audible. The stage comes from the compliance policy (`CabinCompliance.attentionStage`, OEM thresholds; parked and idling never alert, unknown counts as moving). Views: `CabinDriverAttentionAlertView`. |
 | `CabinCruiseStatus` | C | Glance | Kit | 4 | Set speed and following gap. |
 | `CabinCameraView` | C V | Glance | Kit | 4 | Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant. Views: `CabinCameraChromeView`. |
 | `CabinParkingSensorOverlay` | C | Glance | Kit | 4 | |

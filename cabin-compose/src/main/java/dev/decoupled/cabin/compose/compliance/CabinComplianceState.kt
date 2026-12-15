@@ -18,6 +18,8 @@ package dev.decoupled.cabin.compose.compliance
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
+import dev.decoupled.cabin.compliance.AttentionStage
+import dev.decoupled.cabin.compliance.AttentionThresholds
 import dev.decoupled.cabin.compliance.CabinCompliance
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.CabinRestrictionEngine
@@ -55,6 +57,12 @@ data class CabinComplianceState(
 
     /** Whether a dial pad may show now (`NO_DIALPAD`). */
     fun allowsDialpad(): Boolean = policy.allowsDialpad(vehicleState)
+
+    /** Driver attention escalation stage now; see `CabinCompliance.attentionStage`. */
+    fun attentionStage(
+        inattentiveForMillis: Long?,
+        thresholds: AttentionThresholds = AttentionThresholds.Default,
+    ): AttentionStage = policy.attentionStage(vehicleState, inattentiveForMillis, thresholds)
 
     companion object {
         /**

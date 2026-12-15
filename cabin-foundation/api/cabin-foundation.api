@@ -196,16 +196,6 @@ public final class dev/decoupled/cabin/foundation/adas/CabinAdasState : java/lan
 	public static fun values ()[Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
 }
 
-public final class dev/decoupled/cabin/foundation/adas/CabinAttentionStage : java/lang/Enum {
-	public static final field Audible Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
-	public static final field Haptic Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
-	public static final field None Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
-	public static final field Visual Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
-	public static fun values ()[Ldev/decoupled/cabin/foundation/adas/CabinAttentionStage;
-}
-
 public final class dev/decoupled/cabin/foundation/adas/CabinAutomationState {
 	public fun <init> (Ljava/util/List;Z)V
 	public synthetic fun <init> (Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V

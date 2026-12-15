@@ -58,6 +58,23 @@ Alpha: `dev.decoupled.cabin.compliance.Signal` in `cabin-compliance`.
 
 Components render `Signal` exhaustively — compile-time when using sealed types.
 
+## Driver attention alerts
+
+`AttentionPolicy` (`cabin-compliance`) turns how long the driver has been
+inattentive into a stage: none, visual, haptic, audible. Rules:
+
+- No alert while parked or idling.
+- An unknown drive state counts as moving, so losing the gear or speed
+  signal never silences an alert.
+- With no driver monitoring reading there is no stage; the host shows
+  that monitoring is unavailable instead.
+- Thresholds are the program's, set from its own driver monitoring
+  validation. The defaults (3 s, 6 s, 9 s) are placeholders, not
+  validated values.
+
+`CabinDriverAttentionAlert` and `CabinDriverAttentionAlertView` show the
+stage and pulse haptics from Haptic up. Sound is the host's.
+
 ## Visual patterns
 
 - **Warning / fault** uses semantic tokens reserved for safety meaning; OEM

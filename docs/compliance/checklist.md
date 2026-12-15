@@ -75,8 +75,9 @@ The row for each component is in the [catalog](../plan/components.md)
 ### Alerts
 
 - [ ] Driver attention and assistance warnings escalate visual, then
-      haptic, then audible; the host owns sound and the escalation
-      timing until the compliance alert policy lands.
+      haptic, then audible. The stage comes from
+      `CabinCompliance.attentionStage` with the program's own
+      `AttentionThresholds`; the host owns sound.
 - [ ] Alerts do not cover the driving zone, dock or climate bar.
 
 ### Platform

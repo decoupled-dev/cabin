@@ -17,6 +17,8 @@
 package dev.decoupled.cabin.views.compliance
 
 import android.view.View
+import dev.decoupled.cabin.compliance.AttentionStage
+import dev.decoupled.cabin.compliance.AttentionThresholds
 import dev.decoupled.cabin.compliance.CabinCompliance
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.CabinRestrictionEngine
@@ -77,6 +79,13 @@ class CabinComplianceHost(
 
     /** Whether a dial pad may show now (`NO_DIALPAD`). */
     fun allowsDialpad(): Boolean = policy.allowsDialpad(state)
+
+    /** Driver attention escalation stage now; see `CabinCompliance.attentionStage`. */
+    @JvmOverloads
+    fun attentionStage(
+        inattentiveForMillis: Long?,
+        thresholds: AttentionThresholds = AttentionThresholds.Default,
+    ): AttentionStage = policy.attentionStage(state, inattentiveForMillis, thresholds)
 
     fun addOnChangeListener(listener: () -> Unit) {
         listeners += listener
