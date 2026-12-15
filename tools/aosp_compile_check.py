@@ -44,7 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_DIRS = [
     "cabin-tokens", "cabin-compliance", "cabin-foundation", "cabin-views",
-    "cabin-compose", "cabin-screens", "cabin-gauges",
+    "cabin-compose", "cabin-screens", "cabin-gauges", "cabin-car",
 ]
 PREBUILT_ROOTS = ["prebuilts/sdk/current/androidx", "prebuilts/sdk/current/extras", "external/kotlinc"]
 

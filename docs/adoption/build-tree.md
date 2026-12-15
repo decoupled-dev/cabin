@@ -104,6 +104,7 @@ Illustrative tree paths after sync: `external/cabin` or
 | `cabin-views` | `CabinViews` | **Primary** for SystemUI / chrome | `cabin-views/Android.bp` |
 | `cabin-compose` | `CabinCompose` | Opt-in; never required by SystemUI | `cabin-compose/Android.bp` |
 | `cabin-gauges` | `CabinGauges` | Opt-in; never SystemUI | `cabin-gauges/Android.bp` |
+| `cabin-car` | `CabinCar` | Opt-in Car API adapters; apps and services that read vehicle properties | `cabin-car/Android.bp` |
 
 Shared defaults: root [`Android.bp`](../../Android.bp) →
 `CabinAndroidLibraryDefaults` (sdk / min sdk only — **not** an umbrella lib).

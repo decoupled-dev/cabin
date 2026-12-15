@@ -32,9 +32,9 @@ ROOT = Path(__file__).resolve().parents[1]
 GROUP_PATH = Path("dev/decoupled/cabin")
 LIBRARIES = (
     "cabin-tokens", "cabin-compliance", "cabin-foundation", "cabin-views",
-    "cabin-compose", "cabin-screens", "cabin-gauges",
+    "cabin-compose", "cabin-screens", "cabin-gauges", "cabin-car",
 )
-FRAMEWORK_FREE = ("cabin-tokens", "cabin-compliance", "cabin-foundation")
+FRAMEWORK_FREE = ("cabin-tokens", "cabin-compliance", "cabin-foundation", "cabin-car")
 UI_GROUPS = ("androidx.compose", "androidx.appcompat", "com.google.android.material", "androidx.recyclerview")
 FILES = (".aar", ".pom", ".module", "-sources.jar", "-javadoc.jar")
 

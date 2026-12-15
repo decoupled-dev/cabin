@@ -81,6 +81,7 @@ def main() -> int:
         "cabin-foundation/Android.bp": "CabinFoundation",
         "cabin-gauges/Android.bp": "CabinGauges",
         "cabin-screens/Android.bp": "CabinScreens",
+        "cabin-car/Android.bp": "CabinCar",
     }
     for rel, name in expected.items():
         path = ROOT / rel
@@ -126,6 +127,15 @@ def main() -> int:
             "CabinFoundation static_libs must be tokens + compliance "
             f"(+ annotation); found {sorted(foundation_libs)}"
         )
+
+    # ADR 0008: CabinCar is UI-free and opt-in; no other Cabin module depends on it.
+    car_libs = static_libs_for(ROOT / "cabin-car" / "Android.bp")
+    allowed_car = {"CabinTokens", "CabinCompliance", "CabinFoundation"}
+    if car_libs - allowed_car:
+        errors.append(f"CabinCar static_libs must be tokens + compliance + foundation; found {sorted(car_libs)}")
+    for rel in expected:
+        if rel != "cabin-car/Android.bp" and "CabinCar" in static_libs_for(ROOT / rel):
+            errors.append(f"{rel} must not static_libs CabinCar (opt-in adapter module)")
 
     gauges_libs = static_libs_for(ROOT / "cabin-gauges" / "Android.bp")
     if "CabinViews" in gauges_libs:
@@ -180,7 +190,7 @@ def main() -> int:
         return 1
 
     print("Soong thin-deps check OK")
-    print("  modules: CabinTokens, CabinCompliance, CabinFoundation, CabinViews, CabinCompose, CabinScreens, CabinGauges")
+    print("  modules: CabinTokens, CabinCompliance, CabinFoundation, CabinViews, CabinCompose, CabinScreens, CabinGauges, CabinCar")
     print("  SystemUI sketch: tokens + compliance + views only")
     print("  catalog / frozen sites: no Android.bp")
     return 0

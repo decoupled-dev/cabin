@@ -11,6 +11,31 @@ Experimental APIs.
 
 ### Added
 
+- New opt-in module `cabin-car` / Soong `CabinCar` (Experimental,
+  ADR 0008): adapters from Car APIs to kit state. `CarPropertySource`
+  reads `CarPropertyManager` as `Signal`s (unavailable, error and missing
+  permission stay explicit); `CabinCarUnits` (the seven display-unit
+  properties as `CabinUnitSetting`), `CabinCarClimate` (builds
+  `CabinClimateState`, applies `CabinClimateAction`), `CabinCarEnergy`
+  (battery, fuel, range), `CabinCarOccupants` and `CarOccupantZoneSource`,
+  `CabinCarAudio` and `CarVolumeEvents` (volume group rows; reading levels
+  stays with the privileged host), and `CabinVendorSource` for OEM vendor
+  properties. `android.car` is compile-only; no UI framework.
+
+- System bar element host: `CabinSystemBarHostView` with
+  `CabinBarElement` (Views) and `CabinSystemBarHost` with `CabinBarItem`
+  (Compose). Standard elements: home, passenger home, app grid,
+  assistant, control center, notification chip, split, volume, user
+  panel, dock slots and an OEM extension. Order comes from
+  RRO-replaceable string arrays (`cabin_system_bar_start`, `_center`,
+  `_end`) or a `CabinBarLayout`; each element is gated by its declared
+  interaction, fail closed. Foundation `CabinBarKeys`, `CabinBarSlot`,
+  `CabinBarLayout`. Icons `Notifications`, `Split`, `ControlCenter`.
+
+- `CabinClusterAssistView` (cabin-gauges): lane edges and the lead
+  vehicle at its following gap; foundation `CabinClusterAssistState` and
+  `CabinLaneSide`.
+
 - `CabinSetupScaffold` / `CabinSetupScaffoldView`: setup steps
   (onboarding, terms, account linking, privacy notice) with step count,
   progress, a content slot, and Back, Skip and Next or a per-step label

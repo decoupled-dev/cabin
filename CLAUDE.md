@@ -22,7 +22,7 @@ relevant one before working in its area. Edit the originals in `skills/`.
 | `cabin-tokens` | Alpha | Generated from `tokens/cabin.tokens.json`; no UI framework deps |
 | `cabin-compliance` | Alpha | Restriction Engine + `Signal`; no UI framework deps |
 | `cabin-foundation` | Experimental | Size classes, shared State/Action; no UI framework deps |
-| `cabin-car` | Planned (ADR 0008) | Car API adapters to `Signal` and kit state; no UI framework deps |
+| `cabin-car` | Experimental | Opt-in Car API adapters to `Signal` and kit state (ADR 0008); no UI framework deps; nothing depends on it |
 | `cabin-views` | Alpha | Theme Kit, System/Status bars; SystemUI-safe |
 | `cabin-compose` | Experimental | Material 3 theme + six looks + `compose.kit` primitives/cards; must not depend on `cabin-views` (and vice versa) |
 | `cabin-screens` | Experimental | Opt-in reference screens (Home/Media/Climate); apps only, never SystemUI |
@@ -38,7 +38,7 @@ Requires JDK 17+ and `local.properties` with `sdk.dir=` (gitignored).
 ```bash
 # Full unit test suite (matches CI)
 ./gradlew :cabin-tokens:test :cabin-compliance:test :cabin-foundation:test \
-  :cabin-views:test :cabin-compose:test :cabin-screens:test :cabin-gauges:test :catalog:test
+  :cabin-views:test :cabin-compose:test :cabin-screens:test :cabin-gauges:test :cabin-car:test :catalog:test
 
 # Single module / single test class
 ./gradlew :cabin-compliance:test

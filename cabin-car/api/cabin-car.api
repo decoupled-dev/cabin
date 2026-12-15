@@ -1,0 +1,161 @@
+public final class dev/decoupled/cabin/car/CabinCarAudio {
+	public static final field INSTANCE Ldev/decoupled/cabin/car/CabinCarAudio;
+	public static final fun group (ILjava/lang/String;IIZ[I)Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroup;
+	public static final fun kindOf ([I)Ldev/decoupled/cabin/foundation/controls/CabinVolumeGroupKind;
+}
+
+public final class dev/decoupled/cabin/car/CabinCarClimate {
+	public static final field INSTANCE Ldev/decoupled/cabin/car/CabinCarClimate;
+	public static final field WINDOW_FRONT_WINDSHIELD I
+	public static final field WINDOW_REAR_WINDSHIELD I
+	public static final fun apply (Ldev/decoupled/cabin/car/CabinPropertyReader;Ldev/decoupled/cabin/car/CabinPropertyWriter;Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction;)Z
+	public static final fun state (Ldev/decoupled/cabin/car/CabinPropertyReader;Lkotlin/jvm/functions/Function1;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;
+}
+
+public final class dev/decoupled/cabin/car/CabinCarConnection : java/lang/AutoCloseable {
+	public fun <init> (Landroid/content/Context;)V
+	public fun close ()V
+	public final fun isConnected ()Z
+}
+
+public final class dev/decoupled/cabin/car/CabinCarEnergy {
+	public static final field INSTANCE Ldev/decoupled/cabin/car/CabinCarEnergy;
+	public static final fun batteryPercent (Ldev/decoupled/cabin/car/CabinPropertyReader;)Ldev/decoupled/cabin/compliance/Signal;
+	public static final fun charging (Ldev/decoupled/cabin/car/CabinPropertyReader;)Ljava/lang/Boolean;
+	public static final fun energyState (Ldev/decoupled/cabin/car/CabinPropertyReader;Lkotlin/jvm/functions/Function2;)Ldev/decoupled/cabin/foundation/ev/CabinEnergyState;
+	public static final fun energyState (Ldev/decoupled/cabin/car/CabinPropertyReader;Lkotlin/jvm/functions/Function2;Ljava/lang/String;)Ldev/decoupled/cabin/foundation/ev/CabinEnergyState;
+	public static synthetic fun energyState$default (Ldev/decoupled/cabin/car/CabinPropertyReader;Lkotlin/jvm/functions/Function2;Ljava/lang/String;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinEnergyState;
+	public static final fun fuelPercent (Ldev/decoupled/cabin/car/CabinPropertyReader;)Ldev/decoupled/cabin/compliance/Signal;
+	public static final fun fuelState (Ldev/decoupled/cabin/car/CabinPropertyReader;Lkotlin/jvm/functions/Function2;)Ldev/decoupled/cabin/foundation/ev/CabinFuelState;
+	public static final fun fuelState (Ldev/decoupled/cabin/car/CabinPropertyReader;Lkotlin/jvm/functions/Function2;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/foundation/ev/CabinFuelState;
+	public static synthetic fun fuelState$default (Ldev/decoupled/cabin/car/CabinPropertyReader;Lkotlin/jvm/functions/Function2;Ldev/decoupled/cabin/compliance/Signal;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/ev/CabinFuelState;
+	public static final fun rangeMeters (Ldev/decoupled/cabin/car/CabinPropertyReader;)Ldev/decoupled/cabin/compliance/Signal;
+}
+
+public final class dev/decoupled/cabin/car/CabinCarOccupant {
+	public fun <init> (ILdev/decoupled/cabin/foundation/CabinOccupantZone;I)V
+	public final fun component1 ()I
+	public final fun component2 ()Ldev/decoupled/cabin/foundation/CabinOccupantZone;
+	public final fun component3 ()I
+	public final fun copy (ILdev/decoupled/cabin/foundation/CabinOccupantZone;I)Ldev/decoupled/cabin/car/CabinCarOccupant;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/car/CabinCarOccupant;ILdev/decoupled/cabin/foundation/CabinOccupantZone;IILjava/lang/Object;)Ldev/decoupled/cabin/car/CabinCarOccupant;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSeat ()I
+	public final fun getZone ()Ldev/decoupled/cabin/foundation/CabinOccupantZone;
+	public final fun getZoneId ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/car/CabinCarOccupants {
+	public static final field INSTANCE Ldev/decoupled/cabin/car/CabinCarOccupants;
+	public static final fun zoneOf (II)Ldev/decoupled/cabin/foundation/CabinOccupantZone;
+}
+
+public final class dev/decoupled/cabin/car/CabinCarUnit : java/lang/Enum {
+	public static final field AmpereHour Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Bar Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Celsius Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Companion Ldev/decoupled/cabin/car/CabinCarUnit$Companion;
+	public static final field DistanceOverVolume Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Fahrenheit Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field ImperialGallon Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Kelvin Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Kilometer Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field KilometersPerHour Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Kilopascal Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field KilowattHour Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Liter Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Meter Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field MetersPerSecond Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Mile Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field MilesPerHour Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Milliliter Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field Psi Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field UsGallon Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field VolumeOverDistance Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static final field WattHour Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getVehicleUnit ()Ljava/lang/Integer;
+	public static final fun of (I)Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/car/CabinCarUnit;
+	public static fun values ()[Ldev/decoupled/cabin/car/CabinCarUnit;
+}
+
+public final class dev/decoupled/cabin/car/CabinCarUnit$Companion {
+	public final fun of (I)Ldev/decoupled/cabin/car/CabinCarUnit;
+}
+
+public final class dev/decoupled/cabin/car/CabinCarUnits {
+	public static final field INSTANCE Ldev/decoupled/cabin/car/CabinCarUnits;
+	public static final fun current (Ldev/decoupled/cabin/car/CabinPropertyReader;Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;)Ldev/decoupled/cabin/compliance/Signal;
+	public static final fun propertyId (Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;)I
+	public static final fun select (Ldev/decoupled/cabin/car/CabinPropertyWriter;Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;Ljava/lang/String;)Z
+	public static final fun setting (Ldev/decoupled/cabin/car/CabinPropertyReader;Ldev/decoupled/cabin/foundation/kit/CabinUnitProperty;Lkotlin/jvm/functions/Function1;)Ldev/decoupled/cabin/foundation/kit/CabinUnitSetting;
+}
+
+public abstract interface class dev/decoupled/cabin/car/CabinPropertyReader {
+	public static final field Companion Ldev/decoupled/cabin/car/CabinPropertyReader$Companion;
+	public static final field GLOBAL_AREA I
+	public abstract fun areaIds (I)[I
+	public abstract fun configArray (I)Ljava/util/List;
+	public abstract fun maxValue (II)Ljava/lang/Number;
+	public abstract fun minValue (II)Ljava/lang/Number;
+	public abstract fun read (II)Ldev/decoupled/cabin/compliance/Signal;
+}
+
+public final class dev/decoupled/cabin/car/CabinPropertyReader$Companion {
+	public static final field GLOBAL_AREA I
+}
+
+public final class dev/decoupled/cabin/car/CabinPropertyReader$DefaultImpls {
+	public static synthetic fun read$default (Ldev/decoupled/cabin/car/CabinPropertyReader;IIILjava/lang/Object;)Ldev/decoupled/cabin/compliance/Signal;
+}
+
+public final class dev/decoupled/cabin/car/CabinPropertyReaderKt {
+	public static final fun supports (Ldev/decoupled/cabin/car/CabinPropertyReader;I)Z
+}
+
+public abstract interface class dev/decoupled/cabin/car/CabinPropertyWriter {
+	public abstract fun write (IILjava/lang/Object;)Z
+}
+
+public abstract interface class dev/decoupled/cabin/car/CabinVendorSource {
+	public abstract fun current ()Ldev/decoupled/cabin/compliance/Signal;
+	public abstract fun observe (Lkotlin/jvm/functions/Function1;)Ljava/lang/AutoCloseable;
+}
+
+public final class dev/decoupled/cabin/car/CarOccupantZoneSource : java/lang/AutoCloseable {
+	public fun <init> (Ldev/decoupled/cabin/car/CabinCarConnection;Lkotlin/jvm/functions/Function1;)V
+	public fun close ()V
+	public final fun getCurrent ()Ljava/util/List;
+}
+
+public final class dev/decoupled/cabin/car/CarPropertySignals {
+	public static final field FAULT_ERROR Ljava/lang/String;
+	public static final field FAULT_PERMISSION Ljava/lang/String;
+	public static final field FAULT_RANGE Ljava/lang/String;
+	public static final field FAULT_READ Ljava/lang/String;
+	public static final field FAULT_TYPE Ljava/lang/String;
+	public static final field INSTANCE Ldev/decoupled/cabin/car/CarPropertySignals;
+	public static final fun epochMillis (JJJ)J
+	public static final fun toSignal (ILjava/lang/Object;JJJ)Ldev/decoupled/cabin/compliance/Signal;
+}
+
+public final class dev/decoupled/cabin/car/CarPropertySource : dev/decoupled/cabin/car/CabinPropertyReader, dev/decoupled/cabin/car/CabinPropertyWriter {
+	public fun <init> (Ldev/decoupled/cabin/car/CabinCarConnection;)V
+	public fun areaIds (I)[I
+	public fun configArray (I)Ljava/util/List;
+	public fun maxValue (II)Ljava/lang/Number;
+	public fun minValue (II)Ljava/lang/Number;
+	public final fun observe (Ljava/util/Collection;Lkotlin/jvm/functions/Function1;)Ljava/lang/AutoCloseable;
+	public fun read (II)Ldev/decoupled/cabin/compliance/Signal;
+	public fun write (IILjava/lang/Object;)Z
+}
+
+public final class dev/decoupled/cabin/car/CarVolumeEvents : java/lang/AutoCloseable {
+	public fun <init> (Ldev/decoupled/cabin/car/CabinCarConnection;Lkotlin/jvm/functions/Function1;)V
+	public fun close ()V
+}
+

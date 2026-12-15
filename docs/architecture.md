@@ -60,6 +60,7 @@ SystemUI; AAR prebuilts are secondary ([build-tree](adoption/build-tree.md)).
 | `cabin-compose` | `dev.decoupled.cabin:cabin-compose` | `CabinCompose` | tokens, compliance, foundation | Compose theme + Experimental kit |
 | `cabin-views` | `dev.decoupled.cabin:cabin-views` | `CabinViews` | tokens, compliance, foundation | Views theme + chrome + build-tree subset |
 | `cabin-gauges` | `dev.decoupled.cabin:cabin-gauges` | `CabinGauges` | tokens, compliance, foundation, compose | Cluster/HUD stubs (never SystemUI) |
+| `cabin-car` | `dev.decoupled.cabin:cabin-car` | `CabinCar` | tokens, compliance, foundation (`android.car` compile-only) | Car API adapters to `Signal` and kit state; no UI toolkit ([ADR 0008](adr/0008-cabin-car-adapter-module.md)) |
 
 Samples, catalog, and website are **not** published as runtime AARs and are
 **not** Soong deps for SystemUI.

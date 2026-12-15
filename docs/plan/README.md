@@ -145,7 +145,7 @@ Car framework APIs.
 | Compliance | Cover all 11 `CarUxRestrictions` flags; add an alert-escalation policy (visual, haptic, audible, attention-aware); document `ParkedOnly` in the restriction matrix |
 | Focus and rotary | Focus area, nudge, parking and direct manipulation for Compose and Views; a rotary pass over the existing kit and screens |
 | Layout | Size classes tied to the CDD minimum and the platform breakpoints; portrait, ultrawide and compact reference layouts; right-to-left |
-| Car adapters | Thin bindings from `CarPropertyManager`, display units, occupant zones and audio volume groups to `Signal` and kit state. In the new `cabin-car` module ([ADR 0008](../adr/0008-cabin-car-adapter-module.md)) |
+| Car adapters | Thin bindings from `CarPropertyManager`, display units, occupant zones and audio volume groups to `Signal` and kit state. In the new `cabin-car` module ([ADR 0008](../adr/0008-cabin-car-adapter-module.md)); built 2026-12-15 as Experimental, see [cabin-car.md](cabin-car.md) |
 
 ### B. Components and screens
 

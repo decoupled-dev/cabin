@@ -49,7 +49,7 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           ./gradlew --no-build-cache --no-configuration-cache \
             :cabin-tokens:assembleDebug :cabin-compliance:assembleDebug :cabin-foundation:assembleDebug \
-            :cabin-views:assembleDebug :cabin-compose:assembleDebug :cabin-screens:assembleDebug :cabin-gauges:assembleDebug
+            :cabin-views:assembleDebug :cabin-compose:assembleDebug :cabin-screens:assembleDebug :cabin-gauges:assembleDebug :cabin-car:assembleDebug
       - uses: github/codeql-action/analyze@v3
         with:
           category: /language:${{ matrix.language }}

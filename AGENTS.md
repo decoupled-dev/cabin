@@ -21,9 +21,9 @@ product / SystemUI dep). See [docs/mvp.md](docs/mvp.md) ·
 (accepted 2026-12-07, ADRs 0007 to 0010). [MVP v0.1](docs/mvp.md) and
 [docs/pre-implementation.md](docs/pre-implementation.md) record the original
 Views chrome scope; they no longer block other domains. Compose bar APIs are
-Experimental and do not replace Views for SystemUI. **Planned:** `cabin-car` /
-`CabinCar` (Car API adapters, no UI framework deps,
-[ADR 0008](docs/adr/0008-cabin-car-adapter-module.md)).
+Experimental and do not replace Views for SystemUI. **Experimental:** `cabin-car` /
+`CabinCar` (opt-in Car API adapters, no UI framework deps,
+[ADR 0008](docs/adr/0008-cabin-car-adapter-module.md), [plan](docs/plan/cabin-car.md)).
 
 ## Product pillars
 
@@ -56,7 +56,7 @@ Full map: [docs/README.md](docs/README.md) · LLM map: [llms.txt](llms.txt).
 
 0. **Before library code:** read the [implementation plan](docs/plan/README.md) and the component's row in [docs/plan/components.md](docs/plan/components.md).
 1. **Do not bloat modules.** No umbrella AAR/Soong meta-module; samples/catalog/website never leak into product deps.
-2. **`cabin-tokens`, `cabin-compliance`, `cabin-foundation` and (planned) `cabin-car` have no UI framework dependencies** (no Compose, no Views widgets).
+2. **`cabin-tokens`, `cabin-compliance`, `cabin-foundation` and `cabin-car` have no UI framework dependencies** (no Compose, no Views widgets).
 3. **`cabin-compose` ⊀ `cabin-views`** and vice versa (no cross-stack dependency).
 4. **Views-first for SystemUI / build-tree.** Platform chrome uses Soong `CabinViews` + tokens + compliance (`CabinFoundation` is transitive). Compose and gauges are **not** SystemUI deps. Do not tell agents to `implementation` Cabin into SystemUI via Gradle.
 5. **Plan before large implementation** when the user prefers planning, or when changing architecture/compliance contracts.

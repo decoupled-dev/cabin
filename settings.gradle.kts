@@ -39,5 +39,6 @@ include(":cabin-views")
 include(":cabin-compose")
 include(":cabin-screens")
 include(":cabin-gauges")
+include(":cabin-car")
 // Samples only — never a cabin-* publish / SystemUI dependency.
 include(":catalog")

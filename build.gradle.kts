@@ -30,7 +30,7 @@ plugins {
 /** Published library modules (samples are excluded from API and static gates). */
 val libraryModules = setOf(
     "cabin-tokens", "cabin-compliance", "cabin-foundation", "cabin-views",
-    "cabin-compose", "cabin-screens", "cabin-gauges",
+    "cabin-compose", "cabin-screens", "cabin-gauges", "cabin-car",
 )
 
 apiValidation {

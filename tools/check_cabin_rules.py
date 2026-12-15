@@ -39,7 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "config" / "cabin-rules" / "baseline.txt"
 
-UI_FREE = ("cabin-tokens", "cabin-compliance", "cabin-foundation")
+UI_FREE = ("cabin-tokens", "cabin-compliance", "cabin-foundation", "cabin-car")
 COMPOSE_MODULES = ("cabin-compose", "cabin-screens", "cabin-gauges")
 VIEWS_KIT_DIR = "cabin-views/src/main/java/dev/decoupled/cabin/views/kit"
 KIT_DIRS = ("cabin-compose/src/main/java/dev/decoupled/cabin/compose/kit", "cabin-screens/src/main", VIEWS_KIT_DIR)

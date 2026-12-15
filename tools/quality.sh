@@ -27,7 +27,7 @@ cd "$(dirname "$0")/.."
 
 stage="${1:-all}"
 GRADLE="./gradlew --console=plain"
-LIBS="cabin-tokens cabin-compliance cabin-foundation cabin-views cabin-compose cabin-screens cabin-gauges"
+LIBS="cabin-tokens cabin-compliance cabin-foundation cabin-views cabin-compose cabin-screens cabin-gauges cabin-car"
 ALL_TEST_MODULES="$LIBS catalog"
 
 step() { printf '\n\033[1m== %s\033[0m\n' "$1"; }

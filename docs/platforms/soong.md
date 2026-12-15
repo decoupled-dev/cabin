@@ -46,6 +46,7 @@ Views + samples for convenience. Do not add `Android.bp` under `catalog/`,
 | `CabinViews` | `cabin-views/Android.bp` | Required (Theme Kit + bars; Button/ListItem stay here) |
 | `CabinCompose` | `cabin-compose/Android.bp` | **Never** |
 | `CabinGauges` | `cabin-gauges/Android.bp` | **Never** |
+| `CabinCar` | `cabin-car/Android.bp` | Not needed (opt-in Car API adapters; `android.car` in `libs`) |
 
 Thin-deps guard (Gradle CI / local):
 
