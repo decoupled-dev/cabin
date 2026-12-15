@@ -99,6 +99,7 @@ and dual UI component library (Jetpack Compose + legacy Views).
 | [SystemUI wiring sketch](adoption/sketches/systemui-cabin/) | Thin `static_libs` fragment for host SystemUI |
 | [Migration](adoption/migration.md) | From stock Material / AAOS widgets |
 | [From car-ui-lib](adoption/car-ui-lib-migration.md) | car-ui-lib class map and a worked settings screen |
+| [Car adapters](adoption/car-adapters.md) | `cabin-car`: vehicle properties, units, climate and energy into kit state |
 | [Packaging](adoption/packaging.md) | Maven vs Soong dual distribution, minimal footprint |
 
 ### Agents
