@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/mark";
-import { CATALOG_URL, DOCS_URL, GITHUB_URL, NAV } from "@/lib/site";
+import { CATALOG_URL, DOCS_URL, NAV, SOURCE_URL } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -18,12 +18,15 @@ export function SiteFooter() {
         <a href={DOCS_URL} className="transition-colors hover:text-ink">
           Documentation
         </a>
-        <a href={GITHUB_URL} className="transition-colors hover:text-ink">
+        <a href={SOURCE_URL} className="transition-colors hover:text-ink">
           GitHub
         </a>
         <a href={CATALOG_URL} className="transition-colors hover:text-ink">
           Catalog sample
         </a>
+        <Link href="/privacy" className="transition-colors hover:text-ink">
+          Privacy
+        </Link>
       </nav>
     </footer>
   );

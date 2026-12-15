@@ -39,7 +39,7 @@ python3 tools/check_publication.py                        # seven artifacts, POM
    and set `VERSION_NAME=X.Y.Z` in `gradle.properties`.
 2. Run `tools/quality.sh` and the local check above.
 3. Commit, then tag `vX.Y.Z` and push the tag. The
-   [release workflow](https://github.com/decoupled-dev/cabin/blob/main/.github/workflows/release.yml)
+   release workflow (`.github/workflows/release.yml`)
    then:
    - fails unless the tag matches `VERSION_NAME` and the changelog has the
      section;

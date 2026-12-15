@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Configurator, HeroBento, HomeShowcase, LockedSafety, SafetyGear } from "@/components/home-sections";
-import { DOCS_URL, GITHUB_URL, SITE_URL } from "@/lib/site";
+import { DOCS_URL, SITE_URL, SOURCE_URL } from "@/lib/site";
 
 const SPECS: [string, string][] = [
   ["Toolkits", "Jetpack Compose on Material 3 · Android Views"],
@@ -33,12 +33,11 @@ const JSON_LD = {
       description:
         "Open-source design language and UI kit for Android Automotive OS (AAOS), with Jetpack Compose and Views implementations and driving restrictions built in.",
       url: SITE_URL,
-      codeRepository: GITHUB_URL,
       license: "https://www.apache.org/licenses/LICENSE-2.0",
       programmingLanguage: "Kotlin",
       runtimePlatform: "Android Automotive OS",
       keywords: "Android Automotive, AAOS, design system, UI kit, Jetpack Compose, design tokens",
-      sameAs: [GITHUB_URL, DOCS_URL],
+      sameAs: [DOCS_URL],
     },
   ],
 };
@@ -128,7 +127,7 @@ android_app {
               >
                 Get started
               </Link>
-              <a href={GITHUB_URL} className="btn-secondary">
+              <a href={SOURCE_URL} className="btn-secondary">
                 View on GitHub
               </a>
             </div>

@@ -10,6 +10,8 @@ import {
   Plus_Jakarta_Sans,
   Space_Grotesk,
 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { ActivityBeacon } from "@/components/activity-beacon";
 import { SchemeProvider } from "@/components/scheme-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteRail } from "@/components/site-rail";
@@ -121,6 +123,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <SiteFooter />
           </div>
         </SchemeProvider>
+        <ActivityBeacon />
+        <Analytics />
       </body>
     </html>
   );

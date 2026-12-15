@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Wordmark } from "@/components/mark";
 import { useScheme, type Scheme } from "@/components/scheme-provider";
-import { DOCS_URL, GITHUB_URL, NAV } from "@/lib/site";
+import { DOCS_URL, NAV, SOURCE_URL } from "@/lib/site";
 
 /**
  * Site navigation as a fixed side rail (desktop) and a slim top bar (mobile).
@@ -48,7 +48,7 @@ export function SiteRail() {
           <a href={DOCS_URL} className="flex h-9 items-center text-ink-3 transition-colors hover:text-ink">
             Documentation
           </a>
-          <a href={GITHUB_URL} className="flex h-9 items-center text-ink-3 transition-colors hover:text-ink">
+          <a href={SOURCE_URL} className="flex h-9 items-center text-ink-3 transition-colors hover:text-ink">
             GitHub
           </a>
         </div>

@@ -88,7 +88,7 @@ Modeled on Material’s discoverability, adapted for automotive:
 
 **Stack (chosen for the early docs shell):** Docusaurus in top-level
 `website/`, fully decoupled from Android library modules. See
-[website/README.md](https://github.com/decoupled-dev/cabin/blob/main/website/README.md)
+`website/README.md`
 for install / start / build / deploy.
 
 **Marketing site (separate):** User-facing product marketing lives in

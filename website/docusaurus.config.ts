@@ -44,7 +44,6 @@ const config: Config = {
         docs: {
           path: '../docs',
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/decoupled-dev/cabin/tree/main/docs/',
           showLastUpdateTime: false,
         },
         blog: {
@@ -76,7 +75,6 @@ const config: Config = {
         path: 'shell-docs',
         routeBasePath: 'guide',
         sidebarPath: './sidebarsShell.ts',
-        editUrl: 'https://github.com/decoupled-dev/cabin/tree/main/website/shell-docs/',
       },
     ],
   ],
@@ -146,7 +144,8 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/decoupled-dev/cabin',
+          // Source links go through the marketing site's sign-in gate.
+          href: 'https://cabindesign.dev/source',
           label: 'GitHub',
           position: 'right',
         },
@@ -179,10 +178,10 @@ const config: Config = {
             {label: 'Roadmap', to: '/docs/roadmap'},
             {label: 'Site plan', to: '/docs/website/site-plan'},
             {label: 'Site', href: 'https://cabindesign.dev'},
-            {label: 'GitHub', href: 'https://github.com/decoupled-dev/cabin'},
+            {label: 'GitHub', href: 'https://cabindesign.dev/source'},
             {
               label: 'Apache 2.0',
-              href: 'https://github.com/decoupled-dev/cabin/blob/main/LICENSE',
+              href: 'https://www.apache.org/licenses/LICENSE-2.0',
             },
           ],
         },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { GlyphArrowRight } from "@/components/glyphs";
 import { PageHead, Section, SectionHead } from "@/components/section";
-import { CATALOG_URL, DOCS_URL, GITHUB_URL, SKILLS_URL } from "@/lib/site";
+import { CATALOG_URL, DOCS_URL, SKILLS_URL, SOURCE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Develop with Gradle or Soong",
@@ -49,7 +49,7 @@ export default function DevelopPage() {
             label="Apps"
             title="Jetpack Compose, with Gradle"
             body="Material 3 kit, look presets and reference screens. Try everything in the catalog Showcase first."
-            code={`git clone ${GITHUB_URL}
+            code={`# clone command on /source (sign-in)
 cd cabin
 ./gradlew :catalog:installDebug
 
@@ -149,7 +149,7 @@ tools/quality.sh          # everything, incl. unit tests`}</code>
       <section className="container-site mt-36">
         <div className="grid gap-px overflow-hidden rounded-3xl bg-line ring-1 ring-inset ring-line md:grid-cols-4">
           <LinkTile href={DOCS_URL} title="Documentation" body="Specs, ADRs, adoption guides." />
-          <LinkTile href={GITHUB_URL} title="Source" body="Apache-2.0 on GitHub." />
+          <LinkTile href={SOURCE_URL} title="Source" body="Apache-2.0 on GitHub. Sign in to open." />
           <LinkTile href={CATALOG_URL} title="Catalog sample" body="Every look, day and night, parked to driving." />
           <LinkTile href={SKILLS_URL} title="Agent skills" body="Load them in your coding agent." />
         </div>

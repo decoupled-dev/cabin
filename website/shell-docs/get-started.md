@@ -36,5 +36,5 @@ Interactive component catalogs, live Compose demos, and versioned library
 release notes are **not implemented yet** — see
 [Components](/guide/components) and [Patterns](/guide/patterns).
 
-Authoritative contracts live in the GitHub repository:
-[decoupled-dev/cabin](https://github.com/decoupled-dev/cabin).
+Authoritative contracts live in the source repository:
+[sign in to open it on GitHub](https://cabindesign.dev/source).

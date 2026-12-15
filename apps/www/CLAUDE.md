@@ -25,7 +25,7 @@ npm run build   # must pass before finishing
 
 | Path | What |
 | --- | --- |
-| `src/app/` | Routes: `/`, `/looks`, `/kit`, `/develop` (v1 routes redirect in `next.config.ts`) |
+| `src/app/` | Routes: `/`, `/looks`, `/kit`, `/workbench`, `/develop`, `/privacy`; gated `/source`, owner-only `/insights` (v1 routes redirect in `next.config.ts`) |
 | `src/app/globals.css` | Site roles (`--site-*`), all mapped from the Quiet look; Tailwind components |
 | `src/styles/hmi.css` | HMI renderer styles: layout only, every color/radius/weight a `--cabin-look-*` or `--cabin-safety-*` var |
 | `src/styles/cabin.looks.css` | **Generated**: six look presets (`data-cabin-look` × `data-cabin-scheme`) plus the locked safety tier. Never hand-edit; change `tokens/cabin.tokens.json` and run `python3 tools/generate_cabin_tokens.py` from repo root. Drives the site and every HMI render |
@@ -34,6 +34,22 @@ npm run build   # must pass before finishing
 | `src/components/` | Site chrome (`site-header`, `site-footer`, `scheme-provider`, `controls`, `section`), page sections (`home-sections`, `looks-explorer`, `kit-gallery`), `glyphs` |
 | `src/lib/` | `site.ts` (nav, links), `looks.ts` (look copy + style switches mirrored from the token file), `catalog.ts` (component status and counts, server-side) |
 | `src/lib/cabin.catalog.json` | **Generated** by `python3 tools/generate_cabin_catalog.py` (repo root) from the Kotlin code; the catalog drift gate keeps it current. Never hand-edit; never import it into a client component |
+
+## Source gate and visitor insights
+
+- Every link to the GitHub repository goes through `/source`: the visitor
+  signs in (GitHub, Google or Microsoft, via Better Auth in `src/lib/auth.ts`)
+  and `/source/open?to=<target>` records the open and redirects. The repo
+  address lives only in `src/lib/source.ts` (server only). Never link to
+  GitHub directly or put the repo URL in client code or page metadata.
+- Signed-in page views are recorded by `components/activity-beacon.tsx` →
+  `/api/activity` into `cabin_activity` (`db/activity.sql`). Anonymous
+  visitors are counted only by Vercel Web Analytics (`<Analytics />`), which
+  identifies no one. Keep `/privacy` in step with what is recorded.
+- `/insights` lists signed-in visitors and their activity for the emails in
+  `INSIGHTS_EMAILS`; anyone else gets 404.
+- Environment: `.env.example`. Tables: `npm run db:setup` (Better Auth's
+  tables, then `db/activity.sql`; safe to rerun).
 
 ## Rules for edits here
 
