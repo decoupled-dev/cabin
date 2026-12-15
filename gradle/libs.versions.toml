@@ -1,6 +1,6 @@
 [versions]
-agp = "8.5.2"
-kotlin = "2.0.21"
+agp = "8.6.1"
+kotlin = "2.2.0"
 junit = "4.13.2"
 # On-device tests only (cabin-car against a real car service); never packaged.
 androidxTestRunner = "1.6.2"
@@ -10,8 +10,8 @@ androidxAnnotation = "1.8.2"
 androidxActivity = "1.9.3"
 # cabin-compose floor: the activity-compose that material3 already brings, so declaring it adds nothing.
 androidxActivityLib = "1.8.2"
-androidxComposeBom = "2024.10.01"
-androidCompileSdk = "34"
+androidxComposeBom = "2026.06.01"
+androidCompileSdk = "35"
 androidMinSdk = "29"
 androidTargetSdk = "34"
 detekt = "1.23.7"

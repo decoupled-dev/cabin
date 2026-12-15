@@ -1281,196 +1281,159 @@ public final class dev/decoupled/cabin/compose/kit/CabinZoneMetrics {
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinAdasKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinAdasKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1121324709$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinBlockingKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinBlockingKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1445784230$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinCameraKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinCameraKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$107725384$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinCommsKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinCommsKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1126665667$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$2090228230$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinEnergyKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinEnergyKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-244539267$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinLayoutKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinLayoutKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function2;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1622257981$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinMediaKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinMediaKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-2120327538$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-560011052$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNavChromeKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNavChromeKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
-	public static field lambda-3 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-3$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-281328382$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1091851932$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$925587479$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNavSearchKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNavSearchKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$446980041$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNotificationKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinNotificationKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-304955270$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$2067077866$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinParkedKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinParkedKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$25041092$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$595608955$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinProfileKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinProfileKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function2;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1171214507$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinProjectionKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinProjectionKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1218070951$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinScheduleKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinScheduleKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$953405467$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSeatClimateKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSeatClimateKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1278755653$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSettingsPanelsKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSettingsPanelsKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-235171924$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSetupKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSetupKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1257706578$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1948163639$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinSystemControlsKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$2004845100$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$450857361$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinTripKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinTripKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-142493171$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-876803632$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinUpdateKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinUpdateKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1631739768$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-594124353$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleAdjustKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleAdjustKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$256042665$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleStatusKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVehicleStatusKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function2;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-388883368$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1546013873$cabin_compose_release ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVoiceKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinVoiceKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
-	public static field lambda-2 Lkotlin/jvm/functions/Function3;
-	public static field lambda-3 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-2$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda-3$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1461959460$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1464153485$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$183843902$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/kit/ComposableSingletons$CabinWidgetKitKt {
 	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/ComposableSingletons$CabinWidgetKitKt;
-	public static field lambda-1 Lkotlin/jvm/functions/Function3;
 	public fun <init> ()V
-	public final fun getLambda-1$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$172581226$cabin_compose_release ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/decoupled/cabin/compose/launcher/CabinLauncherScaffold_generatedKt {

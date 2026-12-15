@@ -12,15 +12,15 @@ without an ADR. Release-time rules are in
 | `compileSdk` | See `gradle/libs.versions.toml` | Tracks the current stable SDK |
 | AAOS releases | Compile-verified against one AOSP 17 tree ([aosp-upstream](adoption/aosp-upstream.md)) | Each minor supports the two most recent AAOS golden releases and states what it was tested on (planned) |
 | Scalable UI panel hosting | Not implemented | AAOS 16 and later ([ADR 0009](adr/0009-scalable-ui-panel-hosting.md)) |
-| Rotary and focus | Foundation: token focus ring, `CabinFocusArea` restore and in-app nudge, rotary adjust on slider, stepper, picker and multi-position selector (Compose); focus ring and `nextFocus*` order (Views). No direct-manipulation request or RotaryService-visible focus areas yet ([rotary](platforms/rotary.md)) | Android 14 and later; limited on 12 and 13 (planned) |
+| Rotary and focus | Foundation: token focus ring, `CabinFocusArea` restore and in-app nudge, rotary adjust on slider, stepper, picker and multi-position selector (Compose); focus ring and `nextFocus*` order (Views). Rotation verified under RotaryService on AAOS 17 hardware. No direct-manipulation request or RotaryService-visible focus areas yet ([rotary](platforms/rotary.md)) | Android 14 and later; limited on 12 and 13 (planned) |
 
 ## Toolchains
 
 | Item | Gradle build | AOSP build |
 | --- | --- | --- |
-| Kotlin | 2.0.21 | The tree's `external/kotlinc` (2.2 in AOSP 17) |
-| Android Gradle Plugin | 8.5.2 | n/a |
-| Compose | BOM 2024.10.01 | The tree's AndroidX prebuilts (Material 3 1.5.0-alpha16 in AOSP 17) |
+| Kotlin | 2.2.0 | The tree's `external/kotlinc` (2.2 in AOSP 17) |
+| Android Gradle Plugin | 8.6.1 | n/a |
+| Compose | BOM 2026.06.01 (UI 1.11.4, Material 3 1.4.0) | The tree's AndroidX prebuilts (Material 3 1.5.0-alpha16 in AOSP 17) |
 
 The two builds use different Kotlin and Compose versions. Code must compile on
 both; `tools/aosp_compile_check.py` checks the AOSP side locally. Closing that

@@ -482,6 +482,20 @@ Experimental APIs.
 
 ### Changed
 
+- Toolchain: Compose BOM 2026.06.01 (Compose UI 1.11.4, Material 3 1.4.0),
+  Kotlin 2.2.0, Android Gradle Plugin 8.6.1, `compileSdk` 35. Apps that use
+  `cabin-compose`, `cabin-screens` or `cabin-gauges` need `compileSdk` 35 or
+  later and AGP 8.6 or later; `minSdk` is unchanged (29). The reason is
+  rotary: under RotaryService, Compose UI 1.7 doesn't report its focused
+  composable, so the controller could not move focus inside a Cabin Compose
+  screen. Verified on AAOS 17 hardware with the new
+  `tools/rotary_device_check.py`. Kotlin 2.2 compiles interface default
+  methods as JVM default methods, so Java implementers of `CabinCompliance`
+  inherit `allowsDialpad`, `allowsMessageText`, `attentionStage`,
+  `maxContentItems` and `maxStringLength` instead of having to implement
+  them. This matches what the AOSP tree's
+  kotlinc 2.2 already produces.
+
 - **Breaking (Experimental):** `CabinClimateState` switches (`fanAuto`,
   `acOn`, `recirculationOn`, the defrosts, `zonesSynced`, and the optional
   max defrost, mirror and steering heat) are now `Signal<Boolean>`. An

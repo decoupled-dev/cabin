@@ -103,6 +103,7 @@ public abstract interface class dev/decoupled/cabin/car/CabinPropertyReader {
 	public abstract fun maxValue (II)Ljava/lang/Number;
 	public abstract fun minValue (II)Ljava/lang/Number;
 	public abstract fun read (II)Ldev/decoupled/cabin/compliance/Signal;
+	public static synthetic fun read$default (Ldev/decoupled/cabin/car/CabinPropertyReader;IIILjava/lang/Object;)Ldev/decoupled/cabin/compliance/Signal;
 }
 
 public final class dev/decoupled/cabin/car/CabinPropertyReader$Companion {

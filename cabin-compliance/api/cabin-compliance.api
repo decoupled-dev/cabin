@@ -42,12 +42,13 @@ public final class dev/decoupled/cabin/compliance/AttentionThresholds$Companion 
 
 public abstract interface class dev/decoupled/cabin/compliance/CabinCompliance {
 	public abstract fun allows (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
-	public abstract fun allowsDialpad (Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
-	public abstract fun allowsMessageText (Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
-	public abstract fun attentionStage (Ldev/decoupled/cabin/compliance/VehicleUiState;Ljava/lang/Long;Ldev/decoupled/cabin/compliance/AttentionThresholds;)Ldev/decoupled/cabin/compliance/AttentionStage;
+	public fun allowsDialpad (Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
+	public fun allowsMessageText (Ldev/decoupled/cabin/compliance/VehicleUiState;)Z
+	public fun attentionStage (Ldev/decoupled/cabin/compliance/VehicleUiState;Ljava/lang/Long;Ldev/decoupled/cabin/compliance/AttentionThresholds;)Ldev/decoupled/cabin/compliance/AttentionStage;
+	public static synthetic fun attentionStage$default (Ldev/decoupled/cabin/compliance/CabinCompliance;Ldev/decoupled/cabin/compliance/VehicleUiState;Ljava/lang/Long;Ldev/decoupled/cabin/compliance/AttentionThresholds;ILjava/lang/Object;)Ldev/decoupled/cabin/compliance/AttentionStage;
 	public abstract fun disposition (Ldev/decoupled/cabin/compliance/CabinInteraction;Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compliance/GateDisposition;
-	public abstract fun maxContentItems (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
-	public abstract fun maxStringLength (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
+	public fun maxContentItems (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
+	public fun maxStringLength (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ljava/lang/Integer;
 	public abstract fun touchTargetMinDp (Ldev/decoupled/cabin/compliance/VehicleUiState;)I
 	public abstract fun uiMode (Ldev/decoupled/cabin/compliance/VehicleUiState;)Ldev/decoupled/cabin/compliance/CabinUiMode;
 }
