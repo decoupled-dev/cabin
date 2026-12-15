@@ -308,7 +308,7 @@ are the design answer.
 | `CabinAdasSettingsList` | C | VehicleAdjust | Kit | 4 | All assistance and alert settings in one shallow list that shows what is on and off, generated from the enabled, state and warning property triples, with a one-action personal profile. |
 | `CabinDriverAttentionAlert` | C V | Glance | Kit | 4 | Escalates visual, then haptic, then audible. The stage comes from the host for now (`CabinAttentionStage`); the alert policy in `cabin-compliance` is a contract change awaiting review. Views: `CabinDriverAttentionAlertView`. |
 | `CabinCruiseStatus` | C | Glance | Kit | 4 | Set speed and following gap. |
-| `CabinCameraView` | C V | Glance | Kit (C), New (V) | 4 | Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant. Views: `CabinCameraChromeView`. |
+| `CabinCameraView` | C V | Glance | Kit | 4 | Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant. Views: `CabinCameraChromeView`. |
 | `CabinParkingSensorOverlay` | C | Glance | Kit | 4 | |
 
 ### Launcher
@@ -414,7 +414,7 @@ A 2024 recall of about 2.2 million cars was for warning text below the
 | `CabinTelltaleStrip` | C | Glance | Kit | 5 | Secondary indicators only, ISO 2575 color meaning (`CabinTelltaleColor`), labels never below the label role; unknown state shown muted, never hidden. |
 | `CabinClusterNavCard` | C | Glance | Kit | 5 | |
 | `CabinClusterMediaCard` | C | Glance | Kit | 5 | |
-| `CabinClusterAssistView` | C | Glance | New | 5 | Lane and lead vehicle, minimal. |
+| `CabinClusterAssistView` | C | Glance | Kit | 5 | Lane edges and the lead vehicle at its following gap, minimal. An unknown edge is dashed, never hidden. |
 | `CabinClusterWarningOverlay` | C | Glance | Kit | 5 | |
 | `CabinClusterModeSwitcher` | C | Glance | Kit | 5 | Full, minimal and calm. |
 | `CabinHudPrimitives` | C | Glance | Kit | 5 | Speed, next turn, limit. Nothing else. |

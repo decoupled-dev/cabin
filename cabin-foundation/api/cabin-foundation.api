@@ -285,6 +285,30 @@ public final class dev/decoupled/cabin/foundation/adas/CabinParkingSensorState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/cluster/CabinClusterAssistState {
+	public fun <init> (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;ILdev/decoupled/cabin/foundation/cluster/CabinLaneSide;)V
+	public synthetic fun <init> (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;ILdev/decoupled/cabin/foundation/cluster/CabinLaneSide;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component4 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun component6 ()I
+	public final fun component7 ()Ldev/decoupled/cabin/foundation/cluster/CabinLaneSide;
+	public final fun copy (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;ILdev/decoupled/cabin/foundation/cluster/CabinLaneSide;)Ldev/decoupled/cabin/foundation/cluster/CabinClusterAssistState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/cluster/CabinClusterAssistState;Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;ILdev/decoupled/cabin/foundation/cluster/CabinLaneSide;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/cluster/CabinClusterAssistState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeparture ()Ldev/decoupled/cabin/foundation/cluster/CabinLaneSide;
+	public final fun getGap ()Ljava/lang/Integer;
+	public final fun getGapMax ()I
+	public final fun getLaneKeeping ()Ldev/decoupled/cabin/foundation/adas/CabinAdasState;
+	public final fun getLeadVehicle ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getLeftLane ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getRightLane ()Ldev/decoupled/cabin/compliance/Signal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/foundation/cluster/CabinClusterMode : java/lang/Enum {
 	public static final field Calm Ldev/decoupled/cabin/foundation/cluster/CabinClusterMode;
 	public static final field Full Ldev/decoupled/cabin/foundation/cluster/CabinClusterMode;
@@ -345,6 +369,14 @@ public final class dev/decoupled/cabin/foundation/cluster/CabinGearState {
 	public final fun getManualGear ()Ljava/lang/Integer;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/cluster/CabinLaneSide : java/lang/Enum {
+	public static final field Left Ldev/decoupled/cabin/foundation/cluster/CabinLaneSide;
+	public static final field Right Ldev/decoupled/cabin/foundation/cluster/CabinLaneSide;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/cluster/CabinLaneSide;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/cluster/CabinLaneSide;
 }
 
 public final class dev/decoupled/cabin/foundation/cluster/CabinTelltale {

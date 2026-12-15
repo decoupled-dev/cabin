@@ -40,6 +40,17 @@
     <string name="cabin_gauges_speed_limit_none">No speed limit known</string>
     <string name="cabin_gauges_telltale_unknown">%1$s, status unknown</string>
     <string name="cabin_gauges_telltales_none">No indicators on</string>
+    <string name="cabin_gauges_assist_keeping">Lane keeping on</string>
+    <string name="cabin_gauges_assist_lanes_both">Both lane lines seen</string>
+    <string name="cabin_gauges_assist_lane_left">Left lane line only</string>
+    <string name="cabin_gauges_assist_lane_right">Right lane line only</string>
+    <string name="cabin_gauges_assist_lanes_none">No lane lines seen</string>
+    <string name="cabin_gauges_assist_lanes_unknown">Lane lines unknown</string>
+    <string name="cabin_gauges_assist_lead">Vehicle ahead</string>
+    <string name="cabin_gauges_assist_lead_gap">Vehicle ahead, gap %1$d of %2$d</string>
+    <string name="cabin_gauges_assist_lead_unknown">Vehicle ahead unknown</string>
+    <string name="cabin_gauges_assist_departure_left">Drifting over the left line</string>
+    <string name="cabin_gauges_assist_departure_right">Drifting over the right line</string>
     <string name="cabin_gauges_cluster_mode_full">Full</string>
     <string name="cabin_gauges_cluster_mode_minimal">Minimal</string>
     <string name="cabin_gauges_cluster_mode_calm">Calm</string>

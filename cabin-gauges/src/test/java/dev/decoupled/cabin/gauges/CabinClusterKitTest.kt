@@ -26,7 +26,10 @@ import androidx.compose.ui.unit.sp
 import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.compose.kit.CabinIcons
+import dev.decoupled.cabin.foundation.adas.CabinAdasState
+import dev.decoupled.cabin.foundation.cluster.CabinClusterAssistState
 import dev.decoupled.cabin.foundation.cluster.CabinClusterMode
+import dev.decoupled.cabin.foundation.cluster.CabinLaneSide
 import dev.decoupled.cabin.foundation.cluster.CabinTelltale
 import dev.decoupled.cabin.foundation.cluster.CabinTelltaleColor
 import dev.decoupled.cabin.foundation.kit.CabinSeverity
@@ -83,4 +86,43 @@ class CabinClusterKitTest {
         composeRule.onNodeWithText("Calm").performClick()
         assertEquals(CabinClusterMode.Calm, mode)
     }
+
+    @Test
+    fun leadDepth_movesOutWithTheGap() {
+        assertEquals(0.25f, leadDepth(1, 4), 0.001f)
+        assertEquals(0.75f, leadDepth(4, 4), 0.001f)
+        assertEquals(0.5f, leadDepth(null, 4), 0.001f)
+        assertEquals(0.25f, leadDepth(1, 1), 0.001f)
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun assistState_rejectsAGapOutsideTheScale() {
+        assistState(gap = 5)
+    }
+
+    @Test
+    fun assist_speaksLanesLeadAndDeparture() {
+        composeRule.setContent {
+            CabinClusterTheme {
+                Column {
+                    CabinClusterAssistView(assistState(gap = 2, departure = CabinLaneSide.Left))
+                    CabinClusterAssistView(
+                        assistState(left = Signal.Unavailable, lead = Signal.Unavailable, keeping = CabinAdasState.Off),
+                    )
+                }
+            }
+        }
+        composeRule.onNodeWithContentDescription(
+            "Lane keeping on, Both lane lines seen, Vehicle ahead, gap 2 of 4, Drifting over the left line",
+        ).assertExists()
+        composeRule.onNodeWithContentDescription("Lane lines unknown, Vehicle ahead unknown").assertExists()
+    }
+
+    private fun assistState(
+        left: Signal<Boolean> = Signal.Value(true, 0L),
+        lead: Signal<Boolean> = Signal.Value(true, 0L),
+        keeping: CabinAdasState = CabinAdasState.Active,
+        gap: Int? = null,
+        departure: CabinLaneSide? = null,
+    ) = CabinClusterAssistState(keeping, left, Signal.Value(true, 0L), lead, gap = gap, departure = departure)
 }

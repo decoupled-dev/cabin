@@ -29,8 +29,9 @@ Columns, separated by "|":
   gate     CabinInteraction class the component declares
   phase    Release phase from docs/plan/README.md ("done" when shipped)
   impl     Extra symbols that implement the row when its name differs
-           (comma-separated; public cabin* helpers allowed); they count
-           toward the status
+           (comma-separated; public cabin* helpers allowed, and a Views
+           class such as CabinCameraChromeView for a Views twin under
+           another name); they count toward the status
   parts    Sub-composables that belong to the row (comma-separated); they
            satisfy the catalog gate but do not change the status
   scaffold "y" when a frozen scaffold covers the row under another name
@@ -188,7 +189,7 @@ _RAW = """
 `CabinAdasSettingsList`|Driver assistance and cameras|C|VehicleAdjust|4|||||All assistance and alert settings in one shallow list that shows what is on and off, generated from the enabled, state and warning property triples, with a one-action personal profile.
 `CabinDriverAttentionAlert`|Driver assistance and cameras|C V|Glance|4|||||Escalates visual, then haptic, then audible. The stage comes from the host for now (`CabinAttentionStage`); the alert policy in `cabin-compliance` is a contract change awaiting review. Views: `CabinDriverAttentionAlertView`.
 `CabinCruiseStatus`|Driver assistance and cameras|C|Glance|4|||||Set speed and following gap.
-`CabinCameraView`|Driver assistance and cameras|C V|Glance|4|||||Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant. Views: `CabinCameraChromeView`.
+`CabinCameraView`|Driver assistance and cameras|C V|Glance|4|CabinCameraChromeView||||Chrome around a Camera2 surface (EVS is deprecated): view selector, guidelines slot, hitch variant. Views: `CabinCameraChromeView`.
 `CabinParkingSensorOverlay`|Driver assistance and cameras|C|Glance|4|||||
 `CabinHomeScaffold`|Launcher|C|Glance|3|CabinHomeSplitScreen||||Pinned driving zone plus card area. Slots are stable across updates; positions follow the driver side, not text direction.
 `CabinDrivingZone`|Launcher|C V|Glance|3|||||Pinned driver-side region for speed, warnings and assistance state, high on the display. Mirrors for left- and right-hand drive (`CabinDriverSide`, physical, not text direction). Apps never cover it. Views: `CabinDrivingZoneView`.
@@ -242,7 +243,7 @@ System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home,
 `CabinTelltaleStrip`|Cluster and gauges|C|Glance|5|||||Secondary indicators only, ISO 2575 color meaning (`CabinTelltaleColor`), labels never below the label role; unknown state shown muted, never hidden.
 `CabinClusterNavCard`|Cluster and gauges|C|Glance|5|||||
 `CabinClusterMediaCard`|Cluster and gauges|C|Glance|5|||||
-`CabinClusterAssistView`|Cluster and gauges|C|Glance|5|||||Lane and lead vehicle, minimal.
+`CabinClusterAssistView`|Cluster and gauges|C|Glance|5|||||Lane edges and the lead vehicle at its following gap, minimal. An unknown edge is dashed, never hidden.
 `CabinClusterWarningOverlay`|Cluster and gauges|C|Glance|5|||||
 `CabinClusterModeSwitcher`|Cluster and gauges|C|Glance|5|||||Full, minimal and calm.
 `CabinHudPrimitives`|Cluster and gauges|C|Glance|5|||||Speed, next turn, limit. Nothing else.

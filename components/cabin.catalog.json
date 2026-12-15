@@ -2450,7 +2450,8 @@
     {
       "label": "CabinCameraView",
       "symbols": [
-        "CabinCameraView"
+        "CabinCameraView",
+        "CabinCameraChromeView"
       ],
       "parts": [],
       "section": "Driver assistance and cameras",
@@ -2461,7 +2462,7 @@
       "gate": "Glance",
       "phase": "4",
       "compose": "Kit",
-      "views": "New",
+      "views": "Kit",
       "partial": null
     },
     {
@@ -3371,7 +3372,7 @@
       ],
       "gate": "Glance",
       "phase": "5",
-      "compose": "New",
+      "compose": "Kit",
       "views": null,
       "partial": null
     },

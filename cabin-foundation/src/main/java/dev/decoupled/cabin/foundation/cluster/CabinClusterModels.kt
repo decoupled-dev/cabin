@@ -17,6 +17,7 @@
 package dev.decoupled.cabin.foundation.cluster
 
 import dev.decoupled.cabin.compliance.Signal
+import dev.decoupled.cabin.foundation.adas.CabinAdasState
 
 /**
  * A gauge's scale: its range, tick spacing and the bands that warn.
@@ -89,3 +90,37 @@ data class CabinTelltale(
 
 /** How much the cluster shows. */
 enum class CabinClusterMode { Full, Minimal, Calm }
+
+/** The lane edge the vehicle is drifting over. */
+enum class CabinLaneSide { Left, Right }
+
+/**
+ * The cluster's minimal assistance picture: the edges of the ego lane,
+ * the tracked lead vehicle and the following gap. Nothing else (no
+ * surrounding traffic, no road model).
+ *
+ * @param laneKeeping lane keeping or centering state; [CabinAdasState.Active]
+ *   draws detected edges in the ADAS-active color
+ * @param leftLane whether the camera sees the left edge
+ * @param rightLane whether the camera sees the right edge
+ * @param leadVehicle whether a vehicle ahead is tracked
+ * @param gap following gap step, 1 (closest) to [gapMax]; null when cruise
+ *   is not following, which draws the lead vehicle at mid distance
+ * @param departure the edge being crossed, drawn in the warning color
+ */
+data class CabinClusterAssistState(
+    val laneKeeping: CabinAdasState,
+    val leftLane: Signal<Boolean>,
+    val rightLane: Signal<Boolean>,
+    val leadVehicle: Signal<Boolean>,
+    val gap: Int? = null,
+    val gapMax: Int = DefaultAssistGapMax,
+    val departure: CabinLaneSide? = null,
+) {
+    init {
+        require(gapMax >= 1) { "gapMax must be at least 1" }
+        require(gap == null || gap in 1..gapMax) { "gap must be within 1..gapMax" }
+    }
+}
+
+private const val DefaultAssistGapMax = 4
