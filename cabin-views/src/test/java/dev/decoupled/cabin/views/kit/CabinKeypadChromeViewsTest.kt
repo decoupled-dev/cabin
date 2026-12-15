@@ -158,15 +158,19 @@ class CabinKeypadChromeViewsTest {
         return self + (0 until childCount).flatMap { getChildAt(it).contentDescriptionTree() }
     }
 
-    private fun climate(zones: List<CabinClimateZone>, max: Boolean? = null) = CabinClimateState(
+    private fun climate(
+        zones: List<CabinClimateZone>,
+        max: Signal<Boolean>? = null,
+        front: Signal<Boolean> = Signal.Value(true, 0L),
+    ) = CabinClimateState(
         zones = zones,
         fanLevel = Signal.Value(2, 0L),
-        fanAuto = false,
-        acOn = true,
-        recirculationOn = false,
-        frontDefrostOn = true,
-        rearDefrostOn = false,
-        zonesSynced = false,
+        fanAuto = Signal.Value(false, 0L),
+        acOn = Signal.Value(true, 0L),
+        recirculationOn = Signal.Value(false, 0L),
+        frontDefrostOn = front,
+        rearDefrostOn = Signal.Value(false, 0L),
+        zonesSynced = Signal.Value(false, 0L),
         maxDefrostOn = max,
     )
 
@@ -180,10 +184,26 @@ class CabinKeypadChromeViewsTest {
         view.bind(climate(listOf(driver)), { actions += it })
         assertEquals(2, view.toggles.size)
         assertTrue(view.toggles[0].checked)
-        view.bind(climate(listOf(driver), max = false), { actions += it })
+        view.bind(climate(listOf(driver), max = Signal.Value(false, 0L)), { actions += it })
         assertEquals(3, view.toggles.size)
         view.toggles[2].performClick() // HvacQuick: allowed while moving
         assertEquals(listOf<CabinClimateAction>(CabinClimateAction.ToggleMaxDefrost), actions)
+    }
+
+    @Test
+    fun defrost_unknownSwitchIsUnavailableNotOff() {
+        val view = show(CabinDefrostControlsView(themed), host(VehicleUiState.parked()))
+        val actions = mutableListOf<CabinClimateAction>()
+        view.bind(climate(listOf(driver), front = Signal.Stale(true, 0L)), { actions += it })
+        val front = view.toggles[0]
+        assertTrue("shows the last known value", front.checked)
+        assertFalse(front.isActive)
+        assertFalse(front.isEnabled)
+        front.performClick()
+        assertTrue("a stale switch does not act", actions.isEmpty())
+        val info = android.view.accessibility.AccessibilityNodeInfo.obtain()
+        front.onInitializeAccessibilityNodeInfo(info)
+        assertEquals("Unavailable", info.stateDescription.toString())
     }
 
     @Test

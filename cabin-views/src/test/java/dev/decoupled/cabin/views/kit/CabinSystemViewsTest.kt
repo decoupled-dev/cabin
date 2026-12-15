@@ -300,7 +300,11 @@ class CabinSystemViewsTest {
         control.bind(zone, { actions += it })
         assertEquals(View.GONE, control.vent.visibility)
         assertEquals(View.GONE, control.steeringHeat.visibility)
-        control.bind(zone.copy(seatVentLevel = Signal.Value(0, 0L)), { actions += it }, steeringHeatOn = true)
+        control.bind(
+            zone.copy(seatVentLevel = Signal.Value(0, 0L)),
+            { actions += it },
+            steeringHeatOn = Signal.Value(true, 0L),
+        )
         assertEquals("Driver seat ventilation, off", control.vent.contentDescription.toString())
         control.vent.performClick()
         control.steeringHeat.performClick()
@@ -354,13 +358,13 @@ class CabinSystemViewsTest {
         val state = CabinClimateState(
             zones = listOf(CabinClimateZone("driver", "Driver", Signal.Value(21f, 0L), Signal.Value(0, 0L))),
             fanLevel = Signal.Value(2, 0L),
-            fanAuto = false,
-            acOn = false,
-            recirculationOn = false,
-            frontDefrostOn = false,
-            rearDefrostOn = false,
-            zonesSynced = false,
-            steeringHeatOn = false,
+            fanAuto = Signal.Value(false, 0L),
+            acOn = Signal.Value(false, 0L),
+            recirculationOn = Signal.Value(false, 0L),
+            frontDefrostOn = Signal.Value(false, 0L),
+            rearDefrostOn = Signal.Value(false, 0L),
+            zonesSynced = Signal.Value(false, 0L),
+            steeringHeatOn = Signal.Value(false, 0L),
             airflow = CabinAirflow.Face,
             airflowOptions = listOf(CabinAirflow.Face, CabinAirflow.Floor),
         )

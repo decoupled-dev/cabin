@@ -61,6 +61,6 @@ val zones = CarOccupantZoneSource(connection) { occupants -> showZones(occupants
 
 ## Known gaps
 
-`CabinClimateState` stores AC, auto, recirculation, the defrosts and sync
-as plain booleans, so an unknown one shows as off. Nothing has been tried
-on a car or emulator yet.
+Nothing has been tried on a car or emulator yet. Climate switches are
+`Signal<Boolean>`: one the vehicle cannot read shows as unavailable and
+cannot be toggled, never as off.

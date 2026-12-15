@@ -434,7 +434,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinChromeKitKt {
 
 public final class dev/decoupled/cabin/compose/kit/CabinClimateKitKt {
 	public static final fun CabinClimateBar (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinClimateModeToggle (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinClimateModeToggle (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun CabinDefrostControls (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinFanButton (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinFanSelector (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
@@ -446,18 +446,20 @@ public final class dev/decoupled/cabin/compose/kit/CabinClimateKitKt {
 
 public final class dev/decoupled/cabin/compose/kit/CabinClimateModeItem {
 	public static final field $stable I
-	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLdev/decoupled/cabin/foundation/hvac/CabinClimateAction;)V
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction;)V
 	public final fun component1 ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Z
+	public final fun component3 ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun component4 ()Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction;
-	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLdev/decoupled/cabin/foundation/hvac/CabinClimateAction;)Ldev/decoupled/cabin/compose/kit/CabinClimateModeItem;
-	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinClimateModeItem;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLdev/decoupled/cabin/foundation/hvac/CabinClimateAction;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinClimateModeItem;
+	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction;)Ldev/decoupled/cabin/compose/kit/CabinClimateModeItem;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/compose/kit/CabinClimateModeItem;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction;ILjava/lang/Object;)Ldev/decoupled/cabin/compose/kit/CabinClimateModeItem;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAction ()Ldev/decoupled/cabin/foundation/hvac/CabinClimateAction;
+	public final fun getAvailable ()Z
 	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getLabel ()Ljava/lang/String;
 	public final fun getOn ()Z
+	public final fun getState ()Ldev/decoupled/cabin/compliance/Signal;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -998,7 +1000,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinPrimitivesKt {
 	public static final fun CabinRestrictedHint (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSegmentedControl (Ljava/util/List;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinStepper-mr2a6N8 (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ldev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;FLjava/lang/String;JLandroidx/compose/runtime/Composer;II)V
-	public static final fun CabinToggleButton--qGb434 (ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;JJLjava/lang/String;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Horizontal;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
+	public static final fun CabinToggleButton-gsb-d_E (ZLkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;JJLjava/lang/String;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Horizontal;ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 	public static final fun cabinActiveColors-1wkBAMs (ZJJLandroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compose/kit/CabinActiveColors;
 	public static final fun cabinGate (Ldev/decoupled/cabin/compliance/CabinInteraction;Landroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compliance/GateDisposition;
 	public static final fun edgeBorder (Ldev/decoupled/cabin/compose/theme/CabinLookTheme;)Landroidx/compose/foundation/BorderStroke;
@@ -1048,7 +1050,7 @@ public final class dev/decoupled/cabin/compose/kit/CabinScheduleKitKt {
 
 public final class dev/decoupled/cabin/compose/kit/CabinSeatClimateKitKt {
 	public static final fun CabinAirflowSelector (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CabinSeatClimateControl (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CabinSeatClimateControl (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/compliance/Signal;Landroidx/compose/runtime/Composer;II)V
 	public static final fun CabinSeatVentButton--jt2gSs (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)V
 }
 

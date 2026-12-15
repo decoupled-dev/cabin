@@ -20,7 +20,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -52,15 +55,18 @@ class CabinClimateKitTest {
     private val driver = CabinClimateZone("driver", "Driver", Signal.Value(21f, 0L), Signal.Value(2, 0L))
     private val passenger = CabinClimateZone("passenger", "Passenger", Signal.Value(22f, 0L), Signal.Value(0, 0L))
 
-    private fun climate(mirror: Boolean? = null) = CabinClimateState(
+    private fun climate(
+        mirror: Signal<Boolean>? = null,
+        rear: Signal<Boolean> = Signal.Value(false, 0L),
+    ) = CabinClimateState(
         zones = listOf(driver, passenger),
         fanLevel = Signal.Value(2, 0L),
-        fanAuto = false,
-        acOn = true,
-        recirculationOn = false,
-        frontDefrostOn = false,
-        rearDefrostOn = false,
-        zonesSynced = false,
+        fanAuto = Signal.Value(false, 0L),
+        acOn = Signal.Value(true, 0L),
+        recirculationOn = Signal.Value(false, 0L),
+        frontDefrostOn = Signal.Value(false, 0L),
+        rearDefrostOn = rear,
+        zonesSynced = Signal.Value(false, 0L),
         mirrorHeatOn = mirror,
     )
 
@@ -69,12 +75,25 @@ class CabinClimateKitTest {
         val actions = mutableListOf<CabinClimateAction>()
         composeRule.setContent {
             CabinTheme(vehicleState = VehicleUiState.moving()) {
-                CabinDefrostControls(climate(mirror = false), { actions += it })
+                CabinDefrostControls(climate(mirror = Signal.Value(false, 0L)), { actions += it })
             }
         }
         composeRule.onAllNodesWithText("Max").assertCountEqualsZero()
         composeRule.onNodeWithText("Mirrors").performClick()
         assertEquals(listOf<CabinClimateAction>(CabinClimateAction.ToggleMirrorHeat), actions)
+    }
+
+    @Test
+    fun defrost_unknownSwitchIsUnavailableNotOff() {
+        val actions = mutableListOf<CabinClimateAction>()
+        composeRule.setContent {
+            CabinTheme(vehicleState = VehicleUiState.parked()) {
+                CabinDefrostControls(climate(rear = Signal.Unavailable), { actions += it })
+            }
+        }
+        composeRule.onNode(hasText("Rear") and hasStateDescription("Unavailable")).assertIsNotEnabled()
+        composeRule.onNode(hasText("Rear")).performClick()
+        assertTrue("an unknown switch does not act", actions.isEmpty())
     }
 
     @Test

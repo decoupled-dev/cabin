@@ -283,6 +283,17 @@ class CabinToggleButtonView @JvmOverloads constructor(
     /** Spoken state ("On", "Level 2 of 3"); defaults to On or Off. */
     var stateText: CharSequence? = null
 
+    /**
+     * False when the control's own state is unknown (the vehicle reading is
+     * not live): shown disabled and announced as unavailable. The
+     * compliance gate applies on top.
+     */
+    var available: Boolean = true
+        set(value) {
+            field = value
+            refresh()
+        }
+
     init {
         isAllCaps = false
         stateListAnimator = null
@@ -311,7 +322,7 @@ class CabinToggleButtonView @JvmOverloads constructor(
     fun setCompliance(host: CabinComplianceHost?) = gate.setExplicit(host)
 
     /** True when a tap would toggle now. */
-    val isActive: Boolean get() = gate.allows(interaction)
+    val isActive: Boolean get() = available && gate.allows(interaction)
 
     /** Refuses while blocked; see [CabinButtonView.performClick]. */
     override fun performClick(): Boolean = isActive && super.performClick()
@@ -333,7 +344,11 @@ class CabinToggleButtonView @JvmOverloads constructor(
         info.isCheckable = true
         info.isChecked = checked
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val fallback = if (checked) R.string.cabin_views_kit_state_on else R.string.cabin_views_kit_state_off
+            val fallback = when {
+                !available -> R.string.cabin_views_kit_value_unavailable_a11y
+                checked -> R.string.cabin_views_kit_state_on
+                else -> R.string.cabin_views_kit_state_off
+            }
             info.stateDescription = stateText ?: context.getString(fallback)
         }
     }

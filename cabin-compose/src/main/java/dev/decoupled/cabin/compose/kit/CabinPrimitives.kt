@@ -304,6 +304,8 @@ internal fun Modifier.activeIndicator(color: Color): Modifier =
  * style. Announces its state to accessibility services.
  *
  * @param stateDescription spoken state, e.g. "On" or "Level 2 of 3"
+ * @param enabled false when the control's own state is unknown; the
+ *   compliance gate applies on top
  */
 @Composable
 fun CabinToggleButton(
@@ -318,15 +320,16 @@ fun CabinToggleButton(
     contentPadding: PaddingValues = PaddingValues(horizontal = CabinKitMetrics.gapLg),
     horizontalArrangement: Arrangement.Horizontal =
         Arrangement.spacedBy(CabinKitMetrics.gapSm, Alignment.CenterHorizontally),
+    enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
     val look = CabinTheme.look
-    val enabled = cabinGate(interaction) == GateDisposition.Allow
+    val open = cabinGate(interaction) == GateDisposition.Allow && enabled
     val colors = cabinActiveColors(checked, restingContainer, restingContent)
     Surface(
         checked = checked,
         onCheckedChange = onCheckedChange,
-        enabled = enabled,
+        enabled = open,
         modifier = modifier
             .cabinFocusIndication(shape)
             .sizeIn(minWidth = CabinKitMetrics.touchMin, minHeight = CabinKitMetrics.touchMin)
@@ -335,7 +338,7 @@ fun CabinToggleButton(
             ),
         shape = shape,
         color = colors.container,
-        contentColor = if (enabled) colors.content else colors.content.copy(alpha = DisabledAlpha),
+        contentColor = if (open) colors.content else colors.content.copy(alpha = DisabledAlpha),
         border = if (restingContainer != Color.Transparent) look.edgeBorder() else null,
     ) {
         Row(

@@ -90,18 +90,18 @@ object CabinCarClimate {
             fanLevel = fanArea?.let { reader.readAs<Int>(VehiclePropertyIds.HVAC_FAN_SPEED, it) } ?: Signal.Unavailable,
             fanMax = fanArea?.let { reader.maxValue(VehiclePropertyIds.HVAC_FAN_SPEED, it)?.toInt() }
                 ?.takeIf { it > 0 } ?: DefaultFanMax,
-            fanAuto = flag(reader, VehiclePropertyIds.HVAC_AUTO_ON) ?: false,
-            acOn = flag(reader, VehiclePropertyIds.HVAC_AC_ON) ?: false,
-            recirculationOn = flag(reader, VehiclePropertyIds.HVAC_RECIRC_ON) ?: false,
-            frontDefrostOn = defroster(reader, WINDOW_FRONT_WINDSHIELD) ?: false,
-            rearDefrostOn = defroster(reader, WINDOW_REAR_WINDSHIELD) ?: false,
-            zonesSynced = flag(reader, VehiclePropertyIds.HVAC_DUAL_ON) ?: false,
+            fanAuto = switchOf(reader, VehiclePropertyIds.HVAC_AUTO_ON) ?: Signal.Unavailable,
+            acOn = switchOf(reader, VehiclePropertyIds.HVAC_AC_ON) ?: Signal.Unavailable,
+            recirculationOn = switchOf(reader, VehiclePropertyIds.HVAC_RECIRC_ON) ?: Signal.Unavailable,
+            frontDefrostOn = defrosterOf(reader, WINDOW_FRONT_WINDSHIELD) ?: Signal.Unavailable,
+            rearDefrostOn = defrosterOf(reader, WINDOW_REAR_WINDSHIELD) ?: Signal.Unavailable,
+            zonesSynced = switchOf(reader, VehiclePropertyIds.HVAC_DUAL_ON) ?: Signal.Unavailable,
             temperatureStepC = range.step,
             temperatureMinC = range.min,
             temperatureMaxC = range.max,
-            maxDefrostOn = flag(reader, VehiclePropertyIds.HVAC_MAX_DEFROST_ON),
-            mirrorHeatOn = level(reader, VehiclePropertyIds.HVAC_SIDE_MIRROR_HEAT)?.let { it > 0 },
-            steeringHeatOn = level(reader, VehiclePropertyIds.HVAC_STEERING_WHEEL_HEAT)?.let { it > 0 },
+            maxDefrostOn = switchOf(reader, VehiclePropertyIds.HVAC_MAX_DEFROST_ON),
+            mirrorHeatOn = heatOf(reader, VehiclePropertyIds.HVAC_SIDE_MIRROR_HEAT),
+            steeringHeatOn = heatOf(reader, VehiclePropertyIds.HVAC_STEERING_WHEEL_HEAT),
             airflow = directionArea?.let {
                 reader.readAs<Int>(VehiclePropertyIds.HVAC_FAN_DIRECTION, it).known()?.let(::airflowOf)
             },
@@ -226,15 +226,17 @@ object CabinCarClimate {
         reader.areaIds(propertyId).sortedWith(seatOrder).firstOrNull()
 
     /** A boolean property in its first area, or null when unsupported or unknown. */
-    private fun flag(reader: CabinPropertyReader, propertyId: Int): Boolean? =
-        firstArea(reader, propertyId)?.let { reader.readAs<Boolean>(propertyId, it).known() }
+    /** The switch's reading, or null when the vehicle lacks the property. */
+    private fun switchOf(reader: CabinPropertyReader, propertyId: Int): Signal<Boolean>? =
+        firstArea(reader, propertyId)?.let { reader.readAs<Boolean>(propertyId, it) }
 
-    private fun level(reader: CabinPropertyReader, propertyId: Int): Int? =
-        firstArea(reader, propertyId)?.let { reader.readAs<Int>(propertyId, it).known() }
+    /** A heat level read as on (above 0), or null when the vehicle lacks it. */
+    private fun heatOf(reader: CabinPropertyReader, propertyId: Int): Signal<Boolean>? =
+        firstArea(reader, propertyId)?.let { area -> reader.readAs<Int>(propertyId, area).mapValue { it > 0 } }
 
-    private fun defroster(reader: CabinPropertyReader, window: Int): Boolean? =
+    private fun defrosterOf(reader: CabinPropertyReader, window: Int): Signal<Boolean>? =
         window.takeIf { it in reader.areaIds(VehiclePropertyIds.HVAC_DEFROSTER) }
-            ?.let { reader.readAs<Boolean>(VehiclePropertyIds.HVAC_DEFROSTER, it).known() }
+            ?.let { reader.readAs<Boolean>(VehiclePropertyIds.HVAC_DEFROSTER, it) }
 
     private fun airflowOptions(reader: CabinPropertyReader, area: Int): List<CabinAirflow> =
         reader.readAs<Array<*>>(VehiclePropertyIds.HVAC_FAN_DIRECTION_AVAILABLE, area).known()

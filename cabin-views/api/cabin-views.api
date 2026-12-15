@@ -1581,8 +1581,8 @@ public final class dev/decoupled/cabin/views/kit/CabinSeatClimateControlView : a
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;)V
-	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Ljava/lang/Boolean;)V
-	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinSeatClimateControlView;Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Ljava/lang/Boolean;ILjava/lang/Object;)V
+	public final fun bind (Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/Signal;)V
+	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinSeatClimateControlView;Ldev/decoupled/cabin/foundation/hvac/CabinClimateZone;Lkotlin/jvm/functions/Function1;Ldev/decoupled/cabin/compliance/Signal;ILjava/lang/Object;)V
 	public final fun getHeat ()Ldev/decoupled/cabin/views/kit/CabinSeatHeatButtonView;
 	public final fun getSteeringHeat ()Ldev/decoupled/cabin/views/kit/CabinToggleButtonView;
 	public final fun getVent ()Ldev/decoupled/cabin/views/kit/CabinSeatVentButtonView;
@@ -1870,12 +1870,14 @@ public final class dev/decoupled/cabin/views/kit/CabinToggleButtonView : android
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun getAccessibilityClassName ()Ljava/lang/CharSequence;
+	public final fun getAvailable ()Z
 	public final fun getChecked ()Z
 	public final fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
 	public final fun getStateText ()Ljava/lang/CharSequence;
 	public final fun isActive ()Z
 	public fun onInitializeAccessibilityNodeInfo (Landroid/view/accessibility/AccessibilityNodeInfo;)V
 	public fun performClick ()Z
+	public final fun setAvailable (Z)V
 	public final fun setChecked (Z)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
 	public final fun setIcon (I)V

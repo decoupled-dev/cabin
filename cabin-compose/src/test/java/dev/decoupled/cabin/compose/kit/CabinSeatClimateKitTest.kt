@@ -55,12 +55,12 @@ class CabinSeatClimateKitTest {
     private val state = CabinClimateState(
         zones = listOf(zone),
         fanLevel = Signal.Value(2, 0L),
-        fanAuto = false,
-        acOn = true,
-        recirculationOn = false,
-        frontDefrostOn = false,
-        rearDefrostOn = false,
-        zonesSynced = false,
+        fanAuto = Signal.Value(false, 0L),
+        acOn = Signal.Value(true, 0L),
+        recirculationOn = Signal.Value(false, 0L),
+        frontDefrostOn = Signal.Value(false, 0L),
+        rearDefrostOn = Signal.Value(false, 0L),
+        zonesSynced = Signal.Value(false, 0L),
         airflow = CabinAirflow.Face,
         airflowOptions = listOf(CabinAirflow.Face, CabinAirflow.Floor, CabinAirflow.Windshield),
     )
@@ -70,7 +70,7 @@ class CabinSeatClimateKitTest {
         val actions = mutableListOf<CabinClimateAction>()
         composeRule.setContent {
             CabinTheme(vehicleState = VehicleUiState.moving()) {
-                CabinSeatClimateControl(zone, { actions += it }, steeringHeatOn = false)
+                CabinSeatClimateControl(zone, { actions += it }, steeringHeatOn = Signal.Value(false, 0L))
             }
         }
         composeRule.onNodeWithContentDescription("Driver seat ventilation, level 2 of 3").performClick()

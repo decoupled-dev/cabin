@@ -476,6 +476,14 @@ Experimental APIs.
 
 ### Changed
 
+- **Breaking (Experimental):** `CabinClimateState` switches (`fanAuto`,
+  `acOn`, `recirculationOn`, the defrosts, `zonesSynced`, and the optional
+  max defrost, mirror and steering heat) are now `Signal<Boolean>`. An
+  unknown or stale switch shows as unavailable and cannot be toggled,
+  instead of reading as off. Helpers: `shownOn`, `toggleable`.
+  `CabinToggleButton` takes `enabled`; `CabinToggleButtonView` has
+  `available`; `CabinClimateModeItem` holds the signal.
+
 - **Breaking (Experimental scaffolds):** the generated Views scaffolds
   `views.action.CabinButtonView`, `views.collection.CabinListItemView`,
   `views.collection.CabinPagedListView`, `views.feedback.CabinDialogView`,

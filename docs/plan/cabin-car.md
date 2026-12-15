@@ -38,10 +38,8 @@ Two layers, so the logic is testable on the JVM:
 
 ## Known gaps (for review)
 
-- `CabinClimateState` holds `acOn`, `fanAuto`, `recirculationOn`, the
-  defrosts and `zonesSynced` as plain booleans. While one is unknown the
-  adapter reports it as off. Making them `Signal`s is a foundation
-  contract change and needs a maintainer decision.
+- Resolved 2026-12-15: `CabinClimateState` switches are now
+  `Signal<Boolean>`, so an unknown switch shows as unavailable, not off.
 - Volume groups need `CAR_CONTROL_AUDIO_VOLUME` and system API; apps get
   only the change callback.
 - Nothing is verified on a car or emulator yet; the AOSP compile check

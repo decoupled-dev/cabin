@@ -30,11 +30,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compose.R
 import dev.decoupled.cabin.foundation.hvac.CabinAirflow
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
 import dev.decoupled.cabin.foundation.hvac.CabinClimateState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
+import dev.decoupled.cabin.foundation.hvac.shownOn
+import dev.decoupled.cabin.foundation.hvac.toggleable
 
 /**
  * Seat ventilation button: icon over level dots; each tap cycles the level.
@@ -83,15 +86,24 @@ fun CabinSeatClimateControl(
     zone: CabinClimateZone,
     onAction: (CabinClimateAction) -> Unit,
     modifier: Modifier = Modifier,
-    steeringHeatOn: Boolean? = null,
+    steeringHeatOn: Signal<Boolean>? = null,
 ) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm)) {
         CabinSeatHeatButton(zone, onAction)
         CabinSeatVentButton(zone, onAction)
         if (steeringHeatOn != null) {
             val description = stringResource(R.string.cabin_kit_climate_steering_heat)
+            val state = stringResource(
+                when {
+                    !steeringHeatOn.toggleable -> R.string.cabin_kit_value_unavailable_a11y
+                    steeringHeatOn.shownOn -> R.string.cabin_kit_state_on
+                    else -> R.string.cabin_kit_state_off
+                },
+            )
             CabinToggleButton(
-                checked = steeringHeatOn,
+                checked = steeringHeatOn.shownOn,
+                enabled = steeringHeatOn.toggleable,
+                stateDescription = state,
                 onCheckedChange = { onAction(CabinClimateAction.ToggleSteeringHeat) },
                 interaction = CabinInteraction.HvacQuick,
                 modifier = Modifier

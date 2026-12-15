@@ -135,11 +135,13 @@ class CabinCarAdaptersTest {
         assertEquals(28f, state.temperatureMaxC, 0f)
         assertEquals(0.5f, state.temperatureStepC, 0f)
         assertEquals(7, state.fanMax)
-        assertTrue(state.acOn)
-        assertFalse(state.recirculationOn)
-        assertTrue(state.frontDefrostOn)
+        assertEquals(Signal.Value(true, FakeVehicle.AtMillis), state.acOn)
+        // A faulted switch stays a fault: it no longer reads as off.
+        assertEquals(Signal.Fault("x"), state.recirculationOn)
+        assertEquals(Signal.Unavailable, state.fanAuto)
+        assertEquals(Signal.Value(true, FakeVehicle.AtMillis), state.frontDefrostOn)
         assertNull(state.maxDefrostOn)
-        assertEquals(false, state.steeringHeatOn)
+        assertEquals(Signal.Value(false, FakeVehicle.AtMillis), state.steeringHeatOn)
         assertEquals(CabinAirflow.FaceAndFloor, state.airflow)
         assertEquals(
             listOf(CabinAirflow.Face, CabinAirflow.FaceAndFloor, CabinAirflow.Floor, CabinAirflow.FloorAndWindshield),

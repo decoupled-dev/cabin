@@ -44,32 +44,52 @@ enum class CabinAirflow { Face, FaceAndFloor, Floor, FloorAndWindshield, Windshi
  *
  * Every control here is single-tap and gated as `HvacQuick` (allowed in every
  * drive state). Multi-step setup stays on `HvacAdjust`.
+ *
+ * The switches are [Signal]s like every other vehicle value: an unknown one
+ * shows as unavailable, never as off, and cannot be toggled (see
+ * [shownOn] and [toggleable]).
  */
 data class CabinClimateState(
     val zones: List<CabinClimateZone>,
-    /** 0 = off; [fanMax] = highest. Ignored while [fanAuto]. */
+    /** 0 = off; [fanMax] = highest. Ignored while [fanAuto] is on. */
     val fanLevel: Signal<Int>,
     val fanMax: Int = 5,
-    val fanAuto: Boolean,
-    val acOn: Boolean,
-    val recirculationOn: Boolean,
-    val frontDefrostOn: Boolean,
-    val rearDefrostOn: Boolean,
-    val zonesSynced: Boolean,
+    val fanAuto: Signal<Boolean>,
+    val acOn: Signal<Boolean>,
+    val recirculationOn: Signal<Boolean>,
+    val frontDefrostOn: Signal<Boolean>,
+    val rearDefrostOn: Signal<Boolean>,
+    val zonesSynced: Signal<Boolean>,
     val temperatureStepC: Float = 0.5f,
     val temperatureMinC: Float = 16f,
     val temperatureMaxC: Float = 28f,
     /** Max defrost (front at full fan and heat); null when the vehicle has none. */
-    val maxDefrostOn: Boolean? = null,
+    val maxDefrostOn: Signal<Boolean>? = null,
     /** Heated side mirrors; null when the vehicle has none. */
-    val mirrorHeatOn: Boolean? = null,
+    val mirrorHeatOn: Signal<Boolean>? = null,
     /** Heated steering wheel; null when the vehicle has none. */
-    val steeringHeatOn: Boolean? = null,
+    val steeringHeatOn: Signal<Boolean>? = null,
     /** Current airflow; null when unknown or not adjustable. */
     val airflow: CabinAirflow? = null,
     /** Airflow presets the vehicle offers, in display order. */
     val airflowOptions: List<CabinAirflow> = emptyList(),
 )
+
+/** True when the switch reads on, live or last known. */
+val Signal<Boolean>.shownOn: Boolean
+    get() = when (this) {
+        is Signal.Value -> value
+        is Signal.Stale -> last
+        else -> false
+    }
+
+/**
+ * True when the switch may be toggled: its reading is live. A stale or
+ * missing reading cannot be flipped safely, so the control shows as
+ * unavailable.
+ */
+val Signal<Boolean>.toggleable: Boolean
+    get() = this is Signal.Value
 
 /** Climate actions; the host applies them to vehicle properties. */
 sealed interface CabinClimateAction {

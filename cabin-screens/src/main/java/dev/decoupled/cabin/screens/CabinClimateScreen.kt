@@ -50,6 +50,8 @@ import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
 import dev.decoupled.cabin.foundation.hvac.CabinClimateState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
+import dev.decoupled.cabin.foundation.hvac.shownOn
+import dev.decoupled.cabin.foundation.hvac.toggleable
 import dev.decoupled.cabin.compose.R as KitR
 
 /**
@@ -148,6 +150,7 @@ private fun ClimatePanel(
                                     label = mode.label,
                                     checked = mode.on,
                                     onToggle = { onAction(mode.action) },
+                                    available = mode.available,
                                     modifier = Modifier
                                         .weight(1f)
                                         .height(CabinKitMetrics.control),
@@ -173,14 +176,19 @@ private fun ClimatePanel(
                 }
                 val sync = stringResource(KitR.string.cabin_kit_climate_sync)
                 CabinToggleButton(
-                    checked = state.zonesSynced,
+                    checked = state.zonesSynced.shownOn,
+                    enabled = state.zonesSynced.toggleable,
                     onCheckedChange = { onAction(CabinClimateAction.ToggleSync) },
                     interaction = CabinInteraction.HvacQuick,
                     modifier = Modifier
                         .weight(0.7f)
                         .height(CabinKitMetrics.control),
                     stateDescription = stringResource(
-                        if (state.zonesSynced) KitR.string.cabin_kit_state_on else KitR.string.cabin_kit_state_off,
+                        when {
+                            !state.zonesSynced.toggleable -> KitR.string.cabin_kit_value_unavailable_a11y
+                            state.zonesSynced.shownOn -> KitR.string.cabin_kit_state_on
+                            else -> KitR.string.cabin_kit_state_off
+                        },
                     ),
                 ) {
                     androidx.compose.material3.Icon(CabinIcons.Sync, contentDescription = null)

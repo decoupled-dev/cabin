@@ -37,11 +37,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.decoupled.cabin.compliance.CabinInteraction
+import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.compose.R
 import dev.decoupled.cabin.compose.theme.CabinTheme
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
 import dev.decoupled.cabin.foundation.hvac.CabinClimateState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
+import dev.decoupled.cabin.foundation.hvac.shownOn
+import dev.decoupled.cabin.foundation.hvac.toggleable
 
 /** Default °C formatting with one decimal ("21.5°"). Hosts pass their own for °F. */
 fun formatCelsius(value: Float): String = "%.1f°".format(value)
@@ -132,7 +135,7 @@ fun CabinFanSelector(
 ) {
     val auto = stringResource(R.string.cabin_kit_climate_fan_auto)
     val options = listOf(0) + (1..state.fanMax).toList()
-    val selected = if (state.fanAuto) 0 else state.fanLevel.valueOrNull()
+    val selected = if (state.fanAuto.shownOn) 0 else state.fanLevel.valueOrNull()
     val levelDescriptions = (1..state.fanMax).associateWith {
         stringResource(R.string.cabin_kit_climate_fan_level, it.toString())
     }
@@ -165,7 +168,7 @@ fun CabinFanButton(
     val look = CabinTheme.look
     val off = stringResource(R.string.cabin_kit_climate_fan_off)
     val text = when {
-        state.fanAuto -> stringResource(R.string.cabin_kit_climate_fan_auto)
+        state.fanAuto.shownOn -> stringResource(R.string.cabin_kit_climate_fan_auto)
         else -> cabinSignalText(state.fanLevel) { if (it == 0) off else it.toString() }.text
     }
     CabinButton(
@@ -182,7 +185,11 @@ fun CabinFanButton(
     }
 }
 
-/** A climate mode toggle (A/C, recirculation, defrost …). */
+/**
+ * A climate mode toggle (A/C, recirculation, defrost …). While [available]
+ * is false (the vehicle's reading is not live) it shows disabled and is
+ * announced as unavailable.
+ */
 @Composable
 fun CabinClimateModeToggle(
     icon: ImageVector,
@@ -190,13 +197,21 @@ fun CabinClimateModeToggle(
     checked: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
+    available: Boolean = true,
 ) {
-    val state = stringResource(if (checked) R.string.cabin_kit_state_on else R.string.cabin_kit_state_off)
+    val state = stringResource(
+        when {
+            !available -> R.string.cabin_kit_value_unavailable_a11y
+            checked -> R.string.cabin_kit_state_on
+            else -> R.string.cabin_kit_state_off
+        },
+    )
     CabinToggleButton(
         checked = checked,
         onCheckedChange = { onToggle() },
         interaction = CabinInteraction.HvacQuick,
         modifier = modifier,
+        enabled = available,
         stateDescription = state,
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(CabinKitMetrics.iconMd))
@@ -337,7 +352,13 @@ fun CabinDefrostControls(
     }
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm)) {
         items.forEach { item ->
-            CabinClimateModeToggle(item.icon, item.label, item.on, { onAction(item.action) })
+            CabinClimateModeToggle(
+                item.icon,
+                item.label,
+                item.on,
+                { onAction(item.action) },
+                available = item.available,
+            )
         }
     }
 }
@@ -346,6 +367,12 @@ fun CabinDefrostControls(
 data class CabinClimateModeItem(
     val icon: ImageVector,
     val label: String,
-    val on: Boolean,
+    val state: Signal<Boolean>,
     val action: CabinClimateAction,
-)
+) {
+    /** Shown as on (live or last known). */
+    val on: Boolean get() = state.shownOn
+
+    /** Live reading: the toggle may act. */
+    val available: Boolean get() = state.toggleable
+}

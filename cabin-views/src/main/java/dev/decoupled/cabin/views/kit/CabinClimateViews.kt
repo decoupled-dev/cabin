@@ -36,6 +36,8 @@ import dev.decoupled.cabin.foundation.hvac.CabinAirflow
 import dev.decoupled.cabin.foundation.hvac.CabinClimateAction
 import dev.decoupled.cabin.foundation.hvac.CabinClimateState
 import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
+import dev.decoupled.cabin.foundation.hvac.shownOn
+import dev.decoupled.cabin.foundation.hvac.toggleable
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
@@ -156,7 +158,8 @@ class CabinDefrostControlsView @JvmOverloads constructor(
                 interaction = CabinInteraction.HvacQuick
                 setIcon(mode.icon)
                 text = context.getString(mode.label)
-                checked = mode.on
+                checked = mode.state.shownOn
+                available = mode.state.toggleable
                 setOnCheckedChangeListener { onAction(mode.action) }
                 if (hostSet) setCompliance(host)
             }
@@ -180,7 +183,7 @@ class CabinDefrostControlsView @JvmOverloads constructor(
     private data class Mode(
         @DrawableRes val icon: Int,
         @StringRes val label: Int,
-        val on: Boolean,
+        val state: Signal<Boolean>,
         val action: CabinClimateAction,
     )
 }
@@ -512,11 +515,12 @@ class CabinSeatClimateControlView @JvmOverloads constructor(
     }
 
     @JvmOverloads
-    fun bind(zone: CabinClimateZone, onAction: (CabinClimateAction) -> Unit, steeringHeatOn: Boolean? = null) {
+    fun bind(zone: CabinClimateZone, onAction: (CabinClimateAction) -> Unit, steeringHeatOn: Signal<Boolean>? = null) {
         heat.bind(zone, onAction)
         vent.bind(zone, onAction)
         steeringHeat.visibility = if (steeringHeatOn == null) GONE else VISIBLE
-        steeringHeat.checked = steeringHeatOn == true
+        steeringHeat.checked = steeringHeatOn?.shownOn == true
+        steeringHeat.available = steeringHeatOn?.toggleable ?: true
         steeringHeat.setOnCheckedChangeListener { onAction(CabinClimateAction.ToggleSteeringHeat) }
     }
 }
@@ -606,11 +610,14 @@ class CabinClimatePanelView @JvmOverloads constructor(
             zone?.let { view.bind(it, onAction, format) }
         }
         bindFan(state, onAction)
-        ac.checked = state.acOn
+        ac.checked = state.acOn.shownOn
+        ac.available = state.acOn.toggleable
         ac.setOnCheckedChangeListener { onAction(CabinClimateAction.ToggleAc) }
-        recirculation.checked = state.recirculationOn
+        recirculation.checked = state.recirculationOn.shownOn
+        recirculation.available = state.recirculationOn.toggleable
         recirculation.setOnCheckedChangeListener { onAction(CabinClimateAction.ToggleRecirculation) }
-        sync.checked = state.zonesSynced
+        sync.checked = state.zonesSynced.shownOn
+        sync.available = state.zonesSynced.toggleable
         sync.setOnCheckedChangeListener { onAction(CabinClimateAction.ToggleSync) }
         bindAirflow(state, onAction)
         defrost.bind(state, onAction)
@@ -631,7 +638,7 @@ class CabinClimatePanelView @JvmOverloads constructor(
         }
         fan.bind(
             options = listOf(auto) + levels,
-            selectedIndex = if (state.fanAuto) 0 else level.takeIf { it in 1..state.fanMax } ?: -1,
+            selectedIndex = if (state.fanAuto.shownOn) 0 else level.takeIf { it in 1..state.fanMax } ?: -1,
             onSelect = { onAction(if (it == 0) CabinClimateAction.SetFanAuto else CabinClimateAction.SetFanLevel(it)) },
             interaction = CabinInteraction.HvacQuick,
             descriptions = listOf(auto) + levels.map { context.getString(R.string.cabin_views_kit_climate_fan_level, it) },

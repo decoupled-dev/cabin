@@ -10998,46 +10998,51 @@ public final class dev/decoupled/cabin/foundation/hvac/CabinClimateAction$Toggle
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/hvac/CabinClimatePanelModelsKt {
+	public static final fun getShownOn (Ldev/decoupled/cabin/compliance/Signal;)Z
+	public static final fun getToggleable (Ldev/decoupled/cabin/compliance/Signal;)Z
+}
+
 public final class dev/decoupled/cabin/foundation/hvac/CabinClimateState {
-	public fun <init> (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;)V
-	public synthetic fun <init> (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;ILdev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;FFFLdev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;ILdev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;FFFLdev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
 	public final fun component10 ()F
 	public final fun component11 ()F
 	public final fun component12 ()F
-	public final fun component13 ()Ljava/lang/Boolean;
-	public final fun component14 ()Ljava/lang/Boolean;
-	public final fun component15 ()Ljava/lang/Boolean;
+	public final fun component13 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component14 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component15 ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun component16 ()Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
 	public final fun component17 ()Ljava/util/List;
 	public final fun component2 ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun component3 ()I
-	public final fun component4 ()Z
-	public final fun component5 ()Z
-	public final fun component6 ()Z
-	public final fun component7 ()Z
-	public final fun component8 ()Z
-	public final fun component9 ()Z
-	public final fun copy (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;
-	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;IZZZZZZFFFLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;
+	public final fun component4 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component5 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component6 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component7 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component8 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun component9 ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun copy (Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;ILdev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;FFFLdev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;Ljava/util/List;Ldev/decoupled/cabin/compliance/Signal;ILdev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;FFFLdev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;Ljava/util/List;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/hvac/CabinClimateState;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAcOn ()Z
+	public final fun getAcOn ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun getAirflow ()Ldev/decoupled/cabin/foundation/hvac/CabinAirflow;
 	public final fun getAirflowOptions ()Ljava/util/List;
-	public final fun getFanAuto ()Z
+	public final fun getFanAuto ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun getFanLevel ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun getFanMax ()I
-	public final fun getFrontDefrostOn ()Z
-	public final fun getMaxDefrostOn ()Ljava/lang/Boolean;
-	public final fun getMirrorHeatOn ()Ljava/lang/Boolean;
-	public final fun getRearDefrostOn ()Z
-	public final fun getRecirculationOn ()Z
-	public final fun getSteeringHeatOn ()Ljava/lang/Boolean;
+	public final fun getFrontDefrostOn ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getMaxDefrostOn ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getMirrorHeatOn ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getRearDefrostOn ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getRecirculationOn ()Ldev/decoupled/cabin/compliance/Signal;
+	public final fun getSteeringHeatOn ()Ldev/decoupled/cabin/compliance/Signal;
 	public final fun getTemperatureMaxC ()F
 	public final fun getTemperatureMinC ()F
 	public final fun getTemperatureStepC ()F
 	public final fun getZones ()Ljava/util/List;
-	public final fun getZonesSynced ()Z
+	public final fun getZonesSynced ()Ldev/decoupled/cabin/compliance/Signal;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
