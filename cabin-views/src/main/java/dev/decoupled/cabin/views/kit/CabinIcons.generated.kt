@@ -32,6 +32,11 @@ object CabinIcons {
     @DrawableRes
     val AirConditioning: Int = R.drawable.cabin_ic_air_conditioning
 
+    /** `CabinIcons.Airplane` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val Airplane: Int = R.drawable.cabin_ic_airplane
+
     /** `CabinIcons.Apps` from the Compose kit. */
     @JvmField
     @DrawableRes
@@ -361,6 +366,11 @@ object CabinIcons {
     @JvmField
     @DrawableRes
     val Volume: Int = R.drawable.cabin_ic_volume
+
+    /** `CabinIcons.VolumeOff` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val VolumeOff: Int = R.drawable.cabin_ic_volume_off
 
     /** `CabinIcons.Warning` from the Compose kit. */
     @JvmField

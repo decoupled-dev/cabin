@@ -120,15 +120,25 @@ def scan_code() -> dict[str, set[str]]:
         spec.update(_FUN_RE.findall(path.read_text(encoding="utf-8")))
     views: set[str] = set()
     views_classes: set[str] = set()
+    views_objects: set[str] = set()
     for path in _sources(VIEWS_DIR):
-        found = _VIEW_RE.findall(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        found = _VIEW_RE.findall(text)
         views.update(found)
         views_classes.update(f"{name}View" for name in found)
+        views_objects.update(_OBJ_RE.findall(text))
     # The Views icon set is generated from the Compose icons, not a frozen scaffold.
     icons = VIEWS_DIR / "dev" / "decoupled" / "cabin" / "views" / "kit" / "CabinIcons.generated.kt"
     if icons.exists():
         views.update(_OBJ_RE.findall(icons.read_text(encoding="utf-8")))
-    return {"kit": kit, "spec": spec, "views": views, "views_classes": views_classes, "helpers": helpers}
+    return {
+        "kit": kit,
+        "spec": spec,
+        "views": views,
+        "views_classes": views_classes,
+        "views_objects": views_objects,
+        "helpers": helpers,
+    }
 
 
 def row_symbols(row: dict) -> list[str]:
@@ -156,7 +166,10 @@ def compute_status(row: dict, code: dict[str, set[str]], inventory: list[dict]) 
     views = None
     if "V" in stacks:
         # A Views twin under another name is listed in impl by its class name.
-        if any(n in code["views"] or n in code["views_classes"] for n in names):
+        # A Views factory object counts only when the row names it in impl.
+        if any(n in code["views"] or n in code["views_classes"] for n in names) or any(
+            n in code.get("views_objects", set()) for n in row["impl"]
+        ):
             views = "Spec" if compose == "Spec" else "Kit"
         elif row["scaffold"] or any(n in views_scaffolds for n in names):
             views = "Scaffold"

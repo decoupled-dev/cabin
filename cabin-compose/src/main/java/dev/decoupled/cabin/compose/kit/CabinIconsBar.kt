@@ -33,7 +33,17 @@ val CabinIcons.Split: ImageVector get() = BarIcons.split
 /** Sliders, for the control center. */
 val CabinIcons.ControlCenter: ImageVector get() = BarIcons.controlCenter
 
+/** Airplane, for airplane mode in the status bar. */
+val CabinIcons.Airplane: ImageVector get() = BarIcons.airplane
+
+/** Speaker with a cross, for muted media volume. */
+val CabinIcons.VolumeOff: ImageVector get() = BarIcons.volumeOff
+
 private object BarIcons {
+    val airplane: ImageVector by lazy {
+        line("Airplane", "M12 3v7l8 4v2l-8-2v4l2 2v1l-2-.5-2 .5v-1l2-2v-4l-8 2v-2l8-4")
+    }
+    val volumeOff: ImageVector by lazy { line("VolumeOff", "M4 9h4l5-4v14l-5-4H4zM16 9.5l5 5M21 9.5l-5 5") }
     val notifications: ImageVector by lazy { line("Notifications", "M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4") }
     val split: ImageVector by lazy { line("Split", "M4 5h16v14H4zM12 5v14") }
     val controlCenter: ImageVector by lazy {

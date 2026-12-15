@@ -964,6 +964,7 @@ public class dev/decoupled/cabin/views/kit/CabinIconButtonView : android/widget/
 
 public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field AirConditioning I
+	public static final field Airplane I
 	public static final field Apps I
 	public static final field Arrive I
 	public static final field ArrowBack I
@@ -1031,6 +1032,7 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field TurnLeft I
 	public static final field TurnRight I
 	public static final field Volume I
+	public static final field VolumeOff I
 	public static final field Warning I
 	public static final field Wifi I
 }
@@ -1737,6 +1739,17 @@ public final class dev/decoupled/cabin/views/kit/CabinStateMessageView : android
 	public final fun bind (Ldev/decoupled/cabin/foundation/kit/CabinStateKind;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ldev/decoupled/cabin/views/kit/CabinFeedbackAction;I)V
 	public static synthetic fun bind$default (Ldev/decoupled/cabin/views/kit/CabinStateMessageView;Ldev/decoupled/cabin/foundation/kit/CabinStateKind;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ldev/decoupled/cabin/views/kit/CabinFeedbackAction;IILjava/lang/Object;)V
 	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+}
+
+public final class dev/decoupled/cabin/views/kit/CabinStatusIcons {
+	public static final field INSTANCE Ldev/decoupled/cabin/views/kit/CabinStatusIcons;
+	public static final fun bluetooth (Landroid/content/Context;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/views/CabinStatusGlyph;
+	public static final fun connectivity (Landroid/content/Context;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/views/CabinStatusGlyph;
+	public static final fun location (Landroid/content/Context;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/views/CabinStatusGlyph;
+	public static final fun mediaMuted (Landroid/content/Context;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/views/CabinStatusGlyph;
+	public static final fun mobileSignal (Landroid/content/Context;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/views/CabinStatusGlyph;
+	public static final fun phoneCall (Landroid/content/Context;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/views/CabinStatusGlyph;
+	public static final fun wifi (Landroid/content/Context;Ldev/decoupled/cabin/compliance/Signal;)Ldev/decoupled/cabin/views/CabinStatusGlyph;
 }
 
 public final class dev/decoupled/cabin/views/kit/CabinStatusPillView : android/widget/LinearLayout {

@@ -617,9 +617,11 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinIconsBarKt {
+	public static final fun getAirplane (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
 	public static final fun getControlCenter (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
 	public static final fun getNotifications (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
 	public static final fun getSplit (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun getVolumeOff (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinIconsFeedbackKt {
@@ -1144,6 +1146,18 @@ public final class dev/decoupled/cabin/compose/kit/CabinStateAction {
 	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinStatusIcons {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/CabinStatusIcons;
+	public final fun bluetooth (Ldev/decoupled/cabin/compliance/Signal;Landroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compose/CabinStatusGlyph;
+	public final fun connectivity (Ldev/decoupled/cabin/compliance/Signal;Landroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compose/CabinStatusGlyph;
+	public final fun location (Ldev/decoupled/cabin/compliance/Signal;Landroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compose/CabinStatusGlyph;
+	public final fun mediaMuted (Ldev/decoupled/cabin/compliance/Signal;Landroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compose/CabinStatusGlyph;
+	public final fun mobileSignal (Ldev/decoupled/cabin/compliance/Signal;Landroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compose/CabinStatusGlyph;
+	public final fun phoneCall (Ldev/decoupled/cabin/compliance/Signal;Landroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compose/CabinStatusGlyph;
+	public final fun wifi (Ldev/decoupled/cabin/compliance/Signal;Landroidx/compose/runtime/Composer;I)Ldev/decoupled/cabin/compose/CabinStatusGlyph;
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinStatusIndicator {

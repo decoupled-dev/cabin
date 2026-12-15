@@ -2953,7 +2953,7 @@
       "label": "CabinStatusIcons",
       "symbols": [
         "CabinStatusIcons",
-        "CabinStatusBar"
+        "CabinStatusIcons"
       ],
       "parts": [],
       "section": "System chrome",
@@ -2963,8 +2963,8 @@
       ],
       "gate": "Glance",
       "phase": "2",
-      "compose": "Spec",
-      "views": "Spec",
+      "compose": "Kit",
+      "views": "Kit",
       "partial": null
     },
     {

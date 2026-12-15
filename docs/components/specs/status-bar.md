@@ -92,6 +92,37 @@ Experimental implementation: `dev.decoupled.cabin.compose.CabinStatusBar` in
 `cabin-compose` / `CabinCompose`. Same Signal / emphasis / deep-link gating as
 Views; wrap with `CabinTheme`. **Not** for SystemUI Soong adoption.
 
+## Status icons (Phase 2, Experimental)
+
+`CabinStatusIcons` (Compose `compose.kit`, Views `views.kit`, same names
+and rules) builds glyphs for the automotive status icon set: Bluetooth,
+connectivity, location, media volume (muted), mobile signal, phone call
+and Wi-Fi. The model lives in `cabin-foundation` (`foundation.status`):
+`CabinBluetoothStatus`, `CabinConnectivity`, `CabinSignalLevel`, and the
+stable ids in `CabinStatusIconIds` (with a reference order).
+
+| Rule | Behavior |
+| --- | --- |
+| Nothing to show | Radio off, no call, location idle, not muted, connected: returns null |
+| Unknown, stale or fault | Returns a glyph carrying the signal, so the bar shows it degraded |
+| Detail | Icon only; level and state are in the spoken description ("Wi-Fi, 3 of 4 bars") |
+| Connectivity | Offline and no-internet use the warning emphasis; airplane mode does not |
+
+```kotlin
+// Compose
+CabinStatusBar(listOfNotNull(
+    CabinStatusIcons.phoneCall(call),
+    CabinStatusIcons.wifi(wifiLevel),
+    CabinStatusIcons.bluetooth(bluetooth),
+))
+
+// Views
+bar.setItems(listOfNotNull(
+    CabinStatusIcons.phoneCall(context, call),
+    CabinStatusIcons.wifi(context, wifiLevel),
+))
+```
+
 ## Acceptance criteria (MVP)
 
 - [x] Exhaustive unavailable/stale/fault rendering for signal-backed items

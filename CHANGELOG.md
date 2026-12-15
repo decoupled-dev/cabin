@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- `CabinStatusIcons` on both stacks: glyphs for the automotive status icon
+  set (Bluetooth, connectivity, location, muted media, mobile signal,
+  phone call, Wi-Fi) for the status bar. Shared model in
+  `cabin-foundation` `foundation.status`. New icons: `Airplane`,
+  `VolumeOff`.
+
 - `cabin-compliance`: driver attention alert policy. `AttentionPolicy` and
   `CabinCompliance.attentionStage` map the drive state and how long the
   driver has been inattentive to a stage, using OEM `AttentionThresholds`.

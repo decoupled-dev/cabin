@@ -386,4 +386,18 @@
     <string name="cabin_kit_setup_skip">Skip</string>
     <string name="cabin_kit_setup_finish">Finish</string>
     <string name="cabin_kit_setup_parked">Finish setup when parked</string>
+    <!-- Status icons (CabinStatusIcons) -->
+    <string name="cabin_kit_status_bluetooth">Bluetooth</string>
+    <string name="cabin_kit_status_bluetooth_on">Bluetooth on</string>
+    <string name="cabin_kit_status_bluetooth_connected">Bluetooth connected</string>
+    <string name="cabin_kit_status_wifi">Wi-Fi</string>
+    <string name="cabin_kit_status_mobile">Mobile signal</string>
+    <string name="cabin_kit_status_bars">%1$s, %2$d of %3$d bars</string>
+    <string name="cabin_kit_status_no_internet">Connected, no internet</string>
+    <string name="cabin_kit_status_offline">No connection</string>
+    <string name="cabin_kit_status_airplane">Airplane mode</string>
+    <string name="cabin_kit_status_connectivity">Connection</string>
+    <string name="cabin_kit_status_location">Location in use</string>
+    <string name="cabin_kit_status_media_muted">Media muted</string>
+    <string name="cabin_kit_status_call">Call in progress</string>
 </resources>

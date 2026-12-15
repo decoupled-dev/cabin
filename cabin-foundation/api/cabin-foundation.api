@@ -12310,6 +12310,56 @@ public final class dev/decoupled/cabin/foundation/passenger/CabinZoneDisplay {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/status/CabinBluetoothStatus : java/lang/Enum {
+	public static final field Connected Ldev/decoupled/cabin/foundation/status/CabinBluetoothStatus;
+	public static final field Off Ldev/decoupled/cabin/foundation/status/CabinBluetoothStatus;
+	public static final field On Ldev/decoupled/cabin/foundation/status/CabinBluetoothStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/status/CabinBluetoothStatus;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/status/CabinBluetoothStatus;
+}
+
+public final class dev/decoupled/cabin/foundation/status/CabinConnectivity : java/lang/Enum {
+	public static final field Airplane Ldev/decoupled/cabin/foundation/status/CabinConnectivity;
+	public static final field Connected Ldev/decoupled/cabin/foundation/status/CabinConnectivity;
+	public static final field NoInternet Ldev/decoupled/cabin/foundation/status/CabinConnectivity;
+	public static final field Offline Ldev/decoupled/cabin/foundation/status/CabinConnectivity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/status/CabinConnectivity;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/status/CabinConnectivity;
+}
+
+public final class dev/decoupled/cabin/foundation/status/CabinSignalLevel {
+	public static final field Companion Ldev/decoupled/cabin/foundation/status/CabinSignalLevel$Companion;
+	public static final field DEFAULT_MAX I
+	public fun <init> (II)V
+	public synthetic fun <init> (IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Ldev/decoupled/cabin/foundation/status/CabinSignalLevel;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/status/CabinSignalLevel;IIILjava/lang/Object;)Ldev/decoupled/cabin/foundation/status/CabinSignalLevel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBars ()I
+	public final fun getMax ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/status/CabinSignalLevel$Companion {
+}
+
+public final class dev/decoupled/cabin/foundation/status/CabinStatusIconIds {
+	public static final field BLUETOOTH Ljava/lang/String;
+	public static final field CONNECTIVITY Ljava/lang/String;
+	public static final field Default Ljava/util/List;
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/status/CabinStatusIconIds;
+	public static final field LOCATION Ljava/lang/String;
+	public static final field MEDIA_VOLUME Ljava/lang/String;
+	public static final field MOBILE_SIGNAL Ljava/lang/String;
+	public static final field PHONE_CALL Ljava/lang/String;
+	public static final field WIFI Ljava/lang/String;
+}
+
 public abstract interface class dev/decoupled/cabin/foundation/user/CabinKeyguardAction {
 }
 
