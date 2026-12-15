@@ -33,4 +33,17 @@
     <!-- Preferences -->
     <string name="cabin_kit_preference_ok">OK</string>
     <string name="cabin_kit_preference_cancel">Cancel</string>
+    <string name="cabin_kit_bar_home">Home</string>
+    <string name="cabin_kit_bar_passenger_home">Passenger home</string>
+    <string name="cabin_kit_bar_app_grid">All apps</string>
+    <string name="cabin_kit_bar_assistant">Assistant</string>
+    <string name="cabin_kit_bar_control_center">Control center</string>
+    <string name="cabin_kit_bar_notifications">Notifications</string>
+    <plurals name="cabin_kit_bar_notifications_count">
+        <item quantity="one">Notifications, %1$d new</item>
+        <item quantity="other">Notifications, %1$d new</item>
+    </plurals>
+    <string name="cabin_kit_bar_split">Split screen</string>
+    <string name="cabin_kit_bar_volume">Volume</string>
+    <string name="cabin_kit_bar_user">Profile, %1$s</string>
 </resources>

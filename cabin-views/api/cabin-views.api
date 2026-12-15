@@ -187,6 +187,80 @@ public final class dev/decoupled/cabin/views/action/CabinPressHoldRepeaterView :
 	public final fun setOnAction (Lkotlin/jvm/functions/Function1;)V
 }
 
+public class dev/decoupled/cabin/views/bar/CabinBarButtonElement : dev/decoupled/cabin/views/bar/CabinBarElement {
+	public fun <init> (Ljava/lang/String;IILdev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Ljava/lang/String;IILdev/decoupled/cabin/compliance/CabinInteraction;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun createView (Landroid/content/Context;)Landroid/view/View;
+	public final fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun getKey ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/views/bar/CabinBarDockSlotElement : dev/decoupled/cabin/views/bar/CabinBarElement {
+	public fun <init> (Ljava/lang/String;Landroid/graphics/drawable/Drawable;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;)V
+	public fun createView (Landroid/content/Context;)Landroid/view/View;
+	public fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public fun getKey ()Ljava/lang/String;
+}
+
+public abstract interface class dev/decoupled/cabin/views/bar/CabinBarElement {
+	public abstract fun createView (Landroid/content/Context;)Landroid/view/View;
+	public abstract fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public abstract fun getKey ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/views/bar/CabinBarElements {
+	public static final field INSTANCE Ldev/decoupled/cabin/views/bar/CabinBarElements;
+	public static final fun appGrid (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarElement;
+	public static final fun assistant (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarElement;
+	public static final fun controlCenter (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarElement;
+	public static final fun dockSlot (Ljava/lang/String;Landroid/graphics/drawable/Drawable;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarElement;
+	public static final fun extension (Ljava/lang/String;Ldev/decoupled/cabin/compliance/CabinInteraction;Lkotlin/jvm/functions/Function1;)Ldev/decoupled/cabin/views/bar/CabinBarElement;
+	public static final fun home (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarElement;
+	public static final fun notifications (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarNotificationsElement;
+	public static final fun passengerHome (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarElement;
+	public static final fun split (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarElement;
+	public static final fun user (Ldev/decoupled/cabin/foundation/user/CabinProfile;Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarUserElement;
+	public static final fun volume (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/views/bar/CabinBarElement;
+}
+
+public final class dev/decoupled/cabin/views/bar/CabinBarExtensionElement : dev/decoupled/cabin/views/bar/CabinBarElement {
+	public fun <init> (Ljava/lang/String;Ldev/decoupled/cabin/compliance/CabinInteraction;Lkotlin/jvm/functions/Function1;)V
+	public fun createView (Landroid/content/Context;)Landroid/view/View;
+	public fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public fun getKey ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/views/bar/CabinBarNotificationsElement : dev/decoupled/cabin/views/bar/CabinBarElement {
+	public fun <init> (Lkotlin/jvm/functions/Function0;)V
+	public fun createView (Landroid/content/Context;)Landroid/view/View;
+	public final fun getCount ()I
+	public fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public fun getKey ()Ljava/lang/String;
+	public final fun setCount (I)V
+}
+
+public final class dev/decoupled/cabin/views/bar/CabinBarUserElement : dev/decoupled/cabin/views/bar/CabinBarElement {
+	public fun <init> (Ldev/decoupled/cabin/foundation/user/CabinProfile;Lkotlin/jvm/functions/Function0;)V
+	public fun createView (Landroid/content/Context;)Landroid/view/View;
+	public fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public fun getKey ()Ljava/lang/String;
+	public final fun getProfile ()Ldev/decoupled/cabin/foundation/user/CabinProfile;
+	public final fun setProfile (Ldev/decoupled/cabin/foundation/user/CabinProfile;)V
+}
+
+public final class dev/decoupled/cabin/views/bar/CabinSystemBarHostView : android/view/ViewGroup {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBarLayout ()Ldev/decoupled/cabin/foundation/bar/CabinBarLayout;
+	public fun onRtlPropertiesChanged (I)V
+	public final fun setCompliance (Ldev/decoupled/cabin/views/compliance/CabinComplianceHost;)V
+	public final fun setElements (Ljava/util/List;)V
+	public final fun setLayout (Ldev/decoupled/cabin/foundation/bar/CabinBarLayout;)V
+	public final fun setSelectedKey (Ljava/lang/String;)V
+}
+
 public final class dev/decoupled/cabin/views/compliance/CabinComplianceHost {
 	public static final field Companion Ldev/decoupled/cabin/views/compliance/CabinComplianceHost$Companion;
 	public fun <init> ()V
@@ -902,6 +976,7 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field ChevronRight I
 	public static final field ChevronUp I
 	public static final field Close I
+	public static final field ControlCenter I
 	public static final field Defrost I
 	public static final field DriveMode I
 	public static final field Edit I
@@ -923,6 +998,7 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field Navigation I
 	public static final field Next I
 	public static final field NoPermission I
+	public static final field Notifications I
 	public static final field Offline I
 	public static final field Pause I
 	public static final field Person I
@@ -942,6 +1018,7 @@ public final class dev/decoupled/cabin/views/kit/CabinIcons {
 	public static final field Signal I
 	public static final field SignedOut I
 	public static final field Source I
+	public static final field Split I
 	public static final field SteeringHeat I
 	public static final field Straight I
 	public static final field Success I

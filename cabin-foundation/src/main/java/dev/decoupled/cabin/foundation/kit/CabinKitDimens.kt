@@ -148,6 +148,9 @@ object CabinKitDimens {
     const val AVATAR: Float = 56f
     const val AVATAR_LARGE: Float = 96f
 
+    /** Avatar in the system and status bars; matches the Compose `CabinKitMetrics.avatar`. */
+    const val AVATAR_BAR: Float = 44f
+
     /** Speed-limit badge edge. */
     const val SPEED_LIMIT: Float = 64f
 

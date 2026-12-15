@@ -382,6 +382,30 @@ public final class dev/decoupled/cabin/compose/kit/CabinBannerAction {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/compose/kit/CabinBarItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ldev/decoupled/cabin/compliance/CabinInteraction;Lkotlin/jvm/functions/Function2;)V
+	public final fun getContent ()Lkotlin/jvm/functions/Function2;
+	public final fun getInteraction ()Ldev/decoupled/cabin/compliance/CabinInteraction;
+	public final fun getKey ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinBarItems {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/decoupled/cabin/compose/kit/CabinBarItems;
+	public final fun appGrid (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun assistant (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun controlCenter (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun dockSlot (Ljava/lang/String;Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun extension (Ljava/lang/String;Ldev/decoupled/cabin/compliance/CabinInteraction;Lkotlin/jvm/functions/Function2;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun home (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun notifications (ILkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun passengerHome (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun split (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun user (Ldev/decoupled/cabin/foundation/user/CabinProfile;Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+	public final fun volume (Lkotlin/jvm/functions/Function0;)Ldev/decoupled/cabin/compose/kit/CabinBarItem;
+}
+
 public final class dev/decoupled/cabin/compose/kit/CabinBlockingKitKt {
 	public static final fun CabinBlockingScreen (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
@@ -586,6 +610,12 @@ public final class dev/decoupled/cabin/compose/kit/CabinIcons {
 	public final fun getVolume ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getWarning ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getWifi ()Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinIconsBarKt {
+	public static final fun getControlCenter (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun getNotifications (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun getSplit (Ldev/decoupled/cabin/compose/kit/CabinIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinIconsFeedbackKt {
@@ -1124,6 +1154,10 @@ public final class dev/decoupled/cabin/compose/kit/CabinStatusIndicator {
 	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/compose/kit/CabinSystemBarHostKitKt {
+	public static final fun CabinSystemBarHost (Ljava/util/List;Landroidx/compose/ui/Modifier;Ldev/decoupled/cabin/foundation/bar/CabinBarLayout;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/decoupled/cabin/compose/kit/CabinSystemControlsKitKt {

@@ -95,6 +95,44 @@ Experimental implementation: `dev.decoupled.cabin.compose.CabinSystemBar` in
 `cabin-compose` / `CabinCompose`. Same Restriction Engine gates and token
 roles as Views; wrap with `CabinTheme`. **Not** for SystemUI Soong adoption.
 
+## Element host (Phase 2)
+
+Approved 2026-12-15 ([phase 2 plan](../../plan/phase-2-chrome.md), step 3).
+The bar is a host for keyed elements, so an OEM reorders, adds or drops
+pieces without forking. `CabinSystemBarView` and `CabinSystemBar` stay as
+the preassembled slot bar and will be deprecated, not removed
+([ADR 0009](../../adr/0009-scalable-ui-panel-hosting.md)).
+
+| Piece | Views (SystemUI) | Compose (apps) |
+| --- | --- | --- |
+| Element | `CabinBarElement` (`key`, `interaction`, `createView`) | `CabinBarItem` (`key`, `interaction`, `content`) |
+| Host | `CabinSystemBarHostView` | `CabinSystemBarHost` |
+| Standard elements | `CabinBarElements` | `CabinBarItems` |
+| Keys and order | `CabinBarKeys`, `CabinBarLayout` in cabin-foundation | same |
+
+Standard keys: `home`, `passenger_home`, `app_grid`, `assistant`,
+`control_center`, `notifications`, `split`, `user`, `volume`, and
+`dock_slot:<id>`. OEM elements use their own brand-prefixed key, such as
+`northwind:drive_modes`, through the extension element.
+
+Decisions on the review questions:
+
+- **Stacks.** Elements are Views for SystemUI. Compose gets the matching
+  item and host API with the same keys and layout, for apps and demos.
+- **Ordering.** On Views the order comes from three string arrays,
+  `cabin_system_bar_start`, `cabin_system_bar_center` and
+  `cabin_system_bar_end`, which an RRO replaces. A key with no element is
+  skipped, so one layout serves every trim; repeated or blank entries are
+  dropped. Code can pass a `CabinBarLayout` instead (`setLayout`).
+- **Gates.** An element declares its `interaction`. The host asks the
+  Restriction Engine and, while the answer is not Allow, keeps the element
+  in place, dims it, disables it and swallows its touches and activation
+  keys, so a custom OEM view cannot skip the gate. Standard elements also
+  check the gate on click (for clicks from code or accessibility). With
+  no compliance host every element is blocked.
+- **Windows.** The host is content only: it reads no insets and owns no
+  window. SystemUI places it.
+
 ## Acceptance criteria (MVP)
 
 - [x] Slot configuration without core fork

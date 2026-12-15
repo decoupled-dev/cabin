@@ -215,8 +215,8 @@ _RAW = """
 `CabinZoneMediaControl`|Passenger and rear displays|C|MediaTransport|5|||||Zone media and volume.
 `CabinDisplayLock`|Passenger and rear displays|C V|NavigateSimple|5|||||Driver locks a rear display. Views: `CabinDisplayLockView`.
 `CabinHandoffAction`|Passenger and rear displays|C|NavigateSimple|5|||||Send content to another display.
-`CabinSystemBar`|System chrome|V C|NavigateSimple|2|||||Refactor from one view into a host plus the elements below.
-System bar elements|System chrome|V C|NavigateSimple|2|||||Home, passenger home, app grid, assistant, control center, notification chip, dock slot, split control, user name panel, volume, OEM extension slot.
+`CabinSystemBar`|System chrome|V C|NavigateSimple|2|||||Stays as the preassembled slot bar; new chrome uses the element host below. Deprecation, not a break (ADR 0009).
+System bar elements|System chrome|V C|NavigateSimple|2|CabinSystemBarHost|CabinBarItems|||Home, passenger home, app grid, assistant, control center, notification chip, dock slot, split control, user name panel, volume, OEM extension slot. Views: `CabinBarElement` in `CabinSystemBarHostView`, ordered by RRO string arrays; Compose: `CabinBarItem` in `CabinSystemBarHost`. Same keys and `CabinBarLayout` (cabin-foundation); each element gated by its declared interaction.
 `CabinStatusBar`|System chrome|V C|StatusDeepLink|done||CabinStatusRow|||
 `CabinStatusIcons`|System chrome|V C|Glance|2|CabinStatusBar||||Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi: `CabinIcons` Bluetooth, Signal, Wifi, Location, Volume and Phone in `CabinStatusGlyph`.
 `CabinPrivacyChip`|System chrome|V C|StatusDeepLinkInformational|2|||||Microphone and camera; stays visible while moving, the panel opens when parked.

@@ -107,6 +107,11 @@ object CabinIcons {
     @DrawableRes
     val Close: Int = R.drawable.cabin_ic_close
 
+    /** `CabinIcons.ControlCenter` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val ControlCenter: Int = R.drawable.cabin_ic_control_center
+
     /** `CabinIcons.Defrost` from the Compose kit. */
     @JvmField
     @DrawableRes
@@ -207,6 +212,11 @@ object CabinIcons {
     @DrawableRes
     val NoPermission: Int = R.drawable.cabin_ic_no_permission
 
+    /** `CabinIcons.Notifications` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val Notifications: Int = R.drawable.cabin_ic_notifications
+
     /** `CabinIcons.Offline` from the Compose kit. */
     @JvmField
     @DrawableRes
@@ -301,6 +311,11 @@ object CabinIcons {
     @JvmField
     @DrawableRes
     val Source: Int = R.drawable.cabin_ic_source
+
+    /** `CabinIcons.Split` from the Compose kit. */
+    @JvmField
+    @DrawableRes
+    val Split: Int = R.drawable.cabin_ic_split
 
     /** `CabinIcons.SteeringHeat` from the Compose kit. */
     @JvmField

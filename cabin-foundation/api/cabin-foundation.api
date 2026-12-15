@@ -285,6 +285,54 @@ public final class dev/decoupled/cabin/foundation/adas/CabinParkingSensorState {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/foundation/bar/CabinBarKeys {
+	public static final field APP_GRID Ljava/lang/String;
+	public static final field ASSISTANT Ljava/lang/String;
+	public static final field CONTROL_CENTER Ljava/lang/String;
+	public static final field DOCK_SLOT_PREFIX Ljava/lang/String;
+	public static final field HOME Ljava/lang/String;
+	public static final field INSTANCE Ldev/decoupled/cabin/foundation/bar/CabinBarKeys;
+	public static final field NOTIFICATIONS Ljava/lang/String;
+	public static final field PASSENGER_HOME Ljava/lang/String;
+	public static final field SPLIT Ljava/lang/String;
+	public static final field USER Ljava/lang/String;
+	public static final field VOLUME Ljava/lang/String;
+	public static final fun dockSlot (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/bar/CabinBarLayout {
+	public static final field Companion Ldev/decoupled/cabin/foundation/bar/CabinBarLayout$Companion;
+	public static final field Default Ldev/decoupled/cabin/foundation/bar/CabinBarLayout;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Ldev/decoupled/cabin/foundation/bar/CabinBarLayout;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/foundation/bar/CabinBarLayout;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/decoupled/cabin/foundation/bar/CabinBarLayout;
+	public fun equals (Ljava/lang/Object;)Z
+	public static final fun fromArrays ([Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;)Ldev/decoupled/cabin/foundation/bar/CabinBarLayout;
+	public final fun getCenter ()Ljava/util/List;
+	public final fun getEnd ()Ljava/util/List;
+	public final fun getStart ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun keys (Ldev/decoupled/cabin/foundation/bar/CabinBarSlot;)Ljava/util/List;
+	public final fun slotOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/bar/CabinBarSlot;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/foundation/bar/CabinBarLayout$Companion {
+	public final fun fromArrays ([Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;)Ldev/decoupled/cabin/foundation/bar/CabinBarLayout;
+}
+
+public final class dev/decoupled/cabin/foundation/bar/CabinBarSlot : java/lang/Enum {
+	public static final field Center Ldev/decoupled/cabin/foundation/bar/CabinBarSlot;
+	public static final field End Ldev/decoupled/cabin/foundation/bar/CabinBarSlot;
+	public static final field Start Ldev/decoupled/cabin/foundation/bar/CabinBarSlot;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/foundation/bar/CabinBarSlot;
+	public static fun values ()[Ldev/decoupled/cabin/foundation/bar/CabinBarSlot;
+}
+
 public final class dev/decoupled/cabin/foundation/cluster/CabinClusterAssistState {
 	public fun <init> (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;ILdev/decoupled/cabin/foundation/cluster/CabinLaneSide;)V
 	public synthetic fun <init> (Ldev/decoupled/cabin/foundation/adas/CabinAdasState;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ldev/decoupled/cabin/compliance/Signal;Ljava/lang/Integer;ILdev/decoupled/cabin/foundation/cluster/CabinLaneSide;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -11186,6 +11234,7 @@ public final class dev/decoupled/cabin/foundation/kit/CabinKitDimens {
 	public static final field APP_BAR_MAX_ACTIONS I
 	public static final field APP_ICON F
 	public static final field AVATAR F
+	public static final field AVATAR_BAR F
 	public static final field AVATAR_LARGE F
 	public static final field BADGE F
 	public static final field BADGE_DOT F

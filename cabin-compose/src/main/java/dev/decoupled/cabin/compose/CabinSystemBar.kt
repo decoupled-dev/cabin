@@ -60,6 +60,9 @@ import dev.decoupled.cabin.tokens.CabinTokens
  *
  * Spec: docs/components/specs/system-bar.md
  *
+ * New chrome should use [dev.decoupled.cabin.compose.kit.CabinSystemBarHost]
+ * with keyed items; this slot bar stays and will be deprecated, not removed.
+ *
  * **Experimental** Compose parity with Views `CabinSystemBarView` (Alpha).
  * Does not replace Views for SystemUI Soong adoption.
  */

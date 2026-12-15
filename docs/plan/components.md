@@ -373,8 +373,8 @@ disabled).
 
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CabinSystemBar` | V C | NavigateSimple | Spec | 2 | Refactor from one view into a host plus the elements below. |
-| System bar elements | V C | NavigateSimple | New | 2 | Home, passenger home, app grid, assistant, control center, notification chip, dock slot, split control, user name panel, volume, OEM extension slot. |
+| `CabinSystemBar` | V C | NavigateSimple | Spec | 2 | Stays as the preassembled slot bar; new chrome uses the element host below. Deprecation, not a break (ADR 0009). |
+| System bar elements | V C | NavigateSimple | Kit | 2 | Home, passenger home, app grid, assistant, control center, notification chip, dock slot, split control, user name panel, volume, OEM extension slot. Views: `CabinBarElement` in `CabinSystemBarHostView`, ordered by RRO string arrays; Compose: `CabinBarItem` in `CabinSystemBarHost`. Same keys and `CabinBarLayout` (cabin-foundation); each element gated by its declared interaction. |
 | `CabinStatusBar` | V C | StatusDeepLink | Spec | done | |
 | `CabinStatusIcons` | V C | Glance | Spec | 2 | Bluetooth, connectivity, location, media volume, mobile signal, phone call, Wi-Fi: `CabinIcons` Bluetooth, Signal, Wifi, Location, Volume and Phone in `CabinStatusGlyph`. |
 | `CabinPrivacyChip` | V C | StatusDeepLinkInformational | Kit | 2 | Microphone and camera; stays visible while moving, the panel opens when parked. |

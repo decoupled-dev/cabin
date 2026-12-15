@@ -1,7 +1,7 @@
 # Phase 2 plan: system chrome
 
-**Status:** Proposed 2026-12-10; the element contract in step 3 needs the
-maintainer's review before it is built. Part of the
+**Status:** Proposed 2026-12-10. The step 3 element contract was approved
+on 2026-12-15 and is built; step 4 still waits on an AAOS tree. Part of the
 [implementation plan](README.md); follows
 [ADR 0009](../adr/0009-scalable-ui-panel-hosting.md).
 
@@ -25,8 +25,16 @@ is built in the order below.
   on Precision, next to Northwind Motors on Warm; the generator builds one
   pair per brand file. The reference image is still open.
 
-Open: steps 3 and 4 (both wait for review) and the reference image, which
-needs an AAOS tree that builds an emulator image.
+- Step 3, system bar elements (2026-12-15): `CabinSystemBarHostView` with
+  `CabinBarElement` on Views, `CabinSystemBarHost` with `CabinBarItem` on
+  Compose, shared `CabinBarKeys` and `CabinBarLayout`. Order comes from RRO
+  string arrays; the host gates every element by its interaction. Details
+  and the review decisions are in the
+  [system bar spec](../components/specs/system-bar.md#element-host-phase-2).
+
+Open: step 4 (`CabinPanelHost`, needs an AAOS 16 tree with built car
+stubs) and the reference image, which needs an AAOS tree that builds an
+emulator image.
 
 ## Order of work
 
@@ -50,25 +58,24 @@ needs an AAOS tree that builds an emulator image.
 2. **Views-only platform surfaces:** `CabinBlockingScreen` (both stacks),
    `CabinSystemDialog`, `CabinSystemToast`, `CabinUserSwitcher`,
    `CabinKeyguard` (PIN first, then pattern).
-3. **System bar elements** (needs review). Planned sketch, not shipped:
+3. **System bar elements** (approved 2026-12-15, built). The sketch as reviewed:
 
    ```kotlin
-   // planned
+   // shipped in cabin-views (dev.decoupled.cabin.views.bar), Experimental
    interface CabinBarElement {
        val key: String                 // stable id for OEM ordering and overlays
-       fun createView(context: Context): View
        val interaction: CabinInteraction
+       fun createView(context: Context): View
    }
    class CabinSystemBarHostView : ViewGroup // lays out elements in start, center and end slots
    ```
 
-   `CabinSystemBarView` stays as a preassembled default on top of the host,
-   with a deprecation path rather than a break (ADR 0009). Elements: home,
-   passenger home, app grid, assistant, control center, notification chip,
-   dock slot, split control, user name panel, volume, OEM extension slot.
-   Open questions for review: whether elements are Views-only (SystemUI) with
-   Compose getting a matching slot API, how OEMs reorder elements (resource
-   arrays versus code), and how an element reports its own gate.
+   `CabinSystemBarView` stays as the preassembled slot bar beside the
+   host, with a deprecation path rather than a break (ADR 0009). Elements:
+   home, passenger home, app grid, assistant, control center, notification
+   chip, dock slot, split control, user name panel, volume, OEM extension
+   slot. The review questions (stacks, ordering, gates) are answered in the
+   [system bar spec](../components/specs/system-bar.md#element-host-phase-2).
 4. **`CabinPanelHost` and the reference `window_states`** (needs review and
    an AAOS 16 tree with built car stubs to verify; see
    `tools/aosp_compile_check.py`).

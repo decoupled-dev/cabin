@@ -51,6 +51,7 @@ class CabinKitDimensParityTest {
         same(CabinKitDimens.PROGRESS_THIN, CabinKitMetrics.progressThin, "progressThin")
         same(CabinKitDimens.listItemMin, CabinKitMetrics.listItemMin, "listItemMin")
         same(CabinKitDimens.iconWell, CabinKitMetrics.iconWell, "iconWell")
+        same(CabinKitDimens.AVATAR_BAR, CabinKitMetrics.avatar, "avatarBar")
         same(CabinKitDimens.appBar, CabinLayoutMetrics.appBar, "appBar")
         same(CabinKitDimens.appBarProgress, CabinLayoutMetrics.appBarProgress, "appBarProgress")
         same(CabinKitDimens.selectionMark, CabinLayoutMetrics.selectionMark, "selectionMark")

@@ -40,6 +40,10 @@ import dev.decoupled.cabin.tokens.R as TokensR
  * Slot configuration is data-driven ([setSlots]) — OEMs configure without
  * forking this widget. Activation is gated via [CabinComplianceHost].
  *
+ * New chrome should use [dev.decoupled.cabin.views.bar.CabinSystemBarHostView],
+ * which hosts keyed elements an OEM can reorder through an RRO. This view
+ * stays supported and will be deprecated, not removed (ADR 0009).
+ *
  * Spec: docs/components/specs/system-bar.md
  */
 class CabinSystemBarView @JvmOverloads constructor(

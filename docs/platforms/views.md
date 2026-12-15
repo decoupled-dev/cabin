@@ -46,6 +46,8 @@ Theme Kit (Alpha) lives in `cabin-views` — see
 ```
 
 System/Status bar widgets: `CabinSystemBarView`, `CabinStatusBarView` (Alpha).
+System bar element host: `CabinSystemBarHostView` with `CabinBarElement`s
+(Experimental; see the [system bar spec](../components/specs/system-bar.md#element-host-phase-2)).
 Domain: `CabinClimateTileView`, `CabinMediaNowPlayingView` (Alpha).
 
 ## Views kit (Experimental)
