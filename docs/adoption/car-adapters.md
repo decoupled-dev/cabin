@@ -15,8 +15,16 @@ kits take, so an app does not rewrite the same glue. Design:
 `android.car` is compile-only and never packaged. Construct the sources
 only where `PackageManager.FEATURE_AUTOMOTIVE` is present; without a car
 service every value reads as `Signal.Unavailable`. The property
-permissions (for example `android.car.permission.CONTROL_CAR_CLIMATE`)
-are the app's to declare and hold.
+permissions are the app's to declare and hold. A property the app may not
+read is hidden by the car service, so it reads as `Signal.Unavailable`,
+never as a value:
+
+| Adapter | Permissions (`android.car.permission.*`) |
+| --- | --- |
+| `CabinCarClimate` | `CONTROL_CAR_CLIMATE` (signature or privileged: platform apps only) |
+| `CabinCarEnergy.batteryPercent`, `fuelPercent` | `CAR_ENERGY` (runtime) and `CAR_INFO` (the capacity) |
+| `CabinCarEnergy.rangeMeters`, `charging` | `CAR_ENERGY` |
+| `CabinCarUnits` | `READ_CAR_DISPLAY_UNITS`; selecting also needs `CONTROL_CAR_DISPLAY_UNITS` |
 
 ## Climate bar
 
@@ -61,6 +69,9 @@ val zones = CarOccupantZoneSource(connection) { occupants -> showZones(occupants
 
 ## Known gaps
 
-Nothing has been tried on a car or emulator yet. Climate switches are
+`connectedDebugAndroidTest` runs units, energy and the denied-climate
+path against a real car service (verified on an AAOS 17 Pixel Tablet,
+2026-12-15). Climate with the permission needs a privileged app and has
+not been run on a device. Climate switches are
 `Signal<Boolean>`: one the vehicle cannot read shows as unavailable and
 cannot be toggled, never as off.

@@ -42,5 +42,9 @@ Two layers, so the logic is testable on the JVM:
   `Signal<Boolean>`, so an unknown switch shows as unavailable, not off.
 - Volume groups need `CAR_CONTROL_AUDIO_VOLUME` and system API; apps get
   only the change callback.
-- Nothing is verified on a car or emulator yet; the AOSP compile check
-  needs built `android.car` stubs in the tree.
+- Verified on an AAOS 17 Pixel Tablet (2026-12-15) with
+  `./gradlew :cabin-car:connectedDebugAndroidTest`: display units, battery
+  and range read live; climate without its permission reads unknown and
+  writes nothing. Climate with `CONTROL_CAR_CLIMATE` (privileged only) is
+  not yet run on a device. The AOSP compile check still needs built
+  `android.car` stubs in the tree.

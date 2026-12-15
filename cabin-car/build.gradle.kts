@@ -26,6 +26,7 @@ android {
     defaultConfig {
         minSdk = libs.versions.androidMinSdk.get().toInt()
         consumerProguardFiles("consumer-rules.pro")
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
@@ -46,4 +47,7 @@ dependencies {
     api(project(":cabin-foundation"))
     api(project(":cabin-compliance"))
     testImplementation(libs.junit)
+    // On-device check against a real car service: ./gradlew :cabin-car:connectedDebugAndroidTest
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
 }
