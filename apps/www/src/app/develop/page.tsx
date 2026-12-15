@@ -18,6 +18,7 @@ const MODULES = [
   { gradle: "cabin-compose", soong: "CabinCompose", status: "Experimental", deps: "tokens, compliance, foundation, Material 3", use: "Apps" },
   { gradle: "cabin-screens", soong: "CabinScreens", status: "Experimental", deps: "compose", use: "Apps only" },
   { gradle: "cabin-gauges", soong: "CabinGauges", status: "Experimental", deps: "tokens, compliance, foundation, compose", use: "Cluster apps only" },
+  { gradle: "cabin-car", soong: "CabinCar", status: "Experimental", deps: "compliance, foundation; android.car at compile time", use: "Apps that read vehicle properties" },
 ] as const;
 
 export default function DevelopPage() {
@@ -36,7 +37,7 @@ export default function DevelopPage() {
           </span>
           <p className="text-small text-ink-2">
             Tokens, compliance and Views are <strong className="font-semibold text-ink">Alpha</strong>. Foundation,
-            Compose, screens and gauges are <strong className="font-semibold text-ink">Experimental</strong>. Nothing
+            Compose, screens, gauges and the car adapters are <strong className="font-semibold text-ink">Experimental</strong>. Nothing
             is on Maven Central yet: build from source, or sync the repo into your tree.
           </p>
         </div>
@@ -74,8 +75,8 @@ python3 tools/aosp_compile_check.py --aosp <tree>`}
       <Section>
         <SectionHead
           eyebrow="Modules"
-          title="Seven modules, no umbrella."
-          body="Tokens, compliance and foundation carry no UI framework. Compose and Views never depend on each other. Screens and gauges are opt-in and never ship into SystemUI."
+          title="Eight modules, no umbrella."
+          body="Tokens, compliance, foundation and the car adapters carry no UI framework. Compose and Views never depend on each other. Screens, gauges and car adapters are opt-in; screens and gauges never ship into SystemUI."
         />
         <div className="mt-14 overflow-x-auto rounded-3xl ring-1 ring-inset ring-line">
           <table className="w-full min-w-[760px] text-left text-small">

@@ -32,7 +32,8 @@ npm run build   # must pass before finishing
 | `src/styles/cabin.tokens.css` | **Generated**, kept for the `--check` gate; not imported by the site |
 | `src/components/hmi/` | HMI renderer: `hmi.tsx` (frame, Home / Media / Climate, kit parts), `map-art.tsx`, `artwork.tsx` |
 | `src/components/` | Site chrome (`site-header`, `site-footer`, `scheme-provider`, `controls`, `section`), page sections (`home-sections`, `looks-explorer`, `kit-gallery`), `glyphs` |
-| `src/lib/` | `site.ts` (nav, links), `looks.ts` (look copy + style switches mirrored from the token file) |
+| `src/lib/` | `site.ts` (nav, links), `looks.ts` (look copy + style switches mirrored from the token file), `catalog.ts` (component status and counts, server-side) |
+| `src/lib/cabin.catalog.json` | **Generated** by `python3 tools/generate_cabin_catalog.py` (repo root) from the Kotlin code; the catalog drift gate keeps it current. Never hand-edit; never import it into a client component |
 
 ## Rules for edits here
 

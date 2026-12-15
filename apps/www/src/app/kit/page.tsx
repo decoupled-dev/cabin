@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KitGallery } from "@/components/kit-gallery";
 import { PageHead } from "@/components/section";
+import { CATALOG } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "UI kit: primitives, cards and screens",
@@ -15,7 +16,7 @@ export default function KitPage() {
       <PageHead
         eyebrow="Kit · Experimental"
         title="Primitives, cards, screens."
-        body="A Material 3 Compose kit built for the car: bigger targets, fewer states, honest data. Every specimen here is live. Switch the look and watch it follow."
+        body={`A Material 3 Compose kit built for the car: bigger targets, fewer states, honest data. ${CATALOG.built} of ${CATALOG.total} catalog components are built, ${CATALOG.bothStacks} with a Views twin. Every specimen here is live.`}
       />
       <KitGallery />
     </>

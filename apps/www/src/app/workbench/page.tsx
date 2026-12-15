@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Workbench } from "@/components/workbench/workbench";
+import { catalogStatuses } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Components, live",
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function WorkbenchPage() {
-  return <Workbench />;
+  return <Workbench statuses={catalogStatuses()} />;
 }

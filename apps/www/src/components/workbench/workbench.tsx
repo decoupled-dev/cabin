@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { LookPicker, Segmented } from "@/components/controls";
 import { HmiSurface } from "@/components/hmi/hmi";
 import { DRIVE_STATES, gate, type DriveState } from "@/lib/gate";
+import type { Built, Stage } from "@/lib/catalog";
 import { DEFAULT_LOOK, type LookId } from "@/lib/looks";
 import { BenchContext } from "./kit";
 import { ENTRIES, GROUPS, type Entry } from "./registry";
@@ -20,7 +21,7 @@ const DISPOSITION_COPY = { allow: "Allowed", substitute: "Substituted", block: "
  * Component workbench: pick a component, a look and a drive state, then use
  * it. A plain review tool, not a marketing page.
  */
-export function Workbench() {
+export function Workbench({ statuses }: { statuses: Record<string, Built> }) {
   const [id, setId] = useState(ENTRIES[0].id);
   const [look, setLook] = useState<LookId>(DEFAULT_LOOK);
   const [drive, setDrive] = useState<DriveState>("parked");
@@ -72,7 +73,8 @@ export function Workbench() {
 
   const q = query.trim().toLowerCase();
   const visible = q ? ENTRIES.filter((e) => e.name.toLowerCase().includes(q)) : ENTRIES;
-  const built = ENTRIES.filter((e) => e.compose === "kit").length;
+  const statusOf = (e: Entry): Built => statuses[e.name.split(" · ")[0]] ?? { compose: null, views: null };
+  const twins = ENTRIES.filter((e) => isBuilt(statusOf(e).views)).length;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -112,14 +114,14 @@ export function Workbench() {
                       }`}
                     >
                       <span className="truncate">{e.name.split(" · ")[0].replace(/^Cabin/, "")}</span>
-                      {e.compose === "new" ? <span className="text-caption text-ink-3">new</span> : null}
+                      {isBuilt(statusOf(e).views) ? <span className="text-caption text-ink-3">Views</span> : null}
                     </button>
                   ))}
                 </div>
               );
             })}
             <p className="px-3 pt-2 text-caption text-ink-3">
-              {ENTRIES.length} entries. {built} already in the Compose kit, {ENTRIES.length - built} new in this batch.
+              {ENTRIES.length} entries, all in the Compose kit. {twins} also have a Views twin, marked Views.
             </p>
           </div>
         </nav>
@@ -141,7 +143,7 @@ export function Workbench() {
             </div>
           </div>
 
-          <Facts entry={entry} drive={drive} />
+          <Facts entry={entry} drive={drive} built={statusOf(entry)} />
 
           <div className="mt-5 overflow-x-auto rounded-2xl ring-1 ring-inset ring-line">
             <BenchContext.Provider value={bench}>
@@ -181,13 +183,22 @@ export function Workbench() {
   );
 }
 
-function Facts({ entry, drive }: { entry: Entry; drive: DriveState }) {
+const isBuilt = (s: Stage | null) => s === "Kit" || s === "Spec";
+
+const STAGE_COPY: Record<Stage, string> = {
+  Kit: "In the kit",
+  Spec: "In the kit",
+  Scaffold: "Scaffold only",
+  New: "Not built yet",
+};
+
+function Facts({ entry, drive, built }: { entry: Entry; drive: DriveState; built: Built }) {
   const now = entry.gate === "per use" ? null : gate(entry.gate, drive);
   const facts: [string, string][] = [
     ["Gate", entry.gate === "per use" ? "Set by the caller" : entry.gate],
     ["Right now", now ? DISPOSITION_COPY[now] : "Depends on each control"],
-    ["Compose", entry.compose === "kit" ? "In the kit" : "New in this batch"],
-    ["Views", "Planned"],
+    ["Compose", built.compose ? STAGE_COPY[built.compose] : "Views only"],
+    ["Views", built.views ? STAGE_COPY[built.views] : "Compose only"],
   ];
   return (
     <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-2">

@@ -5,14 +5,14 @@ import { DOCS_URL, GITHUB_URL, SITE_URL } from "@/lib/site";
 const SPECS: [string, string][] = [
   ["Toolkits", "Jetpack Compose on Material 3 · Android Views"],
   ["Build", "Soong against AOSP prebuilts · Gradle"],
-  ["Modules", "Seven, no umbrella. Adopt one at a time"],
+  ["Modules", "Eight, no umbrella. Adopt one at a time"],
   ["Looks", "Quiet (default), Precision, Warm, Glass, Graphic, Mono"],
   ["Touch target", "76 dp minimum, every look"],
   ["Safety tier", "Warning, error, charging. Locked across looks"],
   ["Driving rules", "Restriction Engine over CarUxRestrictions, fails closed"],
   ["Dependencies", "No Google Mobile Services, no network, no bundled fonts"],
   ["License", "Apache-2.0"],
-  ["Status", "Tokens, compliance, Views: Alpha. Compose, screens: Experimental"],
+  ["Status", "Tokens, compliance, Views: Alpha. Compose, screens, gauges, car adapters: Experimental"],
 ];
 
 /* Structured data so search engines read "Cabin" as software for Android Automotive, not a building. */

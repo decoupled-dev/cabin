@@ -19,6 +19,8 @@ Outputs:
     Today | Phase | Notes" table (prose stays hand-written)
   - components/cabin.catalog.json: machine-readable catalog for sites and
     agents
+  - apps/www/src/lib/cabin.catalog.json: the same manifest, inside the
+    marketing site's Vercel root so its status labels come from the code
 
 "Today" is computed from the code, so it cannot go stale:
   Kit       a hand-written public symbol exists in compose.kit, cabin-screens
@@ -51,6 +53,7 @@ from cabin_components_inventory import load_inventory  # noqa: E402
 
 DOC = ROOT / "docs" / "plan" / "components.md"
 MANIFEST = ROOT / "components" / "cabin.catalog.json"
+WWW_MANIFEST = ROOT / "apps" / "www" / "src" / "lib" / "cabin.catalog.json"
 
 COMPOSE_SPEC_DIR = ROOT / "cabin-compose" / "src" / "main" / "java" / "dev" / "decoupled" / "cabin" / "compose"
 # Hand-written Compose: every non-generated file under compose/ except the
@@ -276,9 +279,11 @@ def collect_outputs() -> dict[Path, str]:
         raise SystemExit("error: catalog gate failed:\n  - " + "\n  - ".join(errors))
     inventory = load_inventory()
     statuses = [compute_status(r, code, inventory) for r in rows]
+    manifest = render_manifest(rows, statuses)
     return {
         DOC: render_doc(rows, statuses, DOC.read_text(encoding="utf-8")),
-        MANIFEST: render_manifest(rows, statuses),
+        MANIFEST: manifest,
+        WWW_MANIFEST: manifest,
     }
 
 
