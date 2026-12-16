@@ -32,3 +32,24 @@ export const CATALOG = {
   bothStacks: ROWS.filter((r) => done(r.compose) && done(r.views)).length,
   open: ROWS.filter((r) => !(done(r.compose) || (r.compose === null && done(r.views)))).map((r) => r.symbols[0] ?? r.label),
 };
+
+export type IndexRow = { name: string; parts: string[]; compose: Stage | null; views: Stage | null; gate: string };
+export type IndexSection = { title: string; rows: IndexRow[]; built: number };
+
+/** Every catalog row, grouped by section in catalog order, for the /kit index. */
+export function catalogIndex(): IndexSection[] {
+  const sections = new Map<string, IndexSection>();
+  for (const row of ROWS as (Row & { section: string; gate: string })[]) {
+    const section = sections.get(row.section) ?? { title: row.section, rows: [], built: 0 };
+    sections.set(row.section, section);
+    section.rows.push({
+      name: row.symbols[0] ?? row.label,
+      parts: [...row.symbols.slice(1), ...row.parts],
+      compose: row.compose,
+      views: row.views,
+      gate: row.gate,
+    });
+    if (done(row.compose) || (row.compose === null && done(row.views))) section.built += 1;
+  }
+  return [...sections.values()];
+}

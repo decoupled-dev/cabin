@@ -58,7 +58,7 @@ Four routes. The v1 routes redirect (`next.config.ts`).
 | --- | --- |
 | `/` | Hero (live Home screen + look switcher) → six looks → safe by default (Media, Parked/Driving) → locked safety tier → two toolkits → AOSP bar → start |
 | `/looks` | One look at a time on Home / Media / Climate, its spec and its real token values; three steps from preset to brand. `?look=<id>` deep-links |
-| `/kit` | Tier 1 primitives, tier 2 cards (including honest signal states), tier 3 screens; one sticky look picker |
+| `/kit` | Tier 1 primitives, tier 2 cards (including honest signal states), tier 3 screens; one sticky look picker; then the index of every catalog component by domain, rendered from `src/lib/cabin.catalog.json` (never typed by hand) |
 | `/develop` | Status, Gradle and Soong paths, module table, quality gates, agent skills, links |
 
 ---
