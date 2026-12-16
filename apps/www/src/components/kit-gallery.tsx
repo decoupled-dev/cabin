@@ -20,6 +20,17 @@ import {
   type EnergySignal,
   type HmiScreen,
 } from "@/components/hmi/hmi";
+import {
+  AdasSpecimen,
+  CallSpecimen,
+  ClusterSpecimen,
+  EnergySpecimen,
+  HeadsUpSpecimen,
+  NavChromeSpecimen,
+  TireSpecimen,
+  VehicleSpecimen,
+  VoiceSpecimen,
+} from "@/components/domain-specimens";
 import { DEFAULT_LOOK, lookById, type LookId } from "@/lib/looks";
 
 export function KitGallery() {
@@ -126,6 +137,43 @@ export function KitGallery() {
       </Tier>
 
       <Tier
+        id="domains"
+        n="By domain"
+        title="Beyond the home screen."
+        body="Cluster, navigation, calls, voice, vehicle, energy, driver assistance and system chrome. Each is drawn from its Compose source with the same sample states; the index below lists the rest."
+      >
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Specimen look={look} name="CabinArcGauge · CabinPowerMeter · CabinGearIndicator" note="cabin-gauges. Warning band past 160; regen draws in the charging role." tall>
+            <ClusterSpecimen />
+          </Specimen>
+          <Specimen look={look} name="CabinHeadsUpNotification" note="System chrome. Two buttons at most; message text hides while driving.">
+            <HeadsUpSpecimen />
+          </Specimen>
+          <Specimen look={look} name="CabinIncomingCallAlert" note="Decline in the error role, answer in primary. NavigateSimple.">
+            <CallSpecimen />
+          </Specimen>
+          <Specimen look={look} name="CabinAssistantSurface · CabinSuggestionChips" note="Transcript, then the answer. Chip count follows the Restriction Engine's item limit.">
+            <VoiceSpecimen />
+          </Specimen>
+          <Specimen look={look} name="CabinLaneGuidance · CabinSpeedLimitBadge" note="Recommended lanes in primary. The ring doubles when the limit is exceeded.">
+            <NavChromeSpecimen />
+          </Specimen>
+          <Specimen look={look} name="CabinAdasStatusChip" note="Active, ready, off and driver override. Glance only.">
+            <AdasSpecimen />
+          </Specimen>
+          <Specimen look={look} name="CabinDoorLockControl · CabinDriveModeSelector" note="VehicleQuick: one tap, allowed while driving.">
+            <VehicleSpecimen />
+          </Specimen>
+          <Specimen look={look} name="CabinRangeDisplay · CabinChargeLimitControl" note="Range turns to the warning role at the low threshold. Charge limit is VehicleAdjust.">
+            <EnergySpecimen />
+          </Specimen>
+          <Specimen look={look} name="CabinTirePressureCard" note="A low tire uses the warning role and says Low; color is never the only cue.">
+            <TireSpecimen />
+          </Specimen>
+        </div>
+      </Tier>
+
+      <Tier
         id="screens"
         n="Tier 3"
         title="Reference screens"
@@ -194,7 +242,7 @@ function Specimen({
     <figure className="flex flex-col overflow-hidden rounded-3xl border border-line-strong">
       <HmiSurface
         look={look}
-        className={`flex items-center justify-center p-8 ${tall ? "min-h-[460px]" : "min-h-[240px]"}`}
+        className={`flex flex-1 items-center justify-center p-8 ${tall ? "min-h-[460px]" : "min-h-[240px]"}`}
         style={{ borderRadius: 0 }}
       >
         <div style={{ zoom: 0.72 }} className="flex w-full items-center justify-center">

@@ -200,6 +200,14 @@ export const GlyphSun = g(
 
 export const GlyphMoon = g(<path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" />);
 
+export const GlyphClose = g(<path d="m6 6 12 12M18 6 6 18" />);
+
+export const GlyphArrowUp = g(<path d="M12 20V5m-6 6 6-6 6 6" />);
+
+export const GlyphCallEnd = g(
+  <path d="M3.2 14.6c-.6-.6-.6-1.6.1-2.2C5.8 10.2 8.8 9 12 9s6.2 1.2 8.7 3.4c.7.6.7 1.6.1 2.2l-1.3 1.3c-.5.5-1.4.6-2 .1l-1.6-1.2a1.5 1.5 0 0 1-.6-1.3v-1.3a12 12 0 0 0-6.6 0v1.3c0 .5-.2 1-.6 1.3l-1.6 1.2c-.6.5-1.5.4-2-.1Z" />,
+);
+
 export const GlyphArrowRight = g(<path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" />);
 
 export function GlyphPlay({ className }: GlyphProps) {

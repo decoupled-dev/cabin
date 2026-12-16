@@ -183,3 +183,32 @@
 .k-step-current { background: transparent; box-shadow: inset 0 0 0 3px var(--primary); color: var(--on); }
 .k-step-line { width: 72px; height: 3px; background: var(--surface-high); }
 .k-step-line-done { background: var(--primary); }
+
+/* Domain specimens (components/domain-specimens.tsx). Same rules: look and safety vars only. */
+.d-card { padding: 24px; }
+.d-gauge { position: relative; display: grid; place-items: center; }
+.d-gauge svg { position: absolute; inset: 0; }
+.d-gauge-track { stroke: var(--surface-high); }
+.d-gauge-band { stroke: color-mix(in oklab, var(--cabin-safety-warning) 40%, transparent); }
+.d-gauge-value { stroke: var(--primary); }
+.d-gauge-regen { stroke: var(--cabin-safety-charging); }
+.d-gauge-center { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.d-lanes { display: inline-flex; gap: 8px; padding: 12px; border-radius: var(--r-md); background: var(--surface); }
+.hmi[data-edge="line"] .d-lanes, .hmi[data-edge="glass"] .d-lanes { border: 1px solid var(--outline); }
+.d-lane { position: relative; width: 44px; height: 44px; color: color-mix(in oklab, var(--on-variant) 38%, transparent); }
+.d-lane-on { color: var(--primary); }
+.d-lane-ico { position: absolute; inset: 0; width: 100%; height: 100%; }
+.d-limit { width: 76px; height: 76px; border-radius: 999px; display: grid; place-items: center; background: var(--surface); box-shadow: inset 0 0 0 6px var(--cabin-safety-error); color: var(--on); }
+.d-limit-over { box-shadow: inset 0 0 0 12px var(--cabin-safety-error); color: var(--cabin-safety-error); }
+.d-badge { width: 76px; height: 76px; flex: none; border-radius: 999px; display: grid; place-items: center; background: var(--pc); color: var(--on-pc); }
+.d-decline { background: var(--cabin-safety-error-container); color: var(--cabin-safety-error); }
+.d-listen { display: inline-flex; align-items: center; gap: 8px; height: 48px; color: var(--primary); }
+.d-listen > span { width: 8px; border-radius: 999px; background: currentColor; }
+.d-adas { min-height: var(--touch); display: inline-flex; align-items: center; gap: 12px; padding: 0 22px; border-radius: var(--r-ctl); }
+.hmi[data-edge="line"] .d-adas { border: 1px solid var(--outline); }
+.d-adas-off { background: var(--surface-high); color: var(--on-muted); }
+.d-adas-enabled { background: var(--surface-high); color: var(--on); }
+.d-adas-active { background: var(--pc); color: var(--on-pc); }
+.d-adas-override { background: var(--cabin-safety-warning-container); color: var(--cabin-safety-warning); }
+/* Phones: draw the wide cards smaller (as a scaled screen would) instead of crushing their text. */
+@media (max-width: 640px) { .d-fit { zoom: 0.7; } }
