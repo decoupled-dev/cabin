@@ -80,7 +80,8 @@ shared sizes (e.g. touch minimum).
 | Token role | Typical Android target |
 | --- | --- |
 | `color.semantic.*` / `color.scheme.*` | Theme attrs / color resources |
-| `type.role.*` | `TextAppearance` / dimen + font |
+| `type.role.*` | Chrome roles (bars, chrome tiles): dimen + font |
+| `type.ramp.*` | Kit type ramp: `cabin_type_ramp_*` dimens; family and weight from the look (ADR 0012) |
 | `space.*` / `size.*` | `dimen` |
 | `component.systemBar.*` | Component-specific attrs on `CabinSystemBarView` |
 
@@ -120,6 +121,26 @@ resolves schemes. Night `warning` / `error` / `charging` keep
 - [Tokens overview](tokens.md)
 - [MVP](../mvp.md)
 - [API contracts](../api-contracts.md)
+
+## Kit type ramp (ADR 0012)
+
+`cabin.type.ramp.<step>` is the one type ramp kit components use on both
+stacks. Steps, in order: `numeralHero`, `numeralLarge`, `numeralMedium`,
+`numeralSmall`, `title`, `titleSmall`, `body`, `label`. Each has:
+
+| Key | Meaning |
+| --- | --- |
+| `size`, `lineHeight` | sp; the same in every look; nothing below 24 sp |
+| `font` | `ui`, `display` or `label`: which `cabin.look.<name>.type.family` the step uses |
+| `weight` | `display`, `title`, `label` (the look's `*Weight`) or `regular` (400) |
+| `tabular` | tabular figures (`tnum`) |
+
+Generated as `CabinTypeRamp` / `CabinTypeStep` in `cabin-tokens`,
+`cabin_type_ramp_<step>_{size,lineHeight}` dimens, `--cabin-type-ramp-*`
+CSS variables, and per-look `cabin_fontFamily*` / `cabin_fontWeight*` theme
+attrs for Views. Compose reads it through `CabinTheme.look.type`, Views
+through `CabinThemeResolver.resolveTextStyle`. `type.role.*` stays the chrome
+ramp for bars and chrome tiles.
 
 ## Looks and the safety tier (v0.2, ADR 0006)
 

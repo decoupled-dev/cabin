@@ -92,6 +92,65 @@
           "weight": { "value": "500", "type": "fontWeights" },
           "lineHeight": { "value": "18", "type": "lineHeights", "unit": "sp" }
         }
+      },
+      "ramp": {
+        "comment": "Kit type ramp, shared by Compose and Views (ADR 0012). Sizes are the same in every look; font (ui | display | label) and weight (display | title | label | regular = 400) name the look's slots in cabin.look.<name>.type. Nothing below 24 sp. type.role stays the chrome ramp for bars.",
+        "numeralHero": {
+          "size": { "value": "112", "type": "fontSizes", "unit": "sp", "comment": "Hero numerals: battery %, speed" },
+          "lineHeight": { "value": "112", "type": "lineHeights", "unit": "sp" },
+          "font": { "value": "display", "type": "other" },
+          "weight": { "value": "display", "type": "other" },
+          "tabular": { "value": true, "type": "boolean" }
+        },
+        "numeralLarge": {
+          "size": { "value": "72", "type": "fontSizes", "unit": "sp", "comment": "Card values" },
+          "lineHeight": { "value": "72", "type": "lineHeights", "unit": "sp" },
+          "font": { "value": "display", "type": "other" },
+          "weight": { "value": "display", "type": "other" },
+          "tabular": { "value": true, "type": "boolean" }
+        },
+        "numeralMedium": {
+          "size": { "value": "48", "type": "fontSizes", "unit": "sp", "comment": "Next-turn distance" },
+          "lineHeight": { "value": "52", "type": "lineHeights", "unit": "sp" },
+          "font": { "value": "display", "type": "other" },
+          "weight": { "value": "display", "type": "other" },
+          "tabular": { "value": true, "type": "boolean" }
+        },
+        "numeralSmall": {
+          "size": { "value": "40", "type": "fontSizes", "unit": "sp", "comment": "Temperatures in bars and steppers" },
+          "lineHeight": { "value": "44", "type": "lineHeights", "unit": "sp" },
+          "font": { "value": "display", "type": "other" },
+          "weight": { "value": "display", "type": "other" },
+          "tabular": { "value": true, "type": "boolean" }
+        },
+        "title": {
+          "size": { "value": "32", "type": "fontSizes", "unit": "sp", "comment": "Screen and card titles" },
+          "lineHeight": { "value": "38", "type": "lineHeights", "unit": "sp" },
+          "font": { "value": "ui", "type": "other" },
+          "weight": { "value": "title", "type": "other" },
+          "tabular": { "value": false, "type": "boolean" }
+        },
+        "titleSmall": {
+          "size": { "value": "28", "type": "fontSizes", "unit": "sp", "comment": "Status time, emphasized secondary" },
+          "lineHeight": { "value": "34", "type": "lineHeights", "unit": "sp" },
+          "font": { "value": "ui", "type": "other" },
+          "weight": { "value": "title", "type": "other" },
+          "tabular": { "value": true, "type": "boolean" }
+        },
+        "body": {
+          "size": { "value": "24", "type": "fontSizes", "unit": "sp", "comment": "Body and secondary lines" },
+          "lineHeight": { "value": "32", "type": "lineHeights", "unit": "sp" },
+          "font": { "value": "ui", "type": "other" },
+          "weight": { "value": "regular", "type": "other" },
+          "tabular": { "value": false, "type": "boolean" }
+        },
+        "label": {
+          "size": { "value": "24", "type": "fontSizes", "unit": "sp", "comment": "Labels, button text, metadata; takes the look's casing and tracking" },
+          "lineHeight": { "value": "30", "type": "lineHeights", "unit": "sp" },
+          "font": { "value": "label", "type": "other" },
+          "weight": { "value": "label", "type": "other" },
+          "tabular": { "value": false, "type": "boolean" }
+        }
       }
     },
     "space": {

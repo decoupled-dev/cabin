@@ -76,6 +76,30 @@ public final class dev/decoupled/cabin/tokens/CabinEdgeStyle : java/lang/Enum {
 	public static fun values ()[Ldev/decoupled/cabin/tokens/CabinEdgeStyle;
 }
 
+public final class dev/decoupled/cabin/tokens/CabinFontSlot : java/lang/Enum {
+	public static final field Display Ldev/decoupled/cabin/tokens/CabinFontSlot;
+	public static final field Label Ldev/decoupled/cabin/tokens/CabinFontSlot;
+	public static final field Ui Ldev/decoupled/cabin/tokens/CabinFontSlot;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/tokens/CabinFontSlot;
+	public static fun values ()[Ldev/decoupled/cabin/tokens/CabinFontSlot;
+}
+
+public final class dev/decoupled/cabin/tokens/CabinGenericFamily : java/lang/Enum {
+	public static final field Companion Ldev/decoupled/cabin/tokens/CabinGenericFamily$Companion;
+	public static final field Monospace Ldev/decoupled/cabin/tokens/CabinGenericFamily;
+	public static final field REGULAR_WEIGHT I
+	public static final field SansSerif Ldev/decoupled/cabin/tokens/CabinGenericFamily;
+	public static final field Serif Ldev/decoupled/cabin/tokens/CabinGenericFamily;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/tokens/CabinGenericFamily;
+	public static fun values ()[Ldev/decoupled/cabin/tokens/CabinGenericFamily;
+}
+
+public final class dev/decoupled/cabin/tokens/CabinGenericFamily$Companion {
+	public final fun of (Ljava/lang/String;)Ldev/decoupled/cabin/tokens/CabinGenericFamily;
+}
+
 public final class dev/decoupled/cabin/tokens/CabinLook : java/lang/Enum {
 	public static final field Glass Ldev/decoupled/cabin/tokens/CabinLook;
 	public static final field Graphic Ldev/decoupled/cabin/tokens/CabinLook;
@@ -458,6 +482,51 @@ public final class dev/decoupled/cabin/tokens/CabinTokens$Type$Role$Title {
 	public final fun getWeight ()I
 }
 
+public final class dev/decoupled/cabin/tokens/CabinTypeRamp {
+	public static final field INSTANCE Ldev/decoupled/cabin/tokens/CabinTypeRamp;
+	public static final field MIN_SIZE_SP F
+	public static final field SOURCE_VERSION Ljava/lang/String;
+	public final fun spec (Ldev/decoupled/cabin/tokens/CabinTypeStep;)Ldev/decoupled/cabin/tokens/CabinTypeStepSpec;
+}
+
+public final class dev/decoupled/cabin/tokens/CabinTypeStep : java/lang/Enum {
+	public static final field Body Ldev/decoupled/cabin/tokens/CabinTypeStep;
+	public static final field Label Ldev/decoupled/cabin/tokens/CabinTypeStep;
+	public static final field NumeralHero Ldev/decoupled/cabin/tokens/CabinTypeStep;
+	public static final field NumeralLarge Ldev/decoupled/cabin/tokens/CabinTypeStep;
+	public static final field NumeralMedium Ldev/decoupled/cabin/tokens/CabinTypeStep;
+	public static final field NumeralSmall Ldev/decoupled/cabin/tokens/CabinTypeStep;
+	public static final field Title Ldev/decoupled/cabin/tokens/CabinTypeStep;
+	public static final field TitleSmall Ldev/decoupled/cabin/tokens/CabinTypeStep;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/tokens/CabinTypeStep;
+	public static fun values ()[Ldev/decoupled/cabin/tokens/CabinTypeStep;
+}
+
+public final class dev/decoupled/cabin/tokens/CabinTypeStepSpec {
+	public fun <init> (FFLdev/decoupled/cabin/tokens/CabinFontSlot;Ldev/decoupled/cabin/tokens/CabinWeightSlot;Z)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()Ldev/decoupled/cabin/tokens/CabinFontSlot;
+	public final fun component4 ()Ldev/decoupled/cabin/tokens/CabinWeightSlot;
+	public final fun component5 ()Z
+	public final fun copy (FFLdev/decoupled/cabin/tokens/CabinFontSlot;Ldev/decoupled/cabin/tokens/CabinWeightSlot;Z)Ldev/decoupled/cabin/tokens/CabinTypeStepSpec;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/tokens/CabinTypeStepSpec;FFLdev/decoupled/cabin/tokens/CabinFontSlot;Ldev/decoupled/cabin/tokens/CabinWeightSlot;ZILjava/lang/Object;)Ldev/decoupled/cabin/tokens/CabinTypeStepSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFont ()Ldev/decoupled/cabin/tokens/CabinFontSlot;
+	public final fun getLineHeightSp ()F
+	public final fun getSizeSp ()F
+	public final fun getTabular ()Z
+	public final fun getWeight ()Ldev/decoupled/cabin/tokens/CabinWeightSlot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/decoupled/cabin/tokens/CabinTypeStepsKt {
+	public static final fun fontFamily (Ldev/decoupled/cabin/tokens/CabinLookSpec;Ldev/decoupled/cabin/tokens/CabinFontSlot;)Ljava/lang/String;
+	public static final fun fontWeight (Ldev/decoupled/cabin/tokens/CabinLookSpec;Ldev/decoupled/cabin/tokens/CabinWeightSlot;)I
+}
+
 public final class dev/decoupled/cabin/tokens/CabinUnit : java/lang/Enum {
 	public static final field DP Ldev/decoupled/cabin/tokens/CabinUnit;
 	public static final field MS Ldev/decoupled/cabin/tokens/CabinUnit;
@@ -465,5 +534,15 @@ public final class dev/decoupled/cabin/tokens/CabinUnit : java/lang/Enum {
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/tokens/CabinUnit;
 	public static fun values ()[Ldev/decoupled/cabin/tokens/CabinUnit;
+}
+
+public final class dev/decoupled/cabin/tokens/CabinWeightSlot : java/lang/Enum {
+	public static final field Display Ldev/decoupled/cabin/tokens/CabinWeightSlot;
+	public static final field Label Ldev/decoupled/cabin/tokens/CabinWeightSlot;
+	public static final field Regular Ldev/decoupled/cabin/tokens/CabinWeightSlot;
+	public static final field Title Ldev/decoupled/cabin/tokens/CabinWeightSlot;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/decoupled/cabin/tokens/CabinWeightSlot;
+	public static fun values ()[Ldev/decoupled/cabin/tokens/CabinWeightSlot;
 }
 

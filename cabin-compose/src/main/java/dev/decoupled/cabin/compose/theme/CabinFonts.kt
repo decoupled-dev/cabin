@@ -18,6 +18,7 @@ package dev.decoupled.cabin.compose.theme
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.text.font.FontFamily
+import dev.decoupled.cabin.tokens.CabinGenericFamily
 
 /**
  * Maps a look's font family names ([dev.decoupled.cabin.tokens.CabinLookSpec.uiFontFamily] and friends)
@@ -36,14 +37,14 @@ object CabinFonts {
     /**
      * Platform families only: names containing "Mono" map to
      * [FontFamily.Monospace], "Serif" (but not "Sans") to [FontFamily.Serif],
-     * everything else to [FontFamily.SansSerif].
+     * everything else to [FontFamily.SansSerif] ([CabinGenericFamily], the
+     * same rule the Views kit uses).
      */
     val Platform: CabinFontResolver = CabinFontResolver { name ->
-        when {
-            name.contains("Mono", ignoreCase = true) -> FontFamily.Monospace
-            name.contains("Serif", ignoreCase = true) &&
-                !name.contains("Sans", ignoreCase = true) -> FontFamily.Serif
-            else -> FontFamily.SansSerif
+        when (CabinGenericFamily.of(name)) {
+            CabinGenericFamily.Monospace -> FontFamily.Monospace
+            CabinGenericFamily.Serif -> FontFamily.Serif
+            CabinGenericFamily.SansSerif -> FontFamily.SansSerif
         }
     }
 

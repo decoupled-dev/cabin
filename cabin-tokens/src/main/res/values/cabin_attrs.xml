@@ -58,4 +58,11 @@
     <!-- Look label casing and letter tracking (em). -->
     <attr name="cabin_labelAllCaps" format="boolean|reference" />
     <attr name="cabin_labelTracking" format="float|reference" />
+    <!-- Look font family names and weights; the kit type ramp picks a slot per step. -->
+    <attr name="cabin_fontFamilyUi" format="string|reference" />
+    <attr name="cabin_fontFamilyDisplay" format="string|reference" />
+    <attr name="cabin_fontFamilyLabel" format="string|reference" />
+    <attr name="cabin_fontWeightDisplay" format="integer|reference" />
+    <attr name="cabin_fontWeightTitle" format="integer|reference" />
+    <attr name="cabin_fontWeightLabel" format="integer|reference" />
 </resources>

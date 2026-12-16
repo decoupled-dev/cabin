@@ -52,6 +52,11 @@ fun CabinTheme(
   warning / error / charging for decoration ([ADR 0003](../adr/0003-tokens-via-overlay-rro.md)).
 - Missing compliance local is **fail-closed** (`GateDisposition.Block`).
 
+Kit type (`CabinTheme.look.type`) is built from the token type ramp
+(`cabin.type.ramp`, [ADR 0012](../adr/0012-one-type-ramp.md)): sizes from
+the ramp, families and weights from the look's slots. The Views kit resolves
+the same ramp, so a step renders the same on both stacks.
+
 ## System Bar + Status Bar (Experimental)
 
 Parity with Views Alpha chrome ([system-bar](../components/specs/system-bar.md),

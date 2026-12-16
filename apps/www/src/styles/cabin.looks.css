@@ -44,6 +44,8 @@
   --cabin-look-font-display: 'Manrope', system-ui, sans-serif;
   --cabin-look-font-label: 'Manrope', system-ui, sans-serif;
   --cabin-look-display-weight: 300;
+  --cabin-look-title-weight: 600;
+  --cabin-look-label-weight: 600;
   --cabin-look-radius-large: 28px;
   --cabin-look-radius-medium: 18px;
   --cabin-look-radius-control: 24px;
@@ -82,6 +84,8 @@
   --cabin-look-font-display: 'IBM Plex Sans', system-ui, sans-serif;
   --cabin-look-font-label: 'IBM Plex Mono', system-ui, sans-serif;
   --cabin-look-display-weight: 300;
+  --cabin-look-title-weight: 500;
+  --cabin-look-label-weight: 400;
   --cabin-look-radius-large: 4px;
   --cabin-look-radius-medium: 2px;
   --cabin-look-radius-control: 4px;
@@ -120,6 +124,8 @@
   --cabin-look-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
   --cabin-look-font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
   --cabin-look-display-weight: 700;
+  --cabin-look-title-weight: 700;
+  --cabin-look-label-weight: 600;
   --cabin-look-radius-large: 32px;
   --cabin-look-radius-medium: 22px;
   --cabin-look-radius-control: 999px;
@@ -158,6 +164,8 @@
   --cabin-look-font-display: 'Figtree', system-ui, sans-serif;
   --cabin-look-font-label: 'Figtree', system-ui, sans-serif;
   --cabin-look-display-weight: 500;
+  --cabin-look-title-weight: 600;
+  --cabin-look-label-weight: 600;
   --cabin-look-radius-large: 30px;
   --cabin-look-radius-medium: 20px;
   --cabin-look-radius-control: 999px;
@@ -200,6 +208,8 @@
   --cabin-look-font-display: 'Space Grotesk', system-ui, sans-serif;
   --cabin-look-font-label: 'Space Grotesk', system-ui, sans-serif;
   --cabin-look-display-weight: 700;
+  --cabin-look-title-weight: 700;
+  --cabin-look-label-weight: 700;
   --cabin-look-radius-large: 12px;
   --cabin-look-radius-medium: 8px;
   --cabin-look-radius-control: 12px;
@@ -238,6 +248,8 @@
   --cabin-look-font-display: 'Instrument Serif', system-ui, sans-serif;
   --cabin-look-font-label: 'Instrument Sans', system-ui, sans-serif;
   --cabin-look-display-weight: 400;
+  --cabin-look-title-weight: 600;
+  --cabin-look-label-weight: 500;
   --cabin-look-radius-large: 20px;
   --cabin-look-radius-medium: 14px;
   --cabin-look-radius-control: 999px;

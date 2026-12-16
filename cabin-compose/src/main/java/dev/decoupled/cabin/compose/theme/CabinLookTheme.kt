@@ -37,6 +37,10 @@ import dev.decoupled.cabin.tokens.CabinLook
 import dev.decoupled.cabin.tokens.CabinLookSpec
 import dev.decoupled.cabin.tokens.CabinLooks
 import dev.decoupled.cabin.tokens.CabinTokens
+import dev.decoupled.cabin.tokens.CabinTypeRamp
+import dev.decoupled.cabin.tokens.CabinTypeStep
+import dev.decoupled.cabin.tokens.fontFamily
+import dev.decoupled.cabin.tokens.fontWeight
 
 /**
  * Resolved colors for the active look and scheme.
@@ -88,8 +92,10 @@ data class CabinLookShapes(
 )
 
 /**
- * Driving-safe text styles for the active look. Nothing is smaller than
- * 24 sp. Numerals use tabular figures.
+ * Driving-safe text styles for the active look, built from the kit type ramp
+ * ([CabinTypeRamp], `cabin.type.ramp` in the token file; ADR 0012) so the
+ * Views kit resolves the same sizes, families and weights. Nothing is smaller
+ * than 24 sp. Numerals use tabular figures.
  */
 @Immutable
 data class CabinLookType(
@@ -203,22 +209,25 @@ private fun lookShapes(spec: CabinLookSpec): CabinLookShapes = CabinLookShapes(
 private const val TABULAR = "tnum"
 
 private fun lookType(spec: CabinLookSpec, fonts: CabinFontResolver): CabinLookType {
-    val ui = fonts.resolve(spec.uiFontFamily)
-    val display = fonts.resolve(spec.displayFontFamily)
-    val label = fonts.resolve(spec.labelFontFamily)
-    val displayWeight = FontWeight(spec.displayWeight)
-    val titleWeight = FontWeight(spec.titleWeight)
-    fun numeral(size: TextUnit, lineHeight: TextUnit) = style(display, displayWeight, size, lineHeight, TABULAR)
+    fun step(step: CabinTypeStep): TextStyle {
+        val ramp = CabinTypeRamp.spec(step)
+        return style(
+            family = fonts.resolve(spec.fontFamily(ramp.font)),
+            weight = FontWeight(spec.fontWeight(ramp.weight)),
+            size = ramp.sizeSp.sp,
+            lineHeight = ramp.lineHeightSp.sp,
+            features = if (ramp.tabular) TABULAR else null,
+        )
+    }
     return CabinLookType(
-        numeralHero = numeral(112.sp, 112.sp),
-        numeralLarge = numeral(72.sp, 72.sp),
-        numeralMedium = numeral(48.sp, 52.sp),
-        numeralSmall = numeral(40.sp, 44.sp),
-        title = style(ui, titleWeight, 32.sp, 38.sp),
-        titleSmall = style(ui, titleWeight, 28.sp, 34.sp, TABULAR),
-        body = style(ui, FontWeight.Normal, 24.sp, 32.sp),
-        label = style(label, FontWeight(spec.labelWeight), 24.sp, 30.sp)
-            .copy(letterSpacing = spec.labelTrackingEm.em),
+        numeralHero = step(CabinTypeStep.NumeralHero),
+        numeralLarge = step(CabinTypeStep.NumeralLarge),
+        numeralMedium = step(CabinTypeStep.NumeralMedium),
+        numeralSmall = step(CabinTypeStep.NumeralSmall),
+        title = step(CabinTypeStep.Title),
+        titleSmall = step(CabinTypeStep.TitleSmall),
+        body = step(CabinTypeStep.Body),
+        label = step(CabinTypeStep.Label).copy(letterSpacing = spec.labelTrackingEm.em),
         labelAllCaps = spec.labelAllCaps,
     )
 }

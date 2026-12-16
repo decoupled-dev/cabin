@@ -63,6 +63,9 @@ CabinTheme(look = CabinLook.Quiet, colorScheme = scheme, vehicleState = state, f
   `CabinPanel` / `CabinCard` / `CabinStatusPill` on top of it. Interactive
   surfaces go through `CabinButton`, `CabinToggleButton` or `CabinCard(onClick)`.
   A raw `Surface(` fails rule CR010 (`docs/quality.md`).
+- **Kit text uses `CabinTheme.look.type.<step>`** (the token ramp, ADR 0012;
+  the Views twin uses the same step). No `sp` literals or chrome
+  `CabinTokens.Type.Role` sizes in kit or screens (rule CR011).
 - **Every activating control takes a required `interaction: CabinInteraction`.**
   Pick the narrowest: `MediaTransport`, `MediaComplex`, `HvacQuick` (single-tap
   climate), `HvacAdjust` (multi-step), `VehicleQuick`, `VehicleAdjust`, `Glance`.

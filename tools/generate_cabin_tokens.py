@@ -76,6 +76,7 @@ CSS_WWW_OUT = ROOT / "apps" / "www" / "src" / "styles" / "cabin.tokens.css"
 CSS_GENERATED_OUT = ROOT / "tokens" / "generated" / "cabin.tokens.css"
 GENERATED_README = ROOT / "tokens" / "generated" / "README.md"
 LOOKS_KOTLIN_OUT = KOTLIN_OUT.with_name("CabinLooks.generated.kt")
+TYPE_RAMP_KOTLIN_OUT = KOTLIN_OUT.with_name("CabinTypeRamp.generated.kt")
 LOOKS_CSS_OUT = ROOT / "tokens" / "generated" / "cabin.looks.css"
 LOOKS_CSS_WWW_OUT = CSS_WWW_OUT.with_name("cabin.looks.css")
 VIEWS_RES_VALUES = ROOT / "cabin-views" / "src" / "main" / "res" / "values"
@@ -321,6 +322,11 @@ def attrs_xml() -> str:
     lines.append("    <!-- Look label casing and letter tracking (em). -->")
     lines.append('    <attr name="cabin_labelAllCaps" format="boolean|reference" />')
     lines.append('    <attr name="cabin_labelTracking" format="float|reference" />')
+    lines.append("    <!-- Look font family names and weights; the kit type ramp picks a slot per step. -->")
+    for _slot, attr in cabin_looks.VIEWS_FONT_ATTRS:
+        lines.append(f'    <attr name="{attr}" format="string|reference" />')
+    for _key, attr in cabin_looks.VIEWS_WEIGHT_ATTRS:
+        lines.append(f'    <attr name="{attr}" format="integer|reference" />')
     lines.append("</resources>")
     lines.append("")
     return "\n".join(lines)
@@ -774,6 +780,22 @@ def collect_outputs(doc: dict) -> dict[Path, str]:
         type_lines.append("    }")
     type_lines.append("}")
 
+    # Kit type ramp (ADR 0012): sizes as RRO-overridable dimens and CSS vars.
+    # Family/weight slots and tabular live in CabinTypeRamp (cabin_looks).
+    for step, props in cabin["type"]["ramp"].items():
+        if step == "comment":
+            continue
+        for prop in ("size", "lineHeight"):
+            entry = leaf(doc, props[prop])
+            res = resource_name("type", "ramp", step, prop)
+            dimens.append((res, f'{entry["value"]}{entry["unit"]}'))
+            measure_css.append(
+                (
+                    css_var("type", "ramp", camel_to_kebab(step), camel_to_kebab(prop)),
+                    f'{entry["value"]}px',
+                )
+            )
+
     space_lines: list[str] = []
     for name, node in cabin["space"].items():
         entry = leaf(doc, node)
@@ -943,6 +965,7 @@ def collect_outputs(doc: dict) -> dict[Path, str]:
         CSS_GENERATED_OUT: css,
         GENERATED_README: generated_readme_text(),
         LOOKS_KOTLIN_OUT: cabin_looks.build_kotlin(doc, version),
+        TYPE_RAMP_KOTLIN_OUT: cabin_looks.build_type_ramp_kotlin(doc, version),
         LOOKS_CSS_OUT: looks_css,
         LOOKS_CSS_WWW_OUT: looks_css,
         VIEWS_LOOK_COLORS_DAY: cabin_looks.build_views_colors(doc, "day"),

@@ -14,7 +14,7 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 -->
-<!-- GENERATED from tokens/cabin.tokens.json by tools/generate_cabin_tokens.py. Look corner radii, active and edge style, and label casing. Do not edit. -->
+<!-- GENERATED from tokens/cabin.tokens.json by tools/generate_cabin_tokens.py. Look corner radii, active and edge style, label casing, fonts and weights. Do not edit. -->
 <resources>
     <!-- Corner radii per look; >= 999dp means fully rounded (pill). -->
     <dimen name="cabin_look_quiet_corner_large">28dp</dimen>
@@ -74,4 +74,49 @@
     <item name="cabin_look_mono_label_tracking" type="dimen" format="float">0.0</item>
     <bool name="cabin_look_default_label_all_caps">@bool/cabin_look_quiet_label_all_caps</bool>
     <item name="cabin_look_default_label_tracking" type="dimen" format="float">@dimen/cabin_look_quiet_label_tracking</item>
+
+    <!-- Font family names (no font files ship) and weights per look; the kit type ramp
+         (cabin_type_ramp_*) picks a slot per step (ADR 0012). -->
+    <string name="cabin_look_quiet_font_ui" translatable="false">Manrope</string>
+    <string name="cabin_look_quiet_font_display" translatable="false">Manrope</string>
+    <string name="cabin_look_quiet_font_label" translatable="false">Manrope</string>
+    <integer name="cabin_look_quiet_display_weight">300</integer>
+    <integer name="cabin_look_quiet_title_weight">600</integer>
+    <integer name="cabin_look_quiet_label_weight">600</integer>
+    <string name="cabin_look_precision_font_ui" translatable="false">IBM Plex Sans</string>
+    <string name="cabin_look_precision_font_display" translatable="false">IBM Plex Sans</string>
+    <string name="cabin_look_precision_font_label" translatable="false">IBM Plex Mono</string>
+    <integer name="cabin_look_precision_display_weight">300</integer>
+    <integer name="cabin_look_precision_title_weight">500</integer>
+    <integer name="cabin_look_precision_label_weight">400</integer>
+    <string name="cabin_look_warm_font_ui" translatable="false">Plus Jakarta Sans</string>
+    <string name="cabin_look_warm_font_display" translatable="false">Plus Jakarta Sans</string>
+    <string name="cabin_look_warm_font_label" translatable="false">Plus Jakarta Sans</string>
+    <integer name="cabin_look_warm_display_weight">700</integer>
+    <integer name="cabin_look_warm_title_weight">700</integer>
+    <integer name="cabin_look_warm_label_weight">600</integer>
+    <string name="cabin_look_glass_font_ui" translatable="false">Figtree</string>
+    <string name="cabin_look_glass_font_display" translatable="false">Figtree</string>
+    <string name="cabin_look_glass_font_label" translatable="false">Figtree</string>
+    <integer name="cabin_look_glass_display_weight">500</integer>
+    <integer name="cabin_look_glass_title_weight">600</integer>
+    <integer name="cabin_look_glass_label_weight">600</integer>
+    <string name="cabin_look_graphic_font_ui" translatable="false">Space Grotesk</string>
+    <string name="cabin_look_graphic_font_display" translatable="false">Space Grotesk</string>
+    <string name="cabin_look_graphic_font_label" translatable="false">Space Grotesk</string>
+    <integer name="cabin_look_graphic_display_weight">700</integer>
+    <integer name="cabin_look_graphic_title_weight">700</integer>
+    <integer name="cabin_look_graphic_label_weight">700</integer>
+    <string name="cabin_look_mono_font_ui" translatable="false">Instrument Sans</string>
+    <string name="cabin_look_mono_font_display" translatable="false">Instrument Serif</string>
+    <string name="cabin_look_mono_font_label" translatable="false">Instrument Sans</string>
+    <integer name="cabin_look_mono_display_weight">400</integer>
+    <integer name="cabin_look_mono_title_weight">600</integer>
+    <integer name="cabin_look_mono_label_weight">500</integer>
+    <string name="cabin_look_default_font_ui" translatable="false">@string/cabin_look_quiet_font_ui</string>
+    <string name="cabin_look_default_font_display" translatable="false">@string/cabin_look_quiet_font_display</string>
+    <string name="cabin_look_default_font_label" translatable="false">@string/cabin_look_quiet_font_label</string>
+    <integer name="cabin_look_default_display_weight">@integer/cabin_look_quiet_display_weight</integer>
+    <integer name="cabin_look_default_title_weight">@integer/cabin_look_quiet_title_weight</integer>
+    <integer name="cabin_look_default_label_weight">@integer/cabin_look_quiet_label_weight</integer>
 </resources>

@@ -27,6 +27,7 @@ Validation (fails codegen and --check):
   - every safety token carries extensions["cabin.lock"] = "safety"
   - WCAG contrast >= 4.5:1 for text roles on their surfaces (translucent
     surfaces are composited over the look's background first)
+  - cabin.type.ramp: every step present, sizes >= 24 sp, known font/weight slots
 """
 
 from __future__ import annotations
@@ -61,6 +62,23 @@ SAFETY_LOCK = "safety"
 
 ACTIVE_STYLES = {"tonal": "Tonal", "underline": "Underline", "solid": "Solid", "invert": "Invert"}
 EDGES = {"none": "None", "line": "Line", "glass": "Glass"}
+
+# Kit type ramp (cabin.type.ramp, ADR 0012): one ramp for Compose and Views.
+# Order is the CabinTypeStep enum order.
+RAMP_STEPS = (
+    "numeralHero",
+    "numeralLarge",
+    "numeralMedium",
+    "numeralSmall",
+    "title",
+    "titleSmall",
+    "body",
+    "label",
+)
+RAMP_FONTS = {"ui": "Ui", "display": "Display", "label": "Label"}
+RAMP_WEIGHTS = {"display": "Display", "title": "Title", "label": "Label", "regular": "Regular"}
+# Driving-safe floor for kit text (pillar: glanceable).
+RAMP_MIN_SP = 24
 
 MIN_TEXT_CONTRAST = 4.5
 
@@ -236,6 +254,40 @@ def validate(doc: dict) -> list[str]:
                             f"cabin.safety.{scheme}.{role} on look {name} {bg}: contrast "
                             f"{ratio:.2f} < {MIN_TEXT_CONTRAST}"
                         )
+    errors.extend(validate_ramp(doc))
+    return errors
+
+
+def validate_ramp(doc: dict) -> list[str]:
+    """cabin.type.ramp: every step, positive sizes, known slots, >= RAMP_MIN_SP."""
+    ramp = doc["cabin"].get("type", {}).get("ramp")
+    if not isinstance(ramp, dict):
+        return ["missing cabin.type.ramp"]
+    errors: list[str] = []
+    steps = [k for k in ramp if k != "comment"]
+    if tuple(steps) != RAMP_STEPS:
+        errors.append(f"cabin.type.ramp steps must be {RAMP_STEPS} in order, found {tuple(steps)}")
+    for step in steps:
+        node = ramp[step]
+        where = f"cabin.type.ramp.{step}"
+        missing = [k for k in ("size", "lineHeight", "font", "weight", "tabular") if k not in node]
+        if missing:
+            errors.append(f"{where}: missing {missing}")
+            continue
+        size = float(_val(node["size"]))
+        line = float(_val(node["lineHeight"]))
+        if node["size"].get("unit") != "sp" or node["lineHeight"].get("unit") != "sp":
+            errors.append(f"{where}: size and lineHeight must be in sp")
+        if size < RAMP_MIN_SP:
+            errors.append(f"{where}.size {size:g}sp is below the {RAMP_MIN_SP}sp kit floor")
+        if line < size:
+            errors.append(f"{where}.lineHeight {line:g}sp is smaller than its size {size:g}sp")
+        if _val(node["font"]) not in RAMP_FONTS:
+            errors.append(f"{where}.font must be one of {tuple(RAMP_FONTS)}")
+        if _val(node["weight"]) not in RAMP_WEIGHTS:
+            errors.append(f"{where}.weight must be one of {tuple(RAMP_WEIGHTS)}")
+        if not isinstance(_val(node["tabular"]), bool):
+            errors.append(f"{where}.tabular must be a boolean")
     return errors
 
 
@@ -344,6 +396,47 @@ def build_kotlin(doc: dict, version: str) -> str:
     return "\n".join(out)
 
 
+def build_type_ramp_kotlin(doc: dict, version: str) -> str:
+    ramp = doc["cabin"]["type"]["ramp"]
+    out: list[str] = [HEADER_KT]
+    out.append("@file:JvmName(\"CabinTypeRampGenerated\")\n")
+    out.append("package dev.decoupled.cabin.tokens\n")
+    out.append(
+        "/**\n"
+        " * The kit type ramp, generated from `tokens/cabin.tokens.json`\n"
+        " * (`cabin.type.ramp`, ADR 0012). Compose and Views both read it, so kit text\n"
+        " * has one size, family and weight per step on either stack.\n"
+        " *\n"
+        " * Do not edit by hand -- run `python3 tools/generate_cabin_tokens.py`.\n"
+        f" * Source version: {version}\n"
+        " */\n"
+        "object CabinTypeRamp {\n"
+        f"    const val SOURCE_VERSION: String = {_kt_string(version)}\n"
+        f"    /** Nothing in the ramp is smaller than this (sp). */\n"
+        f"    const val MIN_SIZE_SP: Float = {float(RAMP_MIN_SP)}f\n"
+        "    /** Spec for [step]. */\n"
+        "    fun spec(step: CabinTypeStep): CabinTypeStepSpec = when (step) {"
+    )
+    for step in RAMP_STEPS:
+        out.append(f"        CabinTypeStep.{step[0].upper() + step[1:]} -> {step[0].upper() + step[1:]}")
+    out.append("    }\n")
+    for step in RAMP_STEPS:
+        node = ramp[step]
+        name = step[0].upper() + step[1:]
+        comment = node["size"].get("comment")
+        if comment:
+            out.append(f"    /** {comment}. */")
+        out.append(f"    private val {name}: CabinTypeStepSpec = CabinTypeStepSpec(")
+        out.append(f"        sizeSp = {float(_val(node['size']))}f,")
+        out.append(f"        lineHeightSp = {float(_val(node['lineHeight']))}f,")
+        out.append(f"        font = CabinFontSlot.{RAMP_FONTS[_val(node['font'])]},")
+        out.append(f"        weight = CabinWeightSlot.{RAMP_WEIGHTS[_val(node['weight'])]},")
+        out.append(f"        tabular = {'true' if _val(node['tabular']) else 'false'},")
+        out.append("    )\n")
+    out.append("}\n")
+    return "\n".join(out)
+
+
 def build_css(doc: dict, version: str) -> str:
     cabin = doc["cabin"]
     looks = cabin["look"]
@@ -379,6 +472,8 @@ def build_css(doc: dict, version: str) -> str:
         out.append(f"  --cabin-look-font-display: '{_val(fam['display'])}', system-ui, sans-serif;")
         out.append(f"  --cabin-look-font-label: '{_val(fam['label'])}', system-ui, sans-serif;")
         out.append(f"  --cabin-look-display-weight: {_val(lk['type']['displayWeight'])};")
+        out.append(f"  --cabin-look-title-weight: {_val(lk['type']['titleWeight'])};")
+        out.append(f"  --cabin-look-label-weight: {_val(lk['type']['labelWeight'])};")
         out.append(f"  --cabin-look-radius-large: {_val(lk['shape']['large'])}px;")
         out.append(f"  --cabin-look-radius-medium: {_val(lk['shape']['medium'])}px;")
         out.append(f"  --cabin-look-radius-control: {_val(lk['shape']['control'])}px;")
@@ -445,6 +540,20 @@ VIEWS_ACTIVE_STYLE_VALUES: dict[str, int] = {"tonal": 0, "underline": 1, "solid"
 # cabin.look.<name>.style.edge -> cabin_edgeStyle integer. Same order as the
 # CabinEdgeStyle enum in cabin-tokens; the Views resolver maps it back.
 VIEWS_EDGE_STYLE_VALUES: dict[str, int] = {"none": 0, "line": 1, "glass": 2}
+
+# cabin.look.<name>.type.family.<slot> -> theme attr (a family name string).
+VIEWS_FONT_ATTRS: tuple[tuple[str, str], ...] = (
+    ("ui", "cabin_fontFamilyUi"),
+    ("display", "cabin_fontFamilyDisplay"),
+    ("label", "cabin_fontFamilyLabel"),
+)
+
+# cabin.look.<name>.type.<key>Weight -> theme attr (an integer weight).
+VIEWS_WEIGHT_ATTRS: tuple[tuple[str, str], ...] = (
+    ("display", "cabin_fontWeightDisplay"),
+    ("title", "cabin_fontWeightTitle"),
+    ("label", "cabin_fontWeightLabel"),
+)
 
 
 def look_integer_res(look: str, key: str) -> str:
@@ -584,7 +693,29 @@ def build_views_dimens(doc: dict) -> str:
         f'    <item name="{look_integer_res("default", "label_tracking")}" type="dimen" format="float">'
         f'@dimen/{look_integer_res(default, "label_tracking")}</item>'
     )
-    return _xml_doc("Look corner radii, active and edge style, and label casing.", body)
+    body.append("")
+    body.append("    <!-- Font family names (no font files ship) and weights per look; the kit type ramp")
+    body.append("         (cabin_type_ramp_*) picks a slot per step (ADR 0012). -->")
+    for name in LOOK_ORDER:
+        t = looks[name]["type"]
+        for slot, _attr in VIEWS_FONT_ATTRS:
+            body.append(
+                f'    <string name="{look_integer_res(name, "font_" + slot)}" translatable="false">'
+                f"{_val(t['family'][slot])}</string>"
+            )
+        for key, _attr in VIEWS_WEIGHT_ATTRS:
+            body.append(f'    <integer name="{look_integer_res(name, key + "_weight")}">{int(_val(t[key + "Weight"]))}</integer>')
+    for slot, _attr in VIEWS_FONT_ATTRS:
+        body.append(
+            f'    <string name="{look_integer_res("default", "font_" + slot)}" translatable="false">'
+            f'@string/{look_integer_res(default, "font_" + slot)}</string>'
+        )
+    for key, _attr in VIEWS_WEIGHT_ATTRS:
+        body.append(
+            f'    <integer name="{look_integer_res("default", key + "_weight")}">'
+            f'@integer/{look_integer_res(default, key + "_weight")}</integer>'
+        )
+    return _xml_doc("Look corner radii, active and edge style, label casing, fonts and weights.", body)
 
 
 def views_look_items(look: str) -> list[tuple[str, str]]:
@@ -600,6 +731,10 @@ def views_look_items(look: str) -> list[tuple[str, str]]:
     items.append(("cabin_edgeStyle", f"@integer/{look_integer_res(look, 'edge_style')}"))
     items.append(("cabin_labelAllCaps", f"@bool/{look_integer_res(look, 'label_all_caps')}"))
     items.append(("cabin_labelTracking", f"@dimen/{look_integer_res(look, 'label_tracking')}"))
+    for slot, attr in VIEWS_FONT_ATTRS:
+        items.append((attr, f"@string/{look_integer_res(look, 'font_' + slot)}"))
+    for key, attr in VIEWS_WEIGHT_ATTRS:
+        items.append((attr, f"@integer/{look_integer_res(look, key + '_weight')}"))
     return items
 
 

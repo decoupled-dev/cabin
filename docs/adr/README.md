@@ -18,6 +18,7 @@ quietly reverse. New ADRs get the next number (`0012-…`).
 | [0009](0009-scalable-ui-panel-hosting.md) | System chrome as elements hosted in Scalable UI panels | Accepted |
 | [0010](0010-release-and-support-policy.md) | Release and support policy | Accepted |
 | [0011](0011-fluid-layout-window-scale.md) | Fluid layout: window scale, token floors, size classes | Proposed |
+| [0012](0012-one-type-ramp.md) | One type ramp for both stacks | Accepted |
 
 ## Format
 

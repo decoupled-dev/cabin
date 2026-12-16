@@ -55,6 +55,12 @@
         <item name="cabin_edgeStyle">@integer/cabin_look_quiet_edge_style</item>
         <item name="cabin_labelAllCaps">@bool/cabin_look_quiet_label_all_caps</item>
         <item name="cabin_labelTracking">@dimen/cabin_look_quiet_label_tracking</item>
+        <item name="cabin_fontFamilyUi">@string/cabin_look_quiet_font_ui</item>
+        <item name="cabin_fontFamilyDisplay">@string/cabin_look_quiet_font_display</item>
+        <item name="cabin_fontFamilyLabel">@string/cabin_look_quiet_font_label</item>
+        <item name="cabin_fontWeightDisplay">@integer/cabin_look_quiet_display_weight</item>
+        <item name="cabin_fontWeightTitle">@integer/cabin_look_quiet_title_weight</item>
+        <item name="cabin_fontWeightLabel">@integer/cabin_look_quiet_label_weight</item>
     </style>
 
     <!-- Precision -->
@@ -89,6 +95,12 @@
         <item name="cabin_edgeStyle">@integer/cabin_look_precision_edge_style</item>
         <item name="cabin_labelAllCaps">@bool/cabin_look_precision_label_all_caps</item>
         <item name="cabin_labelTracking">@dimen/cabin_look_precision_label_tracking</item>
+        <item name="cabin_fontFamilyUi">@string/cabin_look_precision_font_ui</item>
+        <item name="cabin_fontFamilyDisplay">@string/cabin_look_precision_font_display</item>
+        <item name="cabin_fontFamilyLabel">@string/cabin_look_precision_font_label</item>
+        <item name="cabin_fontWeightDisplay">@integer/cabin_look_precision_display_weight</item>
+        <item name="cabin_fontWeightTitle">@integer/cabin_look_precision_title_weight</item>
+        <item name="cabin_fontWeightLabel">@integer/cabin_look_precision_label_weight</item>
     </style>
 
     <!-- Warm -->
@@ -123,6 +135,12 @@
         <item name="cabin_edgeStyle">@integer/cabin_look_warm_edge_style</item>
         <item name="cabin_labelAllCaps">@bool/cabin_look_warm_label_all_caps</item>
         <item name="cabin_labelTracking">@dimen/cabin_look_warm_label_tracking</item>
+        <item name="cabin_fontFamilyUi">@string/cabin_look_warm_font_ui</item>
+        <item name="cabin_fontFamilyDisplay">@string/cabin_look_warm_font_display</item>
+        <item name="cabin_fontFamilyLabel">@string/cabin_look_warm_font_label</item>
+        <item name="cabin_fontWeightDisplay">@integer/cabin_look_warm_display_weight</item>
+        <item name="cabin_fontWeightTitle">@integer/cabin_look_warm_title_weight</item>
+        <item name="cabin_fontWeightLabel">@integer/cabin_look_warm_label_weight</item>
     </style>
 
     <!-- Glass -->
@@ -157,6 +175,12 @@
         <item name="cabin_edgeStyle">@integer/cabin_look_glass_edge_style</item>
         <item name="cabin_labelAllCaps">@bool/cabin_look_glass_label_all_caps</item>
         <item name="cabin_labelTracking">@dimen/cabin_look_glass_label_tracking</item>
+        <item name="cabin_fontFamilyUi">@string/cabin_look_glass_font_ui</item>
+        <item name="cabin_fontFamilyDisplay">@string/cabin_look_glass_font_display</item>
+        <item name="cabin_fontFamilyLabel">@string/cabin_look_glass_font_label</item>
+        <item name="cabin_fontWeightDisplay">@integer/cabin_look_glass_display_weight</item>
+        <item name="cabin_fontWeightTitle">@integer/cabin_look_glass_title_weight</item>
+        <item name="cabin_fontWeightLabel">@integer/cabin_look_glass_label_weight</item>
     </style>
 
     <!-- Graphic -->
@@ -191,6 +215,12 @@
         <item name="cabin_edgeStyle">@integer/cabin_look_graphic_edge_style</item>
         <item name="cabin_labelAllCaps">@bool/cabin_look_graphic_label_all_caps</item>
         <item name="cabin_labelTracking">@dimen/cabin_look_graphic_label_tracking</item>
+        <item name="cabin_fontFamilyUi">@string/cabin_look_graphic_font_ui</item>
+        <item name="cabin_fontFamilyDisplay">@string/cabin_look_graphic_font_display</item>
+        <item name="cabin_fontFamilyLabel">@string/cabin_look_graphic_font_label</item>
+        <item name="cabin_fontWeightDisplay">@integer/cabin_look_graphic_display_weight</item>
+        <item name="cabin_fontWeightTitle">@integer/cabin_look_graphic_title_weight</item>
+        <item name="cabin_fontWeightLabel">@integer/cabin_look_graphic_label_weight</item>
     </style>
 
     <!-- Mono -->
@@ -225,5 +255,11 @@
         <item name="cabin_edgeStyle">@integer/cabin_look_mono_edge_style</item>
         <item name="cabin_labelAllCaps">@bool/cabin_look_mono_label_all_caps</item>
         <item name="cabin_labelTracking">@dimen/cabin_look_mono_label_tracking</item>
+        <item name="cabin_fontFamilyUi">@string/cabin_look_mono_font_ui</item>
+        <item name="cabin_fontFamilyDisplay">@string/cabin_look_mono_font_display</item>
+        <item name="cabin_fontFamilyLabel">@string/cabin_look_mono_font_label</item>
+        <item name="cabin_fontWeightDisplay">@integer/cabin_look_mono_display_weight</item>
+        <item name="cabin_fontWeightTitle">@integer/cabin_look_mono_title_weight</item>
+        <item name="cabin_fontWeightLabel">@integer/cabin_look_mono_label_weight</item>
     </style>
 </resources>
