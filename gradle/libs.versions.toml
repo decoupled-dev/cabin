@@ -5,7 +5,7 @@ junit = "4.13.2"
 # On-device tests only (cabin-car against a real car service); never packaged.
 androidxTestRunner = "1.6.2"
 androidxTestExtJunit = "1.2.1"
-robolectric = "4.13"
+robolectric = "4.18.1"
 androidxAnnotation = "1.8.2"
 androidxActivity = "1.9.3"
 # cabin-compose floor: the activity-compose that material3 already brings, so declaring it adds nothing.
