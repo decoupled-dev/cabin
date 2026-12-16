@@ -30,10 +30,10 @@ import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.kit.CabinLauncherApp
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * One launcher app: icon over a two-line label. It opens through the app's
@@ -64,7 +64,7 @@ class CabinAppIconView @JvmOverloads constructor(
         val edge = px(CabinKitDimens.APP_ICON)
         icon.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         addView(icon, LayoutParams(edge, edge))
-        label.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        label.cabinText(CabinTypeStep.Body)
         label.maxLines = 2
         label.ellipsize = TextUtils.TruncateAt.END
         label.gravity = Gravity.CENTER

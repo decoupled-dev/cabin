@@ -26,9 +26,9 @@ import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Blocking screen shown over an app that is not distraction-optimized
@@ -73,13 +73,12 @@ class CabinBlockingScreenView @JvmOverloads constructor(
         notice.addView(icon, LayoutParams(edge, edge))
         val title = TextView(context).apply {
             text = context.getString(R.string.cabin_views_kit_blocking_title)
-            typeface = MediumTypeface
-            textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+            cabinText(CabinTypeStep.Title)
             setTextColor(p.colors.onSurface)
             gravity = Gravity.CENTER
             isAccessibilityHeading = true
         }
-        body.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        body.cabinText(CabinTypeStep.Body)
         body.setTextColor(p.look.onSurfaceVariant)
         body.gravity = Gravity.CENTER
         exit.interaction = CabinInteraction.NavigateSimple

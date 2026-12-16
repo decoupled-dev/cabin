@@ -35,10 +35,10 @@ import dev.decoupled.cabin.foundation.user.CabinProfile
 import dev.decoupled.cabin.foundation.user.CabinProfileAction
 import dev.decoupled.cabin.foundation.user.CabinProfileSwitcherState
 import dev.decoupled.cabin.foundation.user.cabinInitials
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Profile avatar: initials in a circle, or the person icon for a guest.
@@ -63,8 +63,7 @@ class CabinProfileAvatarView @JvmOverloads constructor(
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         val p = KitPalette(context)
-        initials.typeface = MediumTypeface
-        initials.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        initials.cabinText(CabinTypeStep.Title)
         initials.setTextColor(p.look.onPrimaryContainer)
         icon.setImageDrawable(context.kitIcon(R.drawable.cabin_ic_person, p.look.onPrimaryContainer))
         addView(initials, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
@@ -117,10 +116,9 @@ class CabinProfileCardView @JvmOverloads constructor(
         val p = KitPalette(context)
         addView(avatar)
         val texts = LinearLayout(context).apply { orientation = VERTICAL }
-        name.typeface = MediumTypeface
-        name.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        name.cabinText(CabinTypeStep.TitleSmall)
         name.setTextColor(p.colors.onSurface)
-        subtitle.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        subtitle.cabinText(CabinTypeStep.Body)
         subtitle.setTextColor(p.look.onSurfaceVariant)
         listOf(name, subtitle).forEach {
             it.maxLines = 1
@@ -221,7 +219,7 @@ class CabinProfileSwitcherView @JvmOverloads constructor(
                 addView(well, LayoutParams(edge, edge))
             }
             text.text = label
-            text.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+            text.cabinText(CabinTypeStep.Body)
             text.setTextColor(p.colors.onSurface)
             text.maxLines = 1
             text.ellipsize = TextUtils.TruncateAt.END

@@ -29,8 +29,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /** Kind of selection mark a list row draws at its end edge. */
 internal enum class MarkKind { Switch, Checkbox, Radio }
@@ -191,7 +191,7 @@ class CabinRestrictedHintView @JvmOverloads constructor(
         val muted = KitPalette(context).look.onSurfaceMuted
         icon.setImageDrawable(context.kitIcon(R.drawable.cabin_ic_lock, muted))
         label.setTextColor(muted)
-        label.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        label.cabinText(CabinTypeStep.Body)
         label.text = context.getString(R.string.cabin_views_kit_when_parked)
         val iconPx = px(CabinKitDimens.iconSm)
         addView(icon, LayoutParams(iconPx, iconPx).apply { marginEnd = px(CabinKitDimens.gapSm) })

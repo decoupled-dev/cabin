@@ -35,10 +35,10 @@ import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.tokens.CabinTokens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 // Layout pieces for the Views kit, the twins of the Compose CabinPanel,
 // CabinCard, CabinDivider, CabinSectionHeader, CabinScrim, CabinGrid,
@@ -214,7 +214,7 @@ open class CabinSectionHeaderView @JvmOverloads constructor(
         val gapLg = px(CabinKitDimens.gapLg)
         setPadding(gapLg, 0, gapLg, 0)
         minimumHeight = px(CabinKitDimens.touchMin)
-        titleView.labelStyle()
+        titleView.cabinText(CabinTypeStep.Label)
         titleView.setTextColor(KitPalette(context).look.onSurfaceVariant)
         titleView.maxLines = 1
         titleView.ellipsize = TextUtils.TruncateAt.END
@@ -257,10 +257,9 @@ class CabinKeyValueRowView @JvmOverloads constructor(
         setPadding(gapLg, 0, gapLg, 0)
         minimumHeight = px(CabinKitDimens.touchMin)
         val p = KitPalette(context)
-        labelView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        labelView.cabinText(CabinTypeStep.Body)
         labelView.setTextColor(p.look.onSurfaceVariant)
-        valueView.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
-        valueView.typeface = MediumTypeface
+        valueView.cabinText(CabinTypeStep.TitleSmall)
         valueView.gravity = Gravity.END
         listOf(labelView, valueView).forEach {
             it.maxLines = 1
@@ -429,8 +428,7 @@ class CabinGridCellView @JvmOverloads constructor(
         addView(iconView, LayoutParams(icon, icon).apply { bottomMargin = px(CabinKitDimens.gapSm) })
         addView(labelView, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
         iconView.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        labelView.typeface = MediumTypeface
-        labelView.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        labelView.cabinText(CabinTypeStep.Label)
         labelView.maxLines = 1
         labelView.ellipsize = TextUtils.TruncateAt.END
         isClickable = true
@@ -573,7 +571,7 @@ class CabinTabsView @JvmOverloads constructor(
     private class Tab(context: Context) : TextView(context) {
         init {
             gravity = Gravity.CENTER
-            labelStyle()
+            cabinText(CabinTypeStep.Label)
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             val gapLg = px(CabinKitDimens.gapLg)

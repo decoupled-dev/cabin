@@ -29,10 +29,10 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import kotlin.math.roundToInt
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Stepped or continuous slider (volume, charge limit, brightness); the Views
@@ -80,7 +80,7 @@ class CabinSliderView @JvmOverloads constructor(
         )
         iconView.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         valueView.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        valueView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        valueView.cabinText(CabinTypeStep.NumeralSmall)
         valueView.gravity = Gravity.END or Gravity.CENTER_VERTICAL
         valueView.maxLines = 1
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -203,8 +203,7 @@ class CabinStepperView @JvmOverloads constructor(
         }
         valueView.gravity = Gravity.CENTER
         valueView.maxLines = 1
-        valueView.typeface = MediumTypeface
-        valueView.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        valueView.cabinText(CabinTypeStep.NumeralSmall)
         valueView.setTextColor(p.colors.onSurface)
         addView(decrement)
         addView(valueView, LayoutParams(px(StepperValueWidth), LayoutParams.WRAP_CONTENT))

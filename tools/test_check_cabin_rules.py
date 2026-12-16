@@ -123,6 +123,25 @@ class CabinRulesTest(unittest.TestCase):
         allowed = drawn.replace("    Surface(", "    // cabin-rules: allow CR010 — the base itself\n    Surface(")
         self.assertNotIn("CR010", self.ids(f"{KIT}/D.kt", allowed))
 
+    def test_cr011_kit_text_off_the_ramp(self) -> None:
+        views = "cabin-views/src/main/java/dev/decoupled/cabin/views/kit"
+        self.assertIn("CR011", self.ids(f"{views}/A.kt", "title.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)\n"))
+        self.assertIn("CR011", self.ids(f"{views}/B.kt", "label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)\n"))
+        self.assertIn("CR011", self.ids(f"{views}/C.kt", "val bold = Typeface.create(null as Typeface?, 500, false)\n"))
+        self.assertIn("CR011", self.ids("cabin-views/src/main/java/dev/decoupled/cabin/views/bar/A.kt", "paint.textSize = 40f\n"))
+        self.assertNotIn("CR011", self.ids(f"{views}/D.kt", "title.cabinText(CabinTypeStep.Title)\n"))
+        # Chrome outside the kit keeps the chrome roles.
+        self.assertNotIn("CR011", self.ids(
+            "cabin-views/src/main/java/dev/decoupled/cabin/views/CabinStatusBarView.kt",
+            "resources.getDimension(TokensR.dimen.cabin_type_role_status_size)\n",
+        ))
+        self.assertIn("CR011", self.ids(f"{KIT}/A.kt", "Text(label, fontSize = 18.sp)\n"))
+        self.assertIn("CR011", self.ids(f"{KIT}/B.kt", "val size = CabinTokens.Type.Role.Body.size.sp.sp\n"))
+        self.assertIn("CR011", self.ids("cabin-screens/src/main/java/A.kt", "Text(label, fontSize = 24.sp)\n"))
+        self.assertNotIn("CR011", self.ids(f"{KIT}/C.kt", "Text(label, style = look.type.body)\n"))
+        self.assertNotIn("CR011", self.ids("cabin-compose/src/main/java/dev/decoupled/cabin/compose/CabinStatusBar.kt",
+                                           "val statusSize = CabinTokens.Type.Role.Status.size.sp.sp\n"))
+
     def test_suppression_on_line_above(self) -> None:
         code = "// cabin-rules: allow CR003 — brand demo swatch\nval c = Color(0xFF112233)\n"
         self.assertNotIn("CR003", self.ids(f"{KIT}/A.kt", code))

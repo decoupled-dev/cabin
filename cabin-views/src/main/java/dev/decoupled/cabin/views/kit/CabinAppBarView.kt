@@ -28,9 +28,9 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Screen header for the Views kit: navigation control, title, optional tabs
@@ -100,8 +100,7 @@ class CabinAppBarView @JvmOverloads constructor(
         close.interaction = CabinInteraction.NavigateSimple
         close.setIcon(R.drawable.cabin_ic_close, context.getString(R.string.cabin_views_kit_bar_close))
 
-        titleView.typeface = MediumTypeface
-        titleView.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        titleView.cabinText(CabinTypeStep.Title)
         titleView.setTextColor(KitPalette(context).colors.onSurface)
         titleView.maxLines = 1
         titleView.ellipsize = TextUtils.TruncateAt.END

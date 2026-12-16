@@ -38,10 +38,10 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 // The CabinPreference family for Views: settings rows with car-ui-lib
 // preference parity, the twins of the Compose kit's CabinPreference
@@ -195,8 +195,7 @@ class CabinPrimarySwitchPreferenceView @JvmOverloads constructor(
         val gapSm = px(CabinKitDimens.gapSm)
         setPadding(gapXl, gapSm, gapXl, gapSm)
         minimumHeight = px(CabinKitDimens.listItemMin + CabinKitDimens.gapMd)
-        titleView.typeface = MediumTypeface
-        titleView.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        titleView.cabinText(CabinTypeStep.Title)
         titleView.maxLines = PreferenceMaxLines
         titleView.ellipsize = TextUtils.TruncateAt.END
         addView(
@@ -504,10 +503,9 @@ class CabinSeekBarPreferenceView @JvmOverloads constructor(
         setPadding(gapLg, gapSm, gapLg, gapSm)
         minimumHeight = px(CabinKitDimens.listItemMin)
         val p = KitPalette(context)
-        titleView.typeface = MediumTypeface
-        titleView.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        titleView.cabinText(CabinTypeStep.TitleSmall)
         titleView.setTextColor(p.colors.onSurface)
-        summaryView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        summaryView.cabinText(CabinTypeStep.Body)
         summaryView.setTextColor(p.look.onSurfaceVariant)
         listOf(titleView, summaryView).forEach {
             it.maxLines = PreferenceMaxLines
@@ -576,7 +574,7 @@ class CabinFooterPreferenceView @JvmOverloads constructor(
         addView(iconView, LayoutParams(iconMd, iconMd).apply { marginEnd = gapMd })
         addView(textView, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
         iconView.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        textView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        textView.cabinText(CabinTypeStep.Body)
         textView.setTextColor(KitPalette(context).look.onSurfaceVariant)
         bind("")
     }
@@ -730,7 +728,7 @@ internal class KitTextField(
 
     init {
         isSingleLine = true
-        textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        cabinText(CabinTypeStep.Body)
         val gapLg = px(CabinKitDimens.gapLg)
         setPadding(gapLg, 0, gapLg, 0)
         if (maxLength > 0) filters = arrayOf(InputFilter.LengthFilter(maxLength))

@@ -41,10 +41,10 @@ import dev.decoupled.cabin.foundation.comms.CabinMessageAlertState
 import dev.decoupled.cabin.foundation.comms.cabinFormatCallTime
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.kit.cabinLimitText
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Incoming call as a heads-up card: caller, a second line, then decline
@@ -195,16 +195,15 @@ class CabinMessageAlertView @JvmOverloads constructor(
             orientation = VERTICAL
             accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         }
-        sender.typeface = MediumTypeface
-        sender.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        sender.cabinText(CabinTypeStep.TitleSmall)
         sender.setTextColor(p.colors.onSurface)
         sender.maxLines = 1
         sender.ellipsize = TextUtils.TruncateAt.END
-        body.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        body.cabinText(CabinTypeStep.Body)
         body.setTextColor(p.look.onSurfaceVariant)
         body.maxLines = 2
         body.ellipsize = TextUtils.TruncateAt.END
-        source.labelStyle()
+        source.cabinText(CabinTypeStep.Label)
         source.setTextColor(p.look.onSurfaceMuted)
         listOf(sender, body, source).forEach { texts.addView(it) }
         top.addView(texts, weighted(gap))
@@ -288,10 +287,9 @@ private class CallerLines(context: Context) : LinearLayout(context) {
     init {
         orientation = VERTICAL
         val p = KitPalette(context)
-        name.typeface = MediumTypeface
-        name.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        name.cabinText(CabinTypeStep.TitleSmall)
         name.setTextColor(p.colors.onSurface)
-        status.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        status.cabinText(CabinTypeStep.Body)
         status.setTextColor(p.look.onSurfaceVariant)
         status.fontFeatureSettings = "tnum"
         listOf(name, status).forEach {

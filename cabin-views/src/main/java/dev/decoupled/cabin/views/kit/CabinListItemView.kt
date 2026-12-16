@@ -37,10 +37,10 @@ import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.kit.cabinLimitText
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * List row for the Views kit with a typed trailing element; the Views twin of
@@ -143,15 +143,14 @@ class CabinListItemView @JvmOverloads constructor(
             addView(headline)
             addView(supporting)
         }
-        headline.typeface = MediumTypeface
-        headline.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
-        supporting.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        headline.cabinText(CabinTypeStep.TitleSmall)
+        supporting.cabinText(CabinTypeStep.Body)
         listOf(headline, supporting, trailingText).forEach { it.ellipsize = TextUtils.TruncateAt.END }
         addView(texts, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
 
         trailingBox.orientation = HORIZONTAL
         trailingBox.gravity = Gravity.CENTER_VERTICAL
-        trailingText.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        trailingText.cabinText(CabinTypeStep.Body)
         trailingText.maxLines = 1
         trailingChildren.forEach { child ->
             val params = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)

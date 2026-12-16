@@ -26,8 +26,8 @@ import dev.decoupled.cabin.foundation.controls.CabinPowerOption
 import dev.decoupled.cabin.foundation.controls.CabinUpdatePhase
 import dev.decoupled.cabin.foundation.controls.CabinUpdateState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Power menu content for SystemUI: one row per option the host offers
@@ -49,7 +49,7 @@ class CabinPowerMenuView @JvmOverloads constructor(
         val p = KitPalette(context)
         addView(
             TextView(context).apply {
-                labelStyle()
+                cabinText(CabinTypeStep.Label)
                 setText(R.string.cabin_views_kit_power_title)
                 setTextColor(p.look.onSurfaceVariant)
             },
@@ -93,8 +93,7 @@ class CabinUpdateProgressView @JvmOverloads constructor(
         orientation = VERTICAL
         val pad = px(CabinKitDimens.gapLg)
         setPadding(pad, pad, pad, pad)
-        title.typeface = MediumTypeface
-        title.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        title.cabinText(CabinTypeStep.TitleSmall)
         title.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         details.orientation = VERTICAL
         action.interaction = CabinInteraction.ParkedOnly
@@ -137,7 +136,7 @@ class CabinUpdateProgressView @JvmOverloads constructor(
         if (lines.isEmpty()) return
         details.addView(
             TextView(context).apply {
-                labelStyle()
+                cabinText(CabinTypeStep.Label)
                 setText(header)
                 setTextColor(p.look.onSurfaceVariant)
             },
@@ -149,7 +148,7 @@ class CabinUpdateProgressView @JvmOverloads constructor(
         details.addView(
             TextView(context).apply {
                 this.text = text
-                textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+                cabinText(CabinTypeStep.Body)
                 setTextColor(p.colors.onSurface)
             },
         )

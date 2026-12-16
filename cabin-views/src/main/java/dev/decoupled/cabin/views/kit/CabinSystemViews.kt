@@ -34,9 +34,9 @@ import dev.decoupled.cabin.foundation.kit.CabinSeverity
 import dev.decoupled.cabin.foundation.user.CabinProfile
 import dev.decoupled.cabin.foundation.user.CabinProfileAction
 import dev.decoupled.cabin.foundation.user.CabinProfileSwitcherState
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 // The platform surfaces below are content only: SystemUI owns their windows
 // (type, insets, focus and lifetime) and adds these views to them.
@@ -137,7 +137,7 @@ class CabinSystemToastView @JvmOverloads constructor(
         iconParams.marginEnd = px(CabinKitDimens.gapMd)
         icon.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         addView(icon, iconParams)
-        message.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        message.cabinText(CabinTypeStep.Body)
         message.setTextColor(info.content)
         message.maxLines = 2
         message.ellipsize = TextUtils.TruncateAt.END
@@ -189,8 +189,7 @@ class CabinUserSwitcherView @JvmOverloads constructor(
         chooser.orientation = LinearLayout.VERTICAL
         val title = TextView(context).apply {
             text = context.getString(R.string.cabin_views_kit_user_switcher_title)
-            typeface = MediumTypeface
-            textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+            cabinText(CabinTypeStep.Title)
             setTextColor(p.colors.onSurface)
             isAccessibilityHeading = true
         }
@@ -207,7 +206,7 @@ class CabinUserSwitcherView @JvmOverloads constructor(
         transition.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         switchingAvatar.sizeDp = CabinKitDimens.AVATAR_LARGE
         transition.addView(switchingAvatar)
-        switchingText.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        switchingText.cabinText(CabinTypeStep.Title)
         switchingText.setTextColor(p.colors.onSurface)
         switchingText.gravity = Gravity.CENTER
         val textParams = LinearLayout.LayoutParams(

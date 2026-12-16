@@ -29,8 +29,8 @@ import dev.decoupled.cabin.foundation.comms.CabinProjectionAction
 import dev.decoupled.cabin.foundation.comms.CabinProjectionState
 import dev.decoupled.cabin.foundation.comms.CabinProjectionStatus
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Phone projection as a card, so native climate and status stay visible
@@ -70,13 +70,12 @@ class CabinProjectionCardView @JvmOverloads constructor(
             icon,
             LinearLayout.LayoutParams(iconEdge, iconEdge).apply { marginEnd = px(CabinKitDimens.gapSm) },
         )
-        title.typeface = MediumTypeface
-        title.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        title.cabinText(CabinTypeStep.TitleSmall)
         title.setTextColor(p.colors.onSurface)
         title.maxLines = 1
         title.ellipsize = TextUtils.TruncateAt.END
         header.addView(title)
-        status.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        status.cabinText(CabinTypeStep.Body)
         status.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         reconnect.text = context.getString(R.string.cabin_views_kit_projection_reconnect)
         reconnect.interaction = CabinInteraction.NavigateSimple

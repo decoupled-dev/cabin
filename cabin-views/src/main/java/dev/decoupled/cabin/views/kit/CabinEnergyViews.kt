@@ -18,6 +18,7 @@ package dev.decoupled.cabin.views.kit
 
 import android.content.Context
 import android.util.AttributeSet
+import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.VisibleForTesting
@@ -25,8 +26,8 @@ import dev.decoupled.cabin.compliance.Signal
 import dev.decoupled.cabin.foundation.ev.CabinEnergyState
 import dev.decoupled.cabin.foundation.ev.CabinFuelState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Range in one line: battery percent and distance together, both from
@@ -40,8 +41,7 @@ class CabinRangeDisplayView @JvmOverloads constructor(
 ) : TextView(context, attrs, defStyleAttr) {
 
     init {
-        typeface = MediumTypeface
-        textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        cabinText(CabinTypeStep.TitleSmall)
         maxLines = 1
     }
 
@@ -70,17 +70,29 @@ class CabinFuelLevelView @JvmOverloads constructor(
 ) : LinearLayout(context, attrs, defStyleAttr) {
 
     private val title = TextView(context)
+    private val percent = TextView(context)
     private val bar = LevelBarView(context)
     private val range = TextView(context)
 
     init {
         orientation = VERTICAL
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
-        title.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
-        range.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        title.cabinText(CabinTypeStep.Label)
+        percent.cabinText(CabinTypeStep.NumeralSmall)
+        range.cabinText(CabinTypeStep.Body)
         range.maxLines = 1
         val gap = px(CabinKitDimens.gapSm)
-        listOf(title, bar, range).forEachIndexed { index, view ->
+        val header = LinearLayout(context).apply {
+            orientation = HORIZONTAL
+            gravity = Gravity.BOTTOM
+            isBaselineAligned = false
+            addView(title)
+            addView(
+                percent,
+                LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { marginStart = gap },
+            )
+        }
+        listOf(header, bar, range).forEachIndexed { index, view ->
             view.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
             val params = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
             if (index > 0) params.topMargin = gap
@@ -92,7 +104,7 @@ class CabinFuelLevelView @JvmOverloads constructor(
         val p = KitPalette(context)
         val level = state.percent.levelOrNull()
         val low = level != null && level <= state.lowThresholdPercent
-        val percent = context.signalText(state.percent) { "$it%" }
+        val percentText = context.signalText(state.percent) { "$it%" }
         val rangeText = context.signalText(state.rangeText) { it }
         val electric = state.electricRangeText?.let {
             context.getString(R.string.cabin_views_kit_fuel_electric, context.signalText(it) { v -> v }.text)
@@ -100,8 +112,10 @@ class CabinFuelLevelView @JvmOverloads constructor(
         val name = context.getString(
             if (low) R.string.cabin_views_kit_fuel_low else R.string.cabin_views_kit_fuel_title,
         )
-        title.text = context.getString(R.string.cabin_views_kit_fuel_header, name, percent.text)
+        title.text = name
         title.setTextColor(if (low) p.colors.warning else p.look.onSurfaceVariant)
+        percent.text = percentText.text
+        percent.setTextColor(p.colors.onSurface)
         bar.fraction = (level ?: 0) / PercentMax
         bar.color = if (low) p.colors.warning else p.colors.onSurface
         bar.track = p.look.surfaceContainerHigh
@@ -109,7 +123,7 @@ class CabinFuelLevelView @JvmOverloads constructor(
         range.text = listOfNotNull(rangeText.text, electric).joinToString(" · ")
         range.setTextColor(p.colors.onSurface)
         contentDescription = "$name, " +
-            context.getString(R.string.cabin_views_kit_fuel_a11y, percent.description, rangeText.description) +
+            context.getString(R.string.cabin_views_kit_fuel_a11y, percentText.description, rangeText.description) +
             (electric?.let { ", $it" } ?: "")
     }
 
@@ -117,7 +131,8 @@ class CabinFuelLevelView @JvmOverloads constructor(
     internal val barFraction: Float get() = bar.fraction
 
     @get:VisibleForTesting
-    internal val titleText: CharSequence get() = title.text
+    internal val titleText: CharSequence
+        get() = context.getString(R.string.cabin_views_kit_fuel_header, title.text, percent.text)
 
     /** A thin rounded level bar. */
     private class LevelBarView(context: Context) : android.view.View(context) {

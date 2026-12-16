@@ -9,6 +9,17 @@ Experimental APIs.
 
 ## [Unreleased]
 
+### Changed
+
+- One kit type ramp for both stacks (ADR 0012). The token file gains
+  `cabin.type.ramp`: eight steps with size, line height and which of the
+  look's font and weight slots they use. Compose `CabinLookType` now reads it
+  (no visual change); the Views kit now resolves text through it with
+  `CabinThemeResolver.resolveTextStyle` and `CabinTypefaces`, so Views kit
+  text is the Compose size (it was about 0.6×) and takes the look's fonts
+  (Precision mono labels, Mono serif numerals). New quality rule CR011 keeps
+  kit text on the ramp. `type.role` is unchanged and stays the chrome ramp.
+
 ### Added
 
 - Catalog app **Kit** tab: every hand-written component by catalog section,

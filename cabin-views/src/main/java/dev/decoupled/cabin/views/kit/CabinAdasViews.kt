@@ -33,8 +33,8 @@ import dev.decoupled.cabin.foundation.adas.CabinAutomationState
 import dev.decoupled.cabin.foundation.adas.CabinCameraState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.kit.CabinSeverity
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * One assistance feature's state as a chip, in the shared vocabulary.
@@ -52,7 +52,7 @@ class CabinAdasStatusChipView @JvmOverloads constructor(
         minHeight = px(CabinKitDimens.touchMin)
         val pad = px(CabinKitDimens.gapMd)
         setPadding(pad, 0, pad, 0)
-        textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        cabinText(CabinTypeStep.Body)
         maxLines = 1
     }
 
@@ -91,8 +91,7 @@ class CabinAutomationStateBarView @JvmOverloads constructor(
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
-        handsOn.typeface = MediumTypeface
-        handsOn.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        handsOn.cabinText(CabinTypeStep.TitleSmall)
     }
 
     fun bind(state: CabinAutomationState) {
@@ -104,7 +103,7 @@ class CabinAutomationStateBarView @JvmOverloads constructor(
             addView(
                 TextView(context).apply {
                     setText(R.string.cabin_views_kit_automation_none)
-                    textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+                    cabinText(CabinTypeStep.Body)
                     setTextColor(p.look.onSurfaceMuted)
                 },
             )

@@ -39,6 +39,7 @@ import dev.decoupled.cabin.foundation.hvac.CabinClimateZone
 import dev.decoupled.cabin.foundation.hvac.shownOn
 import dev.decoupled.cabin.foundation.hvac.toggleable
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
@@ -661,7 +662,7 @@ class CabinClimatePanelView @JvmOverloads constructor(
 
     private fun sectionLabel(@StringRes text: Int): TextView = TextView(context).apply {
         setText(text)
-        labelStyle()
+        cabinText(CabinTypeStep.Label)
         setTextColor(KitPalette(context).look.onSurfaceVariant)
         isAccessibilityHeading = true
     }

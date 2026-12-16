@@ -26,8 +26,16 @@ import androidx.annotation.StyleRes
 import dev.decoupled.cabin.tokens.CabinActiveStyle
 import dev.decoupled.cabin.tokens.CabinColorScheme
 import dev.decoupled.cabin.tokens.CabinEdgeStyle
+import dev.decoupled.cabin.tokens.CabinFontSlot
 import dev.decoupled.cabin.tokens.CabinLook
 import dev.decoupled.cabin.tokens.CabinLookSpec
+import dev.decoupled.cabin.tokens.CabinLooks
+import dev.decoupled.cabin.tokens.CabinTypeRamp
+import dev.decoupled.cabin.tokens.CabinTypeStep
+import dev.decoupled.cabin.tokens.CabinWeightSlot
+import dev.decoupled.cabin.tokens.fontFamily
+import dev.decoupled.cabin.tokens.fontWeight
+import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Resolves Cabin token roles from a themed [Context].
@@ -186,6 +194,73 @@ object CabinThemeResolver {
         val typedValue = TypedValue()
         val found = context.theme.resolveAttribute(CabinThemes.Attr.labelTracking, typedValue, true)
         return if (found && typedValue.type == TypedValue.TYPE_FLOAT) typedValue.float else 0f
+    }
+
+    /**
+     * Text style for [step] of the kit type ramp (ADR 0012): the Views twin of
+     * the Compose `CabinLookType` field for the same step. Size and line height
+     * come from the `cabin_type_ramp_*` dimens; family and weight from the
+     * look's `cabin_fontFamily*` and `cabin_fontWeight*` attrs, picked by the
+     * step's slots. A theme written before those attrs existed falls back to
+     * the default look's families and weights.
+     */
+    fun resolveTextStyle(context: Context, step: CabinTypeStep): CabinResolvedTextStyle {
+        val ramp = CabinTypeRamp.spec(step)
+        val fallback = CabinLooks.spec(CabinLooks.Default)
+        val res = context.resources
+        val (sizeRes, lineRes) = rampDimens(step)
+        val familyAttr = when (ramp.font) {
+            CabinFontSlot.Ui -> CabinThemes.Attr.fontFamilyUi
+            CabinFontSlot.Display -> CabinThemes.Attr.fontFamilyDisplay
+            CabinFontSlot.Label -> CabinThemes.Attr.fontFamilyLabel
+        }
+        val weightAttr = when (ramp.weight) {
+            CabinWeightSlot.Display -> CabinThemes.Attr.fontWeightDisplay
+            CabinWeightSlot.Title -> CabinThemes.Attr.fontWeightTitle
+            CabinWeightSlot.Label -> CabinThemes.Attr.fontWeightLabel
+            CabinWeightSlot.Regular -> null
+        }
+        val label = step == CabinTypeStep.Label
+        return CabinResolvedTextStyle(
+            sizePx = res.getDimension(sizeRes),
+            lineHeightPx = res.getDimension(lineRes),
+            familyName = stringAttr(context, familyAttr) ?: fallback.fontFamily(ramp.font),
+            weight = weightAttr?.let { intAttr(context, it) } ?: fallback.fontWeight(ramp.weight),
+            tabular = ramp.tabular,
+            allCaps = label && resolveLabelAllCaps(context),
+            letterSpacingEm = if (label) resolveLabelTracking(context) else 0f,
+        )
+    }
+
+    private fun rampDimens(step: CabinTypeStep): Pair<Int, Int> = when (step) {
+        CabinTypeStep.NumeralHero ->
+            TokensR.dimen.cabin_type_ramp_numeralHero_size to TokensR.dimen.cabin_type_ramp_numeralHero_lineHeight
+        CabinTypeStep.NumeralLarge ->
+            TokensR.dimen.cabin_type_ramp_numeralLarge_size to TokensR.dimen.cabin_type_ramp_numeralLarge_lineHeight
+        CabinTypeStep.NumeralMedium ->
+            TokensR.dimen.cabin_type_ramp_numeralMedium_size to TokensR.dimen.cabin_type_ramp_numeralMedium_lineHeight
+        CabinTypeStep.NumeralSmall ->
+            TokensR.dimen.cabin_type_ramp_numeralSmall_size to TokensR.dimen.cabin_type_ramp_numeralSmall_lineHeight
+        CabinTypeStep.Title ->
+            TokensR.dimen.cabin_type_ramp_title_size to TokensR.dimen.cabin_type_ramp_title_lineHeight
+        CabinTypeStep.TitleSmall ->
+            TokensR.dimen.cabin_type_ramp_titleSmall_size to TokensR.dimen.cabin_type_ramp_titleSmall_lineHeight
+        CabinTypeStep.Body ->
+            TokensR.dimen.cabin_type_ramp_body_size to TokensR.dimen.cabin_type_ramp_body_lineHeight
+        CabinTypeStep.Label ->
+            TokensR.dimen.cabin_type_ramp_label_size to TokensR.dimen.cabin_type_ramp_label_lineHeight
+    }
+
+    private fun stringAttr(context: Context, @AttrRes attr: Int): String? {
+        val typedValue = TypedValue()
+        val found = context.theme.resolveAttribute(attr, typedValue, true)
+        return if (found && typedValue.type == TypedValue.TYPE_STRING) typedValue.string?.toString() else null
+    }
+
+    private fun intAttr(context: Context, @AttrRes attr: Int): Int? {
+        val typedValue = TypedValue()
+        val found = context.theme.resolveAttribute(attr, typedValue, true)
+        return if (found && typedValue.type in TypedValue.TYPE_FIRST_INT..TypedValue.TYPE_LAST_INT) typedValue.data else null
     }
 
     // cabin_activeStyle values, as tools/cabin_looks.py writes them.

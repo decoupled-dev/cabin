@@ -132,6 +132,17 @@ adjust on focused controls has no Views twin yet.
 **Not yet on Views:** the look's active style (underline, outline), edge style
 and label font. Selected rows use the primary container, and labels use the
 platform font at token sizes.
+### Kit text
+
+Kit text comes from the token type ramp (`cabin.type.ramp`,
+[ADR 0012](../adr/0012-one-type-ramp.md)), the same ramp Compose
+`CabinTheme.look.type` reads. `CabinThemeResolver.resolveTextStyle(context,
+step)` returns size, line height, the look's family name and weight, tabular
+figures, and for `Label` the look's casing and tracking. Family names map to
+typefaces through `CabinTypefaces`: install a resolver for bundled or system
+fonts; unmapped names fall back to monospace, serif or sans serif by the same
+rule as Compose. Bars and chrome tiles keep the chrome roles (`type.role`).
+
 ## Implementation guidelines
 
 | Topic | Cabin rule |

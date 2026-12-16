@@ -27,9 +27,9 @@ import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.passenger.CabinZoneDisplay
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Chrome for a passenger or rear display. Kit views in [contentSlot] are
@@ -53,7 +53,7 @@ class CabinPassengerScaffoldView @JvmOverloads constructor(
 
     init {
         orientation = VERTICAL
-        zone.labelStyle()
+        zone.cabinText(CabinTypeStep.Label)
         addView(zone, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         body.addView(
             contentSlot,
@@ -68,8 +68,7 @@ class CabinPassengerScaffoldView @JvmOverloads constructor(
         lockPanel.addView(
             TextView(context).apply {
                 setText(R.string.cabin_views_kit_passenger_locked)
-                typeface = MediumTypeface
-                textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+                cabinText(CabinTypeStep.TitleSmall)
             },
         )
         lockPanel.visibility = GONE
@@ -117,7 +116,7 @@ class CabinDisplayLockView @JvmOverloads constructor(
         val p = KitPalette(context)
         addView(
             TextView(context).apply {
-                labelStyle()
+                cabinText(CabinTypeStep.Label)
                 setText(R.string.cabin_views_kit_display_lock_title)
                 setTextColor(p.look.onSurfaceVariant)
             },

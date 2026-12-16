@@ -27,8 +27,8 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.user.CabinSetupAction
 import dev.decoupled.cabin.foundation.user.CabinSetupStep
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Setup steps with step count and progress, the step's title, a
@@ -54,9 +54,8 @@ class CabinSetupScaffoldView @JvmOverloads constructor(
 
     init {
         orientation = VERTICAL
-        count.labelStyle()
-        title.typeface = MediumTypeface
-        title.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        count.cabinText(CabinTypeStep.Label)
+        title.cabinText(CabinTypeStep.TitleSmall)
         title.isAccessibilityHeading = true
         listOf(back, skip, next).forEach { it.interaction = CabinInteraction.ParkedOnly }
         next.style = CabinButtonStyle.Filled

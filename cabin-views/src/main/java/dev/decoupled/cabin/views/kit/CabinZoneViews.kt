@@ -27,8 +27,8 @@ import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.foundation.kit.CabinDriverSide
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Driving zone: the pinned driver-side column for speed, a warning and the
@@ -61,10 +61,9 @@ class CabinDrivingZoneView @JvmOverloads constructor(
         setPadding(pad, pad, pad, pad)
         speedBlock.orientation = VERTICAL
         speedBlock.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
-        speed.typeface = MediumTypeface
-        speed.textSizeFrom(TokensR.dimen.cabin_type_role_display_size)
+        speed.cabinText(CabinTypeStep.NumeralLarge)
         speed.setTextColor(p.colors.onSurface)
-        unit.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        unit.cabinText(CabinTypeStep.Body)
         unit.setTextColor(p.look.onSurfaceVariant)
         listOf(speed, unit).forEach {
             it.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
@@ -146,13 +145,12 @@ class CabinEntityHeaderView @JvmOverloads constructor(
             orientation = VERTICAL
             importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
         }
-        title.typeface = MediumTypeface
-        title.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        title.cabinText(CabinTypeStep.Title)
         title.setTextColor(p.colors.onSurface)
         title.maxLines = 2
         title.ellipsize = TextUtils.TruncateAt.END
         title.isAccessibilityHeading = true
-        subtitle.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        subtitle.cabinText(CabinTypeStep.Body)
         subtitle.setTextColor(p.look.onSurfaceVariant)
         subtitle.maxLines = 1
         subtitle.ellipsize = TextUtils.TruncateAt.END

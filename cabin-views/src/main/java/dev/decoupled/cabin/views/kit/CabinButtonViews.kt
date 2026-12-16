@@ -33,6 +33,7 @@ import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
@@ -118,7 +119,7 @@ class CabinButtonView @JvmOverloads constructor(
         isAllCaps = false
         stateListAnimator = null
         gravity = Gravity.CENTER
-        labelStyle()
+        cabinText(CabinTypeStep.Label)
         val gapXl = px(CabinKitDimens.gapXl)
         setPadding(gapXl, 0, gapXl, 0)
         CabinFocus.installRing(this)

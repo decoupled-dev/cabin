@@ -33,10 +33,10 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 // Selection controls for the Views kit, the twins of the Compose
 // CabinCheckbox, CabinRadio, CabinRadioGroup, CabinToggleButton and
@@ -85,7 +85,7 @@ sealed class CabinChoiceView(
         val gapSm = px(CabinKitDimens.gapSm)
         setPadding(gapSm, 0, gapSm, 0)
         addView(mark, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
-        labelView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        labelView.cabinText(CabinTypeStep.Body)
         labelView.maxLines = 1
         labelView.ellipsize = TextUtils.TruncateAt.END
         labelView.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
@@ -298,7 +298,7 @@ class CabinToggleButtonView @JvmOverloads constructor(
         isAllCaps = false
         stateListAnimator = null
         gravity = Gravity.CENTER
-        labelStyle()
+        cabinText(CabinTypeStep.Label)
         val gapLg = px(CabinKitDimens.gapLg)
         setPadding(gapLg, 0, gapLg, 0)
         compoundDrawablePadding = px(CabinKitDimens.gapSm)
@@ -480,7 +480,7 @@ class CabinSegmentedControlView @JvmOverloads constructor(
     private class Segment(context: Context) : TextView(context) {
         init {
             gravity = Gravity.CENTER
-            labelStyle()
+            cabinText(CabinTypeStep.Label)
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             isClickable = true

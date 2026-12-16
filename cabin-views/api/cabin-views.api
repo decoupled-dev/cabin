@@ -2180,6 +2180,32 @@ public final class dev/decoupled/cabin/views/theme/CabinResolvedShape {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/decoupled/cabin/views/theme/CabinResolvedTextStyle {
+	public fun <init> (FFLjava/lang/String;IZZF)V
+	public final fun applyTo (Landroid/widget/TextView;)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun component7 ()F
+	public final fun copy (FFLjava/lang/String;IZZF)Ldev/decoupled/cabin/views/theme/CabinResolvedTextStyle;
+	public static synthetic fun copy$default (Ldev/decoupled/cabin/views/theme/CabinResolvedTextStyle;FFLjava/lang/String;IZZFILjava/lang/Object;)Ldev/decoupled/cabin/views/theme/CabinResolvedTextStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllCaps ()Z
+	public final fun getFamilyName ()Ljava/lang/String;
+	public final fun getFontFeatureSettings ()Ljava/lang/String;
+	public final fun getLetterSpacingEm ()F
+	public final fun getLineHeightPx ()F
+	public final fun getSizePx ()F
+	public final fun getTabular ()Z
+	public final fun getTypeface ()Landroid/graphics/Typeface;
+	public final fun getWeight ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/decoupled/cabin/views/theme/CabinThemeResolver {
 	public static final field INSTANCE Ldev/decoupled/cabin/views/theme/CabinThemeResolver;
 	public final fun color (Landroid/content/Context;I)I
@@ -2192,6 +2218,7 @@ public final class dev/decoupled/cabin/views/theme/CabinThemeResolver {
 	public final fun resolveLabelTracking (Landroid/content/Context;)F
 	public final fun resolveLookColors (Landroid/content/Context;)Ldev/decoupled/cabin/views/theme/CabinResolvedLookColors;
 	public final fun resolveShape (Landroid/content/Context;)Ldev/decoupled/cabin/views/theme/CabinResolvedShape;
+	public final fun resolveTextStyle (Landroid/content/Context;Ldev/decoupled/cabin/tokens/CabinTypeStep;)Ldev/decoupled/cabin/views/theme/CabinResolvedTextStyle;
 	public final fun wrap (Landroid/content/Context;I)Landroid/content/Context;
 	public final fun wrap (Landroid/content/Context;Ldev/decoupled/cabin/tokens/CabinLook;)Landroid/content/Context;
 }
@@ -2239,10 +2266,26 @@ public final class dev/decoupled/cabin/views/theme/CabinThemes$Attr {
 	public final fun getColorWarning ()I
 	public final fun getColorWarningContainer ()I
 	public final fun getEdgeStyle ()I
+	public final fun getFontFamilyDisplay ()I
+	public final fun getFontFamilyLabel ()I
+	public final fun getFontFamilyUi ()I
+	public final fun getFontWeightDisplay ()I
+	public final fun getFontWeightLabel ()I
+	public final fun getFontWeightTitle ()I
 	public final fun getLabelAllCaps ()I
 	public final fun getLabelTracking ()I
 	public final fun getShapeCornerControl ()I
 	public final fun getShapeCornerLarge ()I
 	public final fun getShapeCornerMedium ()I
+}
+
+public abstract interface class dev/decoupled/cabin/views/theme/CabinTypefaceResolver {
+	public abstract fun resolve (Ljava/lang/String;)Landroid/graphics/Typeface;
+}
+
+public final class dev/decoupled/cabin/views/theme/CabinTypefaces {
+	public static final field INSTANCE Ldev/decoupled/cabin/views/theme/CabinTypefaces;
+	public final fun install (Ldev/decoupled/cabin/views/theme/CabinTypefaceResolver;)V
+	public final fun typeface (Ljava/lang/String;I)Landroid/graphics/Typeface;
 }
 

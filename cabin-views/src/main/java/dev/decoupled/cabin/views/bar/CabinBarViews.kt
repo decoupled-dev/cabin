@@ -27,12 +27,13 @@ import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.user.CabinProfile
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.kit.CabinBadgeView
 import dev.decoupled.cabin.views.kit.CabinProfileAvatarView
 import dev.decoupled.cabin.views.kit.KitPalette
-import dev.decoupled.cabin.views.kit.labelStyle
+import dev.decoupled.cabin.views.kit.cabinText
 import dev.decoupled.cabin.views.kit.px
 import dev.decoupled.cabin.views.kit.setActiveBackground
 import dev.decoupled.cabin.tokens.R as TokensR
@@ -69,7 +70,7 @@ internal class CabinBarButton(context: Context) : LinearLayout(context) {
         badge.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         icon.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         label.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        label.labelStyle()
+        label.cabinText(CabinTypeStep.Label)
         label.maxLines = 1
         label.visibility = GONE
         addView(iconWell, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
@@ -124,7 +125,9 @@ internal class CabinBarUserPanel(context: Context) : LinearLayout(context) {
         val gap = px(CabinKitDimens.gapSm)
         setPadding(gap, 0, gap, 0)
         avatar.sizeDp = CabinKitDimens.AVATAR_BAR
-        name.labelStyle()
+        name.cabinText(CabinTypeStep.Label)
+        // A person's name keeps its own casing; the look's label caps would rewrite it.
+        name.isAllCaps = false
         name.maxLines = 1
         name.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         addView(avatar, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { marginEnd = gap })

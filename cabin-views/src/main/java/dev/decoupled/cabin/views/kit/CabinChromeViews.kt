@@ -33,6 +33,7 @@ import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.tokens.CabinTokens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 
@@ -115,7 +116,7 @@ class CabinDockView @JvmOverloads constructor(
             setPadding(side, 0, side, 0)
             icon.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
             labelView.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-            labelView.labelStyle()
+            labelView.cabinText(CabinTypeStep.Label)
             labelView.maxLines = 1
             labelView.ellipsize = TextUtils.TruncateAt.END
             labelView.text = item.label

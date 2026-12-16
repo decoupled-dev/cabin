@@ -144,6 +144,18 @@ object CabinThemes {
         @AttrRes val labelAllCaps: Int = TokensR.attr.cabin_labelAllCaps
 
         @AttrRes val labelTracking: Int = TokensR.attr.cabin_labelTracking
+
+        @AttrRes val fontFamilyUi: Int = TokensR.attr.cabin_fontFamilyUi
+
+        @AttrRes val fontFamilyDisplay: Int = TokensR.attr.cabin_fontFamilyDisplay
+
+        @AttrRes val fontFamilyLabel: Int = TokensR.attr.cabin_fontFamilyLabel
+
+        @AttrRes val fontWeightDisplay: Int = TokensR.attr.cabin_fontWeightDisplay
+
+        @AttrRes val fontWeightTitle: Int = TokensR.attr.cabin_fontWeightTitle
+
+        @AttrRes val fontWeightLabel: Int = TokensR.attr.cabin_fontWeightLabel
     }
 }
 

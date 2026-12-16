@@ -23,8 +23,8 @@ import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinAlphaBucket
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Alphabet jump for a long sorted list: a grid of the letters the list
@@ -65,7 +65,7 @@ class CabinAlphaJumpView @JvmOverloads constructor(
                 style = CabinButtonStyle.Plain
                 this.interaction = interaction
                 text = bucket.label
-                textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+                cabinText(CabinTypeStep.Title)
                 setPadding(0, 0, 0, 0)
                 setOnClickListener { onJump(bucket.firstIndex) }
                 if (hostSet) setCompliance(host)

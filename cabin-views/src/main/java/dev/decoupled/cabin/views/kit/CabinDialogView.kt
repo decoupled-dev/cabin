@@ -32,8 +32,8 @@ import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Dialog panel for the Views kit: a title, optional supporting text, an
@@ -69,13 +69,12 @@ class CabinDialogView @JvmOverloads constructor(
         setPadding(gapXl, gapXl, gapXl, gapXl)
         background = surfaceBackground(p, p.colors.container, p.shape.cornerLargePx)
 
-        titleView.typeface = MediumTypeface
-        titleView.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        titleView.cabinText(CabinTypeStep.Title)
         titleView.setTextColor(p.colors.onSurface)
         titleView.maxLines = 2
         titleView.ellipsize = TextUtils.TruncateAt.END
         titleView.isAccessibilityHeading = true
-        textView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        textView.cabinText(CabinTypeStep.Body)
         textView.setTextColor(p.look.onSurfaceVariant)
 
         actionsRow.orientation = HORIZONTAL

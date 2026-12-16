@@ -36,6 +36,10 @@ No dependency on Compose modules. No AppCompat/Material for Theme Kit.
 - Day/night scheme roles via CabinTokens `values` / `values-night`
 - `CabinThemeResolver` for widgets; OEM overlay / RRO without forks
 - Docs: [docs/adoption/theme-kit.md](../../docs/adoption/theme-kit.md)
+- Kit text: `cabinText(CabinTypeStep.<step>)`, the same step the Compose twin
+  uses (`look.type.<step>`); never `setTextSize`, `type.role` dimens or a
+  hand-made `Typeface` (rule CR011, ADR 0012). Hosts with real look fonts
+  call `CabinTypefaces.install` once
 
 ## System / Status bars (Alpha)
 

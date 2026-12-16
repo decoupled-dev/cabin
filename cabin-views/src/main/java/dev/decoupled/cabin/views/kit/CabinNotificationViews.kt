@@ -33,9 +33,9 @@ import dev.decoupled.cabin.foundation.notification.CabinHeadsUpMaxButtons
 import dev.decoupled.cabin.foundation.notification.CabinNotification
 import dev.decoupled.cabin.foundation.notification.CabinNotificationAction
 import dev.decoupled.cabin.foundation.notification.CabinNotificationButtonKind
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * One notification: app name, title, text, then its buttons. Tapping the
@@ -73,13 +73,12 @@ open class CabinNotificationCardView @JvmOverloads constructor(
         val p = KitPalette(context)
         val top = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         val texts = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-        app.labelStyle()
+        app.cabinText(CabinTypeStep.Label)
         app.setTextColor(p.look.onSurfaceMuted)
-        title.typeface = MediumTypeface
-        title.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        title.cabinText(CabinTypeStep.TitleSmall)
         title.setTextColor(p.colors.onSurface)
         title.maxLines = 1
-        body.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        body.cabinText(CabinTypeStep.Body)
         body.setTextColor(p.look.onSurfaceVariant)
         body.maxLines = 2
         listOf(title, body).forEach { it.ellipsize = TextUtils.TruncateAt.END }

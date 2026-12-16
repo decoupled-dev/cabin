@@ -28,9 +28,9 @@ import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * PIN progress: one cell per digit with a dot in each entered cell. Display
@@ -294,7 +294,7 @@ sealed class KeyGridView(
         interaction: CabinInteraction,
         onClick: () -> Unit,
     ): CabinButtonView = key(interaction, CabinButtonStyle.Tonal, onClick).apply {
-        textSizeFrom(TokensR.dimen.cabin_type_role_display_size)
+        cabinText(CabinTypeStep.NumeralSmall)
         isAllCaps = false
         this.text = if (sublabel == null) text else "$text\n$sublabel"
         maxLines = if (sublabel == null) 1 else 2

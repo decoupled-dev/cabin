@@ -33,10 +33,10 @@ import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.media.CabinMediaNowPlayingAction
 import dev.decoupled.cabin.foundation.media.CabinMediaNowPlayingState
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Minimized media bar, hostable between the system bars as a Scalable UI
@@ -77,9 +77,8 @@ class CabinMiniPlayerView @JvmOverloads constructor(
         artworkSlot.clipToOutline = true
         artworkSlot.background = roundRect(p.look.surfaceContainerHigh, p.shape.cornerMediumPx)
         val texts = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-        titleView.typeface = MediumTypeface
-        titleView.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
-        artistView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        titleView.cabinText(CabinTypeStep.TitleSmall)
+        artistView.cabinText(CabinTypeStep.Body)
         listOf(titleView, artistView).forEach {
             it.maxLines = 1
             it.ellipsize = TextUtils.TruncateAt.END

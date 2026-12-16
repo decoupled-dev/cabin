@@ -43,6 +43,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
@@ -84,7 +85,7 @@ class CabinHoldToConfirmButtonView @JvmOverloads constructor(
 
     init {
         gravity = Gravity.CENTER
-        labelStyle()
+        cabinText(CabinTypeStep.Label)
         maxLines = 1
         ellipsize = TextUtils.TruncateAt.END
         val gapXl = px(CabinKitDimens.gapXl)
@@ -367,7 +368,7 @@ class CabinMultiPositionSelectorView @JvmOverloads constructor(
     private class PositionView(context: Context) : TextView(context) {
         init {
             gravity = Gravity.CENTER
-            labelStyle()
+            cabinText(CabinTypeStep.Label)
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             isClickable = true
@@ -447,7 +448,7 @@ class CabinActionSlotView @JvmOverloads constructor(
             labelView,
             badge,
         ).forEach { it.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
-        labelView.labelStyle()
+        labelView.cabinText(CabinTypeStep.Label)
         labelView.maxLines = 1
         labelView.ellipsize = TextUtils.TruncateAt.END
         dashPaint.style = Paint.Style.STROKE

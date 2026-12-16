@@ -39,10 +39,10 @@ import dev.decoupled.cabin.foundation.controls.CabinVolumeGroup
 import dev.decoupled.cabin.foundation.controls.CabinVolumeGroupKind
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.user.CabinProfile
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import kotlin.math.roundToInt
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Volume dialog: one row per volume group, each a mute button and a stepped
@@ -212,14 +212,13 @@ class CabinHardKeyFeedbackView @JvmOverloads constructor(
         }
         val edge = px(CabinKitDimens.ICON_LG)
         row.addView(icon, LayoutParams(edge, edge))
-        label.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        label.cabinText(CabinTypeStep.Body)
         label.setTextColor(p.look.onSurfaceVariant)
         label.maxLines = 1
         label.ellipsize = TextUtils.TruncateAt.END
         val gap = px(CabinKitDimens.gapMd)
         row.addView(label, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = gap })
-        value.typeface = MediumTypeface
-        value.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        value.cabinText(CabinTypeStep.Title)
         value.setTextColor(p.colors.onSurface)
         value.fontFeatureSettings = "tnum"
         val valueParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
@@ -280,13 +279,12 @@ class CabinDisplayInputLockView @JvmOverloads constructor(
         val gap = px(CabinKitDimens.gapLg)
         val title = TextView(context).apply {
             text = context.getString(R.string.cabin_views_kit_input_lock_title)
-            typeface = MediumTypeface
-            textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+            cabinText(CabinTypeStep.Title)
             setTextColor(p.colors.onSurface)
         }
         val body = TextView(context).apply {
             text = context.getString(R.string.cabin_views_kit_input_lock_body)
-            textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+            cabinText(CabinTypeStep.Body)
             setTextColor(p.look.onSurfaceVariant)
         }
         listOf(title, body, unlock).forEach {
@@ -392,7 +390,7 @@ class CabinQuickControlsView @JvmOverloads constructor(
         column.setPadding(pad, px(CabinKitDimens.gapSm), pad, px(CabinKitDimens.gapSm))
         val title = TextView(context).apply {
             text = control.title
-            textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+            cabinText(CabinTypeStep.Body)
             setTextColor(p.colors.onSurface)
         }
         val slider = CabinSliderView(context)

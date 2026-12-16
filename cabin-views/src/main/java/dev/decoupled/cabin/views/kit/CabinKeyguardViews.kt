@@ -33,11 +33,11 @@ import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.user.CabinKeyguardAction
 import dev.decoupled.cabin.foundation.user.CabinKeyguardMethod
 import dev.decoupled.cabin.foundation.user.CabinKeyguardState
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import kotlin.math.abs
 import kotlin.math.hypot
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Keyguard content: whose lock screen it is, the prompt, the PIN field and
@@ -78,11 +78,10 @@ class CabinKeyguardView @JvmOverloads constructor(
         val start = LinearLayout(context)
         start.orientation = VERTICAL
         start.gravity = Gravity.CENTER_HORIZONTAL
-        prompt.typeface = MediumTypeface
-        prompt.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        prompt.cabinText(CabinTypeStep.Title)
         prompt.setTextColor(p.colors.onSurface)
         prompt.isAccessibilityHeading = true
-        message.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        message.cabinText(CabinTypeStep.Body)
         message.gravity = Gravity.CENTER
         message.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         val gap = px(CabinKitDimens.gapLg)

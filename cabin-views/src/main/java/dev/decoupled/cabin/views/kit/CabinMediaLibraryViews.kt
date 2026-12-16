@@ -32,6 +32,7 @@ import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.media.CabinMediaSource
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
@@ -97,7 +98,7 @@ class CabinSourceSwitcherView @JvmOverloads constructor(
             iconParams.marginEnd = px(CabinKitDimens.gapSm)
             icon.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
             addView(icon, iconParams)
-            label.labelStyle()
+            label.cabinText(CabinTypeStep.Label)
             label.text = source.label
             label.maxLines = 1
             label.ellipsize = TextUtils.TruncateAt.END

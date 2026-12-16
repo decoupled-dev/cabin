@@ -43,6 +43,13 @@ UI_FREE = ("cabin-tokens", "cabin-compliance", "cabin-foundation", "cabin-car")
 COMPOSE_MODULES = ("cabin-compose", "cabin-screens", "cabin-gauges")
 VIEWS_KIT_DIR = "cabin-views/src/main/java/dev/decoupled/cabin/views/kit"
 KIT_DIRS = ("cabin-compose/src/main/java/dev/decoupled/cabin/compose/kit", "cabin-screens/src/main", VIEWS_KIT_DIR)
+# Views kit components outside kit/ that draw kit text (bar elements). The
+# frozen generated-component scaffold keeps chrome sizes on both stacks.
+VIEWS_KIT_TEXT_DIRS = (
+    VIEWS_KIT_DIR,
+    "cabin-views/src/main/java/dev/decoupled/cabin/views/bar",
+)
+COMPOSE_KIT_TEXT_DIRS = KIT_DIRS[:2]
 
 
 @dataclass(frozen=True)
@@ -78,6 +85,10 @@ RULES = {
              "use CabinSurface, CabinPanel or CabinCard (Views: surfaceBackground, which follows the look's edge style, "
              "filled with KitPalette.surface; Theme Kit colors.surface is the window background). "
              "Interactive surfaces (onClick, checked, selected) are CR005's."),
+        Rule("CR011", "Kit text comes from the type ramp",
+             "ADR 0012: one ramp (cabin.type.ramp) for both stacks. Compose kit text uses CabinTheme.look.type.<step>; "
+             "Views kit text uses cabinText(CabinTypeStep.<step>). Chrome sizes (type.role, CabinTokens.Type.Role), "
+             "raw sp literals, setTextSize and hand-made typefaces drift from the other stack."),
     )
 }
 
@@ -212,6 +223,12 @@ def check_file(path: Path) -> list[Finding]:
             or (re.search(r"\bcolors\.surface\b", line) and not line.lstrip().startswith(("//", "*")))
         ):
             add("CR010", i)
+        if rel.startswith(VIEWS_KIT_TEXT_DIRS) and re.search(
+            r"\bcabin_type_role_|\btextSizeFrom\(|\bsetTextSize\(|\.textSize\s*=|\bTypeface\.create\(", line
+        ):
+            add("CR011", i)
+        if rel.startswith(COMPOSE_KIT_TEXT_DIRS) and re.search(r"\bType\.Role\b|(?<![\w.])\d+(?:\.\d+)?f?\.sp\b", line):
+            add("CR011", i)
         if rel.startswith(VIEWS_KIT_DIR):
             m = re.search(r'\b(?:text|contentDescription|title|label|description)\s*=\s*"((?:[^"\\]|\\.)*)"|\.setText\(\s*"((?:[^"\\]|\\.)*)"', line)
             if m:

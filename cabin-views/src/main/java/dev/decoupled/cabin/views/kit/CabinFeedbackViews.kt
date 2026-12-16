@@ -33,9 +33,9 @@ import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.kit.CabinSeverity
 import dev.decoupled.cabin.foundation.kit.CabinStateKind
 import dev.decoupled.cabin.tokens.CabinTokens
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 // Feedback pieces for the Views kit, the twins of the Compose CabinToast,
 // CabinToastHost, CabinBanner, CabinStateMessage, CabinBadge and
@@ -135,7 +135,7 @@ class CabinToastView @JvmOverloads constructor(
         content.addView(messageView, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
         iconView.hideFromSpeech()
         messageView.hideFromSpeech()
-        messageView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        messageView.cabinText(CabinTypeStep.Body)
         messageView.maxLines = 1
         messageView.ellipsize = TextUtils.TruncateAt.END
         addView(content, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
@@ -290,11 +290,10 @@ class CabinBannerView @JvmOverloads constructor(
         text.addView(messageView)
         content.addView(text, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
         listOf<View>(iconView, titleView, messageView, text).forEach { it.hideFromSpeech() }
-        titleView.typeface = MediumTypeface
-        titleView.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        titleView.cabinText(CabinTypeStep.TitleSmall)
         titleView.maxLines = 1
         titleView.ellipsize = TextUtils.TruncateAt.END
-        messageView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        messageView.cabinText(CabinTypeStep.Body)
         messageView.maxLines = 2
         messageView.ellipsize = TextUtils.TruncateAt.END
         addView(content, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
@@ -396,14 +395,13 @@ class CabinStateMessageView @JvmOverloads constructor(
         val icon = px(CabinKitDimens.STATE_ICON)
         iconView.hideFromSpeech()
         addView(iconView, LayoutParams(icon, icon).apply { bottomMargin = gapMd })
-        titleView.typeface = MediumTypeface
-        titleView.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        titleView.cabinText(CabinTypeStep.Title)
         titleView.gravity = Gravity.CENTER
         titleView.maxLines = 2
         titleView.ellipsize = TextUtils.TruncateAt.END
         titleView.isAccessibilityHeading = true
         addView(titleView)
-        messageView.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        messageView.cabinText(CabinTypeStep.Body)
         messageView.gravity = Gravity.CENTER
         addView(
             messageView,
@@ -464,8 +462,7 @@ class CabinBadgeView @JvmOverloads constructor(
 
     init {
         gravity = Gravity.CENTER
-        typeface = MediumTypeface
-        textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        cabinText(CabinTypeStep.Label)
         maxLines = 1
         includeFontPadding = false
         bind(null)
@@ -537,8 +534,7 @@ class CabinStatusPillView @JvmOverloads constructor(
         addView(labelView)
         iconView.hideFromSpeech()
         labelView.hideFromSpeech()
-        labelView.typeface = MediumTypeface
-        labelView.textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
+        labelView.cabinText(CabinTypeStep.Label)
         labelView.maxLines = 1
         labelView.ellipsize = TextUtils.TruncateAt.END
         isScreenReaderFocusable = true

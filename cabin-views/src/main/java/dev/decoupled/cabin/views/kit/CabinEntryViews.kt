@@ -40,10 +40,10 @@ import androidx.annotation.VisibleForTesting
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.foundation.kit.cabinLimitText
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.CabinFocus
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 // Entry pieces for the Views kit, the twins of the Compose CabinTextField,
 // CabinSearchField and CabinMenu. Text is hoisted: the field reports each
@@ -115,7 +115,7 @@ sealed class CabinEntryFieldView(
         )
         leadingIcon.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         leadingIcon.visibility = GONE
-        labelView.labelStyle()
+        labelView.cabinText(CabinTypeStep.Label)
         labelView.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         labelView.visibility = GONE
         field.id = generateViewId()
@@ -123,7 +123,7 @@ sealed class CabinEntryFieldView(
         field.isSingleLine = true
         field.background = null
         field.setPadding(0, 0, 0, 0)
-        field.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+        field.cabinText(CabinTypeStep.Body)
         field.ellipsize = TextUtils.TruncateAt.END
         field.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
@@ -414,7 +414,7 @@ class CabinMenuView @JvmOverloads constructor(
     private class MenuRow(context: Context) : TextView(context) {
         init {
             gravity = Gravity.CENTER_VERTICAL or Gravity.START
-            textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
+            cabinText(CabinTypeStep.Body)
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             val gapLg = px(CabinKitDimens.gapLg)

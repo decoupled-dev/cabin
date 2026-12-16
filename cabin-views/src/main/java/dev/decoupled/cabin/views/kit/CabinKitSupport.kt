@@ -19,7 +19,6 @@ package dev.decoupled.cabin.views.kit
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
-import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
@@ -30,7 +29,6 @@ import android.view.Gravity
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorInt
-import androidx.annotation.DimenRes
 import androidx.annotation.DrawableRes
 import dev.decoupled.cabin.compliance.CabinInteraction
 import dev.decoupled.cabin.compliance.GateDisposition
@@ -38,13 +36,13 @@ import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.tokens.CabinActiveStyle
 import dev.decoupled.cabin.tokens.CabinEdgeStyle
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinResolvedColors
 import dev.decoupled.cabin.views.theme.CabinResolvedLookColors
 import dev.decoupled.cabin.views.theme.CabinResolvedShape
 import dev.decoupled.cabin.views.theme.CabinThemeResolver
 import kotlin.math.roundToInt
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /** Shared plumbing for the Views kit. Not public API. */
 
@@ -187,24 +185,24 @@ private const val MaxAlpha = 255
 internal fun Context.kitIcon(@DrawableRes res: Int, @ColorInt tint: Int): Drawable =
     requireNotNull(getDrawable(res)) { "Missing drawable $res" }.mutate().apply { setTint(tint) }
 
-/** Text size from a token dimen. */
-internal fun TextView.textSizeFrom(@DimenRes dimen: Int) {
-    setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(dimen))
-}
-
 /**
- * The look's label style: medium weight, label size, and the look's casing
- * and tracking (the Views twin of Compose `CabinLabel`).
+ * Kit text style for [step] of the type ramp (ADR 0012): size, line height,
+ * the look's family and weight, tabular figures, and for [CabinTypeStep.Label]
+ * the look's casing and tracking. The Views twin of the Compose
+ * `CabinLookType` field for the same step; rule CR011 keeps kit text on it.
+ * [weightOf] takes the weight of another step, the twin of Compose
+ * `look.type.body.copy(fontWeight = look.type.label.fontWeight)`. For tabular
+ * figures on a step without them, set `fontFeatureSettings = "tnum"` after.
  */
-internal fun TextView.labelStyle() {
-    typeface = MediumTypeface
-    textSizeFrom(TokensR.dimen.cabin_type_role_label_size)
-    isAllCaps = CabinThemeResolver.resolveLabelAllCaps(context)
-    letterSpacing = CabinThemeResolver.resolveLabelTracking(context)
+internal fun TextView.cabinText(step: CabinTypeStep, weightOf: CabinTypeStep? = null) {
+    val style = CabinThemeResolver.resolveTextStyle(context, step)
+    val weighted = if (weightOf == null) {
+        style
+    } else {
+        style.copy(weight = CabinThemeResolver.resolveTextStyle(context, weightOf).weight)
+    }
+    weighted.applyTo(this)
 }
-
-/** Medium weight for titles and labels. */
-internal val MediumTypeface: Typeface = Typeface.create(null as Typeface?, 500, false)
 
 /**
  * Restriction Engine access for one kit view: an explicit host from

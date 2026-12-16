@@ -33,9 +33,9 @@ import dev.decoupled.cabin.foundation.voice.CabinAssistantState
 import dev.decoupled.cabin.foundation.voice.CabinListeningBars
 import dev.decoupled.cabin.foundation.voice.CabinVoicePhase
 import dev.decoupled.cabin.foundation.voice.cabinListeningBarHeights
+import dev.decoupled.cabin.tokens.CabinTypeStep
 import dev.decoupled.cabin.views.R
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
-import dev.decoupled.cabin.tokens.R as TokensR
 
 /**
  * Push-to-talk mic button. Filled while the assistant listens; shows the
@@ -170,9 +170,8 @@ class CabinAssistantSurfaceView @JvmOverloads constructor(
         }
         close.interaction = CabinInteraction.NavigateSimple
         close.setIcon(CabinIcons.Close, context.getString(R.string.cabin_views_kit_assistant_close))
-        transcript.textSizeFrom(TokensR.dimen.cabin_type_role_body_size)
-        response.typeface = MediumTypeface
-        response.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)
+        transcript.cabinText(CabinTypeStep.Body)
+        response.cabinText(CabinTypeStep.TitleSmall)
         transcript.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         response.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         listOf(header, transcript, response, contentSlot).forEach {

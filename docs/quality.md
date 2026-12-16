@@ -98,6 +98,7 @@ Layouts (size classes) and right-to-left are not in the kit goldens yet.
 | CR008 | No GMS, network or downloadable fonts in libraries | Must work on any AAOS build, offline |
 | CR009 | No `println`, `printStackTrace` or `System.out` in libraries | Debug output spams logcat on every car |
 | CR010 | A non-interactive `Surface` in Compose kit, screens or gauges is drawn with `CabinSurface` (or `CabinPanel`, `CabinCard`, `CabinStatusPill` on top of it); a Views kit background that carries the outline uses `surfaceBackground`, which follows the look's edge style | A component that draws its own surface copies the look's shape, fill and edge, then stops following the base when it changes |
+| CR011 | Kit text (Compose kit and screens, Views kit and bar elements) comes from the type ramp: `CabinTheme.look.type.<step>` or Views `cabinText(CabinTypeStep.<step>)`; no chrome `type.role` sizes, sp literals, `setTextSize` or hand-made typefaces | Text sized on one stack only drifts from the other (ADR 0012) |
 
 A deliberate exception is suppressed on its line or the line above, with a
 reason:
