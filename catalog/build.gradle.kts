@@ -18,6 +18,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -77,4 +78,21 @@ dependencies {
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.roborazzi)
+    // An app module only merges the test activity into the debug manifest.
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+// Kit goldens (docs/quality.md): one image per catalog row, every look in both
+// schemes, Compose beside Views. Record with
+// ./gradlew :catalog:recordRoborazziDebug, gate with verifyRoborazziDebug.
+// Goldens are test inputs: a changed or deleted golden must re-run the test.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/test/screenshots").withPropertyName("roborazziGoldens").optional()
+    maxHeapSize = "3g"
+    System.getProperty("cabin.kit.only")?.let { systemProperty("cabin.kit.only", it) }
+}
+// Goldens are a debug gate: the release variant has no test activity to host them.
+tasks.matching { it.name == "testReleaseUnitTest" }.configureEach {
+    (this as Test).filter.excludeTestsMatching("*KitGoldensTest")
 }

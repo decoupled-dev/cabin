@@ -56,7 +56,7 @@ class CabinDrivingZoneView @JvmOverloads constructor(
     init {
         orientation = VERTICAL
         val p = KitPalette(context)
-        setBackgroundColor(p.colors.surface)
+        setBackgroundColor(p.look.background)
         val pad = px(CabinKitDimens.gapLg)
         setPadding(pad, pad, pad, pad)
         speedBlock.orientation = VERTICAL

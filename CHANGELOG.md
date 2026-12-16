@@ -11,6 +11,12 @@ Experimental APIs.
 
 ### Added
 
+- Catalog app **Kit** tab: every hand-written component by catalog section,
+  Compose beside Views, in any look, scheme and drive state, with a page that
+  shows one component in all six looks, day and night. The same specimens
+  render one golden per component (`:catalog:verifyRoborazziDebug`), and
+  `KitCoverageTest` fails when a built component has no specimen. The
+  component list is generated from the catalog (`KitManifest`).
 - `CabinSurface` (Compose) and `surfaceBackground` (Views kit): the one
   visual surface every non-interactive kit surface is drawn with: look shape,
   fill, content color and the look's edge. `CabinPanel`, `CabinCard`,

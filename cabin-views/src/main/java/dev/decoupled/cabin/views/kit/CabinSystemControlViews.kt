@@ -62,7 +62,7 @@ class CabinVolumeDialogView @JvmOverloads constructor(
     init {
         orientation = VERTICAL
         val p = KitPalette(context)
-        background = surfaceBackground(p, p.colors.surface, p.shape.cornerLargePx)
+        background = surfaceBackground(p, p.surface, p.shape.cornerLargePx)
         val pad = px(CabinKitDimens.gapLg)
         setPadding(pad, pad, pad, pad)
     }
@@ -437,7 +437,7 @@ class CabinControlCenterView @JvmOverloads constructor(
     init {
         orientation = VERTICAL
         val p = KitPalette(context)
-        background = surfaceBackground(p, p.colors.surface, p.shape.cornerLargePx)
+        background = surfaceBackground(p, p.surface, p.shape.cornerLargePx)
         val pad = px(CabinKitDimens.gapLg)
         setPadding(pad, pad, pad, pad)
         header.orientation = HORIZONTAL

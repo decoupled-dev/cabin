@@ -117,7 +117,9 @@ class CabinRulesTest(unittest.TestCase):
         views = "cabin-views/src/main/java/dev/decoupled/cabin/views/kit"
         self.assertIn("CR010", self.ids(f"{views}/A.kt", "background = roundRect(p.colors.surface, r, p.colors.outline, px(HAIRLINE))\n"))
         self.assertIn("CR010", self.ids(f"{views}/B.kt", "setActiveBackground(colors, r, edge = p.colors.outline)\n"))
-        self.assertNotIn("CR010", self.ids(f"{views}/C.kt", "background = surfaceBackground(p, p.colors.surface, r)\n"))
+        self.assertNotIn("CR010", self.ids(f"{views}/C.kt", "background = surfaceBackground(p, p.surface, r)\n"))
+        # The window background is not a kit surface fill.
+        self.assertIn("CR010", self.ids(f"{views}/D.kt", "background = surfaceBackground(p, p.colors.surface, r)\n"))
         allowed = drawn.replace("    Surface(", "    // cabin-rules: allow CR010 — the base itself\n    Surface(")
         self.assertNotIn("CR010", self.ids(f"{KIT}/D.kt", allowed))
 

@@ -63,7 +63,7 @@ tests() {
   step "Unit tests"
   $GRADLE $(for m in $ALL_TEST_MODULES; do printf ':%s:test ' "$m"; done)
   step "Golden screenshots"
-  $GRADLE :cabin-screens:verifyRoborazziDebug
+  $GRADLE :cabin-screens:verifyRoborazziDebug :catalog:verifyRoborazziDebug
 }
 
 case "$stage" in

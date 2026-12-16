@@ -65,7 +65,7 @@ open class CabinPanelView @JvmOverloads constructor(
 
     internal fun paintPanel(selected: Boolean, pressable: Boolean) {
         val p = KitPalette(context)
-        val colors = p.active(selected, p.colors.surface, p.colors.onSurface)
+        val colors = p.active(selected, p.surface, p.colors.onContainer)
         setActiveBackground(colors, p.shape.cornerLargePx, edge = p.edge, pressable = pressable)
     }
 }

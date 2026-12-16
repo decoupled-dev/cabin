@@ -54,6 +54,29 @@ from cabin_components_inventory import load_inventory  # noqa: E402
 DOC = ROOT / "docs" / "plan" / "components.md"
 MANIFEST = ROOT / "components" / "cabin.catalog.json"
 WWW_MANIFEST = ROOT / "apps" / "www" / "src" / "lib" / "cabin.catalog.json"
+# The catalog app's kit browser reads the same rows, so its section list and
+# its coverage test cannot drift from the catalog.
+KOTLIN_MANIFEST = (
+    ROOT / "catalog" / "src" / "main" / "java" / "dev" / "decoupled" / "cabin" / "catalog" / "kit"
+    / "KitManifest.generated.kt"
+)
+
+KOTLIN_HEADER = """/*
+ * Copyright (C) 2026 The Cabin Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+"""
 
 COMPOSE_SPEC_DIR = ROOT / "cabin-compose" / "src" / "main" / "java" / "dev" / "decoupled" / "cabin" / "compose"
 # Hand-written Compose: every non-generated file under compose/ except the
@@ -271,6 +294,49 @@ def render_manifest(rows: list[dict], statuses: list[dict]) -> str:
     return json.dumps({"version": 1, "source": "tools/cabin_catalog.py", "entries": entries}, indent=2) + "\n"
 
 
+def kotlin_string(text: str) -> str:
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"').replace("$", "\\$") + '"'
+
+
+def kotlin_status(value: str | None) -> str:
+    return "null" if value is None else f"KitStatus.{value}"
+
+
+def render_kotlin_manifest(manifest: str) -> str:
+    entries = json.loads(manifest)["entries"]
+    lines = [
+        KOTLIN_HEADER,
+        "package dev.decoupled.cabin.catalog.kit",
+        "",
+        "/**",
+        " * GENERATED from tools/cabin_catalog.py. Do not edit by hand: run",
+        " * python3 tools/generate_cabin_catalog.py. One row per catalog component,",
+        " * in catalog order, with its status on each stack as the code shows it.",
+        " */",
+        "internal object KitManifest {",
+        "    val rows: List<KitRow> = listOf(",
+    ]
+    for e in entries:
+        lines.append(
+            "        KitRow("
+            f"label = {kotlin_string(e['label'])}, "
+            f"section = {kotlin_string(e['section'])}, "
+            f"gate = {kotlin_string(e['gate'])}, "
+            f"compose = {kotlin_status(e['compose'])}, "
+            f"views = {kotlin_status(e['views'])}"
+            "),"
+        )
+    lines += [
+        "    )",
+        "",
+        "    /** Section names in catalog order. */",
+        "    val sections: List<String> = rows.map { it.section }.distinct()",
+        "}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def collect_outputs() -> dict[Path, str]:
     rows = load_catalog()
     code = scan_code()
@@ -284,6 +350,7 @@ def collect_outputs() -> dict[Path, str]:
         DOC: render_doc(rows, statuses, DOC.read_text(encoding="utf-8")),
         MANIFEST: manifest,
         WWW_MANIFEST: manifest,
+        KOTLIN_MANIFEST: render_kotlin_manifest(manifest),
     }
 
 

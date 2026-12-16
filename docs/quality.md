@@ -36,6 +36,8 @@ run means a green CI run.
 | static | Public API unchanged unless the dump is updated | binary-compatibility-validator | API diff |
 | test | Unit, Robolectric and gating tests | Gradle | failure |
 | test | Golden screenshots: 3 reference screens × 6 looks × day/night, plus 2 parked states | Roborazzi (`:cabin-screens:verifyRoborazziDebug`) | pixel change above 0.1 percent |
+| test | Kit goldens: one per built catalog row, 6 looks × day/night, Compose beside Views | Roborazzi (`:catalog:verifyRoborazziDebug`) | pixel change above 0.1 percent |
+| test | Kit coverage: every built catalog row has a specimen on exactly the stacks it is built on | `KitCoverageTest` (`:catalog:test`) | missing or extra specimen |
 | PR | Conventional Commits; DCO sign-off when enforced | `tools/check_commits.py` | bad subject / no sign-off |
 | PR | No new high-severity or copyleft dependencies | dependency-review | violation |
 | weekly + PR | Security analysis (Kotlin/Java, Python) | CodeQL | alert |
@@ -57,8 +59,28 @@ the change, so the review shows the before and after:
 ```
 
 Record on Linux; CI renders on Linux, and font rasterizing differs by OS.
-Per-component goldens in six looks and four layouts are Phase 1 work (the
-plan's definition of done).
+
+### Kit goldens
+
+`catalog/src/test/screenshots/kit/` holds one golden per built catalog row,
+rendered by `KitGoldensTest` from the same specimens the catalog app's
+**Kit** tab shows (`catalog/.../kit/KitSpecimens*.kt`). Each image is the
+row in all six looks, day and night, with the Compose drawing beside the
+Views drawing, so a review reads parity and look drift at once. A change to a
+shared base (`CabinSurface`, a look token) shows up in every row that draws
+through it.
+
+`KitCoverageTest` keeps the specimens honest: a row the catalog says is built
+must have a specimen, drawn on exactly the stacks it is built on. Adding a
+component without a specimen, or drawing a stack the code doesn't have, fails
+the unit tests.
+
+```bash
+./gradlew :catalog:recordRoborazziDebug                                  # all rows
+./gradlew :catalog:recordRoborazziDebug -Dcabin.kit.only="Media"         # one section
+```
+
+Layouts (size classes) and right-to-left are not in the kit goldens yet.
 
 ## Cabin rules
 

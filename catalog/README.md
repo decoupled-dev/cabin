@@ -7,7 +7,7 @@ component inspector in a single APK with one launcher entry ("Cabin").
 ## Sections
 
 `CatalogActivity` is the only activity. It opens on the Showcase; the
-**Kit** button there opens a section bar with the other two sections, and
+**Kit** button there opens a section bar with the other sections, and
 Back returns to the Showcase.
 
 | Section | What it shows |
@@ -15,6 +15,7 @@ Back returns to the Showcase.
 | **Showcase** | Home (H1), Media (M2) and Climate (C4) reference screens from `cabin-screens`, with controls in the status row to cycle the look, switch day/night and step the simulated drive state (Parked → Idling → Moving → Restricted). Bundles the looks' OFL fonts; see [fonts/README.md](fonts/README.md) |
 | **Catalog** | Tokens and chrome: Theme Kit, Restriction Engine, Compose and Views bars, signals, the hand-written kit and the scaffold family index |
 | **Components** | Inventory browser, per-component inspector (states, variants, Restriction Engine) and composed screens (formerly the separate kitchen-sink app) |
+| **Kit** | Every hand-written component by catalog section, its Compose and Views drawings side by side in any look, scheme and drive state; **Compare looks** puts one row in all six looks, day and night. Rows come from the generated `KitManifest`; the same specimens render the kit goldens ([docs/quality.md](../docs/quality.md#kit-goldens)) |
 
 ## What it demos
 

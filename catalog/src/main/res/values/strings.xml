@@ -20,6 +20,7 @@
     <string name="samples_section_showcase">Showcase</string>
     <string name="samples_section_catalog">Catalog</string>
     <string name="samples_section_components">Components</string>
+    <string name="samples_section_kit">Kit</string>
     <string name="samples_open_library">Kit</string>
     <string name="sink_app_name">Components and screens</string>
     <string name="sink_tagline">Inspect components and screens built on Cabin</string>

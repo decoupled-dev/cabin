@@ -64,6 +64,15 @@ internal class KitPalette(context: Context) {
     val activeStyle: CabinActiveStyle = CabinThemeResolver.resolveActiveStyle(context)
     val edgeStyle: CabinEdgeStyle = CabinThemeResolver.resolveEdgeStyle(context)
 
+    /**
+     * The look's raised surface for panels, cards and sheets: the Views twin of
+     * Compose `look.colors.surface`. Theme Kit `colors.surface` is the window
+     * background (bars and pages draw on it), so a kit surface filled with it
+     * disappears in looks without edges; rule CR010 flags that.
+     */
+    @get:ColorInt
+    val surface: Int get() = colors.container
+
     /** The look's edge color, or null when it draws no edges; the Views twin of Compose `edgeBorder`. */
     @get:ColorInt
     val edge: Int? get() = if (edgeStyle == CabinEdgeStyle.None) null else colors.outline

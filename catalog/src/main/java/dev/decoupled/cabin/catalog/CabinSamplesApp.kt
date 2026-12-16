@@ -42,6 +42,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.decoupled.cabin.catalog.kit.KitBrowser
 import dev.decoupled.cabin.catalog.showcase.ShowcaseApp
 import dev.decoupled.cabin.catalog.sink.KitchenSinkApp
 import dev.decoupled.cabin.catalog.sink.SinkRoute
@@ -61,6 +62,9 @@ enum class SampleSection(val tag: String) {
 
     /** Inventory browser, component inspector and composed screens. */
     Components("section_components"),
+
+    /** Every hand-written component, Compose beside Views, in any look. */
+    Kit("section_kit"),
 }
 
 /**
@@ -107,6 +111,7 @@ fun CabinSamplesApp(initialSection: SampleSection = SampleSection.Showcase) {
                     sizeClass = sizeClass,
                     onSizeClassChange = { sizeClass = it },
                 )
+                SampleSection.Kit -> KitBrowser()
                 else -> KitchenSinkApp(
                     colorScheme = colorScheme,
                     onColorSchemeChange = { colorScheme = it },
@@ -129,6 +134,7 @@ private fun SectionBar(section: SampleSection, onSelect: (SampleSection) -> Unit
         SampleSection.Showcase to stringResource(R.string.samples_section_showcase),
         SampleSection.Catalog to stringResource(R.string.samples_section_catalog),
         SampleSection.Components to stringResource(R.string.samples_section_components),
+        SampleSection.Kit to stringResource(R.string.samples_section_kit),
     )
     Row(
         modifier = Modifier

@@ -75,7 +75,8 @@ RULES = {
              "println / printStackTrace spam logcat on every car; use android.util.Log behind a tag, or remove."),
         Rule("CR010", "Visual surfaces come from CabinSurface",
              "A component that draws its own Surface copies the look's shape, fill and edge and stops following the base; "
-             "use CabinSurface, CabinPanel or CabinCard (Views: surfaceBackground, which follows the look's edge style). "
+             "use CabinSurface, CabinPanel or CabinCard (Views: surfaceBackground, which follows the look's edge style, "
+             "filled with KitPalette.surface; Theme Kit colors.surface is the window background). "
              "Interactive surfaces (onClick, checked, selected) are CR005's."),
     )
 }
@@ -204,7 +205,11 @@ def check_file(path: Path) -> list[Finding]:
             if re.search(r"\b(speedKph|parkMode|isDriving)\b", line):
                 add("CR007", i)
         if rel.startswith(VIEWS_KIT_DIR) and (
-            re.search(r"\broundRect\(.*\bcolors\.outline\b", line) or re.search(r"\bedge\s*=\s*\w+\.colors\.outline\b", line)
+            re.search(r"\broundRect\(.*\bcolors\.outline\b", line)
+            or re.search(r"\bedge\s*=\s*\w+\.colors\.outline\b", line)
+            # Theme Kit colors.surface is the window background; a kit surface
+            # filled with it vanishes in looks without edges. Use KitPalette.surface.
+            or (re.search(r"\bcolors\.surface\b", line) and not line.lstrip().startswith(("//", "*")))
         ):
             add("CR010", i)
         if rel.startswith(VIEWS_KIT_DIR):
