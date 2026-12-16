@@ -66,7 +66,7 @@ class CabinMiniPlayerView @JvmOverloads constructor(
 
     init {
         val p = KitPalette(context)
-        background = roundRect(p.colors.surface, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.colors.surface, p.shape.cornerLargePx)
         val gapMd = px(CabinKitDimens.gapMd)
         val row = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL

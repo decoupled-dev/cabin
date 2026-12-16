@@ -182,8 +182,7 @@ class CabinAssistantSurfaceView @JvmOverloads constructor(
 
     fun bind(state: CabinAssistantState, onClose: () -> Unit) {
         val p = KitPalette(context)
-        val edge = px(CabinKitDimens.HAIRLINE)
-        background = roundRect(p.look.surfaceContainerHigh, p.shape.cornerLargePx, p.colors.outline, edge)
+        background = surfaceBackground(p, p.look.surfaceContainerHigh, p.shape.cornerLargePx)
         indicator.bind(state.phase, state.level)
         close.setOnClickListener { onClose() }
         transcript.text = state.transcript.orEmpty()

@@ -73,6 +73,10 @@ RULES = {
              "AOSP-upstream bar: libraries must work offline on any AAOS build."),
         Rule("CR009", "No stdout debugging in library code",
              "println / printStackTrace spam logcat on every car; use android.util.Log behind a tag, or remove."),
+        Rule("CR010", "Visual surfaces come from CabinSurface",
+             "A component that draws its own Surface copies the look's shape, fill and edge and stops following the base; "
+             "use CabinSurface, CabinPanel or CabinCard (Views: surfaceBackground, which follows the look's edge style). "
+             "Interactive surfaces (onClick, checked, selected) are CR005's."),
     )
 }
 
@@ -131,6 +135,31 @@ def functions(lines: list[str]) -> list[tuple[int, int]]:
     return ranges
 
 
+INTERACTIVE_ARGS = re.compile(r"^\s*(onClick|checked|selected|onCheckedChange)\s*=")
+
+
+def surface_calls(text: str) -> list[tuple[int, bool]]:
+    """(offset, interactive) for each Material `Surface(` call; interactive when it takes onClick/checked/selected."""
+    out = []
+    for m in re.finditer(r"(?<![\w.])Surface\(", text):
+        depth, j, arg, args = 1, m.end(), "", []
+        while j < len(text) and depth:
+            c = text[j]
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                depth -= 1
+            if depth == 1 and c == ",":
+                args.append(arg)
+                arg = ""
+            elif depth:
+                arg += c
+            j += 1
+        args.append(arg)
+        out.append((m.start(), any(INTERACTIVE_ARGS.match(a) for a in args)))
+    return out
+
+
 def check_file(path: Path) -> list[Finding]:
     rel = path.relative_to(ROOT).as_posix()
     module = module_of(path)
@@ -174,6 +203,10 @@ def check_file(path: Path) -> list[Finding]:
                 add("CR006", i)
             if re.search(r"\b(speedKph|parkMode|isDriving)\b", line):
                 add("CR007", i)
+        if rel.startswith(VIEWS_KIT_DIR) and (
+            re.search(r"\broundRect\(.*\bcolors\.outline\b", line) or re.search(r"\bedge\s*=\s*\w+\.colors\.outline\b", line)
+        ):
+            add("CR010", i)
         if rel.startswith(VIEWS_KIT_DIR):
             m = re.search(r'\b(?:text|contentDescription|title|label|description)\s*=\s*"((?:[^"\\]|\\.)*)"|\.setText\(\s*"((?:[^"\\]|\\.)*)"', line)
             if m:
@@ -188,6 +221,12 @@ def check_file(path: Path) -> list[Finding]:
                 if re.search(r"[A-Za-z]{2,}", words):
                     add("CR004", i)
                     break
+
+    if module in COMPOSE_MODULES:
+        for offset, interactive in surface_calls(text):
+            idx = text.count("\n", 0, offset)
+            if not interactive and not lines[idx].lstrip().startswith(("//", "*")):
+                add("CR010", idx)
 
     if in_kit(rel):
         for start, end in functions(lines):

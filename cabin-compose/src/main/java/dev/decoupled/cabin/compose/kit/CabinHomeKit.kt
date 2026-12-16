@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -65,23 +64,23 @@ fun CabinNextTurnCard(
     modifier: Modifier = Modifier,
 ) {
     val look = CabinTheme.look
-    Surface(
+    CabinSurface(
         modifier = modifier.semantics(mergeDescendants = true) {},
         shape = look.shapes.large,
         color = look.colors.surface,
         contentColor = look.colors.onSurface,
-        border = look.edgeBorder(),
     ) {
         Row(
             Modifier.padding(start = 18.dp, top = 18.dp, bottom = 18.dp, end = 28.dp),
             horizontalArrangement = Arrangement.spacedBy(18.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Surface(
+            CabinSurface(
                 modifier = Modifier.size(72.dp),
                 shape = look.shapes.control,
                 color = look.colors.primary,
                 contentColor = look.colors.onPrimary,
+                border = null,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(state.maneuver.icon(), contentDescription = null, modifier = Modifier.size(40.dp))
@@ -109,27 +108,20 @@ fun CabinEtaChip(
     modifier: Modifier = Modifier,
 ) {
     val look = CabinTheme.look
-    Surface(
+    CabinPillSurface(
+        container = look.colors.surface,
+        content = look.colors.onSurface,
         modifier = modifier.semantics(mergeDescendants = true) {},
-        shape = look.shapes.control,
-        color = look.colors.surface,
-        contentColor = look.colors.onSurface,
-        border = look.edgeBorder(),
+        size = CabinPillSize.Glance,
     ) {
-        Row(
-            Modifier.padding(horizontal = 28.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(etaText, style = look.type.titleSmall, maxLines = 1, softWrap = false)
-            Text(
-                tripText,
-                style = look.type.body,
-                color = look.colors.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        Text(etaText, style = look.type.titleSmall, maxLines = 1, softWrap = false)
+        Text(
+            tripText,
+            style = look.type.body,
+            color = look.colors.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

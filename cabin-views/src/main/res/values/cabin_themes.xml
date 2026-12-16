@@ -74,6 +74,7 @@
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_default_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_default_corner_control</item>
         <item name="cabin_activeStyle">@integer/cabin_look_default_active_style</item>
+        <item name="cabin_edgeStyle">@integer/cabin_look_default_edge_style</item>
         <item name="cabin_labelAllCaps">@bool/cabin_look_default_label_all_caps</item>
         <item name="cabin_labelTracking">@dimen/cabin_look_default_label_tracking</item>
     </style>
@@ -124,6 +125,7 @@
         <item name="cabin_shapeCornerMedium">@dimen/cabin_look_default_corner_medium</item>
         <item name="cabin_shapeCornerControl">@dimen/cabin_look_default_corner_control</item>
         <item name="cabin_activeStyle">@integer/cabin_look_default_active_style</item>
+        <item name="cabin_edgeStyle">@integer/cabin_look_default_edge_style</item>
         <item name="cabin_labelAllCaps">@bool/cabin_look_default_label_all_caps</item>
         <item name="cabin_labelTracking">@dimen/cabin_look_default_label_tracking</item>
     </style>

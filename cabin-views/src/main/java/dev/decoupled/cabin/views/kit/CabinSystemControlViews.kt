@@ -62,7 +62,7 @@ class CabinVolumeDialogView @JvmOverloads constructor(
     init {
         orientation = VERTICAL
         val p = KitPalette(context)
-        background = roundRect(p.colors.surface, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.colors.surface, p.shape.cornerLargePx)
         val pad = px(CabinKitDimens.gapLg)
         setPadding(pad, pad, pad, pad)
     }
@@ -203,7 +203,7 @@ class CabinHardKeyFeedbackView @JvmOverloads constructor(
         accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
         val p = KitPalette(context)
-        background = roundRect(p.look.surfaceContainerHigh, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.look.surfaceContainerHigh, p.shape.cornerLargePx)
         val pad = px(CabinKitDimens.gapLg)
         setPadding(pad, pad, pad, pad)
         val row = LinearLayout(context).apply {
@@ -437,7 +437,7 @@ class CabinControlCenterView @JvmOverloads constructor(
     init {
         orientation = VERTICAL
         val p = KitPalette(context)
-        background = roundRect(p.colors.surface, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.colors.surface, p.shape.cornerLargePx)
         val pad = px(CabinKitDimens.gapLg)
         setPadding(pad, pad, pad, pad)
         header.orientation = HORIZONTAL

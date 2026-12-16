@@ -359,7 +359,7 @@ class CabinToggleButtonView @JvmOverloads constructor(
         val p = KitPalette(context)
         val colors = p.active(checked, p.look.surfaceContainerHigh, p.colors.onSurface)
         val content = colors.content
-        setActiveBackground(colors, p.shape.cornerControlPx, edge = p.colors.outline)
+        setActiveBackground(colors, p.shape.cornerControlPx, edge = p.edge)
         val active = isActive
         val shown = if (active) content else withAlpha(content, CabinKitDimens.DISABLED_ALPHA)
         setTextColor(shown)
@@ -463,7 +463,7 @@ class CabinSegmentedControlView @JvmOverloads constructor(
         if (gate == null) return
         val p = KitPalette(context)
         val corner = p.shape.cornerControlPx
-        background = roundRect(p.look.surfaceContainerHigh, corner, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.look.surfaceContainerHigh, corner)
         val active = isActive
         segments.forEachIndexed { index, segment ->
             val on = index == selectedIndex

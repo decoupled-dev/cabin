@@ -201,12 +201,11 @@ fun CabinCard(
         )
     }
     if (onClick == null) {
-        Surface(
+        CabinSurface(
             modifier = modifier.semantics { if (selected) this.selected = true },
             shape = look.shapes.large,
             color = colors.container,
             contentColor = colors.content,
-            border = look.edgeBorder(),
             content = body,
         )
     } else {
@@ -310,7 +309,12 @@ fun CabinScrim(
         enter = fadeIn(cabinMotion()),
         exit = fadeOut(cabinMotion()),
     ) {
-        Surface(modifier = Modifier.fillMaxSize(), shape = RectangleShape, color = LocalCabinColors.current.scrim) {
+        CabinSurface(
+            modifier = Modifier.fillMaxSize(),
+            shape = RectangleShape,
+            color = LocalCabinColors.current.scrim,
+            border = null,
+        ) {
             if (onDismiss != null) {
                 Surface(
                     onClick = onDismiss,

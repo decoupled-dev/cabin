@@ -81,13 +81,15 @@ class CabinPinFieldView @JvmOverloads constructor(
     private fun refresh() {
         val p = KitPalette(context)
         val mark = if (error) p.colors.error else p.colors.onSurface
-        val edgeWidth = px(if (error) CabinKitDimens.SELECTION_MARK_STROKE else CabinKitDimens.HAIRLINE)
         for (i in 0 until childCount) {
             val cell = getChildAt(i) as PinCell
             cell.entered = i < filled
             cell.mark = mark
-            val edge = if (error) mark else p.colors.outline
-            cell.background = roundRect(p.look.surfaceContainerHigh, p.shape.cornerMediumPx, edge, edgeWidth)
+            cell.background = if (error) {
+                roundRect(p.look.surfaceContainerHigh, p.shape.cornerMediumPx, mark, px(CabinKitDimens.SELECTION_MARK_STROKE))
+            } else {
+                cell.surfaceBackground(p, p.look.surfaceContainerHigh, p.shape.cornerMediumPx)
+            }
             cell.invalidate()
         }
         val progress = context.getString(R.string.cabin_views_kit_pin_progress, filled, length)

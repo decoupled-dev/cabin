@@ -11,6 +11,14 @@ Experimental APIs.
 
 ### Added
 
+- `CabinSurface` (Compose) and `surfaceBackground` (Views kit): the one
+  visual surface every non-interactive kit surface is drawn with: look shape,
+  fill, content color and the look's edge. `CabinPanel`, `CabinCard`,
+  `CabinStatusPill`, `CabinAdasStatusChip`, `CabinEtaChip` and 26 other
+  components now draw through it instead of building their own `Surface`, so
+  a change to a look's surface or edge reaches all of them. New quality rule
+  CR010 fails a hand-built visual surface in the kit, screens or gauges.
+
 - `CabinStatusIcons` on both stacks: glyphs for the automotive status icon
   set (Bluetooth, connectivity, location, muted media, mobile signal,
   phone call, Wi-Fi) for the status bar. Shared model in
@@ -481,6 +489,17 @@ Experimental APIs.
   to it.
 
 ### Changed
+
+- Views kit: surfaces follow the look's edge style, as Compose already did.
+  New theme attribute `cabin_edgeStyle` (generated per look, resolved by
+  `CabinThemeResolver.resolveEdgeStyle`). Panels, dialogs, toasts, banners,
+  tonal buttons and other kit backgrounds no longer draw a hairline outline
+  in looks without edges (Quiet, Warm, Graphic, Mono). An OEM theme that does
+  not set the attribute keeps the outline (resolves to Line).
+- `CabinEtaChip` uses the shared pill spacing (16 dp sides, 76 dp minimum
+  height) instead of its own 28 and 14 dp padding.
+- The frozen `compose.surface.CabinSurface(state)` scaffold is removed; the
+  name belongs to the kit's `CabinSurface`. Its foundation model stays.
 
 - Toolchain: Compose BOM 2026.06.01 (Compose UI 1.11.4, Material 3 1.4.0),
   Kotlin 2.2.0, Android Gradle Plugin 8.6.1, `compileSdk` 35. Apps that use

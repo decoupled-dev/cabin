@@ -268,13 +268,12 @@ fun CabinMiniPlayer(
     val position = state.positionMs.valueOrNull()
     val duration = state.durationMs.valueOrNull()
     val fraction = if (position != null && duration != null && duration > 0) position.toFloat() / duration else 0f
-    Surface(
+    CabinSurface(
         modifier = modifier
             .fillMaxWidth()
             .height(CabinMediaMetrics.miniPlayer),
         shape = look.shapes.large,
         color = look.colors.surface,
-        border = look.edgeBorder(),
     ) {
         Box {
             Row(

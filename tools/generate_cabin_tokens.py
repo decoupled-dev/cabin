@@ -316,6 +316,8 @@ def attrs_xml() -> str:
         )
     lines.append("    <!-- Look active style: 0 tonal, 1 underline, 2 solid, 3 invert. -->")
     lines.append('    <attr name="cabin_activeStyle" format="integer|reference" />')
+    lines.append("    <!-- Look edge style: 0 none, 1 line, 2 glass. -->")
+    lines.append('    <attr name="cabin_edgeStyle" format="integer|reference" />')
     lines.append("    <!-- Look label casing and letter tracking (em). -->")
     lines.append('    <attr name="cabin_labelAllCaps" format="boolean|reference" />')
     lines.append('    <attr name="cabin_labelTracking" format="float|reference" />')

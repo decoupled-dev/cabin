@@ -352,7 +352,7 @@ fun CabinMultiPositionSelector(
 ) {
     val look = CabinTheme.look
     val enabled = cabinGate(interaction) == GateDisposition.Allow
-    Surface(
+    CabinSurface(
         modifier = modifier
             .height(CabinInputMetrics.selectorTrack)
             .cabinRotaryAdjust(enabled) { detents ->
@@ -361,7 +361,6 @@ fun CabinMultiPositionSelector(
             },
         shape = look.shapes.control,
         color = look.colors.surfaceHigh,
-        border = look.edgeBorder(),
     ) {
         Row(
             modifier = Modifier
@@ -444,7 +443,7 @@ fun CabinHoldToConfirmButton(
         }
     }
     val fill = look.colors.primary.copy(alpha = CabinInputMetrics.HoldFillAlpha)
-    Surface(
+    CabinSurface(
         modifier = modifier
             .sizeIn(minWidth = CabinKitMetrics.touchMin, minHeight = CabinKitMetrics.touchMin)
             .pointerInput(enabled) {
@@ -472,7 +471,6 @@ fun CabinHoldToConfirmButton(
         shape = look.shapes.control,
         color = look.colors.surfaceHigh,
         contentColor = if (enabled) look.colors.onSurface else look.colors.onSurface.copy(alpha = DisabledAlpha),
-        border = look.edgeBorder(),
     ) {
         Box(
             modifier = Modifier

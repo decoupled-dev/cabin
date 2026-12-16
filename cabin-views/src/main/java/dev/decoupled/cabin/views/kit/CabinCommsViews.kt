@@ -118,7 +118,7 @@ class CabinMinimizedCallView @JvmOverloads constructor(
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         val p = KitPalette(context)
-        background = roundRect(p.colors.surface, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.colors.surface, p.shape.cornerLargePx)
         val gap = px(CabinKitDimens.gapMd)
         setPadding(gap, 0, gap, 0)
         area.addView(CallBadge(context, R.drawable.cabin_ic_phone))

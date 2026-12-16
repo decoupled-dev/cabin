@@ -214,7 +214,7 @@ sealed class CabinEntryFieldView(
         val p = KitPalette(context)
         val active = isActive
         val alpha = if (active) 1f else CabinKitDimens.DISABLED_ALPHA
-        surface.background = roundRect(p.look.surfaceContainerHigh, p.shape.cornerControlPx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        surface.background = surfaceBackground(p, p.look.surfaceContainerHigh, p.shape.cornerControlPx)
         leadingIcon.setImageDrawable(context.kitIcon(CabinIcons.Search, withAlpha(p.look.onSurfaceVariant, alpha)))
         labelView.setTextColor(withAlpha(p.look.onSurfaceVariant, alpha))
         field.setTextColor(withAlpha(p.colors.onSurface, alpha))
@@ -390,7 +390,7 @@ class CabinMenuView @JvmOverloads constructor(
         @Suppress("SENSELESS_COMPARISON")
         if (gate == null) return
         val p = KitPalette(context)
-        background = roundRect(p.look.surfaceContainerHigh, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.look.surfaceContainerHigh, p.shape.cornerLargePx)
         val active = isActive
         val content = if (active) p.colors.onSurface else withAlpha(p.colors.onSurface, CabinKitDimens.DISABLED_ALPHA)
         val corner = p.shape.cornerMediumPx

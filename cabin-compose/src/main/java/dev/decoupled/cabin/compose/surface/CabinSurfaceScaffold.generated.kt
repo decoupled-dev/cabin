@@ -26,29 +26,6 @@ import dev.decoupled.cabin.compose.scaffold.CabinScaffoldHost
 import dev.decoupled.cabin.foundation.components.surface.*
 
 /**
- * Experimental scaffold: Surface.
- * Restriction-aware; token-driven host. Not a production visual.
- */
-@dev.decoupled.cabin.foundation.CabinScaffold
-@Composable
-fun CabinSurface(
-    state: CabinSurfaceState = CabinSurfaceState(),
-    onAction: (CabinSurfaceAction) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    CabinScaffoldHost(
-        title = state.label.ifBlank { "Surface" },
-        family = "surface",
-        testTag = "cabin_surface",
-        interaction = CabinSurfaceInteraction,
-        ui = state.ui,
-        variant = state.variant,
-        onActivate = { onAction(CabinSurfaceAction.Activate) },
-        modifier = modifier,
-    )
-}
-
-/**
  * Experimental scaffold: Tile.
  * Restriction-aware; token-driven host. Not a production visual.
  */

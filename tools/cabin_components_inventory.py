@@ -66,7 +66,7 @@ pager|Pager|navigation|Pager|NavigateSimple|compose||false|kit|compose
 carousel|Carousel|navigation|Carousel|NavigateSimple|compose||false|false|compose
 wizard-stepper|WizardStepper|navigation|Wizard stepper|OpenComplexApp|compose||false|false|compose
 deep-link-helper|DeepLinkHelper|navigation|Deep-link helper|StatusDeepLinkInformational|compose||false|false|compose
-surface|Surface|surface|Surface|Glance|compose||false|false|compose
+surface|Surface|surface|Surface|Glance|compose||false|kit|compose
 card|Card|surface|Card|Glance|compose|filled,outlined,elevated|false|kit|compose
 tile|Tile|surface|Tile|NavigateSimple|compose||false|false|compose
 banner|Banner|surface|Banner|StatusDeepLinkInformational|compose||false|kit|compose

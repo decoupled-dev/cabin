@@ -108,8 +108,7 @@ class CabinUpdateProgressView @JvmOverloads constructor(
 
     fun bind(state: CabinUpdateState, onInstall: () -> Unit = {}, onRetry: () -> Unit = {}) {
         val p = KitPalette(context)
-        val edge = px(CabinKitDimens.HAIRLINE)
-        background = roundRect(p.look.surfaceContainerHigh, p.shape.cornerLargePx, p.colors.outline, edge)
+        background = surfaceBackground(p, p.look.surfaceContainerHigh, p.shape.cornerLargePx)
         title.text = context.getString(state.phase.titleRes(), state.versionText)
         title.setTextColor(if (state.phase == CabinUpdatePhase.Failed) p.colors.error else p.colors.onSurface)
         val inProgress = state.phase == CabinUpdatePhase.Downloading || state.phase == CabinUpdatePhase.Installing

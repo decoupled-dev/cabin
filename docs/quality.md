@@ -75,6 +75,7 @@ plan's definition of done).
 | CR007 | Kit and screens never read speed, gear or driving flags | Policy lives in the Restriction Engine |
 | CR008 | No GMS, network or downloadable fonts in libraries | Must work on any AAOS build, offline |
 | CR009 | No `println`, `printStackTrace` or `System.out` in libraries | Debug output spams logcat on every car |
+| CR010 | A non-interactive `Surface` in Compose kit, screens or gauges is drawn with `CabinSurface` (or `CabinPanel`, `CabinCard`, `CabinStatusPill` on top of it); a Views kit background that carries the outline uses `surfaceBackground`, which follows the look's edge style | A component that draws its own surface copies the look's shape, fill and edge, then stops following the base when it changes |
 
 A deliberate exception is suppressed on its line or the line above, with a
 reason:

@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -136,7 +135,7 @@ private fun JogButton(
         onDispose { if (moving) send(CabinPositionAction.Stop(axisId)) }
     }
     val active = cabinActiveColors(moving, look.colors.surfaceHigh, look.colors.onSurface)
-    Surface(
+    CabinSurface(
         modifier = Modifier
             .size(CabinKitMetrics.control)
             .pointerInput(enabled) {
@@ -164,7 +163,6 @@ private fun JogButton(
         shape = look.shapes.control,
         color = active.container,
         contentColor = if (enabled) active.content else active.content.copy(alpha = DisabledAlpha),
-        border = look.edgeBorder(),
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = null, modifier = Modifier.size(CabinKitMetrics.iconMd))

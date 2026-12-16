@@ -37,6 +37,7 @@ import dev.decoupled.cabin.compliance.GateDisposition
 import dev.decoupled.cabin.compliance.VehicleUiState
 import dev.decoupled.cabin.foundation.kit.CabinKitDimens
 import dev.decoupled.cabin.tokens.CabinActiveStyle
+import dev.decoupled.cabin.tokens.CabinEdgeStyle
 import dev.decoupled.cabin.views.compliance.CabinComplianceHost
 import dev.decoupled.cabin.views.theme.CabinResolvedColors
 import dev.decoupled.cabin.views.theme.CabinResolvedLookColors
@@ -61,6 +62,11 @@ internal class KitPalette(context: Context) {
     val look: CabinResolvedLookColors = CabinThemeResolver.resolveLookColors(context)
     val shape: CabinResolvedShape = CabinThemeResolver.resolveShape(context)
     val activeStyle: CabinActiveStyle = CabinThemeResolver.resolveActiveStyle(context)
+    val edgeStyle: CabinEdgeStyle = CabinThemeResolver.resolveEdgeStyle(context)
+
+    /** The look's edge color, or null when it draws no edges; the Views twin of Compose `edgeBorder`. */
+    @get:ColorInt
+    val edge: Int? get() = if (edgeStyle == CabinEdgeStyle.None) null else colors.outline
 
     /**
      * Colors for a selected or on control in this look's active style, else
@@ -134,6 +140,16 @@ internal fun withAlpha(@ColorInt color: Int, alpha: Float): Int =
         Color.green(color),
         Color.blue(color),
     )
+
+/**
+ * The Views twin of Compose `CabinSurface`: a rounded [fill] with the look's
+ * edge (a hairline in the outline color, or none). Every non-pressable kit
+ * background that follows the look's edge is drawn with it, so a change to
+ * the edge reaches every view; a raw `roundRect` with the outline fails rule
+ * CR010.
+ */
+internal fun View.surfaceBackground(p: KitPalette, @ColorInt fill: Int, cornerPx: Float): GradientDrawable =
+    roundRect(fill, cornerPx, p.edge, if (p.edge != null) px(CabinKitDimens.HAIRLINE) else 0)
 
 /** Rounded fill, optional stroke. */
 internal fun roundRect(

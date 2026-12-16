@@ -442,6 +442,10 @@ VIEWS_SHAPE_ATTRS: tuple[tuple[str, str], ...] = (
 # as the CabinActiveStyle enum in cabin-tokens; the Views resolver maps it back.
 VIEWS_ACTIVE_STYLE_VALUES: dict[str, int] = {"tonal": 0, "underline": 1, "solid": 2, "invert": 3}
 
+# cabin.look.<name>.style.edge -> cabin_edgeStyle integer. Same order as the
+# CabinEdgeStyle enum in cabin-tokens; the Views resolver maps it back.
+VIEWS_EDGE_STYLE_VALUES: dict[str, int] = {"none": 0, "line": 1, "glass": 2}
+
 
 def look_integer_res(look: str, key: str) -> str:
     return f"cabin_look_{look}_{key}"
@@ -554,6 +558,15 @@ def build_views_dimens(doc: dict) -> str:
         f'@integer/{look_integer_res(default, "active_style")}</integer>'
     )
     body.append("")
+    body.append("    <!-- Edge style per look: 0 none, 1 line, 2 glass (a hairline in the outline color). -->")
+    for name in LOOK_ORDER:
+        edge = _val(looks[name]["style"]["edge"])
+        body.append(f'    <integer name="{look_integer_res(name, "edge_style")}">{VIEWS_EDGE_STYLE_VALUES[edge]}</integer>')
+    body.append(
+        f'    <integer name="{look_integer_res("default", "edge_style")}">'
+        f'@integer/{look_integer_res(default, "edge_style")}</integer>'
+    )
+    body.append("")
     body.append("    <!-- Label casing and tracking (em) per look. -->")
     for name in LOOK_ORDER:
         t = looks[name]["type"]
@@ -571,7 +584,7 @@ def build_views_dimens(doc: dict) -> str:
         f'    <item name="{look_integer_res("default", "label_tracking")}" type="dimen" format="float">'
         f'@dimen/{look_integer_res(default, "label_tracking")}</item>'
     )
-    return _xml_doc("Look corner radii, active style and label casing.", body)
+    return _xml_doc("Look corner radii, active and edge style, and label casing.", body)
 
 
 def views_look_items(look: str) -> list[tuple[str, str]]:
@@ -584,6 +597,7 @@ def views_look_items(look: str) -> list[tuple[str, str]]:
     for suffix, key in VIEWS_SHAPE_ATTRS:
         items.append((f"cabin_shapeCorner{suffix}", f"@dimen/{look_dimen_res(look, key)}"))
     items.append(("cabin_activeStyle", f"@integer/{look_integer_res(look, 'active_style')}"))
+    items.append(("cabin_edgeStyle", f"@integer/{look_integer_res(look, 'edge_style')}"))
     items.append(("cabin_labelAllCaps", f"@bool/{look_integer_res(look, 'label_all_caps')}"))
     items.append(("cabin_labelTracking", f"@dimen/{look_integer_res(look, 'label_tracking')}"))
     return items

@@ -153,7 +153,7 @@ class CabinToastView @JvmOverloads constructor(
     fun bind(message: CharSequence, severity: CabinSeverity = CabinSeverity.Info, action: CabinFeedbackAction? = null) {
         val p = KitPalette(context)
         val s = p.severity(severity)
-        background = roundRect(s.container, p.shape.cornerControlPx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, s.container, p.shape.cornerControlPx)
         messageView.text = message
         messageView.setTextColor(s.content)
         iconView.visibility = if (severity == CabinSeverity.Info) GONE else VISIBLE
@@ -329,7 +329,7 @@ class CabinBannerView @JvmOverloads constructor(
     ) {
         val p = KitPalette(context)
         val s = p.severity(severity)
-        background = roundRect(s.container, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, s.container, p.shape.cornerLargePx)
         iconView.setImageDrawable(context.kitIcon(if (icon != 0) icon else s.icon, s.accent))
         titleView.visibility = if (title == null) GONE else VISIBLE
         titleView.text = title
@@ -549,7 +549,7 @@ class CabinStatusPillView @JvmOverloads constructor(
     fun bind(label: CharSequence, severity: CabinSeverity = CabinSeverity.Info, @DrawableRes icon: Int = 0) {
         val p = KitPalette(context)
         val s = p.severity(severity)
-        background = roundRect(s.container, p.shape.cornerControlPx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, s.container, p.shape.cornerControlPx)
         labelView.text = label
         labelView.setTextColor(s.content)
         iconView.visibility = if (icon == 0) GONE else VISIBLE

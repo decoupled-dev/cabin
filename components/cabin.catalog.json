@@ -383,7 +383,9 @@
       "symbols": [
         "CabinPanel"
       ],
-      "parts": [],
+      "parts": [
+        "CabinSurface"
+      ],
       "section": "Surfaces and layout",
       "stacks": [
         "C",

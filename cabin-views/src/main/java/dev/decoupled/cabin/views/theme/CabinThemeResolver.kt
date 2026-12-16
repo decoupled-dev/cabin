@@ -25,6 +25,7 @@ import androidx.annotation.ColorInt
 import androidx.annotation.StyleRes
 import dev.decoupled.cabin.tokens.CabinActiveStyle
 import dev.decoupled.cabin.tokens.CabinColorScheme
+import dev.decoupled.cabin.tokens.CabinEdgeStyle
 import dev.decoupled.cabin.tokens.CabinLook
 import dev.decoupled.cabin.tokens.CabinLookSpec
 
@@ -154,6 +155,25 @@ object CabinThemeResolver {
         }
     }
 
+    /**
+     * The look's edge style (whether surfaces draw a hairline in the outline
+     * color), from `cabin_edgeStyle`; mirrors Compose `edgeBorder`. Line when
+     * the theme does not set it, as with an OEM theme written before the attr
+     * existed, which keeps the outlines those themes were drawn with.
+     */
+    fun resolveEdgeStyle(context: Context): CabinEdgeStyle {
+        val typedValue = TypedValue()
+        val found = context.theme.resolveAttribute(CabinThemes.Attr.edgeStyle, typedValue, true)
+        if (!found || typedValue.type !in TypedValue.TYPE_FIRST_INT..TypedValue.TYPE_LAST_INT) {
+            return CabinEdgeStyle.Line
+        }
+        return when (typedValue.data) {
+            EdgeNone -> CabinEdgeStyle.None
+            EdgeGlass -> CabinEdgeStyle.Glass
+            else -> CabinEdgeStyle.Line
+        }
+    }
+
     /** True when the theme's look sets labels in capitals (`cabin_labelAllCaps`); false when unset. */
     fun resolveLabelAllCaps(context: Context): Boolean {
         val typedValue = TypedValue()
@@ -172,6 +192,8 @@ object CabinThemeResolver {
     private const val ActiveUnderline = 1
     private const val ActiveSolid = 2
     private const val ActiveInvert = 3
+    private const val EdgeNone = 0
+    private const val EdgeGlass = 2
 
     /**
      * Wrap [base] with [themeResId] (typically [CabinThemes.ThemeCabin] or an overlay).

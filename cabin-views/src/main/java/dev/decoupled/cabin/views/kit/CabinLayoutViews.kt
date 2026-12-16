@@ -66,7 +66,7 @@ open class CabinPanelView @JvmOverloads constructor(
     internal fun paintPanel(selected: Boolean, pressable: Boolean) {
         val p = KitPalette(context)
         val colors = p.active(selected, p.colors.surface, p.colors.onSurface)
-        setActiveBackground(colors, p.shape.cornerLargePx, edge = p.colors.outline, pressable = pressable)
+        setActiveBackground(colors, p.shape.cornerLargePx, edge = p.edge, pressable = pressable)
     }
 }
 
@@ -472,7 +472,7 @@ class CabinGridCellView @JvmOverloads constructor(
         if (gate == null) return
         val p = KitPalette(context)
         val corner = p.shape.cornerMediumPx
-        val tile = roundRect(p.look.surfaceContainerHigh, corner, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        val tile = surfaceBackground(p, p.look.surfaceContainerHigh, corner)
         background = pressable(tile, p.colors.onSurface, corner)
         CabinFocus.installRing(this, corner)
         val active = isActive

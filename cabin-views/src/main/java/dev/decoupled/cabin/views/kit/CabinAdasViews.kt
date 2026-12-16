@@ -70,7 +70,7 @@ class CabinAdasStatusChipView @JvmOverloads constructor(
         }
         text = context.getString(R.string.cabin_views_kit_adas_chip, feature.label, state)
         setTextColor(content)
-        background = roundRect(container, p.shape.cornerControlPx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, container, p.shape.cornerControlPx)
     }
 }
 

@@ -212,7 +212,7 @@ fun CabinListItem(
             contentColor = colors.content,
             content = body,
         )
-        else -> Surface(
+        else -> CabinSurface(
             modifier = modifier.semantics(mergeDescendants = true) {
                 if (selected || (trailing as? CabinListItemTrailing.Radio)?.selected == true) this.selected = true
             },
@@ -220,6 +220,7 @@ fun CabinListItem(
             color = colors.container,
             contentColor = colors.content,
             content = body,
+            border = null,
         )
     }
 }
@@ -256,13 +257,14 @@ private fun TrailingRowContent(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leadingIcon != null) {
-            Surface(
+            CabinSurface(
                 modifier = Modifier
                     .size(CabinKitMetrics.iconWell)
                     .alpha(alpha),
                 shape = look.shapes.control,
                 color = look.colors.surfaceHigh,
                 contentColor = look.colors.onSurface,
+                border = null,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(leadingIcon, contentDescription = null, modifier = Modifier.size(CabinKitMetrics.iconMd))

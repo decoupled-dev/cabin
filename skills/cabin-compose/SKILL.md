@@ -58,6 +58,11 @@ CabinTheme(look = CabinLook.Quiet, colorScheme = scheme, vehicleState = state, f
   selection/entry (`CabinCheckbox`, `CabinTextField`, `CabinPicker`, …) and
   feedback (`CabinBanner`, `CabinDialog`, `CabinToast`, … on `CabinSeverity`)
   ([kit-primitives](../../docs/components/kit-primitives.md)).
+- **Build on the base, never beside it.** Draw a non-interactive surface with
+  `CabinSurface` (look shape, fill and edge in one place), or with
+  `CabinPanel` / `CabinCard` / `CabinStatusPill` on top of it. Interactive
+  surfaces go through `CabinButton`, `CabinToggleButton` or `CabinCard(onClick)`.
+  A raw `Surface(` fails rule CR010 (`docs/quality.md`).
 - **Every activating control takes a required `interaction: CabinInteraction`.**
   Pick the narrowest: `MediaTransport`, `MediaComplex`, `HvacQuick` (single-tap
   climate), `HvacAdjust` (multi-step), `VehicleQuick`, `VehicleAdjust`, `Glance`.

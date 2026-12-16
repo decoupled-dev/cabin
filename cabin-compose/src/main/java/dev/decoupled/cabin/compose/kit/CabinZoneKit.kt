@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -74,12 +73,13 @@ fun CabinDrivingZone(
     // Physical side: in a right-to-left layout, Start is the right edge.
     val ltr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val align = if ((driverSide == CabinDriverSide.Left) == ltr) Alignment.Start else Alignment.End
-    Surface(
+    CabinSurface(
         modifier = modifier
             .width(CabinZoneMetrics.drivingZoneWidth)
             .fillMaxHeight(),
         color = look.colors.surface,
         contentColor = look.colors.onSurface,
+        border = null,
     ) {
         Column(
             Modifier.padding(CabinKitMetrics.gapLg),

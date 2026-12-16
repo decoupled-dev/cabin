@@ -67,7 +67,7 @@ private fun View.buttonEdge(
 ): Pair<Int, Int>? {
     val outline = palette.colors.outline
     return when (style) {
-        CabinButtonStyle.Tonal -> outline to px(CabinKitDimens.HAIRLINE)
+        CabinButtonStyle.Tonal -> palette.edge?.let { it to px(CabinKitDimens.HAIRLINE) }
         CabinButtonStyle.Outline -> {
             val color = if (enabled) outline else withAlpha(outline, CabinKitDimens.DISABLED_ALPHA)
             color to px(CabinKitDimens.OUTLINE_STROKE)

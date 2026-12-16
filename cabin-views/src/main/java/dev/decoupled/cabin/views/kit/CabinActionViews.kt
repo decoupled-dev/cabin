@@ -228,7 +228,7 @@ class CabinHoldToConfirmButtonView @JvmOverloads constructor(
         if (gate == null) return
         val p = KitPalette(context)
         val corner = p.shape.cornerControlPx
-        background = roundRect(p.look.surfaceContainerHigh, corner, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.look.surfaceContainerHigh, corner)
         CabinFocus.installRing(this, corner)
         fillPaint.color = withAlpha(p.colors.primary, CabinKitDimens.HOLD_FILL_ALPHA)
         val active = isActive
@@ -351,7 +351,7 @@ class CabinMultiPositionSelectorView @JvmOverloads constructor(
         if (gate == null) return
         val p = KitPalette(context)
         val corner = p.shape.cornerControlPx
-        background = roundRect(p.look.surfaceContainerHigh, corner, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.look.surfaceContainerHigh, corner)
         val active = isActive
         positions.forEachIndexed { position, view ->
             val on = position == level
@@ -531,7 +531,7 @@ class CabinActionSlotView @JvmOverloads constructor(
         background = if (current == null) {
             pressable(roundRect(Color.TRANSPARENT, corner), tint, corner)
         } else {
-            pressable(roundRect(p.look.surfaceContainerHigh, corner, p.colors.outline, px(CabinKitDimens.HAIRLINE)), tint, corner)
+            pressable(surfaceBackground(p, p.look.surfaceContainerHigh, corner), tint, corner)
         }
         CabinFocus.installRing(this, corner)
         dashPaint.color = p.colors.outline

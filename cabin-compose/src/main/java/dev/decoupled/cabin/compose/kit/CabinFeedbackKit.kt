@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,7 +45,6 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -287,12 +287,11 @@ fun CabinToast(
     val look = CabinTheme.look
     val s = look.severityColors(severity)
     val spoken = severity.spoken(message)
-    Surface(
+    CabinSurface(
         modifier = modifier.widthIn(max = CabinFeedbackMetrics.toastMaxWidth),
         shape = look.shapes.control,
         color = s.container,
         contentColor = s.content,
-        border = look.edgeBorder(),
     ) {
         Row(
             Modifier
@@ -405,12 +404,11 @@ fun CabinBanner(
     val look = CabinTheme.look
     val s = look.severityColors(severity)
     val spoken = severity.spoken(listOfNotNull(title, message).joinToString(". "))
-    Surface(
+    CabinSurface(
         modifier = modifier.fillMaxWidth(),
         shape = look.shapes.large,
         color = s.container,
         contentColor = s.content,
-        border = look.edgeBorder(),
     ) {
         Row(
             Modifier
@@ -707,25 +705,53 @@ fun CabinStatusPill(
     val look = CabinTheme.look
     val s = look.severityColors(severity)
     val spoken = severity.spoken(label)
-    Surface(
-        modifier = modifier
-            .height(CabinFeedbackMetrics.statusPill)
-            .semantics(mergeDescendants = true) { contentDescription = spoken },
+    CabinPillSurface(
+        container = s.container,
+        content = s.content,
+        modifier = modifier.semantics(mergeDescendants = true) { contentDescription = spoken },
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, tint = s.accent, modifier = Modifier.size(CabinKitMetrics.iconSm))
+        }
+        CabinLabel(label)
+    }
+}
+
+/** Height of a read-only pill: [Compact] inline with other content, [Glance] standing alone on a driving surface. */
+internal enum class CabinPillSize { Compact, Glance }
+
+/**
+ * The one read-only pill surface: control shape, the look's edge, a
+ * container and content color pair, and a row of content. [CabinStatusPill],
+ * [CabinAdasStatusChip] and [CabinEtaChip] are built on it, so a change to
+ * pill shape, edge or padding reaches all of them. Not a touch target: an
+ * interactive chip is [CabinChip].
+ */
+@Composable
+internal fun CabinPillSurface(
+    container: Color,
+    content: Color,
+    modifier: Modifier = Modifier,
+    size: CabinPillSize = CabinPillSize.Compact,
+    body: @Composable RowScope.() -> Unit,
+) {
+    val look = CabinTheme.look
+    val height = when (size) {
+        CabinPillSize.Compact -> Modifier.height(CabinFeedbackMetrics.statusPill)
+        CabinPillSize.Glance -> Modifier.heightIn(min = CabinKitMetrics.touchMin)
+    }
+    CabinSurface(
+        modifier = modifier.then(height),
         shape = look.shapes.control,
-        color = s.container,
-        contentColor = s.content,
-        border = look.edgeBorder(),
+        color = container,
+        contentColor = content,
     ) {
         Row(
             Modifier.padding(horizontal = CabinKitMetrics.gapMd),
             horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm),
             verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (icon != null) {
-                Icon(icon, contentDescription = null, tint = s.accent, modifier = Modifier.size(CabinKitMetrics.iconSm))
-            }
-            CabinLabel(label)
-        }
+            content = body,
+        )
     }
 }
 
@@ -798,7 +824,7 @@ fun CabinStepProgress(
 @Composable
 private fun StepCircle(step: Int, complete: Boolean, active: Boolean) {
     val c = CabinTheme.look.colors
-    Surface(
+    CabinSurface(
         modifier = Modifier.size(CabinFeedbackMetrics.stepCircle),
         shape = CircleShape,
         color = when {

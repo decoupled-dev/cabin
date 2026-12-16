@@ -194,7 +194,6 @@ import dev.decoupled.cabin.compose.surface.CabinSectionContainer
 import dev.decoupled.cabin.compose.surface.CabinSideSheet
 import dev.decoupled.cabin.compose.surface.CabinSpacer
 import dev.decoupled.cabin.compose.surface.CabinStickyHeader
-import dev.decoupled.cabin.compose.surface.CabinSurface
 import dev.decoupled.cabin.compose.surface.CabinTile
 import dev.decoupled.cabin.compose.systemui.CabinBrightnessUi
 import dev.decoupled.cabin.compose.systemui.CabinCleanModeOverlay
@@ -426,7 +425,6 @@ import dev.decoupled.cabin.foundation.components.surface.CabinSectionContainerSt
 import dev.decoupled.cabin.foundation.components.surface.CabinSideSheetState
 import dev.decoupled.cabin.foundation.components.surface.CabinSpacerState
 import dev.decoupled.cabin.foundation.components.surface.CabinStickyHeaderState
-import dev.decoupled.cabin.foundation.components.surface.CabinSurfaceState
 import dev.decoupled.cabin.foundation.components.surface.CabinTileState
 import dev.decoupled.cabin.foundation.components.systemui.CabinBrightnessUiState
 import dev.decoupled.cabin.foundation.components.systemui.CabinCleanModeOverlayState
@@ -516,7 +514,6 @@ fun CatalogComponentDemo(
         "carousel" -> CabinCarousel(state = CabinCarouselState(variant = variant.ifBlank { CabinCarouselState().variant }, ui = ui), modifier = modifier)
         "wizard-stepper" -> CabinWizardStepper(state = CabinWizardStepperState(variant = variant.ifBlank { CabinWizardStepperState().variant }, ui = ui), modifier = modifier)
         "deep-link-helper" -> CabinDeepLinkHelper(state = CabinDeepLinkHelperState(variant = variant.ifBlank { CabinDeepLinkHelperState().variant }, ui = ui), modifier = modifier)
-        "surface" -> CabinSurface(state = CabinSurfaceState(variant = variant.ifBlank { CabinSurfaceState().variant }, ui = ui), modifier = modifier)
         "tile" -> CabinTile(state = CabinTileState(variant = variant.ifBlank { CabinTileState().variant }, ui = ui), modifier = modifier)
         "section-container" -> CabinSectionContainer(state = CabinSectionContainerState(variant = variant.ifBlank { CabinSectionContainerState().variant }, ui = ui), modifier = modifier)
         "expandable-container" -> CabinExpandableContainer(state = CabinExpandableContainerState(variant = variant.ifBlank { CabinExpandableContainerState().variant }, ui = ui), modifier = modifier)

@@ -64,7 +64,7 @@ class CabinDockView @JvmOverloads constructor(
         val inset = px(CabinKitDimens.TRACK_INSET)
         setPadding(inset, 0, inset, 0)
         val p = KitPalette(context)
-        background = roundRect(p.colors.surface, p.shape.cornerControlPx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.colors.surface, p.shape.cornerControlPx)
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {

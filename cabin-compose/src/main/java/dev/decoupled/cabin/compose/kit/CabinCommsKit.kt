@@ -108,13 +108,12 @@ fun CabinMinimizedCall(
 ) {
     val look = CabinTheme.look
     val canOpen = cabinGate(CabinInteraction.NavigateSimple) == GateDisposition.Allow
-    Surface(
+    CabinSurface(
         modifier = modifier
             .fillMaxWidth()
             .height(CabinMediaMetrics.miniPlayer),
         shape = look.shapes.large,
         color = look.colors.surface,
-        border = look.edgeBorder(),
     ) {
         Row(
             Modifier

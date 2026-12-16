@@ -195,7 +195,7 @@ class CabinStepperView @JvmOverloads constructor(
         setPadding(inset, 0, inset, 0)
         minimumHeight = px(CabinKitDimens.control + CabinKitDimens.gapSm)
         val p = KitPalette(context)
-        background = roundRect(p.colors.surface, p.shape.cornerControlPx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.colors.surface, p.shape.cornerControlPx)
         listOf(decrement, increment).forEach {
             it.style = CabinButtonStyle.Plain
             it.sizeDp = CabinKitDimens.touchMin + CabinKitDimens.gapXs

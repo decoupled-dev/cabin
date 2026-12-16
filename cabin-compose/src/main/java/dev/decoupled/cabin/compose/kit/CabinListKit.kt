@@ -121,11 +121,12 @@ fun CabinListItem(
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val look = CabinTheme.look
-    Surface(
+    CabinSurface(
         modifier = modifier.semantics(mergeDescendants = true) {},
         shape = look.shapes.medium,
         color = Color.Transparent,
         contentColor = look.colors.onSurface,
+        border = null,
     ) {
         ListRowContent(headline, supporting, leadingIcon, enabled = true, trailing = trailing)
     }
@@ -259,11 +260,12 @@ private fun ListRowContent(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leadingIcon != null) {
-            Surface(
+            CabinSurface(
                 modifier = Modifier.size(CabinKitMetrics.iconWell),
                 shape = look.shapes.control,
                 color = look.colors.surfaceHigh,
                 contentColor = LocalContentColor.current.copy(alpha = alpha),
+                border = null,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(leadingIcon, contentDescription = null, modifier = Modifier.size(CabinKitMetrics.iconMd))

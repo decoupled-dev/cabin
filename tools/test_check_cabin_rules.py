@@ -100,6 +100,27 @@ class CabinRulesTest(unittest.TestCase):
         self.assertIn("CR009", self.ids("cabin-views/src/main/java/A.kt", "    e.printStackTrace()\n"))
         self.assertNotIn("CR009", self.ids("cabin-views/src/main/java/A.kt", "    writer.println(line)\n"))
 
+    def test_cr010_visual_surface_outside_base(self) -> None:
+        drawn = """
+        fun Chip() {
+            Surface(
+                shape = look.shapes.control,
+                color = look.colors.surface,
+            ) {}
+        }
+        """
+        self.assertIn("CR010", self.ids(f"{KIT}/A.kt", drawn))
+        self.assertIn("CR010", self.ids("cabin-screens/src/main/java/A.kt", drawn))
+        self.assertNotIn("CR010", self.ids(f"{KIT}/B.kt", drawn.replace("Surface(", "CabinSurface(")))
+        interactive = drawn.replace("shape =", "onClick = { pick(Modifier.size(1.dp)) },\n        shape =")
+        self.assertNotIn("CR010", self.ids(f"{KIT}/C.kt", interactive))
+        views = "cabin-views/src/main/java/dev/decoupled/cabin/views/kit"
+        self.assertIn("CR010", self.ids(f"{views}/A.kt", "background = roundRect(p.colors.surface, r, p.colors.outline, px(HAIRLINE))\n"))
+        self.assertIn("CR010", self.ids(f"{views}/B.kt", "setActiveBackground(colors, r, edge = p.colors.outline)\n"))
+        self.assertNotIn("CR010", self.ids(f"{views}/C.kt", "background = surfaceBackground(p, p.colors.surface, r)\n"))
+        allowed = drawn.replace("    Surface(", "    // cabin-rules: allow CR010 — the base itself\n    Surface(")
+        self.assertNotIn("CR010", self.ids(f"{KIT}/D.kt", allowed))
+
     def test_suppression_on_line_above(self) -> None:
         code = "// cabin-rules: allow CR003 — brand demo swatch\nval c = Color(0xFF112233)\n"
         self.assertNotIn("CR003", self.ids(f"{KIT}/A.kt", code))

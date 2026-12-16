@@ -107,7 +107,7 @@ SystemUI and car-ui-lib migrations need them.
 | Component | Stacks | Gate | Today | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `CabinBackdrop` | C | Glance | Kit | done | |
-| `CabinPanel` | C V | Glance | Kit | 1 | Edge style from the look (none, line, glass). Resolve scaffold name clash. |
+| `CabinPanel` | C V | Glance | Kit | 1 | Edge style from the look (none, line, glass). `CabinSurface` (Views: `surfaceBackground`) is the one visual surface every non-interactive kit surface is drawn with (rule CR010). Resolve scaffold name clash. |
 | `CabinCard` | C V | NavigateSimple | Kit | 1 | Clickable container; absorbs Tile and SelectionCard. |
 | `CabinDivider` | C V | Glance | Kit | 1 | |
 | `CabinSectionHeader` | C V | Glance | Kit | 1 | Design for Driving subheader. |

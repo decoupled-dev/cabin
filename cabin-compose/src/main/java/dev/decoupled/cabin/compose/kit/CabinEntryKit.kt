@@ -159,7 +159,7 @@ private fun EntryField(
         horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Surface(
+        CabinSurface(
             modifier = Modifier
                 .weight(1f)
                 .height(CabinKitMetrics.touchMin)
@@ -167,7 +167,6 @@ private fun EntryField(
             shape = look.shapes.control,
             color = c.surfaceHigh,
             contentColor = c.onSurface,
-            border = look.edgeBorder(),
         ) {
             Row(
                 modifier = Modifier.padding(
@@ -289,7 +288,7 @@ fun CabinPinField(
         horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm),
     ) {
         repeat(length) { index ->
-            Surface(
+            CabinSurface(
                 modifier = Modifier.size(CabinInputMetrics.pinCellWidth, CabinInputMetrics.pinCellHeight),
                 shape = look.shapes.medium,
                 color = look.colors.surfaceHigh,

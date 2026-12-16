@@ -64,7 +64,7 @@ _RAW = """
 `CabinPicker`|Input|C|ParkedOnly|3||CabinTimePicker|||One wheel or list picker for numbers, options and durations. Merges NumberPicker, WheelPicker, ListPicker, OptionPicker, Dropdown and DurationPicker. Compose kit is the stepped list picker plus CabinTimePicker; no wheel, no date.
 `CabinDateTimePicker`|Input|C|ParkedOnly|4|||||Charging and preconditioning schedules.
 `CabinBackdrop`|Surfaces and layout|C|Glance|done|||||
-`CabinPanel`|Surfaces and layout|C V|Glance|1|||||Edge style from the look (none, line, glass). Resolve scaffold name clash.
+`CabinPanel`|Surfaces and layout|C V|Glance|1||CabinSurface|||Edge style from the look (none, line, glass). `CabinSurface` (Views: `surfaceBackground`) is the one visual surface every non-interactive kit surface is drawn with (rule CR010). Resolve scaffold name clash.
 `CabinCard`|Surfaces and layout|C V|NavigateSimple|1|||||Clickable container; absorbs Tile and SelectionCard.
 `CabinDivider`|Surfaces and layout|C V|Glance|1|||||
 `CabinSectionHeader`|Surfaces and layout|C V|Glance|1|||||Design for Driving subheader.

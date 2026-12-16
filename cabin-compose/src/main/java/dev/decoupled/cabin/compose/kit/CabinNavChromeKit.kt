@@ -111,11 +111,10 @@ fun CabinLaneGuidance(
     val look = CabinTheme.look
     val recommended = lanes.withIndex().filter { it.value.recommended }.joinToString(", ") { (it.index + 1).toString() }
     val description = stringResource(R.string.cabin_kit_nav_lanes, recommended, lanes.size)
-    Surface(
+    CabinSurface(
         modifier = modifier.clearAndSetSemantics { contentDescription = description },
         shape = look.shapes.medium,
         color = look.colors.surface,
-        border = look.edgeBorder(),
     ) {
         Row(
             Modifier.padding(CabinKitMetrics.gapSm),

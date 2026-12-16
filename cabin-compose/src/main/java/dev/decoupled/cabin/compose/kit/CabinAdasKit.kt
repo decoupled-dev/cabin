@@ -18,12 +18,8 @@ package dev.decoupled.cabin.compose.kit
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -59,25 +55,14 @@ fun CabinAdasStatusChip(feature: CabinAdasFeature, modifier: Modifier = Modifier
     val look = CabinTheme.look
     val state = stringResource(feature.state.labelRes())
     val (container, content) = adasColors(feature.state)
-    Surface(
-        modifier = modifier
-            .heightIn(min = CabinKitMetrics.touchMin)
-            .clearAndSetSemantics {
-                contentDescription = "${feature.label}: $state"
-            },
-        shape = look.shapes.control,
-        color = container,
-        contentColor = content,
-        border = look.edgeBorder(),
+    CabinPillSurface(
+        container = container,
+        content = content,
+        modifier = modifier.clearAndSetSemantics { contentDescription = "${feature.label}: $state" },
+        size = CabinPillSize.Glance,
     ) {
-        Row(
-            Modifier.padding(PaddingValues(horizontal = CabinKitMetrics.gapMd)),
-            horizontalArrangement = Arrangement.spacedBy(CabinKitMetrics.gapSm),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CabinLabel(feature.label)
-            Text(state, style = look.type.body)
-        }
+        CabinLabel(feature.label)
+        Text(state, style = look.type.body)
     }
 }
 

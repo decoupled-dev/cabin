@@ -67,7 +67,7 @@ class CabinDialogView @JvmOverloads constructor(
         val gapXl = px(CabinKitDimens.gapXl)
         val gapMd = px(CabinKitDimens.gapMd)
         setPadding(gapXl, gapXl, gapXl, gapXl)
-        background = roundRect(p.colors.container, p.shape.cornerLargePx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.colors.container, p.shape.cornerLargePx)
 
         titleView.typeface = MediumTypeface
         titleView.textSizeFrom(TokensR.dimen.cabin_type_role_title_size)

@@ -139,6 +139,8 @@ object CabinThemes {
 
         @AttrRes val activeStyle: Int = TokensR.attr.cabin_activeStyle
 
+        @AttrRes val edgeStyle: Int = TokensR.attr.cabin_edgeStyle
+
         @AttrRes val labelAllCaps: Int = TokensR.attr.cabin_labelAllCaps
 
         @AttrRes val labelTracking: Int = TokensR.attr.cabin_labelTracking

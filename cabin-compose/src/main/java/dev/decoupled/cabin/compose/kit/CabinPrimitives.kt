@@ -38,6 +38,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -130,6 +131,36 @@ fun CabinLookTheme.edgeBorder(): BorderStroke? = when (edge) {
 }
 
 /**
+ * The kit's one visual surface: a look shape, a fill, a content color and,
+ * by default, the look's edge ([edgeBorder]). Every non-interactive surface
+ * in the kit and in `cabin-screens` is drawn with it ([CabinPanel],
+ * [CabinCard], [CabinStatusPill] and the components built on them), so a
+ * change to how a look draws a surface or its edge reaches all of them. Pass
+ * `border = null` only for fills that sit inside another surface, such as
+ * list rows, tiles and scrims. Interactive surfaces use [CabinButton],
+ * [CabinToggleButton] or [CabinCard] with `onClick`.
+ */
+@Composable
+fun CabinSurface(
+    modifier: Modifier = Modifier,
+    shape: Shape = CabinTheme.look.shapes.large,
+    color: Color = CabinTheme.look.colors.surface,
+    contentColor: Color = contentColorFor(color),
+    border: BorderStroke? = CabinTheme.look.edgeBorder(),
+    content: @Composable () -> Unit,
+) {
+    // cabin-rules: allow CR010 — this is the base every visual surface is drawn with.
+    Surface(
+        modifier = modifier,
+        shape = shape,
+        color = color,
+        contentColor = contentColor,
+        border = border,
+        content = content,
+    )
+}
+
+/**
  * A card or panel: the look's surface color, large shape and edge.
  */
 @Composable
@@ -142,12 +173,11 @@ fun CabinPanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val look = CabinTheme.look
-    Surface(
+    CabinSurface(
         modifier = modifier,
         shape = shape,
         color = color,
         contentColor = look.colors.onSurface,
-        border = look.edgeBorder(),
     ) {
         Column(Modifier.padding(contentPadding), verticalArrangement = verticalArrangement, content = content)
     }
@@ -365,11 +395,10 @@ fun <T> CabinSegmentedControl(
 ) {
     val look = CabinTheme.look
     val enabled = cabinGate(interaction) == GateDisposition.Allow
-    Surface(
+    CabinSurface(
         modifier = modifier.height(CabinKitMetrics.control),
         shape = look.shapes.control,
         color = look.colors.surfaceHigh,
-        border = look.edgeBorder(),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = CabinKitMetrics.trackInset),
@@ -428,7 +457,7 @@ fun CabinStepper(
 ) {
     val look = CabinTheme.look
     val enabled = cabinGate(interaction) == GateDisposition.Allow
-    Surface(
+    CabinSurface(
         modifier = modifier
             .height(CabinKitMetrics.barControl)
             .cabinRotaryAdjust(enabled) { steps ->
@@ -436,7 +465,6 @@ fun CabinStepper(
             },
         shape = look.shapes.control,
         color = container,
-        border = look.edgeBorder(),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = CabinKitMetrics.trackInset),

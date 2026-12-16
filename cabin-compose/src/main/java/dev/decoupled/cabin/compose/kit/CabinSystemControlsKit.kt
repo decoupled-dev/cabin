@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -70,11 +69,10 @@ fun CabinVolumeDialog(
     modifier: Modifier = Modifier,
 ) {
     val look = CabinTheme.look
-    Surface(
+    CabinSurface(
         modifier = modifier.fillMaxWidth(),
         shape = look.shapes.large,
         color = look.colors.surface,
-        border = look.edgeBorder(),
     ) {
         Column(
             Modifier.padding(CabinKitMetrics.gapLg),
@@ -167,11 +165,10 @@ fun CabinHardKeyFeedback(
     modifier: Modifier = Modifier,
 ) {
     val look = CabinTheme.look
-    Surface(
+    CabinSurface(
         modifier = modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         shape = look.shapes.large,
         color = look.colors.surfaceHigh,
-        border = look.edgeBorder(),
     ) {
         Column(
             Modifier
@@ -321,11 +318,10 @@ fun CabinControlCenter(
     icon: (CabinQuickControl) -> ImageVector? = { null },
 ) {
     val look = CabinTheme.look
-    Surface(
+    CabinSurface(
         modifier = modifier.fillMaxWidth(),
         shape = look.shapes.large,
         color = look.colors.surface,
-        border = look.edgeBorder(),
     ) {
         Column(
             Modifier.padding(CabinKitMetrics.gapLg),

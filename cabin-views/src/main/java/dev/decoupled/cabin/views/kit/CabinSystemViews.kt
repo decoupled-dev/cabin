@@ -128,7 +128,7 @@ class CabinSystemToastView @JvmOverloads constructor(
         accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         val p = KitPalette(context)
         val info = p.severity(CabinSeverity.Info)
-        background = roundRect(info.container, p.shape.cornerControlPx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, info.container, p.shape.cornerControlPx)
         val gapLg = px(CabinKitDimens.gapLg)
         val gapSm = px(CabinKitDimens.gapSm)
         setPaddingRelative(gapLg, gapSm, gapLg, gapSm)

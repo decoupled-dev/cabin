@@ -98,13 +98,14 @@ fun CabinStatusRow(
                 )
             }
             if (profileInitial != null) {
-                Surface(
+                CabinSurface(
                     modifier = Modifier
                         .size(CabinKitMetrics.avatar)
                         .semantics { if (profileDescription != null) contentDescription = profileDescription },
                     shape = look.shapes.control,
                     color = look.colors.activeContainer,
                     contentColor = look.colors.onActiveContainer,
+                    border = null,
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(profileInitial, style = look.type.label)
@@ -140,11 +141,10 @@ fun CabinDock(
     compact: Boolean = false,
 ) {
     val look = CabinTheme.look
-    Surface(
+    CabinSurface(
         modifier = modifier.height(CabinKitMetrics.barControl),
         shape = look.shapes.control,
         color = look.colors.surface,
-        border = look.edgeBorder(),
     ) {
         Row(
             Modifier.padding(horizontal = CabinKitMetrics.trackInset),

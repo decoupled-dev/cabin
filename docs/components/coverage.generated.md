@@ -52,7 +52,7 @@ Planning status lives in [the component plan](../plan/components.md).
 | `carousel` | navigation | scaffold | — | NavigateSimple | compose |  |
 | `wizard-stepper` | navigation | scaffold | — | OpenComplexApp | compose |  |
 | `deep-link-helper` | navigation | scaffold | — | StatusDeepLinkInformational | compose |  |
-| `surface` | surface | scaffold | — | Glance | compose |  |
+| `surface` | surface | kit | — | Glance | compose |  |
 | `card` | surface | kit | — | Glance | compose | variants: filled, outlined, elevated |
 | `tile` | surface | scaffold | — | NavigateSimple | compose |  |
 | `banner` | surface | kit | — | StatusDeepLinkInformational | compose |  |

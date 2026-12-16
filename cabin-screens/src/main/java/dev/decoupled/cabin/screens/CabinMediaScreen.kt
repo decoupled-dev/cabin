@@ -54,6 +54,7 @@ import dev.decoupled.cabin.compose.kit.CabinMediaProgress
 import dev.decoupled.cabin.compose.kit.CabinMediaTransport
 import dev.decoupled.cabin.compose.kit.CabinPanel
 import dev.decoupled.cabin.compose.kit.CabinRestrictedHint
+import dev.decoupled.cabin.compose.kit.CabinSurface
 import dev.decoupled.cabin.compose.kit.CabinTrackInfo
 import dev.decoupled.cabin.compose.kit.cabinFocusIndication
 import dev.decoupled.cabin.compose.kit.cabinGate
@@ -223,7 +224,12 @@ private fun QueueRow(item: CabinQueueItem, enabled: Boolean, onSelect: (CabinQue
         ) { Box(contentAlignment = Alignment.CenterStart) { content() } }
     } else {
         // Read-only while browsing is restricted: no click target, same layout.
-        Surface(modifier = rowModifier, shape = look.shapes.medium, color = look.colors.surfaceHigh) {
+        CabinSurface(
+            modifier = rowModifier,
+            shape = look.shapes.medium,
+            color = look.colors.surfaceHigh,
+            border = null,
+        ) {
             Box(contentAlignment = Alignment.CenterStart) { content() }
         }
     }

@@ -333,11 +333,10 @@ fun CabinNavigationRail(
 ) {
     val look = CabinTheme.look
     val enabled = cabinGate(interaction) == GateDisposition.Allow
-    Surface(
+    CabinSurface(
         modifier = modifier.width(CabinLayoutMetrics.railWidth),
         shape = look.shapes.large,
         color = look.colors.surface,
-        border = look.edgeBorder(),
     ) {
         Column(
             modifier = Modifier

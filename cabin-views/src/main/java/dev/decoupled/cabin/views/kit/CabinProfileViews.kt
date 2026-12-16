@@ -210,6 +210,7 @@ class CabinProfileSwitcherView @JvmOverloads constructor(
                 val edge = px(CabinKitDimens.AVATAR_LARGE)
                 val well = FrameLayout(context).apply {
                     val stroke = px(CabinKitDimens.OUTLINE_STROKE)
+                    // cabin-rules: allow CR010 — the add-profile well is an outline affordance, not the look's edge.
                     background = roundRect(android.graphics.Color.TRANSPARENT, edge / 2f, p.colors.outline, stroke)
                     val icon = ImageView(context).apply {
                         setImageDrawable(context.kitIcon(R.drawable.cabin_ic_person_add, p.colors.onSurface))

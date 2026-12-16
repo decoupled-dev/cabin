@@ -757,7 +757,7 @@ internal class KitTextField(
         if (gate == null) return
         val p = KitPalette(context)
         val active = isActive
-        background = roundRect(p.look.surfaceContainerHigh, p.shape.cornerControlPx, p.colors.outline, px(CabinKitDimens.HAIRLINE))
+        background = surfaceBackground(p, p.look.surfaceContainerHigh, p.shape.cornerControlPx)
         minHeight = gate.touchMinPx()
         setTextColor(if (active) p.colors.onSurface else withAlpha(p.colors.onSurface, CabinKitDimens.DISABLED_ALPHA))
         setHintTextColor(p.look.onSurfaceMuted)
