@@ -6,7 +6,7 @@ junit = "4.13.2"
 androidxTestRunner = "1.6.2"
 androidxTestExtJunit = "1.2.1"
 robolectric = "4.13"
-androidxAnnotation = "1.8.2"
+androidxAnnotation = "1.11.0"
 androidxActivity = "1.9.3"
 # cabin-compose floor: the activity-compose that material3 already brings, so declaring it adds nothing.
 androidxActivityLib = "1.8.2"
